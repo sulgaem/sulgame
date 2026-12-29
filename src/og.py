@@ -1,29 +1,43 @@
 #!/usr/bin/env python3
-"""카톡 등 링크 미리보기 이미지를 만든다. 실행: python3 src/og.py (크롬과 playwright 필요)"""
+"""카톡 등 링크 미리보기 이미지를 만든다. 실행: python3 src/og.py (크롬과 playwright 필요)
+글꼴은 src/fonts/ 의 파일을 쓴다(미리보기 이미지를 만들 때만 쓰며 사이트는 Google Fonts에서 불러온다)."""
 import html, json, pathlib
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+F = (ROOT / 'src/fonts').as_uri()
 D = json.loads((ROOT / 'src/games.json').read_text(encoding='utf-8'))
-CSS = '''html,body{margin:0}body{width:1200px;height:630px;background:#1E5A43;color:#F3F7F1;font-family:"Noto Sans CJK KR","Noto Sans KR",sans-serif;display:flex;align-items:center;gap:60px;padding:0 84px;box-sizing:border-box;overflow:hidden}
-.t{flex:1;min-width:0}.brand{display:flex;align-items:center;gap:14px;font-size:40px;font-weight:900;color:#F2B826}
-.brand i{width:26px;height:36px;border-radius:5px;background:#FFFDF8;border:5px solid #D62A2A;transform:rotate(-10deg);box-sizing:border-box}
-.name{font-weight:900;line-height:1.08;margin-top:26px;word-break:keep-all}.one{font-size:40px;font-weight:700;line-height:1.3;margin-top:22px;word-break:keep-all}
-.chips{display:flex;gap:12px;margin-top:30px;font-size:30px;font-weight:700}.chips span{border:3px solid rgba(243,247,241,.6);border-radius:999px;padding:6px 22px}
-.fan{position:relative;width:300px;height:420px;flex:none}
-.c{position:absolute;left:80px;top:70px;width:150px;height:215px;background:#FFFDF8;border:9px solid #D62A2A;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.3);transform-origin:50% 100%;color:#D62A2A;font-size:64px;font-weight:900;padding:8px 16px;box-sizing:border-box}'''
+MARK = ('<svg viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/>'
+        '<path d="M27 62 L123 62 L111 160 L39 160 Z" fill="#F2B826" stroke="#F2B826" stroke-width="6" stroke-linejoin="round"/>'
+        '<path d="M62 84 L100 111 L62 138 Z" fill="#16211B" stroke="#16211B" stroke-width="8" stroke-linejoin="round"/></svg>')
+CSS = f'''@font-face{{font-family:Jua;src:url("{F}/jua-korean-400-normal.woff2")}}
+@font-face{{font-family:Plex;font-weight:700;src:url("{F}/ibm-plex-sans-kr-korean-700-normal.woff2")}}
+html,body{{margin:0}}body{{width:1200px;height:630px;background:#1E5A43;color:#F3F7F1;font-family:Plex,"Noto Sans CJK KR",sans-serif;font-weight:700;display:flex;align-items:center;gap:60px;padding:0 84px;box-sizing:border-box;overflow:hidden}}
+.t{{flex:1;min-width:0}}.brand{{display:flex;align-items:center;gap:12px;font:400 50px/1 Jua,sans-serif;color:#FFFDF8}}.brand svg{{height:52px}}
+.name{{font-family:"Noto Sans CJK KR",sans-serif;font-weight:900;line-height:1.08;margin-top:26px;word-break:keep-all}}.one{{font-size:40px;line-height:1.3;margin-top:22px;word-break:keep-all}}
+.chips{{display:flex;gap:12px;margin-top:30px;font-size:30px}}.chips span{{border:3px solid rgba(243,247,241,.6);border-radius:999px;padding:6px 22px}}
+.fan{{position:relative;width:300px;height:420px;flex:none}}
+.c{{position:absolute;left:80px;top:70px;width:150px;height:215px;background:#FFFDF8;border:9px solid #D62A2A;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.3);transform-origin:50% 100%;color:#D62A2A;font:900 64px/1.2 "Noto Sans CJK KR",sans-serif;padding:8px 16px;box-sizing:border-box}}
+.home{{justify-content:center;flex-direction:column;gap:34px;background:#D62A2A}}.home .lock{{display:flex;align-items:center;gap:30px;font:400 230px/1 Jua,sans-serif;color:#FFFDF8}}.home .lock svg{{height:230px}}
+.home .tag{{font-size:46px}}.home .url{{font-size:34px;color:#FFE08A}}'''
 def people(g): return f"{g['min']}명 이상" if g['max'] >= 99 else f"{g['min']}~{g['max']}명"
 def page(g):
     n = len(g['name']); size = 150 if n <= 5 else 122 if n <= 7 else 98
     return f'''<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><style>{CSS}</style><body><div class="t">
-<div class="brand"><i></i>술껨</div><div class="name" style="font-size:{size}px">{html.escape(g['name'])}</div>
+<div class="brand">{MARK}술껨</div><div class="name" style="font-size:{size}px">{html.escape(g['name'])}</div>
 <div class="one">{html.escape(g['one'])}</div><div class="chips"><span>{people(g)}</span><span>{g['time']}</span><span>규칙 카드 4장</span></div></div>
 <div class="fan"><div class="c" style="transform:translateX(-92px) rotate(-10deg)">1</div><div class="c" style="transform:rotate(0deg)">2</div><div class="c" style="transform:translateX(92px) rotate(10deg)">3</div></div></body></html>'''
+HOME = f'''<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><style>{CSS}</style><body class="home">
+<div class="lock">{MARK}술껨</div><div class="tag">술게임 규칙, 20초면 끝</div><div class="url">sulgame.com</div></body></html>'''
 (ROOT / 'og').mkdir(exist_ok=True)
+tmp = ROOT / 'src' / '_og.html'
 with sync_playwright() as pw:
-    b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--allow-file-access-from-files'])
     pg = b.new_page(viewport={'width': 1200, 'height': 630})
-    for g in D['GAMES']:
-        pg.set_content(page(g)); pg.wait_for_timeout(120)
-        pg.screenshot(path=str(ROOT / 'og' / f"{g['id']}.png"))
+    jobs = [(HOME, ROOT / 'og.png')] + [(page(g), ROOT / 'og' / f"{g['id']}.png") for g in D['GAMES']]
+    for doc, out in jobs:
+        tmp.write_text(doc, encoding='utf-8')
+        pg.goto(tmp.as_uri()); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(150)
+        pg.screenshot(path=str(out))
     b.close()
-print('og images:', len(D['GAMES']))
+tmp.unlink()
+print('og images:', len(jobs))

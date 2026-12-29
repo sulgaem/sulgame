@@ -17,8 +17,8 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .top{background:var(--felt);color:var(--on-felt)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 28px/1 var(--display);letter-spacing:.02em}
-.logo i{display:block;width:20px;height:28px;border-radius:4px;background:var(--card);border:4px solid var(--red);transform:rotate(-10deg)}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font:400 32px/1 'Jua',var(--display)}
+.logo svg{height:32px;width:auto;display:block}
 .top-right{display:flex;align-items:center;gap:8px}
 .bigbtn{background:transparent;border:0;box-shadow:inset 0 0 0 1.5px rgb(243 247 241/.55);color:var(--on-felt);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
 .bigbtn[aria-pressed="true"]{background:var(--on-felt);color:var(--felt);box-shadow:none}
@@ -43,8 +43,8 @@ html.big body{zoom:1.14}
 .ghead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
 .games h2{font-size:clamp(26px,4.6vw,36px)}
 #q{flex:0 1 260px;min-width:0;font:inherit;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
-.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:16px}
-.tab{flex:none;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 12px;font:400 20px/1.2 var(--display);color:var(--muted)}
+.tabs{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;box-shadow:inset 0 -2px 0 var(--line);margin-bottom:16px}
+.tab{flex:none;background:none;border:0;border-bottom:4px solid transparent;padding:10px 12px;font:400 20px/1.2 var(--display);color:var(--muted)}
 .tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--red)}
 .tab small{font:600 12px/1 var(--body);color:var(--red);margin-left:6px;vertical-align:middle}
 .filters{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:18px}
