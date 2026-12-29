@@ -550,4 +550,22 @@
   }
   renderDraw(false);
   renderTray();
+
+  // 앱처럼 설치하기: 서비스 워커를 등록하고, 설치할 수 있는 브라우저에서는 설치 버튼을 보여 줍니다.
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+  const installBox = $('#install');
+  if (installBox) {
+    const ua = navigator.userAgent, help = $('#install-help'), btn = $('#install-btn');
+    const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    const inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
+    if (standalone) installBox.hidden = true;
+    else if (inApp) help.textContent = '지금은 앱 안의 브라우저라 설치할 수 없어요. 오른쪽 위 메뉴에서 "다른 브라우저로 열기"를 눌러 크롬, 삼성 인터넷, 사파리로 연 다음 설치해 주세요.';
+    else if (/iPhone|iPad|iPod/.test(ua)) help.textContent = '아이폰은 사파리 아래쪽 공유 버튼을 누른 뒤 "홈 화면에 추가"를 고르면 돼요.';
+    else if (/Android/.test(ua)) help.textContent = '설치 버튼이 안 보이면 브라우저 메뉴에서 "홈 화면에 추가"나 "앱 설치"를 눌러요.';
+    else help.textContent = '컴퓨터에서는 주소창 오른쪽의 설치 아이콘을 누르면 돼요. 휴대폰에서 열면 홈 화면에 추가할 수 있어요.';
+    let deferred = null;
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.hidden = false; });
+    btn.addEventListener('click', () => { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(() => { deferred = null; btn.hidden = true; }); });
+    window.addEventListener('appinstalled', () => { installBox.hidden = true; });
+  }
 })();

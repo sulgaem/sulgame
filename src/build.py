@@ -89,6 +89,10 @@ def head(title, desc, path, image='/og.png', extra=''):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {extra}<link rel="icon" href="{ICON}">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1E5A43">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="술껨">
 {FONT_PRELOAD}<link rel="stylesheet" href="/assets/fonts.css?v={stamp('assets/fonts.css')}">
 <link rel="stylesheet" href="/assets/app.css?v={stamp('assets/app.css')}">
 </head>
@@ -150,6 +154,17 @@ TRAY = '''<div class="tray" id="tray" hidden>
 '''
 
 
+INSTALL = '''<section class="install" id="install">
+  <div class="wrap">
+    <h2>앱처럼 설치해서 쓰기</h2>
+    <p>홈 화면에 술껨 아이콘을 추가하면 앱처럼 바로 열려요. 한 번 본 게임은 인터넷이 약한 곳에서도 열립니다. 설치는 무료이고 따로 가입하지 않아요.</p>
+    <button class="btn" type="button" id="install-btn" hidden>홈 화면에 설치</button>
+    <p class="install-help" id="install-help"></p>
+  </div>
+</section>
+'''
+
+
 def footer():
     contact = (f'<a href="mailto:{CONTACT_EMAIL}">문의 {CONTACT_EMAIL}</a>' if CONTACT_EMAIL else '')
     return f'''<footer>
@@ -158,6 +173,7 @@ def footer():
       <a href="/about/">서비스 소개</a>
       <a href="/terms/">이용약관</a>
       <a href="/privacy/">개인정보처리방침</a>
+      <a href="/#install">앱처럼 설치</a>
       {contact}
     </nav>
     <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라오며, 그 전까지는 자막 미리보기를 볼 수 있습니다.</p>
@@ -248,7 +264,7 @@ def home():
   </div>
 </section>
 </main>
-{DRAW}{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
+{DRAW}{INSTALL}{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
 </html>
 '''
 
@@ -538,7 +554,7 @@ PRIVACY = f'''    <p class="lead">시행일 {TODAY}</p>
     <h2>수집하는 개인정보</h2>
     <p>술껨은 회원 가입이 없으며, 이름, 연락처 같은 개인정보를 직접 수집하지 않습니다.</p>
     <h2>이용자 기기에 저장되는 정보</h2>
-    <p>담아 둔 게임 세트, 큰 글씨 설정, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터는 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+    <p>담아 둔 게임 세트, 큰 글씨 설정, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터는 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
     <h2>외부 서비스가 처리하는 정보</h2>
     <ul>
       <li>사이트는 GitHub Pages에서 제공됩니다. 접속 과정에서 GitHub이 보안과 운영을 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다.</li>
@@ -618,6 +634,18 @@ def main():
     write('set/index.html', set_page())
     for sit in SITS:
         write(f'for/{sit["id"]}/index.html', sit_page(sit))
+    # 앱처럼 설치하기: 안내 파일과, 한 번 받은 페이지를 인터넷 없이도 여는 서비스 워커를 씁니다.
+    manifest = {'name': '술껨 · 술게임 규칙과 벌칙 카드', 'short_name': '술껨', 'description': '술게임 규칙을 20초 만에 보고, 벌칙 카드와 역할 카드까지 한곳에서.',
+                'lang': 'ko', 'start_url': '/', 'scope': '/', 'display': 'standalone', 'background_color': '#1E5A43', 'theme_color': '#1E5A43',
+                'icons': [{'src': '/icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
+                          {'src': '/icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}
+    write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
+    pages = ['/', '/set/', '/about/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
+    assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js')]
+    assets += sorted('/assets/fonts/' + f.name for f in (ROOT / 'assets' / 'fonts').glob('*.woff2')) + ['/icons/icon-192.png']
+    version = hashlib.sha1(''.join(assets + [stamp('index.html')] + [stamp(f'game/{g["id"]}/index.html') for g in GAMES]).encode()).hexdigest()[:10]
+    sw = (ROOT / 'src' / 'sw.js').read_text(encoding='utf-8')
+    write('sw.js', sw.replace('__VERSION__', version).replace('__PAGES__', json.dumps(pages)).replace('__ASSETS__', json.dumps(assets)))
     paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/about/', '/terms/', '/privacy/']
     urls = ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in paths)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'

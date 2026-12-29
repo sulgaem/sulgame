@@ -236,3 +236,8 @@ dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 .logo .pour{transform:translateY(180px)}
 @media (prefers-reduced-motion:no-preference){body[data-page="home"] .logo .pour{animation:pour 6s ease-in-out infinite}}
 @keyframes pour{0%,8%{transform:translateY(170px)}45%,62%{transform:translateY(40px)}92%,100%{transform:translateY(170px)}}
+.install{padding:40px 0 44px;background:var(--bg)}
+.install h2{font-size:26px;margin-bottom:10px}
+.install p{max-width:640px}
+.install .btn{margin-top:14px}
+.install-help{font-size:14px;color:var(--muted);margin-top:12px}
