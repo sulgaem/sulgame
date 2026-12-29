@@ -165,7 +165,7 @@
   // 지금 고른 맛의 벌칙 덱에 이 게임 전용 벌칙을 섞어 한 장 뽑습니다.
   function drawPenalty() {
     const card = nextCard(MODES[curMode].deck);
-    const c = $('#pen-card'); c.textContent = card.t; c.hidden = false;
+    const c = $('#pen-card'); c.textContent = card.t; c.hidden = false; showNext();
     c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip');
   }
   // 우리 모임 국룰: 고른 답을 이 기기에만 기억합니다.
@@ -383,7 +383,7 @@
     $('#mode-text').textContent = m === 'standard' ? current.variant : current.modes[m];
     $('#d-penalty').textContent = (current.pens && current.pens[m]) || MODES[m].pen;
     const modeChanged = curMode !== m;
-    curMode = m; lastPen = -1; $('#pen-card').hidden = true;
+    curMode = m; lastPen = -1; $('#pen-card').hidden = true; $('#pen-next').hidden = true;
     if (current.tool && current.tool.type !== 'secret' && (modeChanged || !order.length)) resetTool(true);
     state.deck = MODES[m].deck; state.card = '';
     if (picked) { state.mode = m; save(); renderDraw(true); }
@@ -421,7 +421,8 @@
     }
     else paintFrame();
     setMode(state.mode || (current.sit[0] === 'family' ? 'mild' : 'standard'), false);
-    readRoom();
+    readRoom(); readCourse();
+    if (current.timer) { tm.left = current.timer.sec; paintTimer(); }
     if (current.tool && !order.length) resetTool(true);
     if (room) setTimeout(() => $('#tool').scrollIntoView({ block: 'start' }), 60);
     if ($('#cuts')) { vid.addEventListener('timeupdate', markCut); vid.addEventListener('seeked', markCut); }
@@ -460,6 +461,88 @@
     if (!picked.length) { const b = $('#course'); b.textContent = '조건에 맞는 게임이 없어요. 필터를 풀어 보세요'; setTimeout(() => { b.textContent = '오늘 모임 3코스 추천'; }, 2200); return; }
     location.href = '/set/?g=' + picked.map(g => g.id).join(',') + '&course=1';
   }
+  // 타이머: 시간제 게임에서 씁니다. 끝나면 진동과 짧은 소리로 알려 줍니다.
+  const tm = { left: 0, end: 0, id: null };
+  function buzz() {
+    try { if (navigator.vibrate) navigator.vibrate([250, 120, 250]); } catch (e) { /* 무시 */ }
+    try {
+      const C = window.AudioContext || window.webkitAudioContext, c = new C(), o = c.createOscillator(), g = c.createGain();
+      o.connect(g); g.connect(c.destination); o.frequency.value = 880; g.gain.value = 0.15; o.start(); o.stop(c.currentTime + 0.6);
+    } catch (e) { /* 소리를 못 내는 기기 */ }
+  }
+  function paintTimer() {
+    const left = Math.max(0, Math.ceil(tm.left));
+    $('#timer-time').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+    $('#timer-go').textContent = tm.id ? '멈춤' : tm.left <= 0 ? '다시 시작' : tm.left < current.timer.sec ? '이어서' : '시작';
+    $('#timer').classList.toggle('done', tm.left <= 0);
+  }
+  function timerAct(a) {
+    const sec = current.timer.sec;
+    if (a === 'reset') { clearInterval(tm.id); tm.id = null; tm.left = sec; }
+    else if (tm.id) { clearInterval(tm.id); tm.id = null; }
+    else {
+      if (tm.left <= 0) tm.left = sec;
+      tm.end = Date.now() + tm.left * 1000;
+      tm.id = setInterval(() => {
+        tm.left = (tm.end - Date.now()) / 1000;
+        if (tm.left <= 0) { tm.left = 0; clearInterval(tm.id); tm.id = null; buzz(); }
+        paintTimer();
+      }, 200);
+    }
+    paintTimer();
+  }
+  // 걸린 횟수판: 누가 몇 번 걸렸는지 이 기기에만 적어 둡니다. 게임을 옮겨 다녀도 이어집니다.
+  const board = { n: 4, names: [], counts: [] };
+  try { const b = JSON.parse(localStorage.getItem('sulgame-board') || 'null'); if (b && b.n >= 2 && b.n <= 12) { board.n = b.n; board.names = (b.names || []).slice(0, 12).map(x => (x == null ? '' : String(x))); board.counts = (b.counts || []).slice(0, 12).map(x => Math.max(0, x | 0)); } } catch (e) { /* 무시 */ }
+  function saveBoard() { for (let i = 0; i < board.n; i++) { board.names[i] = board.names[i] || ''; board.counts[i] = board.counts[i] || 0; } try { localStorage.setItem('sulgame-board', JSON.stringify(board)); } catch (e) { /* 무시 */ } }
+  function boardLead() {
+    const counts = Array.from({ length: board.n }, (_, i) => board.counts[i] || 0), max = Math.max.apply(null, counts);
+    const who = counts.map((c, i) => (c === max ? (board.names[i] || (i + 1) + '번') : null)).filter(Boolean);
+    $('#board-lead').textContent = max > 0 ? '지금 가장 많이 걸린 사람: ' + who.join(', ') + ' (' + max + '번)' : '걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.';
+    document.querySelectorAll('#board-body .brow').forEach((r, i) => { r.classList.toggle('lead', max > 0 && counts[i] === max); r.querySelector('b').textContent = counts[i]; });
+  }
+  function paintBoard() {
+    const box = $('#board-body'); if (!box) return;
+    box.innerHTML = Array.from({ length: board.n }, (_, i) =>
+      '<div class="brow"><input class="bname" type="text" data-bi="' + i + '" value="' + esc(board.names[i] || '') + '" placeholder="' + (i + 1) + '번" maxlength="8" aria-label="' + (i + 1) + '번 이름">'
+      + '<b>0</b><button class="tbtn" type="button" data-board="minus-' + i + '" aria-label="한 번 빼기">−</button><button class="tbtn main" type="button" data-board="plus-' + i + '">걸렸다</button></div>').join('')
+      + '<div class="tool-nav"><button class="tbtn" type="button" data-board="less">인원 −</button><span class="tool-n">' + board.n + '명</span><button class="tbtn" type="button" data-board="more">인원 +</button></div>'
+      + '<button class="tbtn wide" type="button" data-board="clear">횟수 지우고 새로 시작</button>';
+    boardLead();
+  }
+  function boardAct(a) {
+    const m = a.match(/^(plus|minus)-(\d+)$/);
+    if (m) { const i = +m[2]; board.counts[i] = Math.max(0, (board.counts[i] || 0) + (m[1] === 'plus' ? 1 : -1)); saveBoard(); boardLead(); return; }
+    if (a === 'less') board.n = Math.max(2, board.n - 1);
+    else if (a === 'more') board.n = Math.min(12, board.n + 1);
+    else if (a === 'clear') board.counts = [];
+    saveBoard(); paintBoard();
+  }
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.classList && t.classList.contains('bname')) { board.names[+t.dataset.bi] = t.value.slice(0, 8); saveBoard(); boardLead(); }
+  });
+  // 코스 진행: 세트를 순서대로 넘기며 놉니다. 주소의 ?c=게임들&i=순서 로 이어집니다.
+  let course = null;
+  function readCourse() {
+    const q = new URLSearchParams(location.search), ids = (q.get('c') || '').split(',').filter(id => GAMES.some(g => g.id === id)).slice(0, 12), i = +q.get('i');
+    if (ids.length < 2 || !(i >= 0 && i < ids.length) || !current || ids[i] !== current.id) return;
+    course = { ids: ids, i: i };
+    const link = k => '/game/' + ids[k] + '/?c=' + ids.join(',') + '&i=' + k, name = k => GAMES.find(g => g.id === ids[k]).name;
+    const bar = document.createElement('div'); bar.className = 'coursebar';
+    bar.innerHTML = '<div class="wrap"><b>오늘 코스 ' + (i + 1) + ' / ' + ids.length + '</b>'
+      + (i > 0 ? '<a href="' + link(i - 1) + '">← 이전</a>' : '')
+      + (i < ids.length - 1 ? '<a class="go" href="' + link(i + 1) + '">다음: ' + esc(name(i + 1)) + ' →</a>' : '<a class="go" href="/set/?g=' + ids.join(',') + '">코스 끝! 목록으로</a>') + '</div>';
+    document.querySelector('main').prepend(bar);
+  }
+  function showNext() {
+    const box = $('#pen-next'); if (!box) return;
+    let href = '', label = '';
+    if (course && course.i < course.ids.length - 1) { const k = course.i + 1; href = '/game/' + course.ids[k] + '/?c=' + course.ids.join(',') + '&i=' + k; label = '다음 코스: ' + GAMES.find(g => g.id === course.ids[k]).name; }
+    else if (current.next && current.next.length) { const g = GAMES.find(x => x.id === current.next[0]); if (g) { href = '/game/' + g.id + '/'; label = '다음 게임: ' + g.name; } }
+    box.innerHTML = '<button class="tbtn" type="button" id="pen-again">한 판 더</button>' + (href ? '<a class="tbtn main" href="' + href + '">' + esc(label) + ' →</a>' : '');
+    box.hidden = false;
+  }
   function setupSetPage() {
     const q = new URLSearchParams(location.search).get('g') || '';
     let ids = [...new Set(q.split(',').filter(id => GAMES.some(g => g.id === id)))].slice(0, 12);
@@ -472,6 +555,7 @@
       : pageSet.length ? '내가 담아 둔 게임이에요. 링크를 복사해 단톡방에 공유하세요.' : '첫 화면에서 게임을 담으면 여기에 모여요.';
     $('#set-list').innerHTML = pageSet.map((g, i) => '<article class="setitem"><h2><a href="/game/' + g.id + '/">' + (i + 1) + '. ' + g.name + '</a></h2><p class="lead">' + g.one + '</p><div class="meta">' + metaHTML(g) + '</div><ol>' + g.cards.map(c => '<li>' + c + '</li>').join('') + '</ol></article>').join('');
     $('#set-share').hidden = !pageSet.length;
+    $('#set-run').hidden = pageSet.length < 2;
     $('#set-save').hidden = !shared;
   }
 
@@ -519,6 +603,10 @@
     }
     else if (t.id === 'reset') { state.size = 'all'; state.gen = 'all'; state.nonalc = false; state.q = ''; $('#q').value = ''; save(); renderList(); }
     else if (t.dataset.cut) seekCut(+t.dataset.cut, !!t.dataset.scroll);
+    else if (t.dataset.timer && current && current.timer) timerAct(t.dataset.timer);
+    else if (t.dataset.board) boardAct(t.dataset.board);
+    else if (t.id === 'pen-again') { $('#pen-card').hidden = true; $('#pen-next').hidden = true; $('#rules').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    else if (t.id === 'set-run' && pageSet.length) location.href = '/game/' + pageSet[0].id + '/?c=' + pageSet.map(g => g.id).join(',') + '&i=0';
     else if (t.id === 'course') goCourse();
     else if (t.id === 'random') {
       const pool = found(); const list = pool.length ? pool : GAMES;
@@ -550,6 +638,7 @@
   }
   renderDraw(false);
   renderTray();
+  paintBoard();
 
   // 앱처럼 설치하기: 서비스 워커를 등록하고, 설치할 수 있는 브라우저에서는 설치 버튼을 보여 줍니다.
   if ('serviceWorker' in navigator) window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });

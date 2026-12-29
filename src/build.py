@@ -274,6 +274,13 @@ def game(g):
     title = f"{g['name']} 하는 법, 규칙 정리 · 술껨"
     extras = '규칙 카드 네 장, 실전 대화' + (f", 바로 쓰는 {g['tool']['label']}" if g.get('tool') else '') + ', 판정 기준까지 한 번에 봐요.'
     desc = f"{g['one']}. {people(g)}, {g['time']}. {extras}"
+    # 다음 코스: 같은 자리에서 할 수 있는 게임 중 난이도가 한 단계 높은 것, 같은 것 순으로 두 개.
+    # 목록에서 이 게임 뒤에 오는 것부터 골라 페이지마다 추천이 겹치지 않게 합니다.
+    at = GAMES.index(g)
+    order = GAMES[at + 1:] + GAMES[:at]
+    cand = [x for x in order if set(x['sit']) & set(g['sit'])]
+    rank = lambda x: 0 if x['level'] == g['level'] + 1 else 1 if x['level'] == g['level'] else 2
+    related = sorted(cand, key=rank)[:2]
     # 검색엔진용 구조화 데이터: 화면에 보이는 규칙 카드와 판정 문답을 그대로 담습니다.
     minutes = int(''.join(ch for ch in g['time'] if ch.isdigit()) or 5)
     graph = [{
@@ -288,7 +295,7 @@ def game(g):
         {'@type': 'ListItem', 'position': 1, 'name': '술껨', 'item': SITE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': g['name'], 'item': f"{SITE}/game/{gid}/"}]})
     ld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    own = json.dumps(g, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    own = json.dumps(dict(g, next=[x['id'] for x in related]), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     head_extra = f'<script type="application/ld+json">{ld}</script>\n'
     own_script = f'<script>window.SULGAME_GAME={own};</script>\n'
     cuts = g.get('cuts') if g.get('video') else None
@@ -342,6 +349,25 @@ def game(g):
           {inner}
         </div>
 '''
+    info_html = ''
+    if g.get('info'):
+        nf = g['info']
+        pairs = ''.join(f'<dt>{e(a)}</dt><dd>{e(b)}</dd>' for a, b in nf['rows'])
+        info_html = f'''        <div class="note info">
+          <h3>{e(nf["title"])}</h3>
+          <p class="beat-help">{e(nf["help"])}</p>
+          <dl class="pairs">{pairs}</dl>
+        </div>
+'''
+    timer_html = ''
+    if g.get('timer'):
+        tm = g['timer']
+        timer_html = f'''        <div class="note timer" id="timer">
+          <h3>타이머 · {e(tm["label"])}</h3>
+          <p class="timer-time" id="timer-time" aria-live="off">{tm["sec"] // 60}:{tm["sec"] % 60:02d}</p>
+          <div class="tool-nav"><button class="tbtn main" type="button" data-timer="go" id="timer-go">시작</button><button class="tbtn" type="button" data-timer="reset">처음으로</button></div>
+        </div>
+'''
     modes = g.get('modes', {})
     mode_btns = ''.join(
         f'<button class="chip" type="button" data-mode="{m}" aria-pressed="{"true" if m == "standard" else "false"}">{MODE_LABELS[m]}</button>'
@@ -360,13 +386,6 @@ def game(g):
     has_video = bool(g.get('video'))
     vid_attr = (f' src="{g["video"]}"' + (f' poster="{g["poster"]}"' if g.get('poster') else '')) if has_video else ' hidden'
     
-    # 다음 코스: 같은 자리에서 할 수 있는 게임 중 난이도가 한 단계 높은 것, 같은 것 순으로 두 개.
-    # 목록에서 이 게임 뒤에 오는 것부터 골라 페이지마다 추천이 겹치지 않게 합니다.
-    at = GAMES.index(g)
-    order = GAMES[at + 1:] + GAMES[:at]
-    cand = [x for x in order if set(x['sit']) & set(g['sit'])]
-    rank = lambda x: 0 if x['level'] == g['level'] + 1 else 1 if x['level'] == g['level'] else 2
-    related = sorted(cand, key=rank)[:2]
     rel = ''.join(card(x) for x in related)
     return head(title, desc, f'/game/{gid}/', image=f'/og/{gid}.png', extra=head_extra) + f'''<body data-page="game" data-game="{gid}">
 {HEADER}<main>
@@ -406,7 +425,7 @@ def game(g):
           </div>
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기">{rules}</div>
         </div>
-{tool_html}{chant_html}        <div class="note">
+{tool_html}{timer_html}{info_html}{chant_html}        <div class="note">
           {example_html}
         </div>
         <div class="note modebox">
@@ -416,6 +435,12 @@ def game(g):
           <p class="pen" id="d-penalty">{e(penalty)}</p>
           <button class="btn" type="button" id="pen-draw">걸렸다! 벌칙 뽑기</button>
           <p class="pen-card" id="pen-card" hidden></p>
+          <div class="pen-next" id="pen-next" hidden></div>
+        </div>
+        <div class="note board" id="board">
+          <h3>걸린 횟수판</h3>
+          <p class="beat-help" id="board-lead">걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.</p>
+          <div id="board-body"></div>
         </div>
         <div class="note">
           <h3>판정 시비 종결</h3>
@@ -554,7 +579,7 @@ PRIVACY = f'''    <p class="lead">시행일 {TODAY}</p>
     <h2>수집하는 개인정보</h2>
     <p>술껨은 회원 가입이 없으며, 이름, 연락처 같은 개인정보를 직접 수집하지 않습니다.</p>
     <h2>이용자 기기에 저장되는 정보</h2>
-    <p>담아 둔 게임 세트, 큰 글씨 설정, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터는 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터는 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
     <h2>외부 서비스가 처리하는 정보</h2>
     <ul>
       <li>사이트는 GitHub Pages에서 제공됩니다. 접속 과정에서 GitHub이 보안과 운영을 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다.</li>
@@ -595,7 +620,8 @@ def set_page():
     <h1 id="set-title">오늘의 게임 세트</h1>
     <p class="lead" id="set-lead">게임을 불러오는 중이에요.</p>
     <div class="actions">
-      <button class="btn" type="button" id="set-share" hidden>이 세트 링크 복사</button>
+      <button class="btn" type="button" id="set-run" hidden>순서대로 진행하기</button>
+      <button class="btn line" type="button" id="set-share" hidden>이 세트 링크 복사</button>
       <button class="btn line" type="button" id="set-save" hidden>내 세트에 담기</button>
     </div>
     <div id="page-fallback" hidden>
@@ -603,6 +629,11 @@ def set_page():
       <textarea id="page-text" readonly aria-label="세트 링크 글"></textarea>
     </div>
     <div class="setlist" id="set-list"></div>
+    <div class="setboard"><div class="note board" id="board">
+          <h3>걸린 횟수판</h3>
+          <p class="beat-help" id="board-lead">걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.</p>
+          <div id="board-body"></div>
+        </div></div>
     <p><a class="btn line" href="/#games">게임 더 고르러 가기</a></p>
   </div>
 </article>

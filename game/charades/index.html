@@ -22,10 +22,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.e7c3ff08.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.d664a63c.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=89c87cb5">
-<link rel="stylesheet" href="/assets/app.css?v=1d9c00aa">
+<link rel="preload" href="/assets/fonts/plex-400-korean.1bb93330.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.4e642008.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=14444d2d">
+<link rel="stylesheet" href="/assets/app.css?v=5a6ca40f">
 </head>
 <body data-page="game" data-game="charades">
 <header class="top">
@@ -79,6 +79,11 @@
           <div class="tool-nav"><button class="tbtn" type="button" data-tool="prev">이전</button><span id="tool-count"></span><button class="tbtn main" type="button" data-tool="next">다음 카드</button></div>
           <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>
         </div>
+        <div class="note timer" id="timer">
+          <h3>타이머 · 설명 시간 1분</h3>
+          <p class="timer-time" id="timer-time" aria-live="off">1:00</p>
+          <div class="tool-nav"><button class="tbtn main" type="button" data-timer="go" id="timer-go">시작</button><button class="tbtn" type="button" data-timer="reset">처음으로</button></div>
+        </div>
         <div class="note">
           <h3>실전 대화</h3>
           <div class="talk"><p><b>진행자</b><span>&quot;A팀부터, 1분 시작!&quot;</span></p><p><b>A</b><span>제시어 &quot;수영&quot;을 보고 팔을 크게 휘저어요.</span></p><p><b>B</b><span>&quot;수영!&quot;</span></p><p><b>A</b><span>다음 제시어 &quot;낚시&quot;. 줄을 던지는 시늉을 해요.</span></p><p><b>B</b><span>&quot;줄넘기? 채찍?&quot;</span></p><p><b>A</b><span>답답해서 &quot;아니, 낚시!&quot;</span></p><p><b>모두</b><span>&quot;말했다! 그 문제는 무효.&quot;</span></p></div>
@@ -90,6 +95,12 @@
           <p class="pen" id="d-penalty">진 팀이 한 잔씩.</p>
           <button class="btn" type="button" id="pen-draw">걸렸다! 벌칙 뽑기</button>
           <p class="pen-card" id="pen-card" hidden></p>
+          <div class="pen-next" id="pen-next" hidden></div>
+        </div>
+        <div class="note board" id="board">
+          <h3>걸린 횟수판</h3>
+          <p class="beat-help" id="board-lead">걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.</p>
+          <div id="board-body"></div>
         </div>
         <div class="note">
           <h3>판정 시비 종결</h3>
@@ -166,8 +177,8 @@
     </div>
   </div>
 </div>
-<script>window.SULGAME_GAME={"id":"charades","name":"몸으로 말해요","one":"말 없이 몸으로만 제시어 설명하기","sit":["family","friends","work","reunion"],"min":4,"max":20,"gen":"both","level":1,"nonalc":true,"time":"10분","cards":["두 팀으로 나눠요. 한 명이 앞에 나와 제시어를 혼자 확인해요.","말과 소리 없이 몸짓으로만 제시어를 설명해요.","같은 팀이 맞히면 다음 제시어로 넘어가요. 어려우면 \"통과\"할 수 있어요.","1분 동안 더 많이 맞힌 팀이 이기고, 진 팀이 벌칙을 받아요."],"variant":"팀을 나누기 어려우면 한 명씩 나와 모두가 맞히고, 가장 오래 걸린 사람이 걸리는 것으로 해요.","ex":["A가 제시어 \"수영\"을 보고 팔을 휘저어요.","같은 팀이 \"수영!\" 하고 맞혀서 다음 제시어로 넘어가요.","다음 제시어에서 A가 무심코 \"아니!\"라고 말해서 그 문제는 무효가 돼요."],"var":[{"q":"설명하다가 말이나 소리를 냈다면?","a":"그 제시어는 무효예요. 다음 제시어로 넘어가요."},{"q":"물건이나 글자를 가리켰다면?","a":"반칙이에요. 그 제시어는 무효예요."}],"modes":{"mild":"동물과 운동처럼 쉬운 제시어만 써요. 통과는 무제한이에요.","comic":"제시어가 상황극이에요. 과장할수록 잘 맞혀요."},"kind":"deck","tool":{"type":"deck","label":"제시어 카드","help":"설명하는 사람만 화면을 봐요. 맞히면 \"다음 카드\", 어려우면 넘겨요.","items":["수영","줄넘기","양치질","낚시","운전","요리사","사진 찍기","볼링","라면 먹기","지하철 손잡이 잡기","엘리베이터 기다리기","우산 쓰기","피아노 치기","코끼리","펭귄","캥거루","축구 골키퍼","택배 받기","셀카 찍기","눈사람 만들기"],"byMode":{"mild":["토끼","코끼리","원숭이","펭귄","고양이","수영","축구","줄넘기","야구","자전거 타기","세수하기","밥 먹기","잠자기","윷놀이","절하기"],"comic":["지하철에서 졸다가 내릴 역을 지나친 사람","뜨거운 고구마를 먹는 사람","모기와 싸우는 사람","와이파이가 끊겨서 화난 사람","매운 떡볶이를 먹고 물을 찾는 사람","알람을 끄고 다시 자는 사람","다리에 쥐가 난 사람","택배 상자를 못 열어 애쓰는 사람","미끄러운 빙판길을 걷는 사람","엘리베이터 문에 낀 사람","무서운 영화를 보는 사람","젖은 양말을 밟은 사람","졸다가 책상에 머리를 박은 사람","너무 신 레몬을 먹은 사람","강아지에게 끌려가는 사람","버스를 놓쳐서 뛰는 사람"]}},"talk":[{"who":"진행자","say":"\"A팀부터, 1분 시작!\""},{"who":"A","say":"제시어 \"수영\"을 보고 팔을 크게 휘저어요."},{"who":"B","say":"\"수영!\""},{"who":"A","say":"다음 제시어 \"낚시\". 줄을 던지는 시늉을 해요."},{"who":"B","say":"\"줄넘기? 채찍?\""},{"who":"A","say":"답답해서 \"아니, 낚시!\""},{"who":"모두","say":"\"말했다! 그 문제는 무효.\""}],"pens":{"standard":"진 팀이 한 잔씩.","mild":"진 팀이 벌칙 카드 한 장.","comic":"진 팀은 이긴 팀이 고른 제시어를 다 같이 몸으로 표현해요."},"poll":{"q":"소리를 내도 되나요?","a":"말도 소리도 안 된다","b":"\"멍멍\" 같은 소리는 된다"},"penalties":["이긴 팀이 고른 제시어를 몸으로 표현하기","다음 판 시간 재기","방금 못 맞힌 제시어 다시 설명하기","가장 잘한 사람에게 박수 열 번","다음 판 첫 설명 맡기","동물 하나를 10초 동안 흉내 내기"]};</script>
+<script>window.SULGAME_GAME={"id":"charades","name":"몸으로 말해요","one":"말 없이 몸으로만 제시어 설명하기","sit":["family","friends","work","reunion"],"min":4,"max":20,"gen":"both","level":1,"nonalc":true,"time":"10분","cards":["두 팀으로 나눠요. 한 명이 앞에 나와 제시어를 혼자 확인해요.","말과 소리 없이 몸짓으로만 제시어를 설명해요.","같은 팀이 맞히면 다음 제시어로 넘어가요. 어려우면 \"통과\"할 수 있어요.","1분 동안 더 많이 맞힌 팀이 이기고, 진 팀이 벌칙을 받아요."],"variant":"팀을 나누기 어려우면 한 명씩 나와 모두가 맞히고, 가장 오래 걸린 사람이 걸리는 것으로 해요.","ex":["A가 제시어 \"수영\"을 보고 팔을 휘저어요.","같은 팀이 \"수영!\" 하고 맞혀서 다음 제시어로 넘어가요.","다음 제시어에서 A가 무심코 \"아니!\"라고 말해서 그 문제는 무효가 돼요."],"var":[{"q":"설명하다가 말이나 소리를 냈다면?","a":"그 제시어는 무효예요. 다음 제시어로 넘어가요."},{"q":"물건이나 글자를 가리켰다면?","a":"반칙이에요. 그 제시어는 무효예요."}],"modes":{"mild":"동물과 운동처럼 쉬운 제시어만 써요. 통과는 무제한이에요.","comic":"제시어가 상황극이에요. 과장할수록 잘 맞혀요."},"kind":"deck","tool":{"type":"deck","label":"제시어 카드","help":"설명하는 사람만 화면을 봐요. 맞히면 \"다음 카드\", 어려우면 넘겨요.","items":["수영","줄넘기","양치질","낚시","운전","요리사","사진 찍기","볼링","라면 먹기","지하철 손잡이 잡기","엘리베이터 기다리기","우산 쓰기","피아노 치기","코끼리","펭귄","캥거루","축구 골키퍼","택배 받기","셀카 찍기","눈사람 만들기"],"byMode":{"mild":["토끼","코끼리","원숭이","펭귄","고양이","수영","축구","줄넘기","야구","자전거 타기","세수하기","밥 먹기","잠자기","윷놀이","절하기"],"comic":["지하철에서 졸다가 내릴 역을 지나친 사람","뜨거운 고구마를 먹는 사람","모기와 싸우는 사람","와이파이가 끊겨서 화난 사람","매운 떡볶이를 먹고 물을 찾는 사람","알람을 끄고 다시 자는 사람","다리에 쥐가 난 사람","택배 상자를 못 열어 애쓰는 사람","미끄러운 빙판길을 걷는 사람","엘리베이터 문에 낀 사람","무서운 영화를 보는 사람","젖은 양말을 밟은 사람","졸다가 책상에 머리를 박은 사람","너무 신 레몬을 먹은 사람","강아지에게 끌려가는 사람","버스를 놓쳐서 뛰는 사람"]}},"talk":[{"who":"진행자","say":"\"A팀부터, 1분 시작!\""},{"who":"A","say":"제시어 \"수영\"을 보고 팔을 크게 휘저어요."},{"who":"B","say":"\"수영!\""},{"who":"A","say":"다음 제시어 \"낚시\". 줄을 던지는 시늉을 해요."},{"who":"B","say":"\"줄넘기? 채찍?\""},{"who":"A","say":"답답해서 \"아니, 낚시!\""},{"who":"모두","say":"\"말했다! 그 문제는 무효.\""}],"pens":{"standard":"진 팀이 한 잔씩.","mild":"진 팀이 벌칙 카드 한 장.","comic":"진 팀은 이긴 팀이 고른 제시어를 다 같이 몸으로 표현해요."},"poll":{"q":"소리를 내도 되나요?","a":"말도 소리도 안 된다","b":"\"멍멍\" 같은 소리는 된다"},"penalties":["이긴 팀이 고른 제시어를 몸으로 표현하기","다음 판 시간 재기","방금 못 맞힌 제시어 다시 설명하기","가장 잘한 사람에게 박수 열 번","다음 판 첫 설명 맡기","동물 하나를 10초 동안 흉내 내기"],"timer":{"sec":60,"label":"설명 시간 1분"},"next":["four-letters","forbidden-word"]};</script>
 <script src="/assets/data.js?v=54275e19"></script>
-<script src="/assets/app.js?v=0a8228cc"></script>
+<script src="/assets/app.js?v=f8bdf8cb"></script>
 </body>
 </html>

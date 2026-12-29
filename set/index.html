@@ -22,10 +22,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.e7c3ff08.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.d664a63c.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=89c87cb5">
-<link rel="stylesheet" href="/assets/app.css?v=1d9c00aa">
+<link rel="preload" href="/assets/fonts/plex-400-korean.1bb93330.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.4e642008.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=14444d2d">
+<link rel="stylesheet" href="/assets/app.css?v=5a6ca40f">
 </head>
 <body data-page="set">
 <header class="top">
@@ -41,7 +41,8 @@
     <h1 id="set-title">오늘의 게임 세트</h1>
     <p class="lead" id="set-lead">게임을 불러오는 중이에요.</p>
     <div class="actions">
-      <button class="btn" type="button" id="set-share" hidden>이 세트 링크 복사</button>
+      <button class="btn" type="button" id="set-run" hidden>순서대로 진행하기</button>
+      <button class="btn line" type="button" id="set-share" hidden>이 세트 링크 복사</button>
       <button class="btn line" type="button" id="set-save" hidden>내 세트에 담기</button>
     </div>
     <div id="page-fallback" hidden>
@@ -49,6 +50,11 @@
       <textarea id="page-text" readonly aria-label="세트 링크 글"></textarea>
     </div>
     <div class="setlist" id="set-list"></div>
+    <div class="setboard"><div class="note board" id="board">
+          <h3>걸린 횟수판</h3>
+          <p class="beat-help" id="board-lead">걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.</p>
+          <div id="board-body"></div>
+        </div></div>
     <p><a class="btn line" href="/#games">게임 더 고르러 가기</a></p>
   </div>
 </article>
@@ -97,6 +103,6 @@
   </div>
 </div>
 <script src="/assets/data.js?v=54275e19"></script>
-<script src="/assets/app.js?v=0a8228cc"></script>
+<script src="/assets/app.js?v=f8bdf8cb"></script>
 </body>
 </html>
