@@ -77,6 +77,7 @@ window.setScript = function (s) {
   SC = Object.assign({ bubbles: [], labels: [], boards: [], passes: [], stands: [], ears: [], carrots: [], shocks: [], cheers: [], raises: [], laughs: [], faces: [], turns: [], toks: [], chant: null, spin: null, losers: [], failAt: 15.6 }, s);
   if (typeof SC.losers === 'string') SC.losers = [SC.losers];
   bottle.setAttribute('opacity', SC.spin || SC.noBottle ? 0 : 1);
+  { const bgRect = document.querySelector('svg rect'); if (bgRect) bgRect.setAttribute('fill', SC.bg ? linear(SC.bg[0], SC.bg[1]) : (bgRect.dataset.base || (bgRect.dataset.base = bgRect.getAttribute('fill')))); }   // 게임 종류별 배경색
   // 소리 이벤트를 대본에서 뽑는다
   const ev = [];
   if (SC.chant) ev.push([SC.chant[0], 'up']);

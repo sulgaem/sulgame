@@ -78,6 +78,19 @@ ICONS.update({
     'odd-even': f'<rect x="3" y="12" width="19" height="24" rx="5" fill="{R}" {S}/><circle cx="12.5" cy="24" r="3.4" fill="{W}"/><rect x="26" y="12" width="19" height="24" rx="5" fill="{F}" {S}/><circle cx="35.5" cy="18.5" r="3.2" fill="{W}"/><circle cx="35.5" cy="29.5" r="3.2" fill="{W}"/>',
 })
 
+ICONS.update({
+    'mafia': f'<path d="M8 28 H40 L36 14 Q24 6 12 14 Z" fill="{K}"/><rect x="4" y="27" width="40" height="6" rx="3" fill="{K}"/><path d="M11.5 21 H36.5" stroke="{R}" stroke-width="4"/><path d="M14 38 Q24 44 34 38" fill="none" {S}/>',
+    'indian-poker': f'<rect x="13" y="5" width="22" height="30" rx="4" fill="{W}" {S}/><path d="M20 12 H28 L22 28" fill="none" stroke="{R}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 42 Q24 30 42 42" fill="none" stroke="{G}" stroke-width="5" stroke-linecap="round"/>',
+    'i-am-ground': f'<path d="M8 26 H16 V42 H8 Z" fill="{G}" {S}/><path d="M16 27 L22 12 Q27 13 25 22 H36 Q40 23 39 28 L36 40 Q35 42 32 42 H16 Z" fill="{W}" {S}/><path d="M34 6 V12 M40 9 L37 14 M28 5 L30 11" fill="none" stroke="{R}" stroke-width="2.6" stroke-linecap="round"/>',
+    'hongsam': f'<path d="M24 14 Q32 18 28 28 Q34 34 30 44 M24 14 Q16 18 20 28 Q14 34 18 44 M24 14 V40" fill="none" stroke="{R}" stroke-width="5" stroke-linecap="round"/><path d="M24 14 Q14 4 10 12 Q16 16 24 14 Q34 4 38 12 Q32 16 24 14" fill="{F}" {S}/>',
+    'catch-mouse': f'<circle cx="13" cy="14" r="8" fill="#C9CED6" {S}/><circle cx="35" cy="14" r="8" fill="#C9CED6" {S}/><path d="M8 24 Q24 6 40 24 Q40 40 24 42 Q8 40 8 24 Z" fill="#C9CED6" {S}/><circle cx="18" cy="26" r="2.4" fill="{K}"/><circle cx="30" cy="26" r="2.4" fill="{K}"/><circle cx="24" cy="34" r="3" fill="{R}"/>',
+    'gugudan': f'<rect x="5" y="7" width="38" height="34" rx="8" fill="{G}" {S}/><path d="M16 16 L32 32 M32 16 L16 32" fill="none" stroke="{K}" stroke-width="5" stroke-linecap="round"/>',
+    'of-course': f'<path d="M6 8 H42 V32 H22 L12 42 V32 H6 Z" fill="{W}" {S}/><path d="M15 20 L22 27 L34 14" fill="none" stroke="{F}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    'same-voice': f'<path d="M4 10 H44 V30 H28 L24 38 L20 30 H4 Z" fill="{W}" {S}/><circle cx="12" cy="20" r="4" fill="{R}"/><circle cx="20" cy="20" r="4" fill="{G}"/><circle cx="28" cy="20" r="4" fill="{F}"/><circle cx="36" cy="20" r="4" fill="{K}"/>',
+    'simon-says': f'<path d="M8 20 L30 9 V37 L8 28 Z" fill="{R}" {S}/><rect x="4" y="19" width="7" height="10" rx="2" fill="{W}" {S}/><path d="M36 16 Q41 23 36 30 M40 11 Q48 23 40 35" fill="none" stroke="{K}" stroke-width="2.6" stroke-linecap="round"/><path d="M13 30 L16 41 H22 L19 32" fill="{W}" {S}/>',
+    'mountain': f'<path d="M3 40 L18 12 L27 28 L33 20 L45 40 Z" fill="{F}" {S}/><path d="M18 12 L13.5 20.5 L18 18 L22.5 21 Z" fill="{W}"/><circle cx="37" cy="10" r="5" fill="{G}" {S}/>',
+})
+
 EXTRA = {
     's-family': f'<path d="M5 23 L24 6 L43 23" fill="none" {S}/><path d="M9 21 V43 H39 V21 L24 8 Z" fill="{W}" {S}/><path d="M24 37 C17 32 15 28 17 25 C19 22 23 23 24 26 C25 23 29 22 31 25 C33 28 31 32 24 37 Z" fill="{R}" stroke="{K}" stroke-width="1.8" stroke-linejoin="round"/>',
     's-campus': f'<path d="M24 6 L44 42 H4 Z" fill="{G}" {S}/><path d="M24 20 L33 42 H15 Z" fill="{F}" {S}/><path d="M24 6 V2 L31 4 L24 6" fill="{R}" stroke="{K}" stroke-width="1.8" stroke-linejoin="round"/>',

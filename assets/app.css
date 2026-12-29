@@ -775,3 +775,10 @@ details.kgroup ul{padding:2px 12px 14px}
   .detail .meta::-webkit-scrollbar{display:none}
   .detail .meta span{flex:none;white-space:nowrap}
 }
+
+/* ---------- 위쪽 단추를 동그란 아이콘으로 ---------- */
+button.gear{background:transparent;border:0;padding:0}
+.gear.big span{font:700 15px/1 var(--body);letter-spacing:-.02em}.gear.big sup{font-size:10px;vertical-align:6px;margin-left:1px}
+.gear.big[aria-pressed="true"]{background:#F2B826;color:#2A2203;box-shadow:none}
+.gear:hover{background:rgb(255 255 255/.12)}.gear.big[aria-pressed="true"]:hover{background:#F2B826}
+.btn.with-ico{display:inline-flex;align-items:center;gap:8px}.btn.with-ico svg{width:20px;height:20px;flex:none}

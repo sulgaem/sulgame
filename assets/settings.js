@@ -55,6 +55,9 @@
   });
   const ver = document.getElementById('app-ver'); if (ver) ver.textContent = document.documentElement.dataset.build || '-';
   const way = document.getElementById('app-way'); if (way) way.textContent = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone ? '앱으로 설치해서 쓰는 중' : '브라우저로 쓰는 중';
+  // 방문 통계 코드가 이 화면에 붙어 있는지 보여 줍니다 (개인을 알아보는 정보는 모으지 않아요)
+  const stats = document.getElementById('app-stats');
+  if (stats) setTimeout(() => { stats.textContent = document.querySelector('script[src*="cloudflareinsights"]') || window.__cfBeacon ? '켜져 있어요. 누가 방문했는지는 알 수 없고 방문 수만 세요.' : '꺼져 있어요'; }, 1800);
   paintFlags(); paintData();
   try { const m = sessionStorage.getItem('sulgame-settings-msg'); if (m) { sessionStorage.removeItem('sulgame-settings-msg'); SUL.toast(m); } } catch (e) { /* 무시 */ }
 })();
