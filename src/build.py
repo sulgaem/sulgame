@@ -150,7 +150,16 @@ DRAW = '''<section class="draw" id="draw">
 </section>
 '''
 
-TRAY = '''<div class="tray" id="tray" hidden>
+TABBAR = '''<nav class="tabbar" aria-label="아래 메뉴">
+  <a href="/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z"/></svg><span>홈</span></a>
+  <a href="/#games" data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="10.5" height="14.5" rx="2" transform="rotate(-8 8.7 12.2)"/><rect x="10" y="4.5" width="10.5" height="14.5" rx="2" transform="rotate(8 15.2 11.7)"/></svg><span>게임</span></a>
+  <a class="tab-main" href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙 뽑기</span></a>
+  <a href="/tools/" data-tab="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9 V9.1 M12 12 V12.1 M15 15 V15.1"/></svg><span>도구</span></a>
+  <button type="button" id="tab-set" data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 H17 V20 L12 16 L7 20 Z"/></svg><span>내 세트</span></button>
+</nav>
+'''
+
+TRAY = TABBAR + '''<div class="tray" id="tray" hidden>
   <div class="wrap">
     <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
     <div class="tray-act">
@@ -230,8 +239,15 @@ def card(g):
 def home():
     # 오늘의 질문: 질문 카드의 친구 묶음에서 날짜에 따라 한 장을 고릅니다.
     qs = next(pk['items'] for g in GAMES if g['id'] == 'question-cards' for pk in g['tool']['packs'] if pk['id'] == 'friend')
-    starter = ''.join(f'<a href="/game/{i}/">{e(next(g["name"] for g in GAMES if g["id"] == i))}</a>' for i in ('nunchi', 'three-six-nine', 'baskin-31', 'balance', 'question-cards'))
-    sit_tiles = ''.join(f'<li><a href="/for/{x["id"]}/" title="{e(SIT_PAGES[x["id"]][0])}"><b>{e(x["name"])}</b><span>게임 {sum(1 for g in GAMES if x["id"] in g["sit"])}개</span></a></li>' for x in SITS)
+    use = lambda sym: f'<svg viewBox="0 0 48 48" aria-hidden="true"><use href="{ICON_URL}#{sym}"/></svg>'
+    starter = ''.join(f'<a class="tile c{n % 7 + 1}" href="/game/{g["id"]}/">{use("i-" + g["id"])}<b>{e(g["name"])}</b><span>{people(g)} · {e(g["time"])}</span></a>'
+                      for n, g in enumerate(next(x for x in GAMES if x['id'] == i) for i in ('nunchi', 'three-six-nine', 'baskin-31', 'balance', 'question-cards', 'liar', 'king')))
+    sit_tiles = ''.join(f'<a class="tile c{n + 1}" href="/for/{x["id"]}/" data-sitgo="{x["id"]}" title="{e(SIT_PAGES[x["id"]][0])}">{use("s-" + x["id"])}<b>{e(x["name"])}</b><span>게임 {sum(1 for g in GAMES if x["id"] in g["sit"])}개</span></a>'
+                        for n, x in enumerate(SITS))
+    video_tiles = ''.join(f'<a class="tile vid" href="/game/{g["id"]}/"><img src="/video/{g["id"]}-thumb.webp" width="300" height="400" loading="lazy" alt=""><em>20초</em><b>{e(g["name"])}</b></a>' for g in GAMES if g.get('video'))
+    tool_tiles = ''.join(f'<a class="tile c{c}" href="{h}">{use(sym)}<b>{t}</b><span>{d}</span></a>' for c, h, sym, t, d in (
+        (2, '/tools/#pick', 't-pick', '한 명 뽑기', '술래 정하기'), (3, '/tools/#order', 't-order', '순서 정하기', '시작 순서'), (4, '/tools/#team', 't-team', '팀 나누기', '두 팀~네 팀'),
+        (1, '/game/question-cards/', 'i-question-cards', '질문 카드', '넘겨 가며 한 장씩'), (5, '#draw', 't-draw', '벌칙 뽑기', '카드 180장')))
     kind_groups = ''.join(
         f'<div class="kgroup k-{k}"><h4><i></i>{KIND[k]}<span>{sum(1 for g in GAMES if g["kind"] == k)}</span></h4><ul>'
         + ''.join(f'<li><a href="/game/{g["id"]}/">{e(g["name"])}</a></li>' for g in GAMES if g['kind'] == k) + '</ul></div>'
@@ -275,26 +291,43 @@ def home():
     <div class="hero-art"><img src="/assets/hero-mascots.webp" width="900" height="701" alt="탁자에 둘러앉은 술껨 마스코트 다섯" fetchpriority="high"></div>
   </div>
 </section>
-<section class="today" id="today" hidden>
+<section class="rows">
   <div class="wrap">
-    <div class="today-grid">
-      <a class="today-card pick" id="today-game" href="/">
-        <span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use id="today-mark" href="#"/></svg><i id="today-kind"></i></span>
-        <span class="today-body"><small>오늘의 한 판</small><b id="today-name"></b><span id="today-one"></span><em>규칙 보고 바로 시작</em></span>
-      </a>
-      <div class="today-card ask">
-        <small>오늘의 질문</small><b id="today-q"></b>
-        <div class="today-act"><button class="tbtn" type="button" id="today-next">다른 질문</button><a class="tbtn" href="/game/question-cards/">질문 카드로 이어 하기</a></div>
+    <div class="row">
+      <div class="row-h"><h2>어떤 자리인가요?</h2><a href="#games">전체 게임 {len(GAMES)}개</a></div>
+      <div class="tiles">{sit_tiles}</div>
+    </div>
+    <div class="row" id="today" hidden>
+      <div class="row-h"><h2>오늘의 추천</h2></div>
+      <div class="today-grid">
+        <a class="today-card pick" id="today-game" href="/">
+          <span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use id="today-mark" href="#"/></svg><i id="today-kind"></i></span>
+          <span class="today-body"><small>오늘의 한 판</small><b id="today-name"></b><span id="today-one"></span><em>규칙 보고 바로 시작</em></span>
+        </a>
+        <div class="today-card ask">
+          <small>오늘의 질문</small><b id="today-q"></b>
+          <div class="today-act"><button class="tbtn" type="button" id="today-next">다른 질문</button><a class="tbtn" href="/game/question-cards/">질문 카드로 이어 하기</a></div>
+        </div>
       </div>
     </div>
-    <div class="recent"><span>처음이라면 이것부터</span><div class="chips-row">{starter}</div></div>
-    <div class="recent"><span>술자리 도구</span><div class="chips-row"><a href="/tools/#pick">한 명 뽑기</a><a href="/tools/#order">순서 정하기</a><a href="/tools/#team">팀 나누기</a></div></div>
+    <div class="row">
+      <div class="row-h"><h2>처음이라면 이것부터</h2></div>
+      <div class="tiles">{starter}</div>
+    </div>
+    <div class="row">
+      <div class="row-h"><h2>영상으로 배우는 게임</h2></div>
+      <div class="tiles vids">{video_tiles}</div>
+    </div>
+    <div class="row">
+      <div class="row-h"><h2>술자리 도구</h2><a href="/tools/">모두 보기</a></div>
+      <div class="tiles">{tool_tiles}</div>
+    </div>
     <div class="recent" id="recent" hidden><span>최근에 본 게임</span><div id="recent-list"></div></div>
   </div>
 </section>
 <section class="games" id="games">
   <div class="wrap">
-    <div class="ghead"><h2>누구와, 어떤 자리인가요?</h2><input type="search" id="q" placeholder="게임 이름으로 찾기" aria-label="게임 이름으로 찾기" autocomplete="off"></div>
+    <div class="ghead"><h2>게임 찾기</h2><input type="search" id="q" placeholder="게임 이름으로 찾기" aria-label="게임 이름으로 찾기" autocomplete="off"></div>
     <div class="tabs" id="tabs">{tabs}</div>
     <details class="fbox" id="fbox"><summary><span>조건으로 좁히기</span><b id="fcount"></b></summary>
     <div class="filters" id="filters">
@@ -323,10 +356,6 @@ def home():
     </details>
     <p class="count" id="count">가족·명절 게임 {len(family)}개</p>
     <div class="grid" id="grid">{grid}</div>
-    <nav class="sitgrid" aria-label="자리별 모아보기">
-      <h3>자리별로 모아 보기</h3>
-      <ul>{sit_tiles}</ul>
-    </nav>
     <nav class="kindlist" aria-label="전체 게임">
       <h3>전체 게임 {len(GAMES)}개</h3>
       {kind_groups}

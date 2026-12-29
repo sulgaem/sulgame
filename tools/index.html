@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="307a5b2f0d">
+<html lang="ko" data-build="7b857ca09d">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/plex-400-korean.1387cc46.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bhs-korean.7b0c843b.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=e586a1be">
-<link rel="stylesheet" href="/assets/app.css?v=c2164d44">
+<link rel="stylesheet" href="/assets/app.css?v=04d923d4">
 </head>
 <body data-page="tools">
 <header class="top">
@@ -109,6 +109,13 @@
   <ol id="install-steps"></ol>
   <button class="btn" type="button" id="install-close">닫기</button>
 </dialog>
+<nav class="tabbar" aria-label="아래 메뉴">
+  <a href="/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z"/></svg><span>홈</span></a>
+  <a href="/#games" data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="10.5" height="14.5" rx="2" transform="rotate(-8 8.7 12.2)"/><rect x="10" y="4.5" width="10.5" height="14.5" rx="2" transform="rotate(8 15.2 11.7)"/></svg><span>게임</span></a>
+  <a class="tab-main" href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙 뽑기</span></a>
+  <a href="/tools/" data-tab="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9 V9.1 M12 12 V12.1 M15 15 V15.1"/></svg><span>도구</span></a>
+  <button type="button" id="tab-set" data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 H17 V20 L12 16 L7 20 Z"/></svg><span>내 세트</span></button>
+</nav>
 <div class="tray" id="tray" hidden>
   <div class="wrap">
     <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
@@ -123,7 +130,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=4f734755"></script>
-<script src="/assets/app.js?v=40303689"></script>
+<script src="/assets/data.js?v=7b6b300d"></script>
+<script src="/assets/app.js?v=e43f99f1"></script>
 </body>
 </html>

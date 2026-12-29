@@ -765,6 +765,28 @@
     } catch (e) { /* 무시 */ }
   }
 
+  // 아래 메뉴와 첫 화면 바로가기 타일
+  function toast(msg) {
+    let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('on'); clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('on'), 2600);
+  }
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-sitgo]');
+    if (go && page === 'home') {       // 자리 타일: 그 자리의 게임 목록으로 내려갑니다
+      e.preventDefault(); state.sit = go.dataset.sitgo; state.q = ''; $('#q').value = ''; save(); renderList();
+      $('#games').scrollIntoView({ behavior: 'smooth', block: 'start' }); return;
+    }
+    const tab = e.target.closest('.tabbar [data-tab]'); if (!tab) return;
+    const key = tab.dataset.tab;
+    if (key === 'set') {
+      if (state.set.length) location.href = '/set/?g=' + state.set.join(',');
+      else toast('게임 카드의 "담기"를 누르면 내 세트가 만들어져요.');
+      return;
+    }
+    const here = key === 'draw' ? $('#draw') : key === 'games' && page === 'home' ? $('#games') : key === 'home' && page === 'home' ? document.body : null;
+    if (here) { e.preventDefault(); here.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+
   // 술자리 도구: 한 명 뽑기, 순서 정하기, 팀 나누기. 이름은 이 기기에만 적어 둡니다.
   if (page === 'tools') {
     const area = $('#tl-names'); let tn = 4, teams = 2, spin = 0;

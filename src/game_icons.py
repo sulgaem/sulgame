@@ -64,6 +64,23 @@ ICONS = {
 }
 
 
+# 자리와 도구 아이콘 (첫 화면의 바로가기 타일용)
+EXTRA = {
+    's-family': f'<path d="M5 23 L24 6 L43 23" fill="none" {S}/><path d="M9 21 V43 H39 V21 L24 8 Z" fill="{W}" {S}/><path d="M24 37 C17 32 15 28 17 25 C19 22 23 23 24 26 C25 23 29 22 31 25 C33 28 31 32 24 37 Z" fill="{R}" stroke="{K}" stroke-width="1.8" stroke-linejoin="round"/>',
+    's-campus': f'<path d="M24 6 L44 42 H4 Z" fill="{G}" {S}/><path d="M24 20 L33 42 H15 Z" fill="{F}" {S}/><path d="M24 6 V2 L31 4 L24 6" fill="{R}" stroke="{K}" stroke-width="1.8" stroke-linejoin="round"/>',
+    's-friends': f'<circle cx="16" cy="24" r="12" fill="{G}" {S}/><circle cx="33" cy="26" r="12" fill="#F6C2C9" {S}/><circle cx="12" cy="22" r="1.6" fill="{K}"/><circle cx="19" cy="22" r="1.6" fill="{K}"/><path d="M11.5 27 Q15.5 31 19.5 27" fill="none" stroke="{K}" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="24" r="1.6" fill="{K}"/><circle cx="37" cy="24" r="1.6" fill="{K}"/><path d="M29.5 29 Q33.5 33 37.5 29" fill="none" stroke="{K}" stroke-width="2" stroke-linecap="round"/>',
+    's-couple': f'<path d="M17 38 C5 29 2 22 5 16 C8 11 15 12 17 17 C19 12 26 11 29 16 C32 22 29 29 17 38 Z" fill="{R}" {S}/><path d="M33 42 C25 36 23 31 25 27 C27 24 31.5 24.5 33 28 C34.5 24.5 39 24 41 27 C43 31 41 36 33 42 Z" fill="#F6A6B8" {S}/>',
+    's-couples': ''.join(f'<circle cx="{x}" cy="{y}" r="6.5" fill="{c}" {S}/><path d="M{x - 9} {y + 21} Q{x - 9} {y + 9} {x} {y + 9} Q{x + 9} {y + 9} {x + 9} {y + 21} Z" fill="{c}" {S}/>' for x, y, c in ((11, 11, G), (26, 11, '#F6C2C9'), (22, 22, '#BFE3F2'), (37, 22, F))),
+    's-work': f'<path d="M17 14 V9 Q17 6 20 6 H28 Q31 6 31 9 V14" fill="none" {S}/><rect x="5" y="14" width="38" height="27" rx="5" fill="#C48B52" {S}/><path d="M5 26 H43" fill="none" {S}/><rect x="20" y="22.5" width="8" height="7" rx="2" fill="{G}" {S}/>',
+    's-reunion': f'<path d="M24 8 L46 18 L24 28 L2 18 Z" fill="{K}" stroke="{K}" stroke-width="2" stroke-linejoin="round"/><path d="M11 23 V33 Q24 42 37 33 V23 L24 29 Z" fill="{F}" {S}/><path d="M42 20 V33" fill="none" stroke="{G}" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="36" r="3" fill="{G}"/>',
+    't-pick': f'<circle cx="24" cy="24" r="19" fill="{W}" {S}/><circle cx="24" cy="24" r="12" fill="{R}" {S}/><circle cx="24" cy="24" r="5" fill="{W}" {S}/><path d="M24 24 L41 7 M41 7 L41 13 M41 7 L35 7" fill="none" stroke="{K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+    't-order': ''.join(f'<circle cx="10" cy="{y}" r="6.5" fill="{c}" {S}/><path d="M21 {y} H43" fill="none" stroke="{K}" stroke-width="3.4" stroke-linecap="round"/>' for y, c in ((10, R), (24, G), (38, F))) + T(10, 13.8, 1, 10) + T(10, 27.8, 2, 10, K) + T(10, 41.8, 3, 10),
+    't-team': f'<circle cx="11" cy="14" r="6" fill="{R}" {S}/><circle cx="11" cy="34" r="6" fill="{R}" {S}/><circle cx="37" cy="14" r="6" fill="{F}" {S}/><circle cx="37" cy="34" r="6" fill="{F}" {S}/><path d="M24 4 V44" fill="none" stroke="{K}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 5"/>',
+    't-draw': f'<rect x="13" y="5" width="26" height="38" rx="5" fill="{G}" {S} transform="rotate(9 26 24)"/><rect x="8" y="5" width="26" height="38" rx="5" fill="{W}" stroke="{R}" stroke-width="3.4"/><path d="M21 14 V26" fill="none" stroke="{R}" stroke-width="4.6" stroke-linecap="round"/><circle cx="21" cy="33" r="2.7" fill="{R}"/>',
+}
+
+
 def sprite():
     return ('<svg xmlns="http://www.w3.org/2000/svg">'
-            + ''.join(f'<symbol id="i-{k}" viewBox="0 0 48 48">{v}</symbol>' for k, v in ICONS.items()) + '</svg>\n')
+            + ''.join(f'<symbol id="i-{k}" viewBox="0 0 48 48">{v}</symbol>' for k, v in ICONS.items())
+            + ''.join(f'<symbol id="{k}" viewBox="0 0 48 48">{v}</symbol>' for k, v in EXTRA.items()) + '</svg>\n')

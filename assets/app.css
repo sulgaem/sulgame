@@ -428,7 +428,6 @@ details.board[open] summary{margin-bottom:6px}
 .hero-facts li,.hero-facts li+li{margin:0;padding:4px 11px;border:0;border-radius:999px;background:rgb(243 247 241/.13);opacity:1}
 @media (max-width:719px){.g{padding:14px 14px 10px;gap:10px 12px}.pae{width:50px;height:66px}.pae b{font-size:26px}.pae i{font-size:11px;line-height:1.6}.g h3{font-size:22px}.gfoot{padding-top:8px;min-height:32px}.today-card{padding:16px}.pae.big{width:70px;height:92px}.pae.big b{font-size:38px}.today-body>b{font-size:26px}}
 /* 휴대폰에서도 메뉴 한 줄 */
-@media (max-width:819px){.top .wrap{flex-wrap:wrap;row-gap:8px}.topnav{display:flex;order:3;flex-basis:100%;margin:0 -6px;overflow-x:auto;scrollbar-width:none}.topnav::-webkit-scrollbar{display:none}.topnav a{flex:none;font-size:14.5px;padding:6px 10px}}
 /* 게임 페이지 제목 옆의 패 */
 .d-head{display:flex;align-items:center;gap:18px;margin-bottom:4px}
 .d-head .lead{margin-bottom:10px}
@@ -455,10 +454,70 @@ details.board[open] summary{margin-bottom:6px}
 
 .doc.tools .wrap{max-width:1040px}
 /* 첫 화면의 움직이는 마스코트: 그림 자리에 같은 크기로 올라온다 */
-.hero-art{position:relative;aspect-ratio:1080/1100}
+.hero-art{position:relative;aspect-ratio:1080/1130}
 .hero-art img{position:absolute;left:0;bottom:0}
 .hero-art .hero-live{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 .hero-art .hero-live text{font-family:var(--display)}
 .hero-art .hero-live .plex{font-family:var(--body);font-weight:700}
 .hero-art.live img{visibility:hidden}
+/* ===== 앱처럼 정돈한 첫 화면: 줄마다 제목과 옆으로 넘기는 타일 ===== */
+.rows{padding:4px 0 0;background:var(--bg)}
+.row{margin-top:28px}
+.row-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.row-h h2{font-size:23px}
+.row-h a{font-size:13.5px;font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:4px;min-height:132px;border-radius:20px;padding:14px;text-decoration:none;color:#1C1B19;background:var(--t,#FFE08A);box-shadow:0 2px 0 rgb(0 0 0/.07);transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgb(0 0 0/.12)}
+.tile svg{width:48px;height:48px;margin-bottom:auto}
+.tile b{font:400 18px/1.15 var(--display);margin-top:8px}
+.tile span{font-size:12.5px;font-weight:600;color:#3D3A33}
+.tile.c1{--t:#FFE08A}.tile.c2{--t:#F9C6CE}.tile.c3{--t:#BFE3F2}.tile.c4{--t:#C6E8D2}.tile.c5{--t:#FFD0B8}.tile.c6{--t:#DCD3F5}.tile.c7{--t:#F1E4C8}
+.tile.vid{position:relative;padding:0;min-height:0;aspect-ratio:3/4;overflow:hidden;background:#1E1F21;color:#fff}
+.tile.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.vid::after{content:"";position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(transparent,rgb(0 0 0/.82))}
+.tile.vid b{position:absolute;left:12px;right:12px;bottom:11px;z-index:1;margin:0;color:#fff}
+.tile.vid em{position:absolute;top:10px;left:10px;z-index:1;font-style:normal;font-size:12px;font-weight:700;background:#D62A2A;color:#fff;border-radius:999px;padding:2px 9px}
+.rows .recent{margin-top:22px}
+.today-grid{margin:0}
+/* 아래 메뉴: 휴대폰에서만 */
+.tabbar{display:none}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,12px);z-index:40;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 16px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:819px){
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgb(0 0 0/.08)}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:50px;justify-content:flex-end;background:none;border:0;padding:4px 0;color:var(--muted);text-decoration:none;font:600 11.5px/1.2 var(--body)}
+  .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar .tab-main{color:var(--ink)}
+  .tabbar .tab-main svg{width:46px;height:46px;padding:10px;margin-top:-22px;border-radius:50%;background:var(--gold);color:#2A2203;box-shadow:0 4px 12px rgb(0 0 0/.22);stroke-width:2}
+  body[data-page="home"] .tabbar [data-tab="home"],body[data-page="game"] .tabbar [data-tab="games"],body[data-page="list"] .tabbar [data-tab="games"],body[data-page="tools"] .tabbar [data-tab="tools"],body[data-page="set"] .tabbar [data-tab="set"]{color:var(--red-text)}
+  .tray{bottom:calc(63px + env(safe-area-inset-bottom));z-index:19}
+  .topnav{display:none}
+  /* 맨 위는 둥근 배너 한 장으로 */
+  .hero{background:var(--bg);padding:12px 0 0}
+  .hero .wrap{margin:0 12px;padding:20px 18px 0;border-radius:24px;background:radial-gradient(110% 90% at 70% 78%,#2C7558 0%,var(--felt) 62%);gap:0}
+  .hero .wrap>div:first-child{padding-bottom:0}
+  .eyebrow{font-size:13px;margin-bottom:8px}
+  .hero h1{font-size:29px;margin-bottom:8px}
+  .hero p{font-size:14.5px}
+  .cta{margin-top:14px;gap:8px}
+  .cta .btn{padding:11px 14px;font-size:14.5px}
+  .cta a.btn.ghost{display:none}
+  .hero-facts{display:none}
+  .hero-art{max-width:300px;margin:2px auto 0}
+  /* 타일은 옆으로 넘깁니다 */
+  .row{margin-top:24px}
+  .row-h h2{font-size:21px}
+  .tiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:118px;gap:10px;overflow-x:auto;margin:0 -20px;padding:2px 20px 10px;scroll-snap-type:x proximity;scroll-padding-inline:20px;scrollbar-width:none}
+  .tiles::-webkit-scrollbar{display:none}
+  .tile{scroll-snap-align:start;min-height:124px;padding:12px;border-radius:18px}
+  .tile svg{width:44px;height:44px}
+  .tile b{font-size:16.5px}
+  .tiles.vids{grid-auto-columns:128px}
+  .today-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88%;overflow-x:auto;margin:0 -20px;padding:2px 20px 12px;scroll-snap-type:x proximity;scroll-padding-inline:20px;scrollbar-width:none}
+  .today-grid::-webkit-scrollbar{display:none}
+  .today-card{scroll-snap-align:start}
+  .draw,.install,footer{scroll-margin-top:0}
+}
 
