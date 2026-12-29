@@ -227,7 +227,7 @@
     return String(text).split(/\n/).map(t => t.replace(/\s+/g, ' ').trim().slice(0, 40)).filter(t => t && !seen[t] && (seen[t] = 1)).slice(0, 60);
   }
   function loadMine() { try { const v = JSON.parse(localStorage.getItem(MINE_KEY) || '[]'); return Array.isArray(v) ? cleanMine(v.join('\n')) : []; } catch (e) { return []; } }
-  DECKS.mine = { name: '우리 모임 카드', short: '내 카드', group: 'mine', desc: '우리 모임에서 직접 적은 벌칙이에요.', items: loadMine() };
+  DECKS.mine = { name: '우리 모임 카드', short: '내 카드', group: 'mine', ico: 'd-mine', desc: '우리 모임에서 직접 적은 벌칙이에요.', items: loadMine() };
   function saveMine() {
     const items = cleanMine($('#mine-text').value), msg = $('#mine-msg');
     try { if (items.length) localStorage.setItem(MINE_KEY, JSON.stringify(items)); else localStorage.removeItem(MINE_KEY); } catch (e) { msg.textContent = '저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.'; return; }
@@ -286,6 +286,7 @@
     if (ed) { if (grp === 'mine' && ed.hidden) { $('#mine-text').value = d.items.join('\n'); $('#mine-msg').textContent = ''; } ed.hidden = grp !== 'mine'; }
     if (all) { all.hidden = grp === 'mine'; all.href = '/cards/' + state.deck + '/'; all.textContent = d.name + ' ' + n + '장 모두 보기'; }
     $('#draw-btn').disabled = !n;
+    { const ic = $('#draw-ico use'); if (ic && d.ico) ic.setAttribute('href', window.SULGAME.ICON + '#' + d.ico); }
     $('#draw-deck').textContent = d.name + (state.cardOwn ? ' · 이 게임 전용' : '');
     $('#draw-desc').textContent = n ? d.desc + ' 모두 ' + n + '장.' + (grp === 'mine' ? ' 이 휴대폰에만 저장돼요.' : '') : '한 줄에 한 장씩 적고 "카드 저장"을 누르면 이 덱으로 뽑을 수 있어요. 적은 카드는 이 휴대폰에만 저장돼요.';
     $('#draw-text').textContent = state.card || '카드를 먼저 적어 주세요';

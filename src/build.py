@@ -182,6 +182,7 @@ DRAW = '''<section class="draw" id="draw">
       <div class="draw-acts"><button class="btn" type="button" id="draw-btn">한 장 뽑기</button><a class="draw-all" id="draw-all" href="/cards/">카드 모두 보기</a></div>
     </div>
     <div class="hw result" id="result" aria-live="polite">
+      <svg class="draw-ico" id="draw-ico" viewBox="0 0 48 48" aria-hidden="true"><use href=""/></svg>
       <b id="draw-deck">순한맛 벌칙</b>
       <span id="draw-text">다음 판 진행 맡기</span>
     </div>
@@ -734,12 +735,12 @@ CARD_TOTAL = sum(len(d['items']) for d in DECKS.values())
 
 
 def deck_tiles(keys):
-    return ''.join(f'<a class="deck-card" href="/cards/{k}/"><b>{e(DECKS[k]["name"])}</b><em>{len(DECKS[k]["items"])}장</em><span>{e(DECKS[k]["desc"])}</span></a>' for k in keys)
+    return ''.join(f'<a class="deck-card" href="/cards/{k}/"><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="{ICON_URL}#{game_icons.DECK_ICON[k]}"/></svg><b>{e(DECKS[k]["name"])}</b><em>{len(DECKS[k]["items"])}장</em><span>{e(DECKS[k]["desc"])}</span></a>' for k in keys)
 
 
 def cards_index():
     groups = ''.join(f'<h2>{name}</h2><p class="beat-help">{lead}</p><div class="deck-grid">{deck_tiles([k for k, d in DECKS.items() if d["group"] == g])}</div>' for g, name, lead in DECK_GROUPS)
-    return head(f'술자리 벌칙·미션 카드 {CARD_TOTAL}장 · 술껨', f'순한맛부터 설날 세뱃돈, 추석, 송년회, 회식, MT, 커플 미션까지. 걸린 사람이 한 장 뽑는 벌칙 카드 {len(DECKS)}덱 {CARD_TOTAL}장.', '/cards/') + f'''<body data-page="cards">
+    return head(f'술자리 벌칙·미션 카드 {CARD_TOTAL}장 · 술껨', f'순한맛부터 설날 세뱃돈, 추석, 송년회, 회식, MT, 커플 미션까지. 걸린 사람이 한 장 뽑는 벌칙 카드 {len(DECKS)}덱 {CARD_TOTAL}장.', '/cards/', image='/og/cards.png') + f'''<body data-page="cards">
 {HEADER}<main>
 <article class="doc cards">
   <div class="wrap">
@@ -768,13 +769,13 @@ def cards_page(k):
         a, b = d['when'][0]; when = f'<p class="beat-help">{int(a[:2])}월 {int(a[3:])}일부터 {int(b[:2])}월 {int(b[3:])}일까지는 뽑기 화면 맨 앞에 "지금" 표시와 함께 나와요.</p>'
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'ItemList', 'name': d['name'], 'numberOfItems': n,
                      'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t} for i, t in enumerate(d['items'])]}, ensure_ascii=False)
-    return head(f'{d["name"]} 카드 {n}장 · 술껨', f'{d["desc"]} 한 장씩 뽑거나 {n}장을 한눈에 볼 수 있어요.', f'/cards/{k}/', extra=f'<script type="application/ld+json">{ld}</script>\n') + f'''<body data-page="cards">
+    return head(f'{d["name"]} 카드 {n}장 · 술껨', f'{d["desc"]} 한 장씩 뽑거나 {n}장을 한눈에 볼 수 있어요.', f'/cards/{k}/', image=f'/og/cards-{k}.png', extra=f'<script type="application/ld+json">{ld}</script>\n') + f'''<body data-page="cards">
 {HEADER}<main>
 <article class="doc cards">
   <div class="wrap">
     <a class="back" href="/cards/">← 벌칙·미션 카드 모음</a>
-    <p class="deck-kind">{group}</p>
-    <h1>{e(d["name"])}</h1>
+    <div class="deck-head"><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="{ICON_URL}#{game_icons.DECK_ICON[k]}"/></svg><div><p class="deck-kind">{group}</p>
+    <h1>{e(d["name"])}</h1></div></div>
     <p class="lead">{e(d["desc"])}</p>
     {when}
     <p><a class="btn" href="#draw">이 덱에서 한 장 뽑기</a></p>
@@ -1088,6 +1089,7 @@ def main():
     LIGHT = ('id', 'name', 'one', 'sit', 'min', 'max', 'gen', 'level', 'nonalc', 'time', 'cards', 'variant', 'kind', 'video')
     light = dict(D, GAMES=[{k: g[k] for k in LIGHT if k in g} for g in GAMES])
     light['ICON'] = ICON_URL
+    light['DECKS'] = {k: dict(d, ico=game_icons.DECK_ICON[k]) for k, d in DECKS.items()}
     data_js = 'window.SULGAME=' + json.dumps(light, ensure_ascii=False, separators=(',', ':')) + ';\n'
     write('assets/data.js', data_js)
     write('index.html', home())
