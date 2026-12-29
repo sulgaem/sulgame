@@ -18,15 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","name":"프라이팬 놀이 하는 법","description":"불린 숫자만큼 박자에 맞춰 내 이름 외치기","totalTime":"PT5M","inLanguage":"ko","url":"https://sulgame.com/game/frying-pan/","image":"https://sulgame.com/og/frying-pan.png","step":[{"@type":"HowToStep","position":1,"name":"규칙 1","text":"다 같이 무릎, 박수, 오른손 엄지, 왼손 엄지 순서로 네 박자를 만들어요."},{"@type":"HowToStep","position":2,"name":"규칙 2","text":"차례인 사람이 박자에 맞춰 다른 사람 이름과 1에서 4 사이 숫자를 불러요."},{"@type":"HowToStep","position":3,"name":"규칙 3","text":"불린 사람은 다음 네 박자의 뒤쪽에 맞춰 자기 이름을 그 숫자만큼 외쳐요."},{"@type":"HowToStep","position":4,"name":"규칙 4","text":"횟수나 박자를 틀리면 걸려요. 성공하면 바로 다른 사람을 불러요."}]},{"@type":"FAQPage","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"횟수는 맞게 외쳤는데 박자가 밀렸다면?","acceptedAnswer":{"@type":"Answer","text":"박자가 밀려도 걸려요."}},{"@type":"Question","name":"없는 이름이나 5 이상의 숫자를 불렀다면?","acceptedAnswer":{"@type":"Answer","text":"부른 사람이 걸려요."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"술껨","item":"https://sulgame.com/"},{"@type":"ListItem","position":2,"name":"프라이팬 놀이","item":"https://sulgame.com/game/frying-pan/"}]}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23D62A2A'/%3E%3Cpath d='M19 15h26l-4 34H23z' fill='%23FFFDF8' stroke='%23FFFDF8' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='%23D62A2A' stroke='%23D62A2A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preload" href="/assets/fonts/plex-400-korean.a1898558.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.eab4ef00.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=ab64b675">
-<link rel="stylesheet" href="/assets/app.css?v=a5ad7a17">
+<link rel="preload" href="/assets/fonts/plex-400-korean.b1608a12.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.65d65225.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=0b5d51a0">
+<link rel="stylesheet" href="/assets/app.css?v=3d1951c9">
 </head>
 <body data-page="game" data-game="frying-pan">
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
+    <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath><g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
     <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
@@ -120,12 +120,13 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 자리와 분위기에 맞는 덱을 고르세요. 술을 안 마시는 사람도 낄 수 있어요.</p>
+      <p>걸린 사람이 한 장 뽑습니다. 게임에서 고른 맛과 같은 덱을 고르세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
+      <p class="draw-desc" id="draw-desc"></p>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
     <div class="hw result" id="result" aria-live="polite">
-      <b id="draw-deck">세뱃돈 미션</b>
+      <b id="draw-deck">순한맛 벌칙</b>
       <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
     </div>
   </div>
@@ -158,7 +159,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"frying-pan","name":"프라이팬 놀이","one":"불린 숫자만큼 박자에 맞춰 내 이름 외치기","sit":["campus","friends"],"min":4,"max":10,"gen":"peer","level":3,"nonalc":false,"time":"5분","cards":["다 같이 무릎, 박수, 오른손 엄지, 왼손 엄지 순서로 네 박자를 만들어요.","차례인 사람이 박자에 맞춰 다른 사람 이름과 1에서 4 사이 숫자를 불러요.","불린 사람은 다음 네 박자의 뒤쪽에 맞춰 자기 이름을 그 숫자만큼 외쳐요.","횟수나 박자를 틀리면 걸려요. 성공하면 바로 다른 사람을 불러요."],"variant":"시작 구호는 모임마다 달라요. 숫자를 2까지만 쓰면 훨씬 쉬워져요.","ex":["\"지우 셋!\"","지우가 한 박자 쉬고 \"지우, 지우, 지우\".","지우가 \"민재 넷!\"을 불렀는데 민재가 세 번만 외쳐서 걸려요."],"var":[{"q":"횟수는 맞게 외쳤는데 박자가 밀렸다면?","a":"박자가 밀려도 걸려요."},{"q":"없는 이름이나 5 이상의 숫자를 불렀다면?","a":"부른 사람이 걸려요."}],"modes":{"mild":"숫자를 1과 2만 써요.","comic":"이름 대신 별명으로 불러요. 별명은 시작 전에 옆 사람이 지어 줘요.","flirt":"이름을 부를 때 그 사람을 바라봐야 해요. 딴 곳을 보면 걸려요."},"chant":["팅팅","탱탱","프라이팬","놀이"],"kind":"rhythm","talk":[{"who":"모두","say":"\"팅팅 탱탱 프라이팬 놀이!\""},{"who":"A","say":"\"B 셋!\""},{"who":"B","say":"한 박자 쉬고 \"B, B, B\""},{"who":"B","say":"\"D 둘!\""},{"who":"D","say":"두 박자 쉬고 \"D, D\""},{"who":"D","say":"\"C 넷!\""},{"who":"C","say":"\"C, C, C\""},{"who":"모두","say":"\"네 번인데 세 번만 했어, C 걸렸다!\""}],"pens":{"standard":"횟수나 박자를 틀린 사람이 한 잔.","mild":"틀린 사람이 벌칙 카드 한 장.","comic":"틀린 사람은 다음 판에서 이름 대신 별명으로 불려요.","flirt":"틀린 사람은 자기를 부른 사람과 건배해요."},"poll":{"q":"이름은 어느 박자에 외치나요?","a":"뒤 박자에 맞춘다 (둘이면 셋째, 넷째 박자)","b":"앞 박자부터 채운다"},"penalties":["다음 판은 이름 대신 별명으로","자기 이름을 네 박자에 맞춰 네 번 외치기","다음 판 시작 구호 혼자 외치기","옆 사람 이름으로 삼행시","다음 판 박자 두 배 빠르게","모두의 이름을 한 번씩 부르기"]};</script>
-<script src="/assets/data.js?v=e04f7401"></script>
-<script src="/assets/app.js?v=80b67869"></script>
+<script src="/assets/data.js?v=54275e19"></script>
+<script src="/assets/app.js?v=4e443160"></script>
 </body>
 </html>

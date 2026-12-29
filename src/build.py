@@ -35,6 +35,8 @@ ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
 
 LOGO_MARK = ('<svg aria-hidden="true" viewBox="0 0 150 180">'
              '<path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/>'
+             '<clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath>'
+             '<g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g>'
              '<path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>')
 
 
@@ -118,12 +120,13 @@ DRAW = '''<section class="draw" id="draw">
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 자리와 분위기에 맞는 덱을 고르세요. 술을 안 마시는 사람도 낄 수 있어요.</p>
+      <p>걸린 사람이 한 장 뽑습니다. 게임에서 고른 맛과 같은 덱을 고르세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
+      <p class="draw-desc" id="draw-desc"></p>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
     <div class="hw result" id="result" aria-live="polite">
-      <b id="draw-deck">세뱃돈 미션</b>
+      <b id="draw-deck">순한맛 벌칙</b>
       <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
     </div>
   </div>
@@ -196,13 +199,13 @@ def home():
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">설 특집 · 가족·명절 술자리 세트부터 엽니다</p>
+      <p class="eyebrow">술게임 {len(GAMES)}종 · 규칙부터 벌칙 카드까지 한곳에서</p>
       <h1>규칙 설명하다 식는 술자리, 20초면 끝.</h1>
       <p>영상 한 번, 카드 네 장. 가기 전에 단톡방에 던져 두면 모두가 규칙을 알고 옵니다.</p>
       <div class="cta">
         <button class="btn" id="course" type="button">오늘 모임 3코스 추천</button>
         <button class="btn ghost" id="random" type="button">아무거나 한 판 뽑기</button>
-        <a class="btn ghost" href="#draw">세뱃돈 미션 뽑기</a>
+        <a class="btn ghost" href="#draw">벌칙 카드 뽑기</a>
       </div>
     </div>
     <div class="fan" aria-hidden="true">
@@ -319,6 +322,7 @@ def game(g):
         tool_html = f'''        <div class="note tool" id="tool">
           <h3>바로 쓰는 카드 · {e(t["label"])}</h3>
           <p class="beat-help">{e(t["help"])}</p>
+          {'' if t['type'] == 'secret' else '<p class="tool-pack" id="tool-pack"></p>'}
           {inner}
         </div>
 '''

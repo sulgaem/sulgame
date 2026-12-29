@@ -8,7 +8,7 @@
   // 목록에는 가벼운 정보만 있고, 지금 보는 게임의 상세 내용은 페이지에 함께 실려 옵니다.
   const listed = GAMES.find(g => g.id === document.body.dataset.game) || null;
   const current = listed ? Object.assign({}, listed, window.SULGAME_GAME || {}) : null;
-  const state = { sit: 'family', size: 'all', gen: 'all', nonalc: false, q: '', deck: 'money', drawn: 0, set: [], big: false, mode: '' };
+  const state = { sit: 'family', size: 'all', gen: 'all', nonalc: false, q: '', deck: 'soft', drawn: 0, set: [], big: false, mode: '' };
 
   // 예전 시안의 #game-이름 주소로 들어온 경우 새 주소로 보냅니다.
   const old = location.hash.match(/^#game-([a-z0-9-]+)$/);
@@ -125,30 +125,47 @@
     $('#big').setAttribute('aria-pressed', state.big);
   }
 
-  function renderDraw(flip) {
+  // 벌칙 뽑기: 덱의 카드에 지금 보는 게임의 전용 벌칙을 섞고, 한 바퀴를 다 돌 때까지 같은 카드가 다시 나오지 않게 합니다.
+  const MODE_NAME = { mild: '순한맛', standard: '기본맛', comic: '병맛', flirt: '설렘맛' };
+  const DECK_MODE = { soft: 'mild', drink: 'standard', comic: 'comic', flirt: 'flirt' };
+  const bags = {};
+  function deckPool(key) {
+    const own = key !== 'money' && current && current.penalties ? current.penalties : [];
+    return DECKS[key].items.map(t => ({ t: t, own: false })).concat(own.map(t => ({ t: t, own: true })));
+  }
+  function nextCard(key) {
+    const pool = deckPool(key);
+    if (!bags[key] || !bags[key].length) {
+      const bag = pool.map((_, i) => i);
+      for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = bag[i]; bag[i] = bag[j]; bag[j] = x; }
+      if (bag.length > 1 && pool[bag[bag.length - 1]].t === state.card) bag.unshift(bag.pop());
+      bags[key] = bag;
+    }
+    return pool[bags[key].pop()];
+  }
+  function renderDraw(flip, draw) {
     if (!$('#draw')) return;
     $('#decks').innerHTML = Object.keys(DECKS).map(k => '<button class="deck" type="button" data-deck="' + k + '" aria-pressed="' + (k === state.deck) + '">' + DECKS[k].name + '</button>').join('');
     const d = DECKS[state.deck];
-    $('#draw-deck').textContent = d.name;
-    $('#draw-text').textContent = d.items[state.drawn % d.items.length];
+    if (draw || !state.card) { const c = nextCard(state.deck); state.card = c.t; state.cardOwn = c.own; }
+    $('#draw-deck').textContent = d.name + (state.cardOwn ? ' · 이 게임 전용' : '');
+    $('#draw-desc').textContent = d.desc + ' 모두 ' + deckPool(state.deck).length + '장.';
+    $('#draw-text').textContent = state.card;
     if (flip) { const r = $('#result'); r.classList.remove('flip'); void r.offsetWidth; r.classList.add('flip'); }
   }
 
   // 맛(모드): 같은 게임을 자리 분위기에 맞게 바꿔 줍니다. 고른 맛에 맞는 벌칙 덱도 함께 바뀝니다.
   const MODES = {
-    mild: { deck: 'soft', pen: '걸린 사람이 술 없이 벌칙이나 세뱃돈 미션을 한 장 뽑아요.' },
-    standard: { deck: 'drink', pen: '걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.' },
+    mild: { deck: 'soft', pen: '걸린 사람이 순한맛 벌칙을 한 장 뽑아요.' },
+    standard: { deck: 'drink', pen: '걸린 사람이 한 잔. 못 마시는 사람은 순한맛 벌칙을 한 장 뽑아요.' },
     comic: { deck: 'comic', pen: '걸린 사람이 병맛 벌칙을 한 장 뽑아요.' },
-    flirt: { deck: 'flirt', pen: '걸린 사람이 설렘 미션을 한 장 뽑아요. 곤란하면 언제든 넘어가도 돼요.' }
+    flirt: { deck: 'flirt', pen: '걸린 사람이 설렘맛 미션을 한 장 뽑아요. 곤란하면 언제든 넘어가도 돼요.' }
   };
   let curMode = 'standard', lastPen = -1;
   // 지금 고른 맛의 벌칙 덱에 이 게임 전용 벌칙을 섞어 한 장 뽑습니다.
   function drawPenalty() {
-    const pool = DECKS[MODES[curMode].deck].items.concat(current.penalties || []);
-    let i = lastPen;
-    while (pool.length > 1 && i === lastPen) i = Math.floor(Math.random() * pool.length);
-    lastPen = i;
-    const c = $('#pen-card'); c.textContent = pool[i]; c.hidden = false;
+    const card = nextCard(MODES[curMode].deck);
+    const c = $('#pen-card'); c.textContent = card.t; c.hidden = false;
     c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip');
   }
   // 우리 모임 국룰: 고른 답을 이 기기에만 기억합니다.
@@ -174,6 +191,7 @@
   function paintTool() {
     const t = current.tool, items = toolItems(), it = items[order[ti]];
     $('#tool-count').textContent = (ti + 1) + ' / ' + items.length;
+    $('#tool-pack').textContent = '지금 묶음: ' + (t.byMode ? (t.byMode[curMode] ? MODE_NAME[curMode] + ' 전용' : '기본') : '모든 맛 공통') + ' ' + items.length + '장';
     if (t.type === 'deck') { $('#tool-card').textContent = it; return; }
     $('#tool-tag').textContent = it.tag; $('#tool-q').textContent = it.q;
     const w = t.words || { show: '정답 보기', hide: '정답 가리기', shut: '정답은 가려져 있어요' };
@@ -187,7 +205,7 @@
   function paintParty(guard) {
     const t = current.tool, king = t.sub === 'king'; let h = '';
     if (sec.phase === 'setup') {
-      h = '<p class="tool-q">몇 명이 하나요?</p><div class="tool-nav"><button class="tbtn" type="button" data-tool="minus" aria-label="한 명 줄이기">−</button><b class="tool-n">' + sec.n + '명</b><button class="tbtn" type="button" data-tool="plus" aria-label="한 명 늘리기">+</button></div>' + tbtn('deal', king ? '역할 나눠 주기' : '금지어 정하기', 'main');
+      h = '<p class="tool-q">몇 명이 하나요?</p><div class="tool-nav"><button class="tbtn" type="button" data-tool="minus" aria-label="한 명 줄이기">−</button><b class="tool-n">' + sec.n + '명</b><button class="tbtn" type="button" data-tool="plus" aria-label="한 명 늘리기">+</button></div>' + tbtn('deal', king ? '역할 나눠 주기' : '금지어 정하기', 'main') + (king ? '<p class="beat-help share-help">휴대폰 한 대를 돌리기 번거로우면 링크를 단톡방에 올려요. 각자 자기 휴대폰에서 겹치지 않게 뽑아요.</p>' + tbtn('share', '단톡방 링크로 각자 뽑기') : '');
     } else if (sec.phase === 'pass') {
       h = king
         ? '<p class="tool-q"><b>' + (sec.i + 1) + '번째 사람</b> 차례예요.</p><p class="beat-help">' + (sec.i ? '화면을 가렸어요. 다음 사람에게 넘겨 주세요. ' : '') + '휴대폰을 받아 혼자만 보이게 한 뒤 눌러요.</p>' + tbtn('peek', '내 역할 보기', 'main')
@@ -225,7 +243,81 @@
     else if (a === 'again') sec.phase = 'setup';
     paintParty(guard);
   }
+  // 단톡방 링크로 각자 뽑기: 서버 없이, 링크에 담긴 값과 자리 번호만으로 모든 휴대폰이 같은 배정을 계산합니다.
+  // 그래서 번호와 왕(또는 라이어)이 겹치지 않고, 각자 화면에는 자기 역할만 나옵니다.
+  let room = null;
+  function seededRand(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+    h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909);
+    let a = (h ^= h >>> 16) >>> 0;
+    return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  function readRoom() {
+    const t = current && current.tool;
+    if (!t || t.type !== 'secret' || (t.sub !== 'king' && t.sub !== 'liar')) return;
+    const q = new URLSearchParams(location.search), r = q.get('r') || '', n = +q.get('n');
+    if (!/^[a-z0-9]{4,12}$/.test(r) || !(n >= 3 && n <= 12)) return;
+    room = { seed: r, n: n, round: 1, seat: 0, peeked: 0, open: false, answer: false, cmd: '' };
+    try { const sv = JSON.parse(localStorage.getItem('sulgame-room') || 'null'); if (sv && sv.id === current.id + ':' + r + ':' + n) { room.round = sv.round || 1; room.seat = sv.seat || 0; room.peeked = sv.peeked || 0; } } catch (e) { /* 무시 */ }
+  }
+  function saveRoom() { try { localStorage.setItem('sulgame-room', JSON.stringify({ id: current.id + ':' + room.seed + ':' + room.n, round: room.round, seat: room.seat, peeked: room.peeked })); } catch (e) { /* 무시 */ } }
+  function roomDeal() {
+    const t = current.tool, r = seededRand(current.id + ':' + room.seed + ':' + room.n + ':' + room.round), n = room.n;
+    const seats = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const x = seats[i]; seats[i] = seats[j]; seats[j] = x; }
+    if (t.sub === 'king') return { roles: seats };   // 0이면 왕, 나머지는 그 숫자가 번호
+    const c = t.words[Math.floor(r() * t.words.length)];
+    return { cat: c.cat, word: c.items[Math.floor(r() * c.items.length)], liar: seats[0] };
+  }
+  function roomText() {
+    return current.name + ' ' + room.n + '명 방이에요. 각자 열어서 자기 자리 번호를 누르면 역할이 겹치지 않게 나와요.\n' + location.origin + location.pathname + '?r=' + room.seed + '&n=' + room.n;
+  }
+  function copyRoom() { copyText(roomText(), $('[data-tool="invite"]'), '복사했어요. 단톡방에 붙여 넣으세요', $('#copy-fallback'), $('#copy-text')); }
+  function paintRoom() {
+    const king = current.tool.sub === 'king', d = roomDeal();
+    let h = '<p class="tool-q"><b>' + room.n + '명 방 · ' + room.round + '번째 판</b></p>';
+    if (!room.seat) {
+      h += '<p class="beat-help">앉은 순서대로 자리 번호를 정한 뒤, 자기 자리 번호를 눌러요. 고르면 이 휴대폰은 그 자리로 고정돼요.</p><div class="seats">'
+        + Array.from({ length: room.n }, (_, i) => '<button class="tbtn" type="button" data-tool="seat-' + (i + 1) + '">' + (i + 1) + '</button>').join('') + '</div>';
+    } else if (room.answer) {
+      h += roleCard('주제 · ' + d.cat, d.word, '라이어는 자리 ' + (d.liar + 1) + '번이에요.') + tbtn('next', '다음 판 (모두 같이 눌러요)', 'main');
+    } else if (room.open) {
+      const mine = king ? d.roles[room.seat - 1] : 0;
+      h += (king
+        ? (mine === 0 ? roleCard('내 자리 ' + room.seat + '번', '왕', '모두 확인하면 손을 들고 명령을 내려요.', 'liar') : roleCard('내 자리 ' + room.seat + '번', mine + '번', '왕이 부를 때까지 번호를 숨겨요.'))
+        : (d.liar === room.seat - 1 ? roleCard('주제 · ' + d.cat, '당신은 라이어', '제시어를 몰라요. 들키지 않게 설명하세요.', 'liar') : roleCard('주제 · ' + d.cat, d.word, '라이어가 눈치채지 못하게 설명하세요.')))
+        + tbtn('hide', '확인했어요, 화면 가리기', 'main');
+    } else {
+      h += '<p class="beat-help">내 자리는 ' + room.seat + '번이에요. 다른 사람이 못 보게 한 뒤 눌러요. 모두 같은 판 번호인지 확인하세요.</p>' + tbtn('peek', '내 역할 보기', 'main')
+        + (king ? (room.cmd ? '<p class="tool-card">' + esc(room.cmd) + '</p>' : '') + tbtn('cmd', '명령 카드 뽑기 (왕만)') : tbtn('answer', '투표 끝! 정답 공개'))
+        + tbtn('next', '다음 판 (모두 같이 눌러요)')
+        + (room.peeked === room.round ? '' : tbtn('reseat', '자리 번호 다시 고르기'));
+    }
+    h += '<div class="room-foot">' + tbtn('invite', '방 링크 복사') + tbtn('leave', '방 나가기') + '</div>';
+    $('#tool-body').innerHTML = h;
+  }
+  function startRoom() {
+    const abc = 'abcdefghjkmnpqrstuvwxyz23456789'; let seed = '';
+    for (let i = 0; i < 6; i++) seed += abc[rand(abc.length)];
+    room = { seed: seed, n: sec.n, round: 1, seat: 0, peeked: 0, open: false, answer: false, cmd: '' };
+    history.replaceState(null, '', location.pathname + '?r=' + seed + '&n=' + sec.n);
+    saveRoom(); paintRoom(); copyRoom();
+  }
+  function roomAct(a) {
+    if (a.indexOf('seat-') === 0) { const k = +a.slice(5); if (k >= 1 && k <= room.n) room.seat = k; }
+    else if (a === 'peek') { room.open = true; room.peeked = room.round; }
+    else if (a === 'hide') room.open = false;
+    else if (a === 'next') { room.round++; room.open = false; room.answer = false; room.cmd = ''; }
+    else if (a === 'reseat') room.seat = 0;
+    else if (a === 'answer') room.answer = true;
+    else if (a === 'cmd') { const two = mixed(Array.from({ length: room.n - 1 }, (_, i) => i + 1)), items = current.tool.items; let c = room.cmd; while (c === room.cmd) c = items[rand(items.length)].replace('{a}', two[0]).replace('{b}', two[1]); room.cmd = c; }
+    else if (a === 'invite') { copyRoom(); return; }
+    else if (a === 'leave') { room = null; history.replaceState(null, '', location.pathname); sec.phase = 'setup'; paintSecret(false); return; }
+    saveRoom(); paintRoom();
+  }
   function paintSecret(guard) {
+    if (room) { paintRoom(); return; }
     if (current.tool.sub === 'king' || current.tool.sub === 'taboo') { paintParty(guard); return; }
     const t = current.tool, liar = t.sub === 'liar';
     const btn = (a, label, cls) => '<button class="tbtn wide' + (cls ? ' ' + cls : '') + '" type="button" data-tool="' + a + '">' + label + '</button>';
@@ -233,7 +325,7 @@
     let h = '';
     if (sec.phase === 'setup') {
       h = liar
-        ? '<p class="tool-q">몇 명이 하나요?</p><div class="tool-nav"><button class="tbtn" type="button" data-tool="minus" aria-label="한 명 줄이기">−</button><b class="tool-n">' + sec.n + '명</b><button class="tbtn" type="button" data-tool="plus" aria-label="한 명 늘리기">+</button></div>' + btn('deal', '역할 나눠 주기', 'main')
+        ? '<p class="tool-q">몇 명이 하나요?</p><div class="tool-nav"><button class="tbtn" type="button" data-tool="minus" aria-label="한 명 줄이기">−</button><b class="tool-n">' + sec.n + '명</b><button class="tbtn" type="button" data-tool="plus" aria-label="한 명 늘리기">+</button></div>' + btn('deal', '역할 나눠 주기', 'main') + '<p class="beat-help share-help">휴대폰 한 대를 돌리기 번거로우면 링크를 단톡방에 올려요. 각자 자기 휴대폰에서 겹치지 않게 뽑아요.</p>' + btn('share', '단톡방 링크로 각자 뽑기')
         : '<p class="tool-q">숫자 범위를 골라요.</p><div class="tool-nav">' + [50, 100].map(m => '<button class="tbtn" type="button" data-tool="r' + m + '" aria-pressed="' + (sec.max === m) + '">1부터 ' + m + '</button>').join('') + '</div>' + btn('deal', '숫자 뽑기', 'main');
     } else if (sec.phase === 'pass') {
       h = liar
@@ -254,6 +346,8 @@
   }
   function secretAct(a) {
     const t = current.tool; let guard = false;
+    if (room) { roomAct(a); return; }
+    if (a === 'share') { startRoom(); return; }
     if (t.sub === 'king' || t.sub === 'taboo') { partyAct(a); return; }
     if (a === 'minus') sec.n = Math.max(3, sec.n - 1);
     else if (a === 'plus') sec.n = Math.min(12, sec.n + 1);
@@ -290,8 +384,8 @@
     $('#d-penalty').textContent = (current.pens && current.pens[m]) || MODES[m].pen;
     const modeChanged = curMode !== m;
     curMode = m; lastPen = -1; $('#pen-card').hidden = true;
-    if (current.tool && current.tool.type === 'deck' && (modeChanged || !order.length)) resetTool(false);
-    state.deck = MODES[m].deck; state.drawn = 0;
+    if (current.tool && current.tool.type !== 'secret' && (modeChanged || !order.length)) resetTool(true);
+    state.deck = MODES[m].deck; state.card = '';
     if (picked) { state.mode = m; save(); renderDraw(true); }
   }
 
@@ -327,7 +421,9 @@
     }
     else paintFrame();
     setMode(state.mode || (current.sit[0] === 'family' ? 'mild' : 'standard'), false);
-    if (current.tool && !order.length) resetTool(false);
+    readRoom();
+    if (current.tool && !order.length) resetTool(true);
+    if (room) setTimeout(() => $('#tool').scrollIntoView({ block: 'start' }), 60);
     if ($('#cuts')) { vid.addEventListener('timeupdate', markCut); vid.addEventListener('seeked', markCut); }
     if (current.poll) { let v = ''; try { v = localStorage.getItem('sulgame-rule-' + current.id) || ''; } catch (e) { /* 무시 */ } if (v === 'a' || v === 'b') setPoll(v, false); }
     $('#rules').addEventListener('keydown', e => {
@@ -428,12 +524,13 @@
       const pool = found(); const list = pool.length ? pool : GAMES;
       location.href = '/game/' + list[Math.floor(Math.random() * list.length)].id + '/';
     }
-    else if (t.dataset.deck) { state.deck = t.dataset.deck; state.drawn = 0; renderDraw(true); }
-    else if (t.id === 'draw-btn') {
-      const n = DECKS[state.deck].items.length; let i = state.drawn;
-      while (n > 1 && i === state.drawn) i = Math.floor(Math.random() * n);
-      state.drawn = i; renderDraw(true);
+    else if (t.dataset.deck) {
+      const m = DECK_MODE[t.dataset.deck];
+      // 게임 페이지에서는 덱을 고르면 그 게임의 맛도 같이 바뀝니다.
+      if (current && m && (m === 'standard' || (current.modes && current.modes[m]))) setMode(m, true);
+      else { state.deck = t.dataset.deck; state.card = ''; renderDraw(true); }
     }
+    else if (t.id === 'draw-btn') renderDraw(true, true);
     else if (t.id === 'prev' || t.id === 'next') $('#rules').scrollBy({ left: (t.id === 'next' ? 1 : -1) * 222, behavior: 'smooth' });
     else if (t.id === 'copy' && current) copyText(shareText(current), t, '복사했어요. 단톡방에 붙여 넣으세요', $('#copy-fallback'), $('#copy-text'));
   });

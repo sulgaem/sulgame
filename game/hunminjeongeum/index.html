@@ -18,15 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","name":"훈민정음 하는 법","description":"정한 시간 동안 외래어를 쓰면 걸려요","totalTime":"PT30M","inLanguage":"ko","url":"https://sulgame.com/game/hunminjeongeum/","image":"https://sulgame.com/og/hunminjeongeum.png","step":[{"@type":"HowToStep","position":1,"name":"규칙 1","text":"시작 시간과 끝나는 시간을 정해요."},{"@type":"HowToStep","position":2,"name":"규칙 2","text":"그동안 영어와 외래어를 쓰지 않고 대화해요."},{"@type":"HowToStep","position":3,"name":"규칙 3","text":"외래어가 튀어나오면 들은 사람이 바로 짚어요."},{"@type":"HowToStep","position":4,"name":"규칙 4","text":"짚인 사람이 걸려요. 짚다가 외래어를 쓰면 그 사람이 걸려요."}]},{"@type":"FAQPage","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"\"버스\", \"커피\"처럼 바꿀 말이 없는 외래어라면?","acceptedAnswer":{"@type":"Answer","text":"시작 전에 허용 단어를 정해요. 안 정했다면 걸려요."}},{"@type":"Question","name":"짚는 말에 외래어가 섞였다면?","acceptedAnswer":{"@type":"Answer","text":"짚은 사람이 대신 걸려요."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"술껨","item":"https://sulgame.com/"},{"@type":"ListItem","position":2,"name":"훈민정음","item":"https://sulgame.com/game/hunminjeongeum/"}]}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23D62A2A'/%3E%3Cpath d='M19 15h26l-4 34H23z' fill='%23FFFDF8' stroke='%23FFFDF8' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='%23D62A2A' stroke='%23D62A2A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preload" href="/assets/fonts/plex-400-korean.a1898558.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.eab4ef00.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=ab64b675">
-<link rel="stylesheet" href="/assets/app.css?v=a5ad7a17">
+<link rel="preload" href="/assets/fonts/plex-400-korean.b1608a12.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.65d65225.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=0b5d51a0">
+<link rel="stylesheet" href="/assets/app.css?v=3d1951c9">
 </head>
 <body data-page="game" data-game="hunminjeongeum">
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
+    <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath><g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
     <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
@@ -70,6 +70,7 @@
         <div class="note tool" id="tool">
           <h3>바로 쓰는 카드 · 대화 주제 카드</h3>
           <p class="beat-help">외래어가 저절로 튀어나오는 주제예요. 한 장 뽑아 그 이야기를 나눠요.</p>
+          <p class="tool-pack" id="tool-pack"></p>
           <p class="tool-card" id="tool-card" aria-live="polite"></p>
           <div class="tool-nav"><button class="tbtn" type="button" data-tool="prev">이전</button><span id="tool-count"></span><button class="tbtn main" type="button" data-tool="next">다음 카드</button></div>
           <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>
@@ -122,12 +123,13 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 자리와 분위기에 맞는 덱을 고르세요. 술을 안 마시는 사람도 낄 수 있어요.</p>
+      <p>걸린 사람이 한 장 뽑습니다. 게임에서 고른 맛과 같은 덱을 고르세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
+      <p class="draw-desc" id="draw-desc"></p>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
     <div class="hw result" id="result" aria-live="polite">
-      <b id="draw-deck">세뱃돈 미션</b>
+      <b id="draw-deck">순한맛 벌칙</b>
       <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
     </div>
   </div>
@@ -160,7 +162,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"hunminjeongeum","name":"훈민정음","one":"정한 시간 동안 외래어를 쓰면 걸려요","sit":["friends","work"],"min":3,"max":99,"gen":"both","level":2,"nonalc":false,"time":"30분","cards":["시작 시간과 끝나는 시간을 정해요.","그동안 영어와 외래어를 쓰지 않고 대화해요.","외래어가 튀어나오면 들은 사람이 바로 짚어요.","짚인 사람이 걸려요. 짚다가 외래어를 쓰면 그 사람이 걸려요."],"variant":"\"오케이\", \"파이팅\"처럼 입에 붙은 말이 가장 많이 걸려요.","ex":["\"지금부터 30분, 시작!\"","\"이 안주 진짜 맛있다, 오케이?\" 오케이 때문에 걸려요.","짚던 사람이 \"아웃!\"이라고 외치면 그 사람도 걸려요."],"var":[{"q":"\"버스\", \"커피\"처럼 바꿀 말이 없는 외래어라면?","a":"시작 전에 허용 단어를 정해요. 안 정했다면 걸려요."},{"q":"짚는 말에 외래어가 섞였다면?","a":"짚은 사람이 대신 걸려요."}],"modes":{"mild":"시간을 10분으로 줄여요.","comic":"걸린 외래어를 우리말로 바꿔 말해야 벌칙이 끝나요. 예: \"파이팅\"은 \"힘내자\".","flirt":"외래어 없이 옆 사람을 칭찬해요. 칭찬하다 외래어가 나오면 걸려요."},"kind":"deck","tool":{"type":"deck","label":"대화 주제 카드","help":"외래어가 저절로 튀어나오는 주제예요. 한 장 뽑아 그 이야기를 나눠요.","items":["어제 본 영상 이야기","좋아하는 커피 메뉴","요즘 하는 운동","최근에 산 물건","주말에 간 맛집","내 휴대폰 자랑","좋아하는 게임","편의점에서 자주 사는 것","가 보고 싶은 여행지","요즘 보는 드라마","내 컴퓨터 이야기","좋아하는 빵과 후식","오늘 회사나 학교에서 한 일","즐겨 듣는 노래","옷을 살 때 보는 것","좋아하는 운동 경기","자주 쓰는 앱","어제 먹은 저녁"]},"talk":[{"who":"A","say":"\"지금부터 10분, 우리말만 쓰기!\""},{"who":"B","say":"\"좋아. 어제 뭐 했어?\""},{"who":"C","say":"\"집에서 영화 봤지.\""},{"who":"D","say":"\"나는 친구랑 카페 갔어.\""},{"who":"A","say":"\"'카페' 나왔다. D 걸렸어!\""},{"who":"B","say":"\"오케이, 인정.\""},{"who":"C","say":"\"'오케이'도 외래어야. B도 걸렸다!\""}],"pens":{"standard":"외래어를 쓴 사람이 한 잔.","mild":"외래어를 쓴 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 그 외래어를 우리말로 바꿔 세 번 외쳐요.","flirt":"걸린 사람은 옆 사람을 우리말로만 칭찬해요."},"poll":{"q":"\"버스\"처럼 바꿀 우리말이 없는 외래어는?","a":"그래도 걸린다","b":"바꿀 말이 없으면 봐준다"},"penalties":["방금 쓴 외래어를 우리말로 바꿔 말하기","1분 동안 사극 말투로 말하기","외래어 없이 자기소개 하기","다음 판 시간 재기 담당","\"아메리카노\"를 우리말로 설명하기","걸린 단어로 삼행시 짓기"]};</script>
-<script src="/assets/data.js?v=e04f7401"></script>
-<script src="/assets/app.js?v=80b67869"></script>
+<script src="/assets/data.js?v=54275e19"></script>
+<script src="/assets/app.js?v=4e443160"></script>
 </body>
 </html>

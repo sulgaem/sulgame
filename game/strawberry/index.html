@@ -18,15 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","name":"딸기 게임 하는 법","description":"박자 안에 \"딸기\"를 한 번씩 늘려 외쳐요","totalTime":"PT5M","inLanguage":"ko","url":"https://sulgame.com/game/strawberry/","image":"https://sulgame.com/og/strawberry.png","step":[{"@type":"HowToStep","position":1,"name":"규칙 1","text":"다 같이 무릎, 박수, 오른손 엄지, 왼손 엄지 순서로 네 박자를 만들어요."},{"@type":"HowToStep","position":2,"name":"규칙 2","text":"첫 사람은 박자 안에 \"딸기\"를 한 번 외쳐요."},{"@type":"HowToStep","position":3,"name":"규칙 3","text":"다음 사람부터 두 번, 세 번으로 한 번씩 늘려요."},{"@type":"HowToStep","position":4,"name":"규칙 4","text":"횟수를 틀리거나 박자를 놓치면 걸려요."}]},{"@type":"FAQPage","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"횟수는 맞는데 박자를 넘겼다면?","acceptedAnswer":{"@type":"Answer","text":"네 박자 안에 못 끝내면 걸려요."}},{"@type":"Question","name":"지금 몇 번 차례인지 헷갈린다면?","acceptedAnswer":{"@type":"Answer","text":"직전 사람의 횟수가 기준이에요. 직전 사람이 기억하지 못하면 그 사람이 걸려요."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"술껨","item":"https://sulgame.com/"},{"@type":"ListItem","position":2,"name":"딸기 게임","item":"https://sulgame.com/game/strawberry/"}]}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23D62A2A'/%3E%3Cpath d='M19 15h26l-4 34H23z' fill='%23FFFDF8' stroke='%23FFFDF8' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='%23D62A2A' stroke='%23D62A2A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preload" href="/assets/fonts/plex-400-korean.a1898558.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.eab4ef00.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=ab64b675">
-<link rel="stylesheet" href="/assets/app.css?v=a5ad7a17">
+<link rel="preload" href="/assets/fonts/plex-400-korean.b1608a12.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.65d65225.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=0b5d51a0">
+<link rel="stylesheet" href="/assets/app.css?v=3d1951c9">
 </head>
 <body data-page="game" data-game="strawberry">
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
+    <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath><g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
     <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
@@ -120,12 +120,13 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 자리와 분위기에 맞는 덱을 고르세요. 술을 안 마시는 사람도 낄 수 있어요.</p>
+      <p>걸린 사람이 한 장 뽑습니다. 게임에서 고른 맛과 같은 덱을 고르세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
+      <p class="draw-desc" id="draw-desc"></p>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
     <div class="hw result" id="result" aria-live="polite">
-      <b id="draw-deck">세뱃돈 미션</b>
+      <b id="draw-deck">순한맛 벌칙</b>
       <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
     </div>
   </div>
@@ -158,7 +159,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"strawberry","name":"딸기 게임","one":"박자 안에 \"딸기\"를 한 번씩 늘려 외쳐요","sit":["campus"],"min":4,"max":10,"gen":"peer","level":3,"nonalc":false,"time":"5분","cards":["다 같이 무릎, 박수, 오른손 엄지, 왼손 엄지 순서로 네 박자를 만들어요.","첫 사람은 박자 안에 \"딸기\"를 한 번 외쳐요.","다음 사람부터 두 번, 세 번으로 한 번씩 늘려요.","횟수를 틀리거나 박자를 놓치면 걸려요."],"variant":"여덟 번까지 올라갔다가 다시 줄어드는 규칙이 흔해요.","ex":["첫 사람: \"딸기\".","둘째: \"딸기 딸기\", 셋째: \"딸기 딸기 딸기\".","넷째가 세 번만 외쳐서 걸려요."],"var":[{"q":"횟수는 맞는데 박자를 넘겼다면?","a":"네 박자 안에 못 끝내면 걸려요."},{"q":"지금 몇 번 차례인지 헷갈린다면?","a":"직전 사람의 횟수가 기준이에요. 직전 사람이 기억하지 못하면 그 사람이 걸려요."}],"modes":{"mild":"네 번까지만 올라갔다가 내려와요.","comic":"\"딸기\" 대신 직전에 걸린 사람이 정한 단어로 바꿔요.","flirt":"\"딸기\" 대신 옆 사람 이름을 불러요. 이름을 틀리면 걸려요."},"chant":["딸기가","좋아","딸기가","좋아"],"kind":"rhythm","talk":[{"who":"모두","say":"무릎, 박수, 엄지, 엄지로 박자를 맞추며 \"딸기가 좋아, 딸기가 좋아!\""},{"who":"A","say":"\"딸기\""},{"who":"B","say":"\"딸기, 딸기\""},{"who":"C","say":"\"딸기, 딸기, 딸기\""},{"who":"D","say":"\"딸기, 딸기, 딸기\""},{"who":"모두","say":"\"네 번이어야지, D 걸렸다!\""}],"pens":{"standard":"횟수나 박자를 틀린 사람이 한 잔.","mild":"틀린 사람이 벌칙 카드 한 장.","comic":"틀린 사람이 좋아하는 과일로 바꿔 혼자 여덟 번까지 해요.","flirt":"틀린 사람은 옆 사람 이름을 박자에 맞춰 세 번 불러요."},"poll":{"q":"여덟 번 다음은 어떻게 하나요?","a":"일곱 번, 여섯 번으로 다시 줄어든다","b":"한 번부터 다시 시작한다"},"penalties":["다음 판은 \"딸기\" 대신 자기 이름으로","딸기 여덟 번을 혼자 박자에 맞춰 하기","과일 이름 다섯 개를 3초 안에 말하기","다음 판 박자 두 배 빠르게","딸기 먹는 표정 연기","다음 판 시작 구호 혼자 외치기"]};</script>
-<script src="/assets/data.js?v=e04f7401"></script>
-<script src="/assets/app.js?v=80b67869"></script>
+<script src="/assets/data.js?v=54275e19"></script>
+<script src="/assets/app.js?v=4e443160"></script>
 </body>
 </html>

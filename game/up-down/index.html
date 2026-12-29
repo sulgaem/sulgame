@@ -18,15 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","name":"업다운 하는 법","description":"병뚜껑 속 숫자를 부르면 걸려요","totalTime":"PT3M","inLanguage":"ko","url":"https://sulgame.com/game/up-down/","image":"https://sulgame.com/og/up-down.png","step":[{"@type":"HowToStep","position":1,"name":"규칙 1","text":"진행자가 소주 병뚜껑 안쪽에 적힌 숫자를 혼자 확인해요."},{"@type":"HowToStep","position":2,"name":"규칙 2","text":"한 사람씩 돌아가며 1에서 50 사이 숫자를 불러요."},{"@type":"HowToStep","position":3,"name":"규칙 3","text":"진행자는 정답이 더 크면 \"업\", 더 작으면 \"다운\"이라고 알려 줘요."},{"@type":"HowToStep","position":4,"name":"규칙 4","text":"범위가 좁혀지다 정답을 부른 사람이 걸려요."}]},{"@type":"FAQPage","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"진행자가 업과 다운을 잘못 알려 줬다면?","acceptedAnswer":{"@type":"Answer","text":"진행자가 걸려요."}},{"@type":"Question","name":"이미 좁혀진 범위 밖의 숫자를 불렀다면?","acceptedAnswer":{"@type":"Answer","text":"부른 사람이 걸리고 차례를 넘겨요."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"술껨","item":"https://sulgame.com/"},{"@type":"ListItem","position":2,"name":"업다운","item":"https://sulgame.com/game/up-down/"}]}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23D62A2A'/%3E%3Cpath d='M19 15h26l-4 34H23z' fill='%23FFFDF8' stroke='%23FFFDF8' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='%23D62A2A' stroke='%23D62A2A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preload" href="/assets/fonts/plex-400-korean.a1898558.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.eab4ef00.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=ab64b675">
-<link rel="stylesheet" href="/assets/app.css?v=a5ad7a17">
+<link rel="preload" href="/assets/fonts/plex-400-korean.b1608a12.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.65d65225.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=0b5d51a0">
+<link rel="stylesheet" href="/assets/app.css?v=3d1951c9">
 </head>
 <body data-page="game" data-game="up-down">
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
+    <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath><g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
     <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
@@ -70,6 +70,7 @@
         <div class="note tool" id="tool">
           <h3>바로 쓰는 카드 · 숫자 카드</h3>
           <p class="beat-help">병뚜껑이 없을 때 써요. 진행자만 숫자를 확인해요.</p>
+          
           <div id="tool-body" aria-live="polite"></div>
         </div>
         <div class="note">
@@ -120,12 +121,13 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 자리와 분위기에 맞는 덱을 고르세요. 술을 안 마시는 사람도 낄 수 있어요.</p>
+      <p>걸린 사람이 한 장 뽑습니다. 게임에서 고른 맛과 같은 덱을 고르세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
+      <p class="draw-desc" id="draw-desc"></p>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
     <div class="hw result" id="result" aria-live="polite">
-      <b id="draw-deck">세뱃돈 미션</b>
+      <b id="draw-deck">순한맛 벌칙</b>
       <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
     </div>
   </div>
@@ -158,7 +160,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"up-down","name":"업다운","one":"병뚜껑 속 숫자를 부르면 걸려요","sit":["friends","work","campus","reunion"],"min":3,"max":99,"gen":"both","level":1,"nonalc":false,"time":"3분","cards":["진행자가 소주 병뚜껑 안쪽에 적힌 숫자를 혼자 확인해요.","한 사람씩 돌아가며 1에서 50 사이 숫자를 불러요.","진행자는 정답이 더 크면 \"업\", 더 작으면 \"다운\"이라고 알려 줘요.","범위가 좁혀지다 정답을 부른 사람이 걸려요."],"variant":"병뚜껑에 숫자가 없으면 진행자가 숫자를 정해 휴대폰 메모에 적어 두면 돼요.","ex":["정답은 23. 첫 사람이 \"30\"을 부르자 진행자가 \"다운\".","다음 사람이 \"15\"를 부르자 \"업\". 이제 16에서 29 사이예요.","범위가 좁혀져 23만 남고, 차례인 사람이 걸려요."],"var":[{"q":"진행자가 업과 다운을 잘못 알려 줬다면?","a":"진행자가 걸려요."},{"q":"이미 좁혀진 범위 밖의 숫자를 불렀다면?","a":"부른 사람이 걸리고 차례를 넘겨요."}],"modes":{"mild":"범위를 1에서 30으로 줄여요.","comic":"정답에서 1 차이로 비껴간 사람도 같이 걸려요.","flirt":"정답을 부른 사람이 같이 마실 사람을 한 명 지목해요."},"kind":"secret","tool":{"type":"secret","sub":"updown","label":"숫자 카드","help":"병뚜껑이 없을 때 써요. 진행자만 숫자를 확인해요."},"talk":[{"who":"진행자","say":"숫자를 혼자 확인해요. \"1부터 50 사이야. 시작!\""},{"who":"A","say":"\"40!\""},{"who":"진행자","say":"\"다운.\""},{"who":"B","say":"\"10!\""},{"who":"진행자","say":"\"업.\""},{"who":"C","say":"\"27!\""},{"who":"진행자","say":"\"정답! C 걸렸다.\""}],"pens":{"standard":"정답을 부른 사람이 한 잔.","mild":"정답을 부른 사람이 벌칙 카드 한 장.","comic":"정답을 부른 사람은 숫자만큼 박수를 쳐요.","flirt":"정답을 부른 사람은 진행자와 건배해요."},"poll":{"q":"이미 좁혀진 범위 밖의 숫자를 불렀다면?","a":"그냥 차례만 넘어간다","b":"부른 사람이 걸린다"},"penalties":["부른 숫자만큼 박수 치기","다음 판 진행자 맡기","좋아하는 숫자와 이유 말하기","1부터 10까지 거꾸로 세기","다음 판 첫 숫자 부르기","다음 판 범위 정하기 (1부터 50, 1부터 100)"]};</script>
-<script src="/assets/data.js?v=e04f7401"></script>
-<script src="/assets/app.js?v=80b67869"></script>
+<script src="/assets/data.js?v=54275e19"></script>
+<script src="/assets/app.js?v=4e443160"></script>
 </body>
 </html>

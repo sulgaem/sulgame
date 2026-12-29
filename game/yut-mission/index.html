@@ -18,15 +18,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HowTo","name":"윷놀이 미션판 하는 법","description":"윷판 모서리에 미션을 심어 둔 명절판","totalTime":"PT20M","inLanguage":"ko","url":"https://sulgame.com/game/yut-mission/","image":"https://sulgame.com/og/yut-mission.png","step":[{"@type":"HowToStep","position":1,"name":"규칙 1","text":"두 팀으로 나눠 평소처럼 윷놀이를 해요."},{"@type":"HowToStep","position":2,"name":"규칙 2","text":"시작 전에 윷판 모서리 네 칸에 미션을 하나씩 정해 둬요."},{"@type":"HowToStep","position":3,"name":"규칙 3","text":"말이 미션 칸에 멈추면 그 팀이 미션을 해요."},{"@type":"HowToStep","position":4,"name":"규칙 4","text":"상대 말을 잡으면 잡힌 팀이 벌칙 한 장을 뽑아요."}]},{"@type":"FAQPage","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"윷가락이 판 밖으로 나갔다면?","acceptedAnswer":{"@type":"Answer","text":"낙으로 치고 그 차례는 무효예요."}},{"@type":"Question","name":"미션 칸을 지나치기만 했다면?","acceptedAnswer":{"@type":"Answer","text":"정확히 그 칸에 멈췄을 때만 미션을 해요."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"술껨","item":"https://sulgame.com/"},{"@type":"ListItem","position":2,"name":"윷놀이 미션판","item":"https://sulgame.com/game/yut-mission/"}]}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23D62A2A'/%3E%3Cpath d='M19 15h26l-4 34H23z' fill='%23FFFDF8' stroke='%23FFFDF8' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='%23D62A2A' stroke='%23D62A2A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preload" href="/assets/fonts/plex-400-korean.a1898558.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.eab4ef00.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=ab64b675">
-<link rel="stylesheet" href="/assets/app.css?v=a5ad7a17">
+<link rel="preload" href="/assets/fonts/plex-400-korean.b1608a12.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.65d65225.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=0b5d51a0">
+<link rel="stylesheet" href="/assets/app.css?v=3d1951c9">
 </head>
 <body data-page="game" data-game="yut-mission">
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
+    <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath><g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
     <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
@@ -70,6 +70,7 @@
         <div class="note tool" id="tool">
           <h3>바로 쓰는 카드 · 도개걸윷모 미션 카드</h3>
           <p class="beat-help">윷을 던진 뒤 나온 패의 카드가 보일 때까지 넘겨 그 미션을 해요.</p>
+          <p class="tool-pack" id="tool-pack"></p>
           <p class="tool-card" id="tool-card" aria-live="polite"></p>
           <div class="tool-nav"><button class="tbtn" type="button" data-tool="prev">이전</button><span id="tool-count"></span><button class="tbtn main" type="button" data-tool="next">다음 카드</button></div>
           <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>
@@ -122,12 +123,13 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 자리와 분위기에 맞는 덱을 고르세요. 술을 안 마시는 사람도 낄 수 있어요.</p>
+      <p>걸린 사람이 한 장 뽑습니다. 게임에서 고른 맛과 같은 덱을 고르세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
+      <p class="draw-desc" id="draw-desc"></p>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
     <div class="hw result" id="result" aria-live="polite">
-      <b id="draw-deck">세뱃돈 미션</b>
+      <b id="draw-deck">순한맛 벌칙</b>
       <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
     </div>
   </div>
@@ -160,7 +162,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"yut-mission","name":"윷놀이 미션판","one":"윷판 모서리에 미션을 심어 둔 명절판","sit":["family","reunion"],"min":4,"max":12,"gen":"mixed","level":2,"nonalc":true,"time":"20분","cards":["두 팀으로 나눠 평소처럼 윷놀이를 해요.","시작 전에 윷판 모서리 네 칸에 미션을 하나씩 정해 둬요.","말이 미션 칸에 멈추면 그 팀이 미션을 해요.","상대 말을 잡으면 잡힌 팀이 벌칙 한 장을 뽑아요."],"variant":"빽도가 나오면 팀 전원이 건배하는 규칙을 더해 보세요.","ex":["우리 팀 말이 모서리 칸에 도착.","미리 정한 미션 \"덕담 한마디\"를 해요.","다음 차례에 상대 말을 잡으면 상대 팀이 벌칙을 뽑아요."],"var":[{"q":"윷가락이 판 밖으로 나갔다면?","a":"낙으로 치고 그 차례는 무효예요."},{"q":"미션 칸을 지나치기만 했다면?","a":"정확히 그 칸에 멈췄을 때만 미션을 해요."}],"modes":{"mild":"미션을 덕담, 어깨 안마, 노래 한 소절처럼 가벼운 것으로만 정해요.","comic":"빽도가 나오면 던진 사람이 그 자리에서 3초 댄스를 춰요."},"kind":"deck","tool":{"type":"deck","label":"도개걸윷모 미션 카드","help":"윷을 던진 뒤 나온 패의 카드가 보일 때까지 넘겨 그 미션을 해요.","items":["도 · 옆 사람과 하이파이브","도 · 팀원 한 명 칭찬하기","도 · 덕담 한마디 하기","도 · 제자리에서 한 바퀴 돌기","개 · 상대 팀에 박수 다섯 번","개 · 좋아하는 명절 음식 말하기","개 · 팀 구호 외치기","개 · 옆 사람 어깨 5초 주무르기","걸 · 노래 한 소절 부르기","걸 · 새해 소망 말하기","걸 · 3초 댄스","걸 · 가족이나 친구 성대모사","윷 · 팀 전원 만세 삼창","윷 · 팀 전원 하이파이브","윷 · 상대 팀 한 명에게 미션 넘기기","윷 · 한 번 더 던지기 전에 팀 구호","모 · 상대 팀이 덕담 한마디 해 주기","모 · 팀 전원 건배 (음료도 돼요)","모 · 왕처럼 걸어서 말 옮기기","모 · 상대 팀 한 명이 벌칙 카드 뽑기","빽도 · 던진 사람이 벌칙 카드 한 장","빽도 · 던진 사람이 3초 댄스","빽도 · 팀원에게 \"미안합니다\" 인사하기","빽도 · 팀원 어깨 5초 주물러 주기"]},"talk":[{"who":"A팀","say":"윷을 던져요. \"걸이다! 세 칸.\""},{"who":"A팀","say":"말이 미션 칸에 멈췄어요. 카드를 넘기니 \"걸 · 노래 한 소절 부르기.\""},{"who":"A팀","say":"한 명이 노래 한 소절을 불러요."},{"who":"B팀","say":"윷을 던져요. \"모! 다섯 칸 가서 A팀 말을 잡았다.\""},{"who":"모두","say":"\"잡힌 A팀이 벌칙 카드 한 장!\""}],"pens":{"standard":"말이 잡힌 팀이 한 잔씩. 못 마시는 사람은 벌칙 카드.","mild":"말이 잡힌 팀이 벌칙 카드 한 장.","comic":"빽도가 나오면 던진 사람이 3초 댄스를 춰요."},"poll":{"q":"미션 칸은 언제 하나요?","a":"정확히 멈췄을 때만","b":"지나가기만 해도"},"penalties":["팀 전원이 상대 팀에 덕담하기","던진 사람이 3초 댄스","상대 팀 어깨 5초 주물러 주기","팀 구호를 새로 지어 외치기","다음 판 윷판 정리 담당","팀 전원 만세 삼창"]};</script>
-<script src="/assets/data.js?v=e04f7401"></script>
-<script src="/assets/app.js?v=80b67869"></script>
+<script src="/assets/data.js?v=54275e19"></script>
+<script src="/assets/app.js?v=4e443160"></script>
 </body>
 </html>
