@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:JuaL;src:url(fonts/jua-latin-400-normal.woff2)}
+@font-face{font-family:JuaK;src:url(fonts/jua-korean-400-normal.woff2)}
+@font-face{font-family:PlexL;font-weight:700;src:url(fonts/ibm-plex-sans-kr-latin-700-normal.woff2)}
+@font-face{font-family:PlexK;font-weight:700;src:url(fonts/ibm-plex-sans-kr-korean-700-normal.woff2)}
+html,body{margin:0;background:#1E5A43}
+svg{display:block}
+text{font-family:JuaL,JuaK,sans-serif}
+.plex{font-family:PlexL,PlexK,sans-serif;font-weight:700}
+</style>
+</head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+/* 술껨 게임 영상 장면. window.renderAt(초)로 원하는 순간을 그린다. 장면 내용은 window.SCRIPT 로 바꾼다. */
+const NS = 'http://www.w3.org/2000/svg';
+const S = document.getElementById('s');
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  (parent || S).appendChild(e);
+  return e;
+}
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, x) => a + (b - a) * x;
+const prog = (t, t0, d) => clamp((t - t0) / d, 0, 1);
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+function mix(hex, to, a) {
+  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const A = p(hex), B = p(to);
+  return '#' + A.map((v, i) => Math.round(lerp(v, B[i], a)).toString(16).padStart(2, '0')).join('');
+}
+
+const defs = el('defs', {});
+let gid = 0;
+function radial(color, light = .38, dark = .16) {
+  const id = 'g' + (gid++);
+  const g = el('radialGradient', { id, cx: '36%', cy: '30%', r: '80%' }, defs);
+  el('stop', { offset: '0', 'stop-color': mix(color, '#ffffff', light) }, g);
+  el('stop', { offset: '.55', 'stop-color': color }, g);
+  el('stop', { offset: '1', 'stop-color': mix(color, '#000000', dark) }, g);
+  return 'url(#' + id + ')';
+}
+function linear(c1, c2, x2 = 0, y2 = 1) {
+  const id = 'g' + (gid++);
+  const g = el('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, defs);
+  el('stop', { offset: '0', 'stop-color': c1 }, g);
+  el('stop', { offset: '1', 'stop-color': c2 }, g);
+  return 'url(#' + id + ')';
+}
+const shadow = el('filter', { id: 'sh', x: '-30%', y: '-30%', width: '160%', height: '170%' }, defs);
+el('feDropShadow', { dx: 0, dy: 10, stdDeviation: 12, 'flood-color': '#000', 'flood-opacity': .28 }, shadow);
+const soft = el('filter', { id: 'soft', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+el('feGaussianBlur', { stdDeviation: 14 }, soft);
+
+/* ---------- 배경 ---------- */
+el('rect', { x: 0, y: 0, width: 1080, height: 1400, fill: linear('#FBEBD2', '#F2D6AC') });
+// 창문
+const win = el('g', { transform: 'translate(540 380)' });
+el('rect', { x: -190, y: -170, width: 380, height: 340, rx: 26, fill: '#FFFDF8' }, win);
+el('rect', { x: -168, y: -148, width: 336, height: 296, rx: 14, fill: linear('#27406B', '#3F5E94') }, win);
+el('circle', { cx: 90, cy: -70, r: 38, fill: '#FCEFB4' }, win);
+el('circle', { cx: 90, cy: -70, r: 60, fill: '#FCEFB4', opacity: .18 }, win);
+[[-110, -90], [-40, -110], [-130, 10], [20, -20]].forEach(([x, y]) => el('circle', { cx: x, cy: y, r: 4, fill: '#fff', opacity: .8 }, win));
+el('rect', { x: -8, y: -148, width: 16, height: 296, fill: '#FFFDF8' }, win);
+el('rect', { x: -168, y: -8, width: 336, height: 16, fill: '#FFFDF8' }, win);
+// 벽 장식: 복주머니 두 개
+function pouch(x, y, c) {
+  const g = el('g', { transform: `translate(${x} ${y})` });
+  el('line', { x1: 0, y1: -150, x2: 0, y2: -50, stroke: '#B88A4A', 'stroke-width': 5 }, g);
+  el('path', { d: 'M-46 -30 C-70 30 -50 70 0 70 C50 70 70 30 46 -30 Z', fill: radial(c) }, g);
+  el('path', { d: 'M-46 -30 L-30 -62 L0 -44 L30 -62 L46 -30 Z', fill: mix(c, '#000000', .12) }, g);
+  el('rect', { x: -40, y: -36, width: 80, height: 12, rx: 6, fill: '#F2B826' }, g);
+}
+pouch(140, 330, '#D62A2A'); pouch(940, 330, '#2F7D5C');
+// 바닥과 러그
+el('rect', { x: 0, y: 760, width: 1080, height: 640, fill: linear('#E8C692', '#D9AE72') });
+el('rect', { x: 0, y: 760, width: 1080, height: 14, fill: '#C99A5C', opacity: .5 });
+el('ellipse', { cx: 540, cy: 1085, rx: 520, ry: 210, fill: '#B8413A' });
+el('ellipse', { cx: 540, cy: 1085, rx: 480, ry: 186, fill: 'none', stroke: '#F3D9B0', 'stroke-width': 8, opacity: .7 });
+
+/* ---------- 인물 ---------- */
+const SKIN = radial('#F7C9A2', .35, .12);
+const CAP = 'M-80 6 C-86 -62 -42 -88 0 -88 C42 -88 86 -62 80 6 C62 -36 30 -48 0 -48 C-30 -48 -62 -36 -80 6 Z';
+const CAST = [
+  { key: 'mom', x: 122, y: 985, sc: 1.0, body: '#8E2F45', pants: '#4A3A52', hair: '#4A2E22', style: 'bob' },
+  { key: 'uncle', x: 292, y: 905, sc: .95, body: '#DDA22C', pants: '#3D4A5C', hair: '#2B211C', style: 'crop' },
+  { key: 'daughter', x: 458, y: 865, sc: .9, body: '#6F8640', pants: '#3A4B6A', hair: '#3A2620', style: 'pony' },
+  { key: 'grandma', x: 622, y: 865, sc: .9, body: '#B79AD9', pants: '#6A5A78', hair: '#D5D9E0', style: 'perm' },
+  { key: 'nephew', x: 788, y: 905, sc: .95, body: '#9AA1AB', pants: '#2F3B4F', hair: '#2A2220', style: 'wavy' },
+  { key: 'dad', x: 958, y: 985, sc: 1.0, body: '#2D4272', pants: '#57504A', hair: '#23201F', style: 'dad' }
+];
+const stage = el('g', {});
+const chars = {};
+function buildChar(c) {
+  const root = el('g', {}, stage);
+  const o = { c, root };
+  o.ring = el('ellipse', { cx: 0, cy: 6, rx: 108, ry: 30, fill: 'none', stroke: '#D62A2A', 'stroke-width': 10, opacity: 0 }, root);
+  el('ellipse', { cx: 0, cy: 10, rx: 92, ry: 20, fill: '#000', opacity: .16 }, root);
+  o.legs = el('g', {}, root);
+  o.legL = el('rect', { x: -54, y: 0, width: 44, height: 4, rx: 18, fill: c.pants }, o.legs);
+  o.legR = el('rect', { x: 10, y: 0, width: 44, height: 4, rx: 18, fill: c.pants }, o.legs);
+  o.feet = el('g', {}, root);
+  el('ellipse', { cx: -34, cy: 0, rx: 30, ry: 13, fill: '#FFFDF8' }, o.feet);
+  el('ellipse', { cx: 34, cy: 0, rx: 30, ry: 13, fill: '#FFFDF8' }, o.feet);
+  o.sit = el('ellipse', { cx: 0, cy: -10, rx: 92, ry: 30, fill: radial(c.pants, .2, .2) }, root);
+  o.upper = el('g', {}, root);
+  const bodyFill = radial(c.body);
+  o.armL = el('g', {}, o.upper); o.armR = el('g', {}, o.upper);
+  [o.armL, o.armR].forEach(a => {
+    el('ellipse', { cx: 0, cy: 46, rx: 24, ry: 54, fill: bodyFill }, a);
+    el('circle', { cx: 0, cy: 98, r: 21, fill: SKIN }, a);
+  });
+  if (c.style === 'crop') el('ellipse', { cx: 0, cy: -150, rx: 70, ry: 34, fill: mix(c.body, '#000000', .14) }, o.upper); // 후드
+  el('rect', { x: -74, y: -158, width: 148, height: 166, rx: 66, fill: bodyFill }, o.upper);
+  if (c.style === 'perm') el('path', { d: 'M-10 -150 L0 -60 L10 -150 Z', fill: '#FFFDF8', opacity: .85 }, o.upper); // 카디건 안쪽
+  o.head = el('g', {}, o.upper);
+  const h = o.head;
+  // 머리 뒤쪽
+  if (c.style === 'bob') el('path', { d: 'M-88 -10 C-96 60 -70 84 -40 76 L40 76 C70 84 96 60 88 -10 Z', fill: c.hair }, h);
+  if (c.style === 'pony') { const p = el('ellipse', { cx: 96, cy: 16, rx: 24, ry: 62, fill: c.hair, transform: 'rotate(-14 96 16)' }, h); o.pony = p; }
+  el('circle', { cx: -76, cy: 8, r: 15, fill: SKIN }, h); el('circle', { cx: 76, cy: 8, r: 15, fill: SKIN }, h);
+  el('circle', { cx: 0, cy: 0, r: 80, fill: SKIN }, h);
+  if (c.style === 'bob') { el('circle', { cx: -78, cy: 26, r: 6, fill: '#F2B826' }, h); el('circle', { cx: 78, cy: 26, r: 6, fill: '#F2B826' }, h); }
+  if (c.style === 'crop') el('path', { d: 'M-46 40 C-30 66 30 66 46 40 C30 52 -30 52 -46 40 Z', fill: '#2B211C', opacity: .22 }, h); // 수염 자국
+  // 볼
+  el('ellipse', { cx: -48, cy: 28, rx: 15, ry: 9, fill: '#FF8F7A', opacity: .5 }, h);
+  el('ellipse', { cx: 48, cy: 28, rx: 15, ry: 9, fill: '#FF8F7A', opacity: .5 }, h);
+  // 눈
+  o.eyes = el('g', {}, h);
+  o.eyeOpen = el('g', {}, o.eyes); o.eyeClosed = el('g', {}, o.eyes); o.eyeWide = el('g', {}, o.eyes);
+  [-28, 28].forEach(x => {
+    el('ellipse', { cx: x, cy: 4, rx: 9, ry: 12, fill: '#2A1E1A' }, o.eyeOpen);
+    el('circle', { cx: x - 3, cy: 0, r: 3.4, fill: '#fff' }, o.eyeOpen);
+    el('path', { d: `M${x - 12} 8 Q${x} -8 ${x + 12} 8`, fill: 'none', stroke: '#2A1E1A', 'stroke-width': 6, 'stroke-linecap': 'round' }, o.eyeClosed);
+    el('circle', { cx: x, cy: 4, r: 17, fill: '#fff' }, o.eyeWide);
+    el('circle', { cx: x, cy: 4, r: 8, fill: '#2A1E1A' }, o.eyeWide);
+  });
+  if (c.style === 'dad') [-28, 28].forEach(x => el('rect', { x: x - 15, y: -24, width: 30, height: 8, rx: 4, fill: '#23201F' }, h));
+  // 입
+  o.mSmile = el('path', { d: 'M-15 32 Q0 48 15 32', fill: 'none', stroke: '#7A3B2E', 'stroke-width': 6, 'stroke-linecap': 'round' }, h);
+  o.mOpen = el('g', {}, h); el('ellipse', { cx: 0, cy: 40, rx: 15, ry: 17, fill: '#7A2E2E' }, o.mOpen); el('ellipse', { cx: 0, cy: 49, rx: 9, ry: 6, fill: '#E8746A' }, o.mOpen);
+  o.mLaugh = el('g', {}, h); el('path', { d: 'M-24 28 Q0 68 24 28 Z', fill: '#7A2E2E' }, o.mLaugh); el('path', { d: 'M-12 47 Q0 58 12 47 Q0 52 -12 47 Z', fill: '#E8746A' }, o.mLaugh);
+  o.mShock = el('ellipse', { cx: 0, cy: 42, rx: 10, ry: 12, fill: '#7A2E2E' }, h);
+  o.mSad = el('path', { d: 'M-15 46 Q0 32 15 46', fill: 'none', stroke: '#7A3B2E', 'stroke-width': 6, 'stroke-linecap': 'round' }, h);
+  if (c.style === 'dad') el('path', { d: 'M-20 22 C-10 14 10 14 20 22 C10 28 -10 28 -20 22 Z', fill: '#23201F' }, h); // 콧수염
+  // 머리 앞쪽
+  if (c.style === 'perm') {
+    [[-66, -34], [-44, -64], [-14, -80], [18, -80], [46, -62], [68, -32], [-74, -4], [76, -2], [0, -58], [-30, -50], [32, -48]].forEach(([x, y]) => el('circle', { cx: x, cy: y, r: 25, fill: radial(c.hair, .5, .1) }, h));
+    [-28, 28].forEach(x => el('circle', { cx: x, cy: 4, r: 23, fill: 'none', stroke: '#7A4E3A', 'stroke-width': 5 }, h));
+    el('path', { d: 'M-5 4 L5 4', stroke: '#7A4E3A', 'stroke-width': 5 }, h);
+  } else if (c.style === 'wavy') {
+    el('path', { d: CAP, fill: c.hair }, h);
+    [[-60, -52], [-34, -74], [-4, -84], [28, -76], [56, -56], [-74, -22], [74, -24]].forEach(([x, y]) => el('circle', { cx: x, cy: y, r: 22, fill: c.hair }, h));
+  } else if (c.style === 'crop') {
+    el('path', { d: 'M-80 -6 C-84 -64 -42 -88 0 -88 C42 -88 84 -64 80 -6 C62 -44 30 -56 0 -56 C-30 -56 -62 -44 -80 -6 Z', fill: c.hair }, h);
+  } else if (c.style === 'dad') {
+    el('path', { d: CAP, fill: c.hair }, h);
+    el('path', { d: 'M-82 4 C-84 -20 -76 -36 -66 -44 L-62 -10 Z', fill: '#B9BDC4' }, h);
+    el('path', { d: 'M82 4 C84 -20 76 -36 66 -44 L62 -10 Z', fill: '#B9BDC4' }, h);
+  } else {
+    el('path', { d: CAP, fill: c.hair }, h);
+  }
+  el('ellipse', { cx: -30, cy: -50, rx: 26, ry: 12, fill: '#fff', opacity: .12, transform: 'rotate(-24 -30 -50)' }, h);
+  // 땀
+  o.sweat = el('path', { d: 'M96 -40 C84 -18 86 -2 96 -2 C106 -2 108 -18 96 -40 Z', fill: '#8FD0F2', opacity: 0 }, h);
+  chars[c.key] = o;
+  return o;
+}
+CAST.slice().sort((a, b) => a.y - b.y).forEach(buildChar);
+
+function setChar(o, st) {
+  const c = o.c, s = st.s || 0, legH = 124 * s;
+  const up = legH + (st.bounce || 0);
+  o.root.setAttribute('transform', `translate(${c.x + (st.shake || 0)} ${c.y}) scale(${c.sc})`);
+  o.legL.setAttribute('y', -legH); o.legL.setAttribute('height', legH + 6);
+  o.legR.setAttribute('y', -legH); o.legR.setAttribute('height', legH + 6);
+  o.legs.setAttribute('opacity', s > .02 ? 1 : 0);
+  o.feet.setAttribute('opacity', clamp(s * 3, 0, 1));
+  o.sit.setAttribute('opacity', clamp(1 - s * 2.5, 0, 1));
+  const sq = st.squash || 0;
+  o.upper.setAttribute('transform', `translate(0 ${-up}) scale(${1 + sq * .06} ${1 - sq * .08})`);
+  o.armL.setAttribute('transform', `translate(-74 -132) rotate(${st.armL || 8})`);
+  o.armR.setAttribute('transform', `translate(74 -132) rotate(${-(st.armR || 8)})`);
+  o.head.setAttribute('transform', `translate(0 -214) rotate(${st.tilt || 0})`);
+  const look = st.look || [0, 0];
+  o.eyes.setAttribute('transform', `translate(${look[0]} ${look[1]})`);
+  const eyes = st.eyes || 'open';
+  o.eyeOpen.setAttribute('display', eyes === 'open' ? '' : 'none');
+  o.eyeClosed.setAttribute('display', eyes === 'closed' ? '' : 'none');
+  o.eyeWide.setAttribute('display', eyes === 'wide' ? '' : 'none');
+  const m = st.mouth || 'smile';
+  o.mSmile.setAttribute('display', m === 'smile' ? '' : 'none');
+  o.mOpen.setAttribute('display', m === 'open' ? '' : 'none');
+  o.mLaugh.setAttribute('display', m === 'laugh' ? '' : 'none');
+  o.mShock.setAttribute('display', m === 'shock' ? '' : 'none');
+  o.mSad.setAttribute('display', m === 'sad' ? '' : 'none');
+  o.sweat.setAttribute('opacity', st.sweat || 0);
+  o.ring.setAttribute('opacity', st.ring || 0);
+  o.ring.setAttribute('rx', 108 + (st.ringPulse || 0) * 10);
+  // 말풍선과 도장이 붙을 머리 꼭대기의 화면 좌표
+  o.topY = c.y - (up + 214 + 92) * c.sc;
+}
+
+/* ---------- 상과 음식 ---------- */
+const table = el('g', {});
+el('ellipse', { cx: 540, cy: 1118, rx: 372, ry: 112, fill: '#000', opacity: .18 }, table);
+el('path', { d: 'M168 1070 A372 112 0 0 0 912 1070 L912 1104 A372 112 0 0 1 168 1104 Z', fill: '#8A5A2E' }, table);
+el('ellipse', { cx: 540, cy: 1070, rx: 372, ry: 112, fill: linear('#D9A566', '#B9803F') }, table);
+el('ellipse', { cx: 540, cy: 1066, rx: 340, ry: 96, fill: 'none', stroke: '#E7BE85', 'stroke-width': 4, opacity: .6 }, table);
+function bowl(x, y, s = 1) {
+  const g = el('g', { transform: `translate(${x} ${y}) scale(${s})` }, table);
+  el('ellipse', { cx: 0, cy: 12, rx: 50, ry: 14, fill: '#000', opacity: .14 }, g);
+  el('path', { d: 'M-48 0 C-44 30 44 30 48 0 Z', fill: '#F4F1EA' }, g);
+  el('ellipse', { cx: 0, cy: 0, rx: 48, ry: 15, fill: '#FFFDF8' }, g);
+  el('ellipse', { cx: 0, cy: 1, rx: 40, ry: 11, fill: '#F3E3B8' }, g);
+  el('ellipse', { cx: -10, cy: 0, rx: 11, ry: 4, fill: '#fff' }, g); el('ellipse', { cx: 12, cy: 3, rx: 10, ry: 4, fill: '#fff' }, g);
+  el('ellipse', { cx: 4, cy: -3, rx: 6, ry: 2.4, fill: '#4F8A3A' }, g);
+}
+bowl(330, 1040, .9); bowl(470, 1012, .82); bowl(610, 1012, .82); bowl(410, 1108, 1); bowl(560, 1122, 1);
+const plate = el('g', { transform: 'translate(250 1090)' }, table);
+el('ellipse', { cx: 0, cy: 0, rx: 62, ry: 20, fill: '#FFFDF8' }, plate);
+[[-26, -3], [2, -6], [28, -1], [-10, 5], [16, 6]].forEach(([x, y]) => el('ellipse', { cx: x, cy: y, rx: 16, ry: 7, fill: radial('#E8B741', .3, .1) }, plate));
+const fruit = el('g', { transform: 'translate(700 1096)' }, table);
+el('ellipse', { cx: 0, cy: 8, rx: 60, ry: 18, fill: '#FFFDF8' }, fruit);
+[[-24, -6, '#F08A2E'], [10, -10, '#D8483B'], [34, 0, '#F08A2E']].forEach(([x, y, c]) => el('circle', { cx: x, cy: y, r: 22, fill: radial(c) }, fruit));
+// 벌칙 카드 더미
+const deck = el('g', { transform: 'translate(806 1066) rotate(-8)' }, table);
+[8, 4, 0].forEach(d => { el('rect', { x: -34, y: -24 + d, width: 68, height: 46, rx: 8, fill: '#FFFDF8', stroke: '#D62A2A', 'stroke-width': 6 }, deck); });
+
+/* ---------- 말풍선, 도장, 카드 ---------- */
+const fx = el('g', {});
+function makeBubble() {
+  const g = el('g', { opacity: 0 }, fx);
+  const body = el('g', { filter: 'url(#sh)' }, g);
+  const tail = el('path', { d: '', fill: '#FFFDF8' }, body);
+  const rect = el('rect', { rx: 44, fill: '#FFFDF8' }, body);
+  const text = el('text', { 'text-anchor': 'middle', 'font-size': 86, fill: '#D62A2A' }, g);
+  return { g, rect, tail, text };
+}
+function setBubble(b, o, str, k, big) {
+  if (k <= 0) { b.g.setAttribute('opacity', 0); return; }
+  const fs = big ? 96 : 62, w = Math.max(150, str.length * fs * (big ? .62 : .9) + 80), hgt = big ? 138 : 118;
+  const cx = clamp(o.c.x, w / 2 + 28, 1052 - w / 2), by = o.topY - 28;
+  b.rect.setAttribute('x', -w / 2); b.rect.setAttribute('y', -hgt); b.rect.setAttribute('width', w); b.rect.setAttribute('height', hgt);
+  const tx = clamp(o.c.x - cx, -w / 2 + 50, w / 2 - 50);
+  b.tail.setAttribute('d', `M${tx - 24} -6 L${tx} 30 L${tx + 24} -6 Z`);
+  b.text.textContent = str; b.text.setAttribute('font-size', fs); b.text.setAttribute('y', -hgt / 2 + fs * .34);
+  const sc = backOut(clamp(k, 0, 1));
+  b.g.setAttribute('transform', `translate(${cx} ${by}) scale(${sc})`);
+  b.g.setAttribute('opacity', clamp(k * 3, 0, 1));
+}
+function makeStamp() {
+  const g = el('g', { opacity: 0 }, fx);
+  el('rect', { x: -112, y: -52, width: 224, height: 104, rx: 22, fill: '#D62A2A', filter: 'url(#sh)' }, g);
+  el('rect', { x: -100, y: -40, width: 200, height: 80, rx: 14, fill: 'none', stroke: '#FFFDF8', 'stroke-width': 5 }, g);
+  el('text', { 'text-anchor': 'middle', y: 24, 'font-size': 68, fill: '#FFFDF8' }, g).textContent = '걸림!';
+  return g;
+}
+function setStamp(g, o, k, rot) {
+  if (k <= 0) { g.setAttribute('opacity', 0); return; }
+  const sc = lerp(2.2, 1, easeOut(clamp(k, 0, 1)));
+  const cx = clamp(o.c.x, 140, 940);
+  g.setAttribute('transform', `translate(${cx} ${o.topY - 44}) rotate(${rot}) scale(${sc})`);
+  g.setAttribute('opacity', clamp(k * 2.5, 0, 1));
+}
+const bubbles = [makeBubble(), makeBubble()];
+const stamps = [makeStamp(), makeStamp()];
+// 벌칙 카드
+const card = el('g', { opacity: 0 }, fx);
+const cardBody = el('g', { filter: 'url(#sh)' }, card);
+el('rect', { x: -190, y: -250, width: 380, height: 500, rx: 34, fill: '#FFFDF8', stroke: '#D62A2A', 'stroke-width': 22 }, cardBody);
+const cardLabel = el('text', { 'text-anchor': 'middle', y: -130, 'font-size': 60, fill: '#D62A2A' }, card);
+const cardL1 = el('text', { class: 'plex', 'text-anchor': 'middle', y: 6, 'font-size': 46, fill: '#16211B' }, card);
+const cardL2 = el('text', { class: 'plex', 'text-anchor': 'middle', y: 70, 'font-size': 46, fill: '#16211B' }, card);
+const cardL3 = el('text', { class: 'plex', 'text-anchor': 'middle', y: 134, 'font-size': 46, fill: '#16211B' }, card);
+
+/* ---------- 위아래 고정 영역 ---------- */
+el('rect', { x: 0, y: 0, width: 1080, height: 168, fill: '#1E5A43' });
+const logo = el('g', { transform: 'translate(56 40) scale(.5)' });
+el('path', { d: 'M14 14 L136 14 L116 166 L34 166 Z', fill: '#FFFDF8', stroke: '#FFFDF8', 'stroke-width': 16, 'stroke-linejoin': 'round' }, logo);
+el('path', { d: 'M58 70 L108 104 L58 138 Z', fill: '#D62A2A', stroke: '#D62A2A', 'stroke-width': 8, 'stroke-linejoin': 'round' }, logo);
+el('text', { x: 146, y: 112, 'font-size': 72, fill: '#FFFDF8' }).textContent = '술껨';
+el('text', { class: 'plex', x: 1024, y: 104, 'text-anchor': 'end', 'font-size': 36, fill: '#F3F7F1', opacity: .85 }).textContent = 'sulgame.com';
+el('rect', { x: 0, y: 1400, width: 1080, height: 520, fill: '#1E5A43' });
+el('rect', { x: 0, y: 1400, width: 1080, height: 10, fill: '#164534' });
+const cap = el('g', {});
+el('rect', { x: -480, y: -170, width: 960, height: 340, rx: 40, fill: '#FFFDF8', stroke: '#D62A2A', 'stroke-width': 16, filter: 'url(#sh)' }, cap);
+const capTitle = el('text', { 'text-anchor': 'middle', y: 6, 'font-size': 150, fill: '#D62A2A' }, cap);
+const capSub = el('text', { class: 'plex', 'text-anchor': 'middle', y: 96, 'font-size': 50, fill: '#56665C' }, cap);
+const capL1 = el('text', { class: 'plex', 'text-anchor': 'middle', 'font-size': 68, fill: '#16211B' }, cap);
+const capL2 = el('text', { class: 'plex', 'text-anchor': 'middle', 'font-size': 68, fill: '#16211B' }, cap);
+const dots = [];
+for (let i = 0; i < 6; i++) dots.push(el('circle', { cx: 540 + (i - 2.5) * 46, cy: 1862, r: 11, fill: '#F3F7F1', opacity: .35 }));
+
+/* ---------- 눈치게임 대본 ---------- */
+const CUTS = [0, 3, 6, 9, 13, 17, 20];
+const CAPS = [
+  { title: '눈치게임', sub: '3명 이상 · 3분' },
+  { l: ['아무나 일어나며 "1!"'] },
+  { l: ['다음 사람이 "2!"'] },
+  { l: ['동시에 외치면', '둘 다 걸려요'] },
+  { l: ['끝까지 남아도', '걸려요'] },
+  { l: ['걸리면 벌칙 한 장'] }
+];
+const STAND = { uncle: 3.6, daughter: 6.6, grandma: 9.8, nephew: 9.8, mom: 13.5 };
+const SIT_ALL = 17.0;
+function standAmt(key, t) {
+  const t0 = STAND[key];
+  if (t0 === undefined) return 0;
+  const up = backOut(prog(t, t0, .45));
+  const down = easeInOut(prog(t, SIT_ALL, .45));
+  return clamp(up * (1 - down), 0, 1.12);
+}
+const X = Object.fromEntries(CAST.map(c => [c.key, c.x]));
+function lookAt(key, target) { return [clamp((X[target] - X[key]) / 70, -7, 7), 0]; }
+
+window.renderAt = function (t) {
+  const cut = Math.max(0, CUTS.findIndex((c, i) => t >= c && t < CUTS[i + 1]));
+  const st = {};
+  CAST.forEach((c, i) => {
+    const s = standAmt(c.key, t);
+    st[c.key] = { s, bounce: 3 * Math.sin(t * 2.4 + i * 1.3) + 3, mouth: 'smile', eyes: 'open', look: [0, 0], armL: 8, armR: 8 };
+    const t0 = STAND[c.key];
+    if (t0 !== undefined) { // 일어나는 순간의 찌그러짐
+      const k = prog(t, t0 - .18, .18) * (1 - prog(t, t0, .12));
+      st[c.key].squash = k;
+    }
+  });
+  const speak = (key, t0, dur = .7) => { if (t >= t0 && t < t0 + dur) st[key].mouth = 'open'; };
+  const everyoneLooks = (target, from, to) => { if (t >= from && t < to) CAST.forEach(c => { if (c.key !== target) st[c.key].look = lookAt(c.key, target); }); };
+  const laugh = (keys, from, to) => { if (t >= from && t < to) keys.forEach((k, i) => { st[k].mouth = 'laugh'; st[k].eyes = 'closed'; st[k].bounce += 9 * Math.abs(Math.sin((t - from) * 9 + i)); }); };
+
+  // 컷 1: 엄마가 손을 들고 시작을 외친다
+  const raise = easeOut(prog(t, .7, .35)) * (1 - easeInOut(prog(t, 2.5, .35)));
+  st.mom.armR = lerp(8, 158, raise);
+  speak('mom', 1.0, 1.2);
+  everyoneLooks('mom', .9, 2.9);
+  if (t >= 1 && t < 2.9) CAST.forEach(c => { if (c.key !== 'mom') st[c.key].bounce += 5 * Math.abs(Math.sin((t - 1) * 7)); });
+  // 컷 2: 삼촌 "1!"
+  speak('uncle', 3.7);
+  st.uncle.armR = lerp(8, 150, easeOut(prog(t, 3.65, .3)) * (1 - easeInOut(prog(t, 5.4, .3))));
+  everyoneLooks('uncle', 3.6, 5.9);
+  // 컷 3: 딸 "2!"
+  speak('daughter', 6.7);
+  st.daughter.armL = lerp(8, 150, easeOut(prog(t, 6.65, .3)) * (1 - easeInOut(prog(t, 8.4, .3))));
+  everyoneLooks('daughter', 6.6, 8.9);
+  // 컷 4: 할머니와 조카가 동시에 "3!"
+  speak('grandma', 9.9, .5); speak('nephew', 9.9, .5);
+  if (t >= 10.5 && t < 13) {
+    ['grandma', 'nephew'].forEach(k => { st[k].eyes = 'wide'; st[k].mouth = 'shock'; st[k].shake = 4 * Math.sin(t * 40) * (1 - prog(t, 10.5, .6)); });
+    st.grandma.look = [6, 0]; st.nephew.look = [-6, 0];
+    st.grandma.sweat = st.nephew.sweat = clamp((t - 11) * 2, 0, .9);
+  }
+  everyoneLooks('grandma', 10.3, 13);
+  if (t >= 10.5 && t < 13) { st.grandma.look = [6, 0]; st.nephew.look = [-6, 0]; }
+  laugh(['mom', 'uncle', 'daughter', 'dad'], 11.1, 12.9);
+  // 컷 5: 엄마 "4!", 아빠만 남는다
+  speak('mom', 13.6, .6);
+  st.mom.armR = Math.max(st.mom.armR, lerp(8, 150, easeOut(prog(t, 13.55, .3)) * (1 - easeInOut(prog(t, 14.5, .3)))));
+  everyoneLooks('mom', 13.5, 14.4);
+  everyoneLooks('dad', 14.4, 17);
+  if (t >= 14.4 && t < 15.1) { st.dad.eyes = 'wide'; st.dad.mouth = 'shock'; st.dad.look = [-5, -2]; }
+  if (t >= 15.1 && t < 18.6) { st.dad.mouth = 'sad'; st.dad.eyes = 'open'; st.dad.look = [-3, 3]; st.dad.sweat = .9; st.dad.tilt = -5; }
+  if (t >= 14.6 && t < 17) { st.dad.ring = clamp((t - 14.6) * 4, 0, 1); st.dad.ringPulse = Math.sin((t - 14.6) * 8); }
+  laugh(['mom', 'uncle', 'daughter', 'grandma', 'nephew'], 15.5, 16.9);
+  // 컷 6: 아빠가 벌칙 카드를 뽑는다
+  everyoneLooks('dad', 17, 18.2);
+  laugh(['mom', 'uncle', 'daughter', 'grandma', 'nephew'], 18.3, 20);
+  st.dad.armL = lerp(8, 70, easeOut(prog(t, 17.2, .3)) * (1 - easeInOut(prog(t, 18, .3))));
+  if (t >= 18.6) { st.dad.mouth = 'laugh'; st.dad.eyes = 'closed'; st.dad.sweat = .9; }
+
+  CAST.forEach(c => setChar(chars[c.key], st[c.key]));
+
+  // 말풍선
+  const pop = (t0, t1) => t < t0 || t > t1 ? 0 : Math.min(prog(t, t0, .28), 1 - prog(t, t1 - .18, .18));
+  let b0 = 0, b1 = 0;
+  if ((b0 = pop(1.0, 2.8)) > 0) setBubble(bubbles[0], chars.mom, '눈치게임 시작!', b0, false);
+  else if ((b0 = pop(3.7, 5.8)) > 0) setBubble(bubbles[0], chars.uncle, '1!', b0, true);
+  else if ((b0 = pop(6.7, 8.8)) > 0) setBubble(bubbles[0], chars.daughter, '2!', b0, true);
+  else if ((b0 = pop(9.9, 11.0)) > 0) setBubble(bubbles[0], chars.grandma, '3!', b0, true);
+  else if ((b0 = pop(13.6, 14.6)) > 0) setBubble(bubbles[0], chars.mom, '4!', b0, true);
+  else setBubble(bubbles[0], chars.mom, '', 0);
+  if ((b1 = pop(9.9, 11.0)) > 0) setBubble(bubbles[1], chars.nephew, '3!', b1, true); else setBubble(bubbles[1], chars.nephew, '', 0);
+  // 걸림 도장
+  const stampK = (t0, t1) => t < t0 || t > t1 ? 0 : Math.min(prog(t, t0, .22), 1 - prog(t, t1 - .15, .15));
+  const k4 = stampK(11.15, 12.9), k5 = stampK(15.1, 16.9);
+  if (k4 > 0) { setStamp(stamps[0], chars.grandma, k4, -8); setStamp(stamps[1], chars.nephew, k4, 7); }
+  else if (k5 > 0) { setStamp(stamps[0], chars.dad, k5, -7); setStamp(stamps[1], chars.dad, 0, 0); }
+  else { setStamp(stamps[0], chars.dad, 0, 0); setStamp(stamps[1], chars.dad, 0, 0); }
+  // 벌칙 카드: 더미에서 날아올라 펼쳐진다
+  const ck = easeInOut(prog(t, 17.45, .75));
+  if (t >= 17.45) {
+    const x = lerp(806, 540, ck), y = lerp(1066, 470, ck), sc = lerp(.16, 1, ck), rot = lerp(-8, 3, ck);
+    card.setAttribute('transform', `translate(${x} ${y}) rotate(${rot}) scale(${sc})`);
+    card.setAttribute('opacity', 1);
+    const tk = prog(t, 18.15, .25);
+    cardLabel.textContent = '세뱃돈 미션'; cardL1.textContent = '가장 어른께'; cardL2.textContent = '큰절하고'; cardL3.textContent = '덕담 받아 오기';
+    [cardLabel, cardL1, cardL2, cardL3].forEach(e => e.setAttribute('opacity', tk));
+  } else card.setAttribute('opacity', 0);
+
+  // 자막 카드
+  const c = CAPS[cut], k = backOut(prog(t, CUTS[cut], .3));
+  cap.setAttribute('transform', `translate(540 1622) scale(${lerp(.9, 1, k)})`);
+  cap.setAttribute('opacity', clamp(prog(t, CUTS[cut], .12), 0, 1));
+  capTitle.textContent = c.title || ''; capSub.textContent = c.sub || '';
+  const l = c.l || [];
+  capL1.textContent = l[0] || ''; capL2.textContent = l[1] || '';
+  if (l.length === 1) capL1.setAttribute('y', 24); else { capL1.setAttribute('y', -22); capL2.setAttribute('y', 70); }
+  dots.forEach((d, i) => { d.setAttribute('fill', i === cut ? '#F2B826' : '#F3F7F1'); d.setAttribute('opacity', i === cut ? 1 : .35); d.setAttribute('r', i === cut ? 14 : 11); });
+};
+window.DURATION = 20;
+window.CUTS = CUTS;
+renderAt(0);
+</script>
+</body>
+</html>

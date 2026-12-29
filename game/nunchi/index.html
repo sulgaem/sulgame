@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=39bb009f">
+<link rel="stylesheet" href="/assets/app.css?v=c6e6055f">
 </head>
 <body data-page="game" data-game="nunchi">
 <header class="top">
@@ -35,13 +35,13 @@
     <a class="back" href="/#games">← 게임 목록</a>
     <h1 id="d-name">눈치게임</h1>
     <p class="lead" id="d-one">숫자만 셀 줄 알면 되는 국민 게임</p>
-    <div class="meta" id="d-meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div>
+    <div class="meta" id="d-meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span><span class="vid">영상</span></div>
     <div class="d-body">
-      <div class="vwrap">
+      <div class="vwrap has-video">
         <div class="video" id="player">
-          <video id="vid" hidden playsinline controls preload="metadata"></video>
-          <span class="ai-badge" id="ai-badge" hidden>AI로 만든 영상</span>
-          <div class="ani" id="ani">
+          <video id="vid" src="/video/nunchi.mp4" poster="/video/nunchi.jpg" playsinline controls preload="metadata"></video>
+          <span class="ai-badge" id="ai-badge">AI로 만든 영상</span>
+          <div class="ani" id="ani" hidden>
             <small>자막 미리보기 · 영상 준비 중</small>
             <div class="ani-mid" aria-live="polite"><b id="ani-step">3명 이상 · 3분</b><strong id="ani-text">눈치게임</strong></div>
             <div>
@@ -52,7 +52,7 @@
         </div>
         <div class="shots">
           <h3>이런 자리에 좋아요</h3>
-          <p class="sits">가족·명절 · 대학·MT · 친구 모임 · 회식</p>
+          <p class="sits"><a href="/for/family/">가족·명절</a> · <a href="/for/campus/">대학·MT</a> · <a href="/for/friends/">친구 모임</a> · <a href="/for/work/">회식</a></p>
         </div>
       </div>
       <div class="side">
@@ -139,7 +139,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=f9da5305"></script>
-<script src="/assets/app.js?v=f0b19416"></script>
+<script src="/assets/data.js?v=c10edde7"></script>
+<script src="/assets/app.js?v=3d44e300"></script>
 </body>
 </html>

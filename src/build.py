@@ -46,6 +46,8 @@ def meta_html(g):
            f"<span>난이도 {LEVEL[str(g['level'])]}</span><span>{GEN[g['gen']]}</span>")
     if g['nonalc']:
         out += '<span class="soft">술 없이도 가능</span>'
+    if g.get('video'):
+        out += '<span class="vid">영상</span>'
     return out
 
 
@@ -178,6 +180,7 @@ def home():
     family = [g for g in GAMES if 'family' in g['sit']]
     grid = ''.join(card(g) for g in family)
     index = ''.join(f'<li><a href="/game/{g["id"]}/">{e(g["name"])}</a></li>' for g in GAMES)
+    sits = ''.join(f'<li><a href="/for/{s["id"]}/">{SIT_PAGES[s["id"]][0]}</a></li>' for s in SITS)
     return head('술껨 · 술게임 규칙, 20초면 끝',
                 '술자리 게임 규칙을 20초 영상과 카드 네 장으로 알려 드려요. 가기 전에 단톡방에 공유하세요.',
                 '/', extra=verify) + f'''<body data-page="home">
@@ -222,6 +225,10 @@ def home():
     </div>
     <p class="count" id="count">가족·명절 게임 {len(family)}개</p>
     <div class="grid" id="grid">{grid}</div>
+    <nav class="allgames" aria-label="자리별 모아보기">
+      <h3>자리별 모아보기</h3>
+      <ul>{sits}</ul>
+    </nav>
     <nav class="allgames" aria-label="전체 게임">
       <h3>전체 게임 {len(GAMES)}개</h3>
       <ul>{index}</ul>
@@ -242,7 +249,10 @@ def game(g):
     ex = ''.join(f'<li>{e(x)}</li>' for x in g['ex'])
     penalty = ('걸린 사람이 세뱃돈 미션이나 술 없이 벌칙을 한 장 뽑아요. 마시는 사람은 반 잔으로 바꿔도 돼요.'
                if g['nonalc'] else '걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.')
-    sit_names = [s['name'] for s in SITS if s['id'] in g['sit']]
+    sit_links = ' · '.join(f'<a href="/for/{s["id"]}/">{s["name"]}</a>' for s in SITS if s['id'] in g['sit'])
+    has_video = bool(g.get('video'))
+    vid_attr = (f' src="{g["video"]}"' + (f' poster="{g["poster"]}"' if g.get('poster') else '')) if has_video else ' hidden'
+    
     related = [x for x in GAMES if x['id'] != gid and set(x['sit']) & set(g['sit'])][:4]
     rel = ''.join(card(x) for x in related)
     return head(title, desc, f'/game/{gid}/', image=f'/og/{gid}.png') + f'''<body data-page="game" data-game="{gid}">
@@ -254,11 +264,11 @@ def game(g):
     <p class="lead" id="d-one">{e(g['one'])}</p>
     <div class="meta" id="d-meta">{meta_html(g)}</div>
     <div class="d-body">
-      <div class="vwrap">
+      <div class="vwrap{" has-video" if has_video else ""}">
         <div class="video" id="player">
-          <video id="vid" hidden playsinline controls preload="metadata"></video>
-          <span class="ai-badge" id="ai-badge" hidden>AI로 만든 영상</span>
-          <div class="ani" id="ani">
+          <video id="vid"{vid_attr} playsinline controls preload="metadata"></video>
+          <span class="ai-badge" id="ai-badge"{"" if has_video else " hidden"}>AI로 만든 영상</span>
+          <div class="ani" id="ani"{" hidden" if has_video else ""}>
             <small>자막 미리보기 · 영상 준비 중</small>
             <div class="ani-mid" aria-live="polite"><b id="ani-step">{people(g)} · {e(g['time'])}</b><strong id="ani-text">{e(g['name'])}</strong></div>
             <div>
@@ -269,7 +279,7 @@ def game(g):
         </div>
         <div class="shots">
           <h3>이런 자리에 좋아요</h3>
-          <p class="sits">{' · '.join(sit_names)}</p>
+          <p class="sits">{sit_links}</p>
         </div>
       </div>
       <div class="side">
@@ -312,6 +322,41 @@ def game(g):
   <div class="wrap">
     <h2>같은 자리에서 하기 좋은 게임</h2>
     <div class="grid">{rel}</div>
+  </div>
+</section>
+</main>
+{DRAW}{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
+</html>
+'''
+
+
+SIT_PAGES = {
+    'family': ('명절 가족 술자리 게임 모음', '명절에 가족과 하기 좋은 게임', '세대가 섞여도, 술을 안 마셔도 다 같이 할 수 있는 게임을 모았어요.'),
+    'campus': ('대학 MT 술게임 모음', 'MT와 개강총회에서 하는 술게임', '가기 전에 미리 보면 처음 가는 자리도 걱정 없어요.'),
+    'friends': ('친구 모임 술게임 모음', '친구 모임에서 하기 좋은 술게임', '오랜만에 모인 자리를 바로 달궈 줄 게임을 모았어요.'),
+    'work': ('회식 게임 모음', '회식 분위기를 띄우는 게임', '준비물 없이 바로 시작할 수 있고, 술을 못 마셔도 낄 수 있는 게임 위주예요.'),
+    'reunion': ('동창회 모임 게임 모음', '동창회와 계모임에서 하기 좋은 게임', '규칙이 쉽고 옛 이야기가 절로 나오는 게임을 모았어요.'),
+}
+
+
+def sit_page(sit):
+    title, h1, lead = SIT_PAGES[sit['id']]
+    games = [g for g in GAMES if sit['id'] in g['sit']]
+    grid = ''.join(card(g) for g in games)
+    others = ''.join(f'<li><a href="/for/{s["id"]}/">{s["name"]}</a></li>' for s in SITS if s['id'] != sit['id'])
+    return head(f'{title} · 술껨', f'{lead} 규칙 카드와 예시로 20초 만에 배우는 게임 {len(games)}개.', f'/for/{sit["id"]}/') + f'''<body data-page="list">
+{HEADER}<main>
+<section class="games">
+  <div class="wrap">
+    <a class="back" href="/">← 술껨 첫 화면</a>
+    <h1>{h1}</h1>
+    <p class="lead">{lead}</p>
+    <p class="count">{sit["name"]} 게임 {len(games)}개</p>
+    <div class="grid">{grid}</div>
+    <nav class="allgames" aria-label="다른 자리">
+      <h3>다른 자리의 게임</h3>
+      <ul>{others}</ul>
+    </nav>
   </div>
 </section>
 </main>
@@ -466,7 +511,9 @@ def main():
     write('privacy/index.html', doc('개인정보처리방침', '술껨이 개인정보를 어떻게 다루는지 안내합니다.', '/privacy/', PRIVACY))
     write('404.html', not_found())
     write('set/index.html', set_page())
-    paths = ['/'] + [f'/game/{g["id"]}/' for g in GAMES] + ['/about/', '/terms/', '/privacy/']
+    for sit in SITS:
+        write(f'for/{sit["id"]}/index.html', sit_page(sit))
+    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/about/', '/terms/', '/privacy/']
     urls = ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in paths)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')

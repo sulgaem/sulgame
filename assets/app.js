@@ -52,7 +52,7 @@
     return q ? GAMES.filter(g => norm(g.name).includes(q) || norm(g.one).includes(q)) : GAMES.filter(match);
   }
   function metaHTML(g) {
-    return '<span>' + people(g) + '</span><span>' + g.time + '</span><span>난이도 ' + LEVEL[g.level] + '</span><span>' + GEN[g.gen] + '</span>' + (g.nonalc ? '<span class="soft">술 없이도 가능</span>' : '');
+    return '<span>' + people(g) + '</span><span>' + g.time + '</span><span>난이도 ' + LEVEL[g.level] + '</span><span>' + GEN[g.gen] + '</span>' + (g.nonalc ? '<span class="soft">술 없이도 가능</span>' : '') + (g.video ? '<span class="vid">영상</span>' : '');
   }
   function cardHTML(g) {
     return '<article class="g"><a href="/game/' + g.id + '/"><h3>' + g.name + '</h3><p>' + g.one + '</p><div class="meta">' + metaHTML(g) + '</div></a><button class="add" type="button" data-add="' + g.id + '"></button></article>';
@@ -155,7 +155,11 @@
     frames = [{ s: people(current) + ' · ' + current.time, t: current.name }]
       .concat(current.cards.map((c, i) => ({ s: '규칙 ' + (i + 1), t: c })), [{ s: '걸리면', t: '벌칙 한 장 뽑기' }]);
     const vid = $('#vid');
-    if (current.video) { vid.src = current.video; vid.hidden = false; $('#ani').hidden = true; $('#ai-badge').hidden = false; }
+    if (current.video) {
+      if (vid.getAttribute('src') !== current.video) vid.src = current.video;
+      if (current.poster && !vid.getAttribute('poster')) vid.poster = current.poster;
+      vid.hidden = false; $('#ani').hidden = true; $('#ai-badge').hidden = false;
+    }
     else paintFrame();
     $('#rules').addEventListener('keydown', e => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.currentTarget.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 222, behavior: 'smooth' }); }
