@@ -74,20 +74,26 @@
           <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>
         </div>
         <div class="note">
-          <h3>예시 한 판</h3>
-          <ol id="d-ex"><li>&quot;가장 먼저 결혼할 것 같은 사람? 하나 둘 셋!&quot;</li><li>손가락 네 개가 한 사람에게 모여요.</li><li>가장 많이 지목받은 그 사람이 걸려요.</li></ol>
+          <h3>실전 대화</h3>
+          <div class="talk"><p><b>A</b><span>&quot;가장 늦잠 잘 것 같은 사람은? 하나, 둘, 셋!&quot;</span></p><p><b>A, B, D</b><span>동시에 C를 가리켜요.</span></p><p><b>C</b><span>B를 가리켜요. &quot;어, 나야?&quot;</span></p><p><b>모두</b><span>&quot;세 표! C 걸렸다.&quot;</span></p><p><b>C</b><span>&quot;다음 질문은 내가. 가장 먼저 사장님이 될 것 같은 사람은?&quot;</span></p></div>
         </div>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
           <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
           <p id="mode-text">상처가 될 질문은 피하고 칭찬형 질문을 섞으면 분위기가 좋아요.</p>
-          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <p class="pen" id="d-penalty">가장 많이 지목받은 사람이 한 잔.</p>
           <button class="btn" type="button" id="pen-draw">걸렸다! 벌칙 뽑기</button>
           <p class="pen-card" id="pen-card" hidden></p>
         </div>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>가장 많이 지목받은 사람이 여럿이라면?</dt><dd>동률인 사람 모두 걸려요.</dd><dt>자기 자신을 가리켰다면?</dt><dd>인정하지 않아요. 다시 가리켜요.</dd></dl>
+        </div>
+        <div class="note">
+          <h3>우리 모임 국룰 정하기</h3>
+          <p class="poll-q">지목한 이유를 말해 주나요?</p>
+          <div class="poll" id="poll"><button class="chip" type="button" data-poll="a" aria-pressed="false">한 명씩 이유를 말해 준다</button><button class="chip" type="button" data-poll="b" aria-pressed="false">이유는 비밀로 한다</button></div>
+          <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
         </div>
 
         <div class="actions">
@@ -151,7 +157,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=8007d570"></script>
-<script src="/assets/app.js?v=74cf5126"></script>
+<script src="/assets/data.js?v=fdb7b3bf"></script>
+<script src="/assets/app.js?v=aca54692"></script>
 </body>
 </html>

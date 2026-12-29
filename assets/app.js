@@ -174,8 +174,9 @@
     $('#tool-count').textContent = (ti + 1) + ' / ' + items.length;
     if (t.type === 'deck') { $('#tool-card').textContent = it; return; }
     $('#tool-tag').textContent = it.tag; $('#tool-q').textContent = it.q;
-    const a = $('#tool-a'); a.textContent = shown ? it.a : '정답은 가려져 있어요'; a.classList.toggle('shut', !shown);
-    $('#tool-reveal').textContent = shown ? '정답 가리기' : '정답 보기';
+    const w = t.words || { show: '정답 보기', hide: '정답 가리기', shut: '정답은 가려져 있어요' };
+    const a = $('#tool-a'); a.textContent = shown ? it.a : w.shut; a.classList.toggle('shut', !shown);
+    $('#tool-reveal').textContent = shown ? w.hide : w.show;
   }
   function paintSecret(guard) {
     const t = current.tool, liar = t.sub === 'liar';

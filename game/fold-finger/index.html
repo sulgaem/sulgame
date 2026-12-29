@@ -74,20 +74,26 @@
           <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>
         </div>
         <div class="note">
-          <h3>예시 한 판</h3>
-          <ol id="d-ex"><li>&quot;안경 쓴 사람 접어.&quot; 세 명이 하나씩 접어요.</li><li>&quot;오늘 늦잠 잔 사람 접어.&quot; 두 명이 접어요.</li><li>이모가 다섯 번째 손가락을 접어서 걸려요.</li></ol>
+          <h3>실전 대화</h3>
+          <div class="talk"><p><b>모두</b><span>한 손을 펴서 다섯 손가락을 보여 줘요.</span></p><p><b>A</b><span>&quot;안경 쓴 사람 접어!&quot;</span></p><p><b>B, D</b><span>&quot;나네.&quot; 하나씩 접어요.</span></p><p><b>B</b><span>&quot;오늘 지각한 사람 접어!&quot;</span></p><p><b>A, D</b><span>&quot;아...&quot; 하나씩 접어요.</span></p><p><b>모두</b><span>이렇게 돌다가 D가 다섯 손가락을 먼저 다 접어요. &quot;D 걸렸다!&quot;</span></p></div>
         </div>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
           <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
           <p id="mode-text">가족끼리는 &quot;작년에 여행 다녀온 사람&quot;처럼 근황이 나오는 조건이 재밌어요.</p>
-          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <p class="pen" id="d-penalty">다섯 손가락을 먼저 다 접은 사람이 한 잔.</p>
           <button class="btn" type="button" id="pen-draw">걸렸다! 벌칙 뽑기</button>
           <p class="pen-card" id="pen-card" hidden></p>
         </div>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>해당되는데 안 접고 버틴다면?</dt><dd>다른 사람이 증거를 대면 두 개를 접어요.</dd><dt>조건을 낸 사람 본인도 해당된다면?</dt><dd>본인도 접어야 해요.</dd></dl>
+        </div>
+        <div class="note">
+          <h3>우리 모임 국룰 정하기</h3>
+          <p class="poll-q">아무도 해당되지 않는 조건을 냈다면?</p>
+          <div class="poll" id="poll"><button class="chip" type="button" data-poll="a" aria-pressed="false">낸 사람이 하나 접는다</button><button class="chip" type="button" data-poll="b" aria-pressed="false">그냥 넘어간다</button></div>
+          <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
         </div>
 
         <div class="actions">
@@ -151,7 +157,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=8007d570"></script>
-<script src="/assets/app.js?v=74cf5126"></script>
+<script src="/assets/data.js?v=fdb7b3bf"></script>
+<script src="/assets/app.js?v=aca54692"></script>
 </body>
 </html>

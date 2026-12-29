@@ -274,7 +274,7 @@ def game(g):
             inner = '<p class="tool-card" id="tool-card" aria-live="polite"></p>\n          ' + nav
         elif t['type'] == 'quiz':
             inner = ('<div class="tool-card quiz" aria-live="polite"><small id="tool-tag"></small><b id="tool-q"></b><span id="tool-a" class="shut"></span></div>\n'
-                     '          <button class="tbtn wide main" type="button" data-tool="reveal" id="tool-reveal">정답 보기</button>\n          ' + nav.replace('tbtn main', 'tbtn'))
+                     f'          <button class="tbtn wide main" type="button" data-tool="reveal" id="tool-reveal">{e(t.get("words", {}).get("show", "정답 보기"))}</button>\n          ' + nav.replace('tbtn main', 'tbtn'))
         else:
             inner = '<div id="tool-body" aria-live="polite"></div>'
         tool_html = f'''        <div class="note tool" id="tool">

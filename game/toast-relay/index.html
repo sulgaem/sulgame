@@ -67,27 +67,34 @@
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>첫 사람이 &quot;새해복&quot;처럼 세 글자 제시어를 정해요.</span></div><div class="hw"><b>2</b><span>옆 사람이 그 제시어로 삼행시 건배사를 지어요.</span></div><div class="hw"><b>3</b><span>모두가 잔을 들고 건배하면 통과, 5초 넘게 막히면 걸려요.</span></div><div class="hw"><b>4</b><span>통과한 사람이 다음 제시어를 정해요.</span></div></div>
         </div>
         <div class="note tool" id="tool">
-          <h3>바로 쓰는 카드 · 제시어 카드</h3>
-          <p class="beat-help">세 글자 제시어를 뽑아 옆 사람에게 건네요.</p>
-          <p class="tool-card" id="tool-card" aria-live="polite"></p>
-          <div class="tool-nav"><button class="tbtn" type="button" data-tool="prev">이전</button><span id="tool-count"></span><button class="tbtn main" type="button" data-tool="next">다음 카드</button></div>
+          <h3>바로 쓰는 카드 · 건배사 족보 카드</h3>
+          <p class="beat-help">제시어를 뽑아 삼행시로 건배사를 지어요. 막히면 널리 쓰는 풀이를 펼쳐 봐요.</p>
+          <div class="tool-card quiz" aria-live="polite"><small id="tool-tag"></small><b id="tool-q"></b><span id="tool-a" class="shut"></span></div>
+          <button class="tbtn wide main" type="button" data-tool="reveal" id="tool-reveal">족보 보기</button>
+          <div class="tool-nav"><button class="tbtn" type="button" data-tool="prev">이전</button><span id="tool-count"></span><button class="tbtn" type="button" data-tool="next">다음 카드</button></div>
           <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>
         </div>
         <div class="note">
-          <h3>예시 한 판</h3>
-          <ol id="d-ex"><li>제시어는 &quot;새해복&quot;.</li><li>&quot;새해에는, 해마다, 복 받으세요!&quot; 모두 건배.</li><li>다음 사람이 5초 넘게 막혀서 걸려요.</li></ol>
+          <h3>실전 대화</h3>
+          <div class="talk"><p><b>A</b><span>&quot;제시어는 청바지!&quot;</span></p><p><b>B</b><span>&quot;청! 청춘은, 바! 바로, 지! 지금부터!&quot;</span></p><p><b>모두</b><span>잔을 들고 &quot;청바지!&quot;</span></p><p><b>B</b><span>&quot;다음 제시어는 변사또.&quot;</span></p><p><b>C</b><span>&quot;변! 변함없이... 사! 사... 어...&quot;</span></p><p><b>모두</b><span>&quot;다섯, 넷, 셋, 둘, 하나. C 걸렸다!&quot;</span></p></div>
         </div>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
           <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
           <p id="mode-text">회식에서는 팀 이름이나 올해 목표를 제시어로 써 보세요.</p>
-          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <p class="pen" id="d-penalty">5초 넘게 막힌 사람이 한 잔.</p>
           <button class="btn" type="button" id="pen-draw">걸렸다! 벌칙 뽑기</button>
           <p class="pen-card" id="pen-card" hidden></p>
         </div>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>삼행시가 말이 안 된다면?</dt><dd>절반 넘는 사람이 잔을 들면 통과예요.</dd><dt>5초는 누가 세나요?</dt><dd>제시어를 낸 사람이 손가락으로 세요.</dd></dl>
+        </div>
+        <div class="note">
+          <h3>우리 모임 국룰 정하기</h3>
+          <p class="poll-q">건배사는 어떤 형식으로 하나요?</p>
+          <div class="poll" id="poll"><button class="chip" type="button" data-poll="a" aria-pressed="false">제시어 삼행시만</button><button class="chip" type="button" data-poll="b" aria-pressed="false">한 줄 자유 형식도 된다</button></div>
+          <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
         </div>
 
         <div class="actions">
@@ -151,7 +158,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=8007d570"></script>
-<script src="/assets/app.js?v=74cf5126"></script>
+<script src="/assets/data.js?v=fdb7b3bf"></script>
+<script src="/assets/app.js?v=aca54692"></script>
 </body>
 </html>
