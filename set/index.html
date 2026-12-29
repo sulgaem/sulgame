@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 게임 세트 · 술껨</title>
+<meta name="description" content="함께할 술자리 게임을 미리 보고 오세요. 규칙 카드와 예시가 들어 있어요.">
+<link rel="canonical" href="https://sulgame.com/set/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="술껨">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="오늘의 게임 세트 · 술껨">
+<meta property="og:description" content="함께할 술자리 게임을 미리 보고 오세요. 규칙 카드와 예시가 들어 있어요.">
+<meta property="og:url" content="https://sulgame.com/set/">
+<meta property="og:image" content="https://sulgame.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23D62A2A'/%3E%3Cpath d='M19 15h26l-4 34H23z' fill='%23FFFDF8' stroke='%23FFFDF8' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='%23D62A2A' stroke='%23D62A2A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css?v=06a043d8">
+</head>
+<body data-page="set">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
+    <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button><span class="adult">19세 이상</span></div>
+  </div>
+</header>
+<main>
+<article class="doc">
+  <div class="wrap">
+    <a class="back" href="/">← 술껨 첫 화면</a>
+    <h1 id="set-title">오늘의 게임 세트</h1>
+    <p class="lead" id="set-lead">게임을 불러오는 중이에요.</p>
+    <div class="actions">
+      <button class="btn" type="button" id="set-share" hidden>이 세트 링크 복사</button>
+      <button class="btn line" type="button" id="set-save" hidden>내 세트에 담기</button>
+    </div>
+    <div id="page-fallback" hidden>
+      <p class="copy-help">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사하세요.</p>
+      <textarea id="page-text" readonly aria-label="세트 링크 글"></textarea>
+    </div>
+    <div class="setlist" id="set-list"></div>
+    <p><a class="btn line" href="/#games">게임 더 고르러 가기</a></p>
+  </div>
+</article>
+</main>
+<section class="draw" id="draw">
+  <div class="wrap">
+    <div>
+      <h2>벌칙은 뽑기로 정해요</h2>
+      <p>걸린 사람이 한 장 뽑습니다. 술을 안 마시는 가족도 끼울 수 있게 세 가지 덱을 준비했어요.</p>
+      <div class="decks" id="decks"></div>
+      <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
+    </div>
+    <div class="hw result" id="result" aria-live="polite">
+      <b id="draw-deck">세뱃돈 미션</b>
+      <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <nav class="flinks" aria-label="안내">
+      <a href="/about/">서비스 소개</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      
+    </nav>
+    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라오며, 그 전까지는 자막 미리보기를 볼 수 있습니다.</p>
+    <p>19세 이상 이용. 지나친 음주는 건강에 해롭습니다. 못 마시는 사람에게는 음료 벌칙을 권해 주세요.</p>
+    <p>© 술껨</p>
+  </div>
+</footer>
+<div class="tray" id="tray" hidden>
+  <div class="wrap">
+    <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
+    <div class="tray-act">
+      <button class="btn" type="button" id="set-link">세트 링크 복사</button>
+      <button class="tray-clear" type="button" id="set-copy">규칙 글 복사</button>
+      <button class="tray-clear" type="button" id="set-clear">비우기</button>
+    </div>
+    <div id="set-fallback" hidden>
+      <p class="copy-help">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사하세요.</p>
+      <textarea id="set-text" readonly aria-label="오늘의 게임 세트 규칙 글"></textarea>
+    </div>
+  </div>
+</div>
+<script src="/assets/data.js?v=f9da5305"></script>
+<script src="/assets/app.js?v=50dcd453"></script>
+</body>
+</html>

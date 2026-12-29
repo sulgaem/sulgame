@@ -154,3 +154,13 @@ body.has-tray{padding-bottom:86px}
 .doc ul{margin:0;padding-left:1.25em;display:grid;gap:6px}
 .doc a:not(.btn):not(.back){color:var(--red);font-weight:600}
 @media (min-width:1100px){.rules{overflow:visible;padding-bottom:6px}.rules .hw{flex:1 1 0;min-width:0;padding:13px 12px}.rules .hw span{font-size:15px}.rules-head .nav{display:none}}
+.setlist{display:grid;gap:14px;margin:20px 0}
+.setitem{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--red);border-radius:12px;padding:16px 18px}
+.doc .setitem h2{font-size:24px;margin:0 0 4px}
+.doc .setitem h2 a{color:var(--ink);font-weight:400;text-decoration:none}
+.setitem .lead{font-size:16px;margin-bottom:10px}
+.setitem .meta{margin-bottom:12px}
+.setitem ol{margin:0;padding-left:1.3em;display:grid;gap:5px}
+#page-text{width:100%;min-height:110px;font:14px/1.5 var(--body);padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.doc .actions{margin-top:16px}
+.tray-act{flex-wrap:wrap}

@@ -105,7 +105,8 @@ TRAY = '''<div class="tray" id="tray" hidden>
   <div class="wrap">
     <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
     <div class="tray-act">
-      <button class="btn" type="button" id="set-copy">세트 규칙 복사</button>
+      <button class="btn" type="button" id="set-link">세트 링크 복사</button>
+      <button class="tray-clear" type="button" id="set-copy">규칙 글 복사</button>
       <button class="tray-clear" type="button" id="set-clear">비우기</button>
     </div>
     <div id="set-fallback" hidden>
@@ -402,6 +403,33 @@ def not_found():
 '''
 
 
+def set_page():
+    return head('오늘의 게임 세트 · 술껨', '함께할 술자리 게임을 미리 보고 오세요. 규칙 카드와 예시가 들어 있어요.', '/set/',
+                extra='<meta name="robots" content="noindex">\n') + f'''<body data-page="set">
+{HEADER}<main>
+<article class="doc">
+  <div class="wrap">
+    <a class="back" href="/">← 술껨 첫 화면</a>
+    <h1 id="set-title">오늘의 게임 세트</h1>
+    <p class="lead" id="set-lead">게임을 불러오는 중이에요.</p>
+    <div class="actions">
+      <button class="btn" type="button" id="set-share" hidden>이 세트 링크 복사</button>
+      <button class="btn line" type="button" id="set-save" hidden>내 세트에 담기</button>
+    </div>
+    <div id="page-fallback" hidden>
+      <p class="copy-help">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사하세요.</p>
+      <textarea id="page-text" readonly aria-label="세트 링크 글"></textarea>
+    </div>
+    <div class="setlist" id="set-list"></div>
+    <p><a class="btn line" href="/#games">게임 더 고르러 가기</a></p>
+  </div>
+</article>
+</main>
+{DRAW}{footer()}{TRAY}{scripts()}</body>
+</html>
+'''
+
+
 def write(rel, text):
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -418,6 +446,7 @@ def main():
     write('terms/index.html', doc('이용약관', '술껨 이용약관입니다.', '/terms/', TERMS))
     write('privacy/index.html', doc('개인정보처리방침', '술껨이 개인정보를 어떻게 다루는지 안내합니다.', '/privacy/', PRIVACY))
     write('404.html', not_found())
+    write('set/index.html', set_page())
     paths = ['/'] + [f'/game/{g["id"]}/' for g in GAMES] + ['/about/', '/terms/', '/privacy/']
     urls = ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in paths)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'

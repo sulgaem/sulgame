@@ -35,6 +35,8 @@
   const people = g => g.max >= 99 ? g.min + '명 이상' : g.min + '~' + g.max + '명';
   const norm = t => t.replace(/\s/g, '').toLowerCase();
   const url = g => SITE + 'game/' + g.id + '/';
+  const setURL = ids => SITE + 'set/?g=' + ids.join(',');
+  const setLinkText = items => '[술껨] 오늘의 게임 세트 ' + items.length + '개: ' + items.map(g => g.name).join(', ') + '\n' + setURL(items.map(g => g.id));
 
   function match(g) {
     if (!g.sit.includes(state.sit)) return false;
@@ -79,7 +81,8 @@
     document.body.classList.toggle('has-tray', !!items.length);
     $('#tray-count').textContent = '오늘의 세트 ' + items.length + '개';
     $('#tray-names').textContent = items.map(g => g.name).join(', ');
-    $('#set-copy').textContent = '세트 규칙 복사';
+    $('#set-link').textContent = '세트 링크 복사';
+    $('#set-copy').textContent = '규칙 글 복사';
     $('#set-fallback').hidden = true;
     document.querySelectorAll('[data-add]').forEach(b => {
       const on = state.set.includes(b.dataset.add);
@@ -106,7 +109,7 @@
   const shareText = g => '[술껨] ' + rulesText(g) + '\n\n영상과 카드로 보기: ' + url(g);
   function setText() {
     const items = setItems();
-    return '[술껨] 오늘의 게임 세트 ' + items.length + '개\n\n' + items.map((g, i) => (i + 1) + '. ' + rulesText(g) + '\n' + url(g)).join('\n\n');
+    return '[술껨] 오늘의 게임 세트 ' + items.length + '개\n' + setURL(items.map(g => g.id)) + '\n\n' + items.map((g, i) => (i + 1) + '. ' + rulesText(g)).join('\n\n');
   }
   function copyText(text, btn, okLabel, box, area) {
     const fail = () => { box.hidden = false; area.value = text; area.focus(); area.select(); };
@@ -159,13 +162,32 @@
     });
   }
 
+  // 세트 페이지: 주소의 ?g=이름,이름 으로 받은 게임을 보여 주고, 없으면 내가 담아 둔 세트를 보여 줍니다.
+  let pageSet = [];
+  function setupSetPage() {
+    const q = new URLSearchParams(location.search).get('g') || '';
+    let ids = [...new Set(q.split(',').filter(id => GAMES.some(g => g.id === id)))].slice(0, 12);
+    const shared = ids.length > 0;
+    if (!shared) ids = state.set.slice();
+    pageSet = ids.map(id => GAMES.find(g => g.id === id));
+    $('#set-title').textContent = pageSet.length ? '오늘의 게임 세트 ' + pageSet.length + '개' : '아직 담은 게임이 없어요';
+    $('#set-lead').textContent = shared ? '함께할 게임을 미리 보고 오세요. 게임 이름을 누르면 예시와 영상을 볼 수 있어요.'
+      : pageSet.length ? '내가 담아 둔 게임이에요. 링크를 복사해 단톡방에 공유하세요.' : '첫 화면에서 게임을 담으면 여기에 모여요.';
+    $('#set-list').innerHTML = pageSet.map((g, i) => '<article class="setitem"><h2><a href="/game/' + g.id + '/">' + (i + 1) + '. ' + g.name + '</a></h2><p class="lead">' + g.one + '</p><div class="meta">' + metaHTML(g) + '</div><ol>' + g.cards.map(c => '<li>' + c + '</li>').join('') + '</ol></article>').join('');
+    $('#set-share').hidden = !pageSet.length;
+    $('#set-save').hidden = !shared;
+  }
+
   document.addEventListener('click', e => {
     const t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.sit) { state.sit = t.dataset.sit; state.q = ''; $('#q').value = ''; save(); renderList(); }
     else if (t.dataset.add) toggleSet(t.dataset.add);
     else if (t.id === 'd-add' && current) toggleSet(current.id);
-    else if (t.id === 'set-copy') copyText(setText(), t, '복사했어요. 단톡방에 붙여 넣으세요', $('#set-fallback'), $('#set-text'));
+    else if (t.id === 'set-link') copyText(setLinkText(setItems()), t, '복사했어요', $('#set-fallback'), $('#set-text'));
+    else if (t.id === 'set-copy') copyText(setText(), t, '복사했어요', $('#set-fallback'), $('#set-text'));
+    else if (t.id === 'set-share' && pageSet.length) copyText(setLinkText(pageSet), t, '복사했어요. 단톡방에 붙여 넣으세요', $('#page-fallback'), $('#page-text'));
+    else if (t.id === 'set-save' && pageSet.length) { state.set = pageSet.map(g => g.id); save(); renderTray(); t.textContent = '내 세트에 담았어요'; }
     else if (t.id === 'set-clear') { state.set = []; save(); renderTray(); }
     else if (t.id === 'big') { state.big = !state.big; save(); applyBig(); }
     else if (t.id === 'ani-toggle') toggleAni();
@@ -194,6 +216,7 @@
     renderList();
   }
   if (page === 'game') setupGame();
+  if (page === 'set') setupSetPage();
   applyBig();
   renderDraw(false);
   renderTray();
