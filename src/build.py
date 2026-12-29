@@ -294,7 +294,7 @@ def home():
       </div>
       <ul class="hero-facts"><li>게임 {len(GAMES)}종</li><li>벌칙·미션 카드 {sum(len(v["items"]) for v in D["DECKS"].values())}장</li><li>게임 영상 {sum(1 for g in GAMES if g.get("video"))}편</li><li>가입 없이 무료</li></ul>
     </div>
-    <div class="hero-art"><img src="/assets/hero-mascots.webp" width="900" height="701" alt="탁자에 둘러앉은 술껨 마스코트 다섯" fetchpriority="high"></div>
+    <div class="hero-art"><img src="/assets/hero-mascots.webp" width="900" height="701" alt="탁자에 둘러앉은 술껨 마스코트 다섯" fetchpriority="high"><a class="hero-now" id="hero-now" href="#games" hidden></a></div>
   </div>
 </section>
 <section class="rows">

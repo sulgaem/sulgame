@@ -7,7 +7,8 @@ if (!host || !window.requestAnimationFrame || window.matchMedia('(prefers-reduce
 /* 술껨 게임 영상 장면. window.renderAt(초)로 원하는 순간을 그린다. 장면 내용은 window.SCRIPT 로 바꾼다. */
 const NS = 'http://www.w3.org/2000/svg';
 const S = document.createElementNS(NS, 'svg');
-S.setAttribute('viewBox', '0 270 1080 1130'); S.setAttribute('class', 'hero-live'); S.setAttribute('aria-hidden', 'true');
+S.setAttribute('viewBox', '0 180 1080 1220'); S.setAttribute('class', 'hero-live'); S.setAttribute('aria-hidden', 'true');
+host.insertBefore(S, host.firstChild);
 function el(tag, attrs, parent) {
   const e = document.createElementNS(NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -229,7 +230,7 @@ function setStamp(g, o, k, rot) {
   g.setAttribute('transform', `translate(${cx} ${o.topY - 30}) rotate(${rot}) scale(${sc})`);
   g.setAttribute('opacity', clamp(k * 2.5, 0, 1));
 }
-const bubbles = [makeBubble(), makeBubble(), makeBubble()];
+const bubbles = [0, 1, 2, 3, 4, 5].map(makeBubble);
 /* 넘기는 방향 화살표와 당근 */
 const arrow = el('g', { opacity: 0 }, fx);
 const arrowLine = el('path', { d: '', fill: 'none', stroke: '#F2B826', 'stroke-width': 18, 'stroke-linecap': 'round' }, arrow);
@@ -260,7 +261,7 @@ function setCarrot(g, o, side, k, wob) {
   g.setAttribute('transform', `translate(${o.c.x + side * 118} ${o.topY + 210 + (wob || 0)}) rotate(${side * 18}) scale(${sc})`);
   g.setAttribute('opacity', 1);
 }
-const stamps = [makeStamp(), makeStamp()];
+const stamps = [makeStamp(), makeStamp(), makeStamp()];
 // 몇 모인지 알려 주는 이름표
 const labels = CAST.map(() => { const g = el('g', { opacity: 0 }, fx); const r = el('rect', { x: -90, y: -38, width: 180, height: 76, rx: 38, fill: '#F2B826' }, g); const t = el('text', { class: 'plex', 'text-anchor': 'middle', y: 16, 'font-size': 44, fill: '#2A2203' }, g); return { g, r, t }; });
 function setLabel(L, o, text, k, hot) {
@@ -277,98 +278,204 @@ const cardL1 = el('text', { class: 'plex', 'text-anchor': 'middle', y: 6, 'font-
 const cardL2 = el('text', { class: 'plex', 'text-anchor': 'middle', y: 70, 'font-size': 46, fill: '#16211B' }, card);
 const cardL3 = el('text', { class: 'plex', 'text-anchor': 'middle', y: 134, 'font-size': 46, fill: '#16211B' }, card);
 
-
-/* ---------- 첫 화면 되풀이: 영상이 있는 게임을 한 판씩, 순서는 그때그때 뽑는다 ----------
-   판마다 처음과 끝이 같은 앉은 자세라서 어떤 순서로 이어도 끊기지 않는다. 새 영상이 생기면 ACTS에 한 판을 더한다. */
-const TAU = Math.PI * 2;
+/* ---------- 공용 재생기: window.setScript(대본) 뒤에 renderAt(초) ---------- */
+const CUTS = [0, 3, 6, 9, 13, 17, 20];
 const ORDER = CAST.map(c => c.key);
 const X = Object.fromEntries(CAST.map(c => [c.key, c.x]));
 const lookAt = (key, target) => [clamp((X[target] - X[key]) / 60, -9, 9), 0];
 const span = (t, t0, t1, i = .22, o = .22) => (t < t0 || t > t1 ? 0 : Math.min(easeOut(prog(t, t0, i)), 1 - easeInOut(prog(t, t1 - o, o))));
-const NAMES = { 1: '한 모', 2: '두 모', 3: '세 모', 4: '네 모', 5: '다섯 모' };
-const moOf = (center, key) => { const n = ORDER.length, d = ((ORDER.indexOf(key) - ORDER.indexOf(center)) % n + n) % n; return [3, 2, 1, 5, 4][d]; };
-const others = k => ORDER.filter(x => x !== k);
-const ACTS = [
-  { name: '공공칠빵', L: 12,
-    bubbles: [['dog', '공!', .6, 1.5, true], ['cat', '공!', 1.7, 2.6, true], ['bunny', '칠!', 2.8, 3.7, true], ['moon', '빵!', 3.9, 4.9, true], ['bunny', '으악!', 5.0, 6.5], ['cat', '으악!', 5.0, 6.5], ['bear', '한 판 더!', 9.0, 10.8]],
-    passes: [['dog', 'cat', .55, 1.55], ['cat', 'bunny', 1.65, 2.65], ['bunny', 'moon', 2.75, 3.75], ['moon', 'bear', 3.85, 4.95]],
-    shocks: [['bunny', 4.95, 6.6], ['cat', 4.95, 6.6]], laugh: [[ORDER, 6.7, 8.4]], sway: [8.5, 11.8],
-    extra(t, st) { if (t >= 4.2 && t < 6.5) { st.bear.eyes = 'wide'; st.bear.mouth = 'open'; } const k = span(t, 9.0, 10.8, .25, .3); if (k > 0) { st.bear.armR = lerp(st.bear.armR, 150, k); st.bear.bounce += 6 * k; } } },
-  { name: '눈치게임', L: 10.8,
-    bubbles: [['cat', '눈치게임 시작!', .5, 1.7], ['dog', '1!', 2.1, 3.0, true], ['bear', '2!', 3.4, 4.3, true], ['bunny', '3!', 5.0, 6.1, true], ['moon', '3!', 5.0, 6.1, true]],
-    stands: [['dog', 2.0, 7.7], ['bear', 3.3, 7.7], ['bunny', 4.9, 7.7], ['moon', 4.9, 7.7]],
-    stamps: [['bunny', 6.25, 7.5, -7], ['moon', 6.25, 7.5, 6]], laugh: [[['dog', 'bear', 'cat'], 6.4, 7.7]], sway: [8.3, 10.6],
-    extra(t, st) { if (t >= 6.1 && t < 7.6) ['bunny', 'moon'].forEach(k => { st[k].eyes = 'wide'; st[k].mouth = 'shock'; st[k].sweat = clamp((t - 6.1) * 3, 0, .9) * (1 - prog(t, 7.3, .3)); }); } },
-  { name: '바니바니', L: 12,
-    bubbles: [['moon', '바니바니', .6, 1.75], ['moon', '바니바니!', 1.9, 2.9], ['bunny', '바니바니', 3.1, 5.0], ['dog', '당근당근', 3.4, 5.0], ['bear', '당근당근', 3.4, 5.0], ['bunny', '바니바니!', 5.3, 6.3], ['cat', '바니바니', 6.5, 8.3], ['bear', '당근당근', 6.8, 8.3], ['moon', '당근당근', 6.8, 8.3]],
-    ears: [['moon', .5, 1.85], ['bunny', 3.0, 5.2], ['cat', 6.4, 8.4]],
-    passes: [['moon', 'bunny', 1.9, 2.95], ['bunny', 'cat', 5.3, 6.3]],
-    carrots: [['dog', 3.35, 5.1], ['bear', 3.35, 5.1], ['bear', 6.75, 8.4], ['moon', 6.75, 8.4]], laugh: [[ORDER, 8.7, 10.1]], sway: [10.2, 11.8] },
-  { name: '두부 게임', L: 12,
-    turns: [[.5, 3.15, 'bear'], [3.3, 5.75, 'bunny'], [5.9, 10.4, 'cat']],
-    bubbles: [['bear', '두부, 네 모!', 1.6, 3.0], ['bunny', '두부, 한 모!', 4.2, 5.6], ['cat', '두부, 두 모!', 6.6, 8.0], ['moon', '어? 나야?', 8.3, 9.3]],
-    passes: [['bear', 'bunny', 1.8, 3.05], ['bunny', 'cat', 4.4, 5.65], ['cat', 'moon', 6.8, 8.05]], laugh: [[others('moon'), 9.4, 10.5]], sway: [10.6, 11.8],
-    extra(t, st) { if (t >= 6.9 && t < 8.3) { st.moon.eyes = 'closed'; st.moon.look = [0, -3]; } if (t >= 8.3 && t < 9.4) { st.moon.eyes = 'wide'; st.moon.mouth = t < 9.0 ? 'open' : 'shock'; st.moon.sweat = clamp((t - 8.3) * 3, 0, .9); const k = span(t, 8.3, 9.4); st.moon.armL = lerp(14, 110, k); st.moon.armR = lerp(14, 110, k); } } },
-];
-function renderAct(A, t, T) {
-  const st = {};
-  CAST.forEach((c, i) => { st[c.key] = { s: 0, bounce: 4 + 4 * Math.sin(TAU * T / 1.2 + i * 1.3), mouth: 'smile', eyes: 'open', look: [0, 0], armL: 14, armR: 14, squash: 0 }; });
-  CAST.forEach((c, i) => { if ((T + i * 1.37) % 4.3 < .13) st[c.key].eyes = 'closed'; });                    // 가끔 눈을 깜빡인다
-  (A.bubbles || []).forEach(([key, , t0, t1]) => { if (t >= t0 && t < t1) { if (Math.sin((t - t0) * 14) > -.3) st[key].mouth = 'open'; CAST.forEach(c => { if (c.key !== key) st[c.key].look = lookAt(c.key, key); }); } });
-  (A.stands || []).forEach(([key, t0, t1]) => { const k = span(t, t0, t1, .25, .35); if (k > 0) { st[key].s = k; st[key].armL = lerp(14, 40, k); st[key].armR = lerp(14, 40, k); } });
-  (A.ears || []).forEach(([key, t0, t1]) => { const k = span(t, t0, t1); if (k > 0) { const w = 10 * Math.sin((t - t0) * 11); st[key].armL = lerp(14, 163 + w, k); st[key].armR = lerp(14, 163 - w, k); st[key].bounce += 6 * k * Math.abs(Math.sin((t - t0) * 5.5)); } });
+const pop = (t, t0, t1) => t < t0 || t > t1 ? 0 : Math.min(prog(t, t0, .24), 1 - prog(t, t1 - .14, .14));
+const who = w => w === 'all' ? ORDER : Array.isArray(w) ? w : [w];
+// 글자 폭에 맞춰 크기를 줄인다
+let fitEpoch = 0;
+function fit(node, str, size, max) { const key = fitEpoch + '|' + str + '|' + size + '|' + max; if (node._fk === key) return node._fv; node._fk = key; node._fv = fit0(node, str, size, max); return node._fv; }
+function fit0(node, str, size, max) { node.textContent = str; node.setAttribute('font-size', size); const w = node.getComputedTextLength(); if (w > max) { size = size * max / w; node.setAttribute('font-size', size); return [max, size]; } return [w, size]; }
+// 위쪽 알림판: 주제, 제시어, 숫자
+const board = el('g', { opacity: 0 }, fx);
+const boardRect = el('rect', { rx: 34, fill: '#FFFDF8', stroke: '#F2B826', 'stroke-width': 10 }, board);
+const boardTagBg = el('rect', { rx: 24, height: 48, fill: '#1E5A43' }, board);
+const boardTag = el('text', { class: 'plex', 'text-anchor': 'middle', 'font-size': 30, fill: '#F3F7F1' }, board);
+const boardText = el('text', { 'text-anchor': 'middle', 'font-size': 72, fill: '#16211B' }, board);
+function setBoard(str, tag, k) {
+  if (k <= 0) { board.setAttribute('opacity', 0); return; }
+  const [w, fs] = fit(boardText, str, 72, 880); const bw = Math.max(260, w + 110);
+  boardRect.setAttribute('x', -bw / 2); boardRect.setAttribute('y', -62); boardRect.setAttribute('width', bw); boardRect.setAttribute('height', 124);
+  boardText.setAttribute('y', fs * .35);
+  if (tag) { boardTag.textContent = tag; const tw = boardTag.getComputedTextLength() + 44; boardTagBg.setAttribute('x', -tw / 2); boardTagBg.setAttribute('y', -92); boardTagBg.setAttribute('width', tw); boardTag.setAttribute('y', -58); boardTagBg.setAttribute('opacity', 1); boardTag.setAttribute('opacity', 1); }
+  else { boardTagBg.setAttribute('opacity', 0); boardTag.setAttribute('opacity', 0); }
+  board.setAttribute('transform', `translate(540 286) scale(${backOut(clamp(k, 0, 1))})`); board.setAttribute('opacity', clamp(k * 3, 0, 1));
+}
+// 말풍선: 겹치면 한 줄 위로 올린다
+function drawBubble(b, ax, by, str, k, big, tail, rowUp) {
+  const fs0 = big ? 96 : 62, hgt = big ? 138 : 118;
+  const [tw, fs] = fit(b.text, str, fs0, 900); const w = Math.max(150, tw + 84);
+  const cx = clamp(ax, w / 2 + 24, 1056 - w / 2);
+  b.rect.setAttribute('x', -w / 2); b.rect.setAttribute('y', -hgt); b.rect.setAttribute('width', w); b.rect.setAttribute('height', hgt);
+  const tx = clamp(ax - cx, -w / 2 + 50, w / 2 - 50);
+  b.tail.setAttribute('d', tail ? `M${tx - 24} -6 L${tx} ${30 + rowUp} L${tx + 24} -6 Z` : '');
+  b.text.setAttribute('y', -hgt / 2 + fs * .34);
+  b.g.setAttribute('transform', `translate(${cx} ${by}) scale(${Math.min(backOut(clamp(k, 0, 1)), 1.04)})`); b.g.setAttribute('opacity', clamp(k * 3, 0, 1));
+  return [cx - w / 2, cx + w / 2];
+}
+function setLabelFit(L, o, text, k, hot) {
+  if (k <= 0) { L.g.setAttribute('opacity', 0); return; }
+  const [tw] = fit(L.t, text, 44, 150); const w = Math.max(104, tw + 52);
+  L.r.setAttribute('x', -w / 2); L.r.setAttribute('width', w);
+  L.r.setAttribute('fill', hot ? '#D62A2A' : '#F2B826'); L.t.setAttribute('fill', hot ? '#FFFDF8' : '#2A2203');
+  L.g.setAttribute('transform', `translate(${o.c.x} ${o.topY - 46}) scale(${k > 1 ? k : backOut(clamp(k, 0, 1))})`); L.g.setAttribute('opacity', clamp(k * 3, 0, 1));
+}
+// 손에 든 물건: 병뚜껑, 휴대폰, 카드, 잔, 윷
+const tokLayer = el('g', {}, fx);
+function makeToken(kind) {
+  const g = el('g', { opacity: 0 }, tokLayer);
+  if (kind === 'cap') { el('circle', { r: 40, fill: '#C9CED6' }, g); el('circle', { r: 40, fill: 'none', stroke: '#8C9097', 'stroke-width': 7, 'stroke-dasharray': '7 7' }, g); el('circle', { r: 25, fill: '#2B5FA8' }, g); el('path', { d: 'M30 -28 q26 -22 14 -52 q-8 -18 6 -30', fill: 'none', stroke: '#C9CED6', 'stroke-width': 8, 'stroke-linecap': 'round' }, g); }
+  else if (kind === 'phone') { el('rect', { x: -40, y: -70, width: 80, height: 140, rx: 15, fill: '#16211B' }, g); el('rect', { x: -32, y: -58, width: 64, height: 110, rx: 7, fill: '#FFFDF8' }, g); el('rect', { x: -22, y: -42, width: 44, height: 56, rx: 7, fill: '#D62A2A' }, g); el('rect', { x: -22, y: 24, width: 44, height: 9, rx: 4, fill: '#C9CED6' }, g); }
+  else if (kind === 'card') { el('rect', { x: -44, y: -58, width: 88, height: 116, rx: 13, fill: '#FFFDF8', stroke: '#D62A2A', 'stroke-width': 10 }, g); el('text', { 'text-anchor': 'middle', y: 22, 'font-size': 64, fill: '#D62A2A' }, g).textContent = '?'; }
+  else if (kind === 'cup') { el('path', { d: 'M-46 -62 L46 -62 L36 62 L-36 62 Z', fill: '#DDEAF0', opacity: .5, stroke: '#F4FAFC', 'stroke-width': 6, 'stroke-linejoin': 'round' }, g); el('path', { d: 'M-42 -8 L42 -8 L36 62 L-36 62 Z', fill: '#F2B826', opacity: .8 }, g); el('path', { d: 'M-17 -30 L17 -30 L13 6 L-13 6 Z', fill: '#F4FAFC', opacity: .9, stroke: '#fff', 'stroke-width': 3 }, g); }
+  else if (kind === 'yut') { [-36, -12, 12, 36].forEach((x, i) => { el('rect', { x: x - 10, y: -62, width: 20, height: 124, rx: 10, fill: i === 3 ? '#8A5A2E' : '#D9A56C', stroke: '#6E4424', 'stroke-width': 4, transform: `rotate(${(i - 1.5) * 9} ${x} 0)` }, g); }); }
+  else if (kind === 'fist') { el('ellipse', { rx: 44, ry: 38, fill: '#F6D7B8', stroke: '#2A2220', 'stroke-width': 5 }, g); el('path', { d: 'M-22 -14 V8 M-4 -18 V8 M14 -14 V8', stroke: '#2A2220', 'stroke-width': 4, 'stroke-linecap': 'round', fill: 'none' }, g); }
+  return { g, kind };
+}
+const tokens = ['cap', 'phone', 'card', 'cup', 'yut', 'fist'].reduce((m, k) => (m[k] = makeToken(k), m), {});
+// 눕혀서 돌리는 병
+const spinG = el('g', { opacity: 0 }, table);
+const spinB = el('g', {}, spinG);
+el('path', { d: 'M-110 -26 L30 -26 C56 -26 62 -12 86 -12 L120 -12 L120 12 L86 12 C62 12 56 26 30 26 L-110 26 Z', fill: linear('#3E8A4E', '#2A6638') }, spinB);
+el('rect', { x: 118, y: -14, width: 14, height: 28, rx: 5, fill: '#2A6638' }, spinB);
+
+fx.insertBefore(arrow, bubbles[0].g);   // 화살표는 말풍선 뒤로
+let SC = null, EVENTS = [];
+const setScript = function (s) {
+  SC = Object.assign({ bubbles: [], labels: [], boards: [], passes: [], stands: [], ears: [], carrots: [], shocks: [], cheers: [], raises: [], laughs: [], faces: [], turns: [], toks: [], chant: null, spin: null, losers: [], failAt: 15.6 }, s);
+  if (typeof SC.losers === 'string') SC.losers = [SC.losers];
+  bottle.setAttribute('opacity', SC.spin || SC.noBottle ? 0 : 1);
+  // 소리 이벤트를 대본에서 뽑는다
+  const ev = [];
+  if (SC.chant) ev.push([SC.chant[0], 'up']);
+  SC.bubbles.forEach(b => ev.push([b[2], b[4] ? 'up' : 'pop']));
+  SC.passes.forEach(p => ev.push([p[2], 'tick']));
+  SC.stands.forEach(p => ev.push([p[1], 'up']));
+  SC.boards.forEach(p => ev.push([p[1], 'whoosh']));
+  SC.shocks.forEach(p => ev.push([p[1], 'oops']));
+  SC.toks.forEach(p => { if (p[1] !== p[2]) ev.push([p[3], 'whoosh']); });
+  if (SC.spin) ev.push([SC.spin[0], 'whoosh'], [SC.spin[1], 'tick']);
+  SC.laughs.forEach(p => ev.push([p[1], 'laugh']));
+  if (!SC.soft) ev.push([SC.failAt, 'oops'], [16.15, 'stamp'], [16.35, 'laugh']);
+  ev.push([17.45, 'card'], [18.15, 'ding'], [18.5, 'laugh']);
+  EVENTS = ev.filter(e => e[0] < 19.6).sort((a, b) => a[0] - b[0]);
+  // 같은 순간에 겹치는 소리는 하나만
+  EVENTS = EVENTS.filter((e, i) => i === 0 || e[0] - EVENTS[i - 1][0] > .12 || e[1] !== EVENTS[i - 1][1]);
+};
+const renderAt = function (t) {
+  const cut = Math.max(0, CUTS.findIndex((c, i) => t >= c && t < CUTS[i + 1]));
+  const st = {}, L = SC.losers, F = SC.failAt;
+  CAST.forEach((c, i) => { st[c.key] = { s: 0, bounce: 3 * Math.sin(t * 2.4 + i * 1.3) + 3, mouth: 'smile', eyes: 'open', look: [0, 0], armL: 14, armR: 14, squash: 0 }; });
+  CAST.forEach((c, i) => { if ((t + i * 1.37) % 4.3 < .12) st[c.key].eyes = 'closed'; });
+  const everyoneLooks = (target, from, to) => { if (t >= from && t < to) CAST.forEach(c => { if (c.key !== target) st[c.key].look = lookAt(c.key, target); }); };
+  const laugh = (keys, from, to) => { if (t >= from && t < to) keys.forEach((k, i) => { st[k].mouth = 'laugh'; st[k].eyes = 'closed'; st[k].bounce += 10 * Math.abs(Math.sin((t - from) * 9 + i)); }); };
+  // 다 같이 구호
+  if (SC.chant) { const [c0, c1] = SC.chant; if (t >= c0 && t < c1) CAST.forEach((c, i) => { st[c.key].bounce += 9 * Math.abs(Math.sin((t - c0) * 6.3)); const k = span(t, c0, c1); st[c.key].armL = lerp(14, 70 + 20 * Math.sin(t * 6.3 + i), k); st[c.key].armR = lerp(14, 70 - 20 * Math.sin(t * 6.3 + i), k); st[c.key].mouth = 'open'; }); }
+  SC.bubbles.forEach(([key, , t0, t1]) => { if (t < t0 || t >= t1) return; const talk = Math.sin((t - t0) * 14) > -.3; if (key === 'all') { if (talk) ORDER.forEach(k => { st[k].mouth = 'open'; }); } else { if (talk) st[key].mouth = 'open'; everyoneLooks(key, t0, t1); } });
+  SC.stands.forEach(([key, t0, t1]) => who(key).forEach(kk => { const k = span(t, t0, t1, .25, .35); if (k > 0) { st[kk].s = k; st[kk].armL = lerp(14, 40, k); st[kk].armR = lerp(14, 40, k); } }));
+  SC.ears.forEach(([key, t0, t1]) => { const k = span(t, t0, t1); if (k > 0) { const w = 10 * Math.sin((t - t0) * 11); st[key].armL = lerp(14, 163 + w, k); st[key].armR = lerp(14, 163 - w, k); st[key].bounce += 6 * k * Math.abs(Math.sin((t - t0) * 5.5)); } });
+  SC.cheers.forEach(([key, t0, t1]) => who(key).forEach((kk, i) => { const k = span(t, t0, t1); if (k > 0) { const w = Math.sin((t - t0) * 12 + i); st[kk].armL = lerp(14, 122 + 18 * w, k); st[kk].armR = lerp(14, 122 - 18 * w, k); st[kk].bounce += 6 * k * Math.abs(w); } }));
+  SC.raises.forEach(([key, t0, t1, side]) => who(key).forEach(kk => { const k = span(t, t0, t1, .16, .22); if (k > 0) { st[kk][side === 'L' ? 'armL' : 'armR'] = lerp(14, 158 + 5 * Math.sin((t - t0) * 10), k); st[kk].bounce += 5 * k; } }));
   let arrowK = 0, arrowFrom = null, arrowTo = null;
-  (A.passes || []).forEach(([key, to, t0, t1]) => {
-    const k = span(t, t0, t1, .2, .2); if (k <= 0) return;
+  SC.passes.forEach(([key, to, t0, t1, noArrow]) => {
+    const k = span(t, t0, t1, .25, .25); if (k <= 0) return;
     const right = X[to] > X[key];
     st[key][right ? 'armR' : 'armL'] = lerp(14, 104 + 6 * Math.sin((t - t0) * 9), k); st[key][right ? 'armL' : 'armR'] = lerp(14, 60, k);
-    st[key].tilt = (right ? 7 : -7) * k; st[key].look = lookAt(key, to); st[to].look = lookAt(to, key);
-    arrowK = t > t1 - .16 || (A.turns && Math.abs(X[to] - X[key]) < 260) ? 0 : prog(t, t0 + .1, .45); arrowFrom = chars[key]; arrowTo = chars[to];
+    st[key].tilt = (right ? 7 : -7) * k; st[key].look = lookAt(key, to);
+    if (!noArrow) { st[to].eyes = t > t0 + .4 ? 'wide' : st[to].eyes; st[to].look = lookAt(to, key); }
+    if (!noArrow && Math.abs(X[to] - X[key]) >= 260 && t <= t1 - .18) { arrowK = prog(t, t0 + .15, .5); arrowFrom = chars[key]; arrowTo = chars[to]; }
   });
-  (A.carrots || []).forEach(([key, t0, t1]) => { const k = span(t, t0, t1); if (k > 0) { const w = Math.sin((t - t0) * 10); st[key].armL = lerp(14, 128 + 16 * w, k); st[key].armR = lerp(14, 128 - 16 * w, k); st[key].bounce += 5 * k * Math.abs(w); } });
-  (A.shocks || []).forEach(([key, t0, t1]) => { const k = span(t, t0, t1, .16, .22); if (k > 0) { const w = 7 * Math.sin((t - t0) * 16); st[key].armL = lerp(14, 158 + w, k); st[key].armR = lerp(14, 158 - w, k); st[key].eyes = 'wide'; st[key].mouth = 'shock'; st[key].bounce += 9 * k * Math.abs(Math.sin((t - t0) * 7)); } });
-  (A.laugh || []).forEach(([keys, t0, t1]) => { if (t >= t0 && t < t1) keys.forEach((k, i) => { st[k].mouth = 'laugh'; st[k].eyes = 'closed'; st[k].bounce += 10 * span(t, t0, t1, .2, .3) * Math.abs(Math.sin((t - t0) * 9 + i)); }); });
-  if (A.sway) { const k = span(t, A.sway[0], A.sway[1], .5, .6); if (k > 0) CAST.forEach((c, i) => { const w = Math.sin(TAU * T / 1.2 + i * 1.3); st[c.key].armL = lerp(st[c.key].armL, 52 + 22 * w, k); st[c.key].armR = lerp(st[c.key].armR, 52 - 22 * w, k); }); }
-  if (A.extra) A.extra(t, st);
+  SC.carrots.forEach(([key, t0, t1]) => { const k = span(t, t0, t1); if (k > 0) { const w = Math.sin((t - t0) * 10); st[key].armL = lerp(14, 128 + 16 * w, k); st[key].armR = lerp(14, 128 - 16 * w, k); st[key].bounce += 5 * k * Math.abs(w); } });
+  SC.shocks.forEach(([key, t0, t1]) => who(key).forEach(kk => { const k = span(t, t0, t1, .16, .22); if (k > 0) { const w = 7 * Math.sin((t - t0) * 16); st[kk].armL = lerp(14, 158 + w, k); st[kk].armR = lerp(14, 158 - w, k); st[kk].eyes = 'wide'; st[kk].mouth = 'shock'; st[kk].bounce += 9 * k * Math.abs(Math.sin((t - t0) * 7)); } }));
+  SC.turns.forEach(([key, dir, t0, t1]) => { const k = span(t, t0, t1, .12, .25); if (k > 0) { st[key].tilt = 16 * dir * k; st[key].look = [9 * dir * k, 0]; } });
+  SC.faces.forEach(([key, t0, t1, eyes, mouth, sweat]) => { if (t >= t0 && t < t1) who(key).forEach(kk => { if (eyes) st[kk].eyes = eyes; if (mouth) st[kk].mouth = mouth; if (sweat) st[kk].sweat = .9; }); });
+  SC.laughs.forEach(([keys, t0, t1]) => laugh(keys === 'all' ? ORDER : keys === 'others' ? ORDER.filter(x => !L.includes(x)) : keys, t0, t1));
+  // 걸리는 순간과 벌칙 카드: 모든 영상이 같은 흐름
+  if (!SC.soft) L.forEach(k => {
+    if (t >= F && t < 17) { st[k].eyes = 'wide'; st[k].mouth = t < F + .5 ? 'open' : 'shock'; st[k].sweat = clamp((t - F) * 3, 0, .9); st[k].shake = 5 * Math.sin(t * 40) * (1 - prog(t, F, .5)); const a = span(t, F + .05, 16.95); st[k].armL = Math.max(st[k].armL, lerp(14, 110, a)); st[k].armR = Math.max(st[k].armR, lerp(14, 110, a)); }
+    if (t >= 15.95 && t < 17) { st[k].ring = clamp((t - 15.95) * 4, 0, 1); st[k].ringPulse = Math.sin((t - 15.95) * 8); }
+  });
+  if (L.length) {
+    const L0 = L[0], rest = ORDER.filter(x => !L.includes(x));
+    if (t >= 15.95 && t < 18.2) CAST.forEach(c => { if (!L.includes(c.key)) st[c.key].look = lookAt(c.key, L0); });
+    if (!SC.soft) laugh(rest, 16.25, 16.95);
+    if (!SC.soft) L.forEach(k => { if (t >= 17 && t < 18.6) { st[k].mouth = 'sad'; st[k].sweat = .9; st[k].tilt = 5; } if (t >= 18.6) { st[k].mouth = 'laugh'; st[k].eyes = 'closed'; st[k].sweat = .9; } });
+    st[L0].armR = Math.max(st[L0].armR, lerp(14, 80, easeOut(prog(t, 17.2, .3)) * (1 - easeInOut(prog(t, 18, .3)))));
+    laugh(rest, 18.3, 20);
+  }
   CAST.forEach(c => setChar(chars[c.key], st[c.key]));
-  CAST.forEach(c => { let k = 0, w = 0; (A.ears || []).concat(A.shocks || []).forEach(([key, t0, t1]) => { if (key === c.key) { const v = span(t, t0, t1, .16, .22); if (v > k) { k = v; w = 8 * Math.sin((t - t0) * 12); } } }); setPaws(chars[c.key], k, w); });
-  const pop = (t0, t1) => t < t0 || t > t1 ? 0 : Math.min(prog(t, t0, .2), 1 - prog(t, t1 - .14, .14));
-  // 두부 게임의 이름표
+  CAST.forEach(c => { let k = 0, w = 0; SC.ears.concat(SC.shocks).forEach(([key, t0, t1]) => { if (who(key).includes(c.key)) { const v = span(t, t0, t1, .16, .22); if (v > k) { k = v; w = 7 * Math.sin((t - t0) * 16); } } }); setPaws(chars[c.key], k, w); });
+  // 이름표
   let up = 0;
-  CAST.forEach((c, i) => {
-    let k = 0, text = '', hot = false;
-    (A.turns || []).forEach(([t0, t1, center]) => { const mo = moOf(center, c.key), wait = Math.abs(mo - 3) * .12; const v = t < t0 + wait || t > t1 ? 0 : Math.min(prog(t, t0 + wait, .22), 1 - prog(t, t1 - .12, .12)); if (v > k) { k = v; text = NAMES[mo]; hot = mo === 3; } });
-    let pulse = 0; if (A.turns) A.passes.forEach(([, to, p0, p1]) => { if (to === c.key && t >= p0 && t < p1) pulse = Math.abs(Math.sin((t - p0) * 7)); });
-    setLabel(labels[i], chars[c.key], text, k * (1 + .22 * pulse), hot || pulse > 0); up = Math.max(up, Math.min(k, 1));
+  CAST.forEach((c, i) => { let k = 0, text = '', hot = false; SC.labels.forEach(([key, tx, t0, t1, h]) => { if (!who(key).includes(c.key)) return; const v = pop(t, t0, t1); if (v > k) { k = v; text = tx; hot = !!h; } }); setLabelFit(labels[i], chars[c.key], text, k, hot); if (k > 0) up = 1; });
+  const labelUp = 88 * up, ceilY = up > 0 ? Math.min(...CAST.map(c => chars[c.key].topY)) - 46 - 38 - 18 : 1e9;
+  // 알림판
+  let bk = 0, bt = '', btag = ''; SC.boards.forEach(([tx, t0, t1, tag]) => { const v = pop(t, t0, t1); if (v > bk) { bk = v; bt = tx; btag = tag || ''; } }); setBoard(bt, btag, bk);
+  const floor = bk > 0 ? 366 : 196;   // 말풍선 윗변이 이보다 올라가지 않게
+  // 말풍선: 왼쪽부터 놓고, 옆 풍선과 겹치면 위로
+  const live = SC.bubbles.map(b => ({ b, k: pop(t, b[2], b[3]) })).filter(x => x.k > 0).sort((p, q) => (p.b[0] === 'all' ? 540 : X[p.b[0]]) - (q.b[0] === 'all' ? 540 : X[q.b[0]]));
+  const placed = []; let slot = 0;
+  live.forEach(({ b, k }) => {
+    if (slot >= bubbles.length) return;
+    const [key, text, , , big] = b, hgt = big ? 138 : 118, B = bubbles[slot++];
+    if (key === 'all') { const by = Math.max(floor + hgt, Math.min(470, ceilY)); const e = drawBubble(B, 540, by, text, k, big, false, 0); placed.push({ x0: e[0], x1: e[1], top: by - hgt, bot: by }); return; }
+    const o = chars[key], base = Math.min(o.topY - 28 - labelUp, ceilY);
+    const ext = drawBubble(B, o.c.x, base, text, k, big, true, 0);   // 폭을 먼저 잰다
+    let by = base;
+    for (let n = 0; n < 4; n++) { const hit = placed.find(p => ext[0] < p.x1 + 12 && ext[1] > p.x0 - 12 && by - hgt < p.bot + 10 && by > p.top - 10); if (!hit) break; by = hit.top - 16; }
+    if (by - hgt < floor) by = floor + hgt;
+    placed.push({ x0: ext[0], x1: ext[1], top: by - hgt, bot: by });
+    drawBubble(B, o.c.x, by, text, k, big, true, Math.max(0, base - by));
   });
-  window.LABEL_UP = 88 * up; window.BUBBLE_CEIL = up > 0 ? Math.min(...CAST.map(c => chars[c.key].topY)) - 46 - 38 - 18 : 1e9;
-  let slot = 0;
-  (A.bubbles || []).forEach(([key, text, t0, t1, big]) => { const k = pop(t0, t1); if (k > 0 && slot < bubbles.length) setBubble(bubbles[slot++], chars[key], text, k, !!big); });
-  for (; slot < bubbles.length; slot++) setBubble(bubbles[slot], chars.dog, '', 0);
-  let ss = 0;
-  (A.stamps || []).forEach(([key, t0, t1, rot]) => { const k = pop(t0, t1); if (k > 0 && ss < stamps.length) setStamp(stamps[ss++], chars[key], k, rot); });
+  for (; slot < bubbles.length; slot++) bubbles[slot].g.setAttribute('opacity', 0);
+  // 도장
+  let ss = 0; (SC.soft ? [] : L).forEach((k, i) => { const v = pop(t, 16.15, 16.95); if (v > 0 && ss < stamps.length) { const g = stamps[ss++], o = chars[k], many = L.length > 1, sc = lerp(2.2, 1, easeOut(clamp(v, 0, 1))) * (many ? .84 : 1); g.setAttribute('transform', `translate(${clamp(o.c.x, 150, 930)} ${o.topY - 30 - (many && i % 2 ? 128 : 0)}) rotate(${i % 2 ? 6 : -7}) scale(${sc})`); g.setAttribute('opacity', clamp(v * 2.5, 0, 1)); } });
   for (; ss < stamps.length; ss++) setStamp(stamps[ss], chars.dog, 0, 0);
-  let cs = 0;
-  (A.carrots || []).forEach(([key, t0, t1]) => { const k = pop(t0, t1); if (k > 0 && cs < carrots.length - 1) { const w = 10 * Math.sin((t - t0) * 10); setCarrot(carrots[cs++], chars[key], -1, k, w); setCarrot(carrots[cs++], chars[key], 1, k, -w); } });
-  for (; cs < carrots.length; cs++) setCarrot(carrots[cs], chars.dog, 1, 0);
   if (arrowFrom) setArrow(arrowFrom, arrowTo, arrowK, 470); else setArrow(chars.dog, chars.bear, 0, 470);
+  let cs = 0; SC.carrots.forEach(([key, t0, t1]) => { const k = pop(t, t0, t1); if (k > 0 && cs < carrots.length - 1) { const w = 10 * Math.sin((t - t0) * 10); setCarrot(carrots[cs++], chars[key], -1, k, w); setCarrot(carrots[cs++], chars[key], 1, k, -w); } });
+  for (; cs < carrots.length; cs++) setCarrot(carrots[cs], chars.dog, 1, 0);
+  // 손에 든 물건
+  Object.values(tokens).forEach(T => T.g.setAttribute('opacity', 0));
+  SC.toks.forEach(([kind, a, b, t0, t1]) => { if (t < t0 || t > t1) return; const T = tokens[kind]; const u = a === b ? 0 : easeInOut(prog(t, t0 + .1, Math.max(.3, t1 - t0 - .2))); const x = lerp(X[a], X[b], u), y = 905 - Math.sin(Math.PI * u) * 90 + 4 * Math.sin(t * 5); const k = pop(t, t0, t1); T.g.setAttribute('transform', `translate(${x} ${y}) rotate(${a === b ? 4 * Math.sin(t * 3) : 14 * Math.sin(Math.PI * u)}) scale(${backOut(clamp(k, 0, 1))})`); T.g.setAttribute('opacity', clamp(k * 3, 0, 1)); });
+  // 돌리는 병
+  if (SC.spin) { const [s0, s1, target] = SC.spin; const end = -90 + (X[target] - 540) / 418 * 62; const u = easeOut(prog(t, s0, s1 - s0)); const ang = end - 1080 * (1 - u); spinG.setAttribute('opacity', 1); spinG.setAttribute('transform', 'translate(540 1108) scale(1 .5)'); spinB.setAttribute('transform', `rotate(${t < s0 ? end - 1080 : ang})`); } else spinG.setAttribute('opacity', 0);
+  // 벌칙 카드
+  const ck = easeInOut(prog(t, 17.45, .75));
+  if (t >= 17.45 && L.length) {
+    const x = lerp(742, 470, ck), y = lerp(1126, 430, ck), sc = lerp(.16, .8, ck), rot = lerp(-8, -4, ck);
+    card.setAttribute('transform', `translate(${x} ${y}) rotate(${rot}) scale(${sc})`); card.setAttribute('opacity', 1);
+    const tk = prog(t, 18.15, .25), C = SC.card;
+    cardLabel.textContent = C[0]; const n3 = C.length > 3; [cardL1, cardL2, cardL3].forEach((n, i) => { fit(n, C[i + 1] || '', 54, 316); n.setAttribute('y', (n3 ? 6 : 40) + i * 70); });
+    [cardLabel, cardL1, cardL2, cardL3].forEach(e => e.setAttribute('opacity', tk));
+  } else card.setAttribute('opacity', 0);
+};
+
+/* ---------- 한 판씩 이어 하기: 구호부터 걸리는 순간까지 보여 주고, 다음 게임을 뽑는다 ---------- */
+const ACTS = [{"losers":["bunny","moon"],"failAt":14.0,"stands":[["dog",3.4,16.2],["bear",6.3,16.2],["cat",9.4,16.2],[["bunny","moon"],13.3,16.2]],"bubbles":[["dog","1!",3.4,4.4,1],["bear","2!",6.3,7.3,1],["cat","3!",9.4,10.4,1],["bunny","4!",13.3,14.5,1],["moon","4!",13.3,14.5,1],["all","눈치게임 시작!",0.9,2.8,0]],"boards":[["동시에 외쳤어요",14.6,16.0,""]],"chant":[0.9,2.9],"id":"nunchi","name":"눈치게임"},{"bubbles":[["dog","1!",3.4,4.2,1],["bunny","2!",4.4,5.2,1],["cat","4!",6.3,7.0,1],["moon","5!",7.2,7.9,1],["bear","7!",13.3,14.0,1],["cat","8!",14.2,14.9,1],["moon","9!",15.1,16.0,1],["all","삼육구 삼육구!",0.9,2.8,false]],"labels":[["bear","짝!",5.3,5.95,1],["dog","짝!",8.0,8.8,1],["bunny","짝! 짝!",10.2,12.4,1]],"boards":[["33",9.3,12.7,"이번 숫자"]],"cheers":[["bear",5.3,5.95],["dog",8.0,8.8],["bunny",10.2,12.4]],"chant":[0.9,2.9],"losers":["moon"],"id":"three-six-nine","name":"3·6·9"},{"bubbles":[["cat","별이 다섯 줄?",7.0,8.6,false],["dog","별걸 다 줄인다!",9.3,10.8,false],["bunny","따뜻한 봉지?",13.3,14.6,false],["all","세대 공감 퀴즈 시작!",0.9,2.8,false]],"labels":[[["dog","bunny"],"젊은 팀",3.5,5.8,false],[["cat","moon"],"어른 팀",3.5,5.8,1],["bear","진행",3.5,5.8,false]],"boards":[["\"별다줄\"의 뜻은?",6.2,8.8,"젊은 팀이 낸 문제"],["\"따봉\"의 뜻은?",11.0,14.4,"어른 팀이 낸 문제"],["젊은 팀 1 : 어른 팀 3",14.6,16.2,"점수"]],"chant":[0.9,2.9],"losers":["dog","bunny"],"id":"generation-quiz","name":"세대 공감 퀴즈"},{"bubbles":[["dog","음음음~ 음~",3.4,5.7,false],["bunny","이 노래다!",6.4,7.6,false],["dog","땡!",7.8,8.8,1],["dog","음음~ 음음음~",9.3,10.8,false],["cat","알았다!",11.0,12.0,1],["dog","정답!",12.1,12.9,1],["all","콧노래 노래 퀴즈 시작!",0.9,2.8,false]],"labels":[["dog","2개",13.4,15.9,false],["bunny","0개",13.4,15.9,1],["bear","1개",13.4,15.9,false],["cat","3개",13.4,15.9,false],["moon","1개",13.4,15.9,false]],"boards":[["맞힌 개수",13.2,16.0,"끝났을 때"]],"raises":[["bunny",6.3,7.5,"R"],["cat",10.9,12.0,"R"]],"chant":[0.9,2.9],"losers":["bunny"],"id":"intro-quiz","name":"콧노래 노래 퀴즈"},{"bubbles":[["dog","윷이야!",6.5,8.5,1],["bunny","우리 팀 최고!",10.2,12.4,false],["cat","안 돼!",14.0,15.6,1],["all","윷놀이 미션판 시작!",0.9,2.8,false]],"labels":[[["dog","bunny","bear"],"청팀",3.5,5.8,false],[["cat","moon"],"홍팀",3.5,5.8,1]],"boards":[["미션 칸 · 팀 구호 외치기",9.3,12.7,"말이 멈춘 곳"],["홍팀 말이 잡혔어요",13.2,15.6,""]],"cheers":[[["bunny","bear"],6.8,8.6],[["dog","bear"],10.4,12.4]],"toks":[["yut","dog","dog",6.3,8.8]],"chant":[0.9,2.9],"losers":["cat","moon"],"id":"yut-mission","name":"윷놀이 미션판"},{"bubbles":[["dog","아침 먹은 사람 접어!",6.3,8.0,false],["bear","늦잠 잔 사람 접어!",9.3,10.8,false],["bunny","다 접었다...",14.4,15.9,false],["all","손병호 게임 시작!",0.9,2.8,false]],"labels":[["all","5개",3.5,7.9,false],[["bunny","cat"],"4개",8.0,10.7,1],[["dog","bear","moon"],"5개",8.0,10.7,false],["bunny","3개",10.8,12.9,1],["moon","4개",10.8,12.9,1],["cat","4개",10.8,12.9,false],[["dog","bear"],"5개",10.8,12.9,false],["bunny","0개",13.5,15.95,1],["dog","3개",13.5,15.9,false],["bear","2개",13.5,15.9,false],["cat","1개",13.5,15.9,false],["moon","2개",13.5,15.9,false]],"boards":[["몇 판 뒤",13.2,14.4,""]],"chant":[0.9,2.9],"losers":["bunny"],"id":"fold-finger","name":"손병호 게임"},{"bubbles":[["dog","둘 중 하나만 골라!",3.6,5.6,false],["all","하나, 둘, 셋!",6.3,7.4,false],["moon","나만 짬뽕이야?",13.4,15.6,false],["all","밸런스 게임 시작!",0.9,2.8,false]],"labels":[[["bunny","bear","cat"],"짜장면",7.5,12.8,false],["moon","짬뽕",7.5,15.4,1]],"boards":[["짜장면 대 짬뽕",3.4,9.2,"둘 중 하나"],["짜장면 3 : 짬뽕 1",9.4,12.8,"결과"]],"chant":[0.9,2.9],"losers":["moon"],"id":"balance","name":"밸런스 게임"},{"bubbles":[["dog","명절 음식 하면?",6.3,8.5,false],["all","하나, 둘, 셋!",9.3,10.4,false],["bunny","떡국!",10.6,12.0,1],["bear","떡국!",10.6,12.0,1],["dog","여름 과일 하면?",13.2,14.2,false],["cat","수박!",14.3,15.8,1],["moon","참외!",14.3,15.8,1],["all","텔레파시 게임 시작!",0.9,2.8,false]],"labels":[[["bunny","bear"],"짝",3.5,5.8,false]],"boards":[["통과!",12.05,12.9,"같은 답"]],"cheers":[[["bunny","bear"],12.0,12.9]],"turns":[["bunny",1,3.5,5.8],["bear",-1,3.5,5.8]],"chant":[0.9,2.9],"losers":["cat","moon"],"id":"telepathy","name":"텔레파시 게임"},{"bubbles":[["dog","가수!",6.3,7.1,1],["moon","감사!",7.2,8.0,1],["cat","고생!",8.1,8.9,1],["bunny","기사!",9.4,10.4,1],["bear","...국수!",13.6,15.2,false],["all","초성 게임 시작!",0.9,2.8,false]],"labels":[["bear","어... 어...",10.6,13.4,false]],"boards":[["ㄱ ㅅ",3.4,14.5,"초성"],["가장 늦었어요",14.6,16.1,""]],"faces":[["bear",10.6,13.5,"closed","sad",1]],"chant":[0.9,2.9],"losers":["bear"],"id":"initials","name":"초성 게임"},{"bubbles":[["bunny","새: 새로운 한 해",6.3,8.6,false],["bunny","해: 해처럼 밝게",9.3,10.8,false],["bunny","복: 복 많이 받자!",11.0,12.5,false],["bear","한: 한... 한...",13.6,15.6,false],["all","건배사 릴레이 시작!",0.9,2.8,false]],"labels":[["bear","5초 끝",15.0,16.0,1]],"boards":[["새 해 복",3.4,12.8,"제시어"],["한 가 위",13.2,15.5,"다음 제시어"]],"cheers":[["all",12.0,12.9]],"chant":[0.9,2.9],"losers":["bear"],"id":"toast-relay","name":"건배사 릴레이"},{"losers":["moon"],"failAt":15.3,"ears":[["moon",3.4,5.7],["bunny",6.3,8.8],["cat",9.4,12.7],["dog",13.3,15.4]],"carrots":[["dog",6.6,8.8],["bear",6.6,8.8],["bear",9.7,12.7],["moon",9.7,12.7],["bunny",13.6,15.4]],"bubbles":[["moon","바니바니",3.5,5.5,0],["bunny","바니바니",6.4,8.6,0],["dog","당근당근",6.8,8.6,0],["bear","당근당근",6.8,8.6,0],["cat","바니바니",9.5,12.4,0],["bear","당근당근",9.9,12.4,0],["moon","당근당근",9.9,12.4,0],["dog","바니바니",13.4,15.2,0],["bunny","당근당근",13.8,15.2,0],["moon","어?",15.2,16.0,1],["all","하늘에서 내려온 토끼가 하는 말!",0.9,2.8,0]],"passes":[["moon","bunny",5.0,5.9,0],["bunny","cat",8.0,8.9,0],["cat","dog",12.0,12.9,0]],"chant":[0.9,2.9],"id":"bunny","name":"바니바니"},{"bubbles":[["dog","딸기!",4.0,5.6,1],["bunny","딸기 딸기!",6.4,8.6,false],["bear","딸기 딸기 딸기!",9.5,12.5,false],["cat","딸기 딸기 딸기!",13.5,15.5,false],["all","딸기가 좋아!",0.9,2.8,false]],"labels":[["dog","한 번",4.0,5.6,false],["bunny","두 번",6.4,8.6,false],["bear","세 번",9.5,12.5,false],["cat","세 번?",14.6,15.95,1]],"boards":[["네 번 외칠 차례",13.2,15.5,"고양이"]],"cheers":[["all",3.3,5.8]],"chant":[0.9,2.9],"losers":["cat"],"id":"strawberry","name":"딸기 게임"},{"bubbles":[["dog","셋!",6.4,8.4,1],["moon","나야?",15.3,16.05,false],["all","더 게임 오브 데스!",0.9,2.8,false]],"labels":[["dog","→곰",3.5,15.4,false],["bunny","→반달",3.5,15.4,false],["bear","→토끼",3.5,15.4,false],["cat","→강아지",3.5,15.4,false],["moon","→고양이",3.5,15.4,false]],"boards":[["하나",9.4,10.9,"강아지 → 곰"],["둘",11.0,12.8,"곰 → 토끼"],["셋",13.2,15.4,"토끼 → 반달"]],"passes":[["dog","bear",3.5,5.7,1],["bunny","moon",3.5,5.7,1],["bear","bunny",3.5,5.7,1],["cat","dog",3.5,5.7,1],["moon","cat",3.5,5.7,1],["dog","bear",9.5,10.9,false],["bear","bunny",11.1,12.8,false],["bunny","moon",13.3,15.3,false]],"raises":[["dog",6.4,8.4,"R"]],"chant":[0.9,2.9],"losers":["moon"],"id":"game-of-death","name":"더 게임 오브 데스"},{"bubbles":[["dog","강남!",6.3,7.1,1],["bunny","잠실!",7.2,8.0,1],["bear","홍대입구!",8.1,8.9,false],["cat","신촌!",9.4,10.4,1],["moon","사당!",10.6,11.6,1],["dog","건대입구!",11.7,12.7,false],["bunny","서울역!",13.4,15.2,1],["all","지하철 지하철!",0.9,2.8,false]],"boards":[["2호선",3.4,14.3,"이번 호선"],["서울역은 2호선이 아니에요",14.4,16.1,"다른 호선"]],"chant":[0.9,2.9],"losers":["bunny"],"id":"subway","name":"지하철 게임"},{"bubbles":[["bear","7층!",6.4,8.4,1],["bunny","내 손이야?",13.6,15.6,false],["all","아파트 아파트!",0.9,2.8,false]],"labels":[["dog","1층",3.6,9.6,false],["bunny","2층",4.0,11.2,false],["bear","3층",4.4,15.4,false],["cat","4층",4.8,15.4,false],["moon","5층",5.2,15.4,false],["dog","6층",9.7,15.4,1],["bunny","7층",11.3,16.0,1]],"boards":[["맨 아래 손이 위로",9.3,12.8,"층 세기"]],"passes":[["dog","bear",3.4,5.8,1],["bunny","bear",3.4,5.8,1],["cat","bear",3.4,5.8,1],["moon","bear",3.4,5.8,1]],"chant":[0.9,2.9],"losers":["bunny"],"id":"apartment","name":"아파트 게임"},{"bubbles":[["dog","가장 잘 웃는 사람은?",3.4,5.7,false],["all","하나, 둘, 셋!",6.3,7.4,false],["bear","나야?",13.4,15.4,1],["all","이미지 게임 시작!",0.9,2.8,false]],"labels":[[["dog","bunny","cat","moon"],"→곰",7.5,12.8,false],["bear","→토끼",7.5,12.8,false]],"boards":[["곰 4표",9.4,12.8,"가장 많이 지목"]],"passes":[["dog","bear",7.5,8.8,1],["bunny","bear",7.5,8.8,1],["cat","bear",7.5,8.8,1],["moon","bear",7.5,8.8,1],["bear","bunny",7.5,8.8,1]],"chant":[0.9,2.9],"losers":["bear"],"id":"image","name":"이미지 게임"},{"bubbles":[["dog","오늘 뭐 먹었어?",6.3,8.6,false],["bunny","국수 먹었어.",9.3,10.7,false],["bear","난 김밥!",10.9,12.5,false],["cat","난 햄버거!",13.4,15.0,false],["dog","외래어!",15.0,16.0,1],["all","훈민정음 시작!",0.9,2.8,false]],"boards":[["지금부터 30분",3.4,5.8,"외래어 금지"]],"passes":[["dog","cat",15.0,16.0,false]],"chant":[0.9,2.9],"losers":["cat"],"id":"hunminjeongeum","name":"훈민정음"},{"bubbles":[["dog","매워요.",6.3,7.4,false],["bunny","분식집에 있어요.",7.6,8.8,false],["cat","자주... 먹어요.",9.3,10.8,false],["moon","빨간색이에요.",11.0,12.6,false],["all","하나, 둘, 셋!",13.2,14.0,false],["all","라이어 게임 시작!",0.9,2.8,false]],"labels":[["cat","라이어",4.2,5.8,1],["cat","라이어",14.2,16.0,1]],"boards":[["제시어 · 떡볶이",3.4,5.8,"라이어만 몰라요"]],"passes":[["dog","cat",14.1,15.6,1],["bunny","cat",14.1,15.6,1],["bear","cat",14.1,15.6,1],["moon","cat",14.1,15.6,1]],"faces":[["cat",9.3,13.2,null,null,1]],"chant":[0.9,2.9],"losers":["cat"],"id":"liar","name":"라이어 게임"},{"bubbles":[["dog","월드컵!",6.3,7.4,1],["bunny","붉은 악마!",7.6,8.8,false],["bear","꿈은 이루어진다!",9.3,11.0,false],["cat","길거리 응원!",11.2,12.7,false],["moon","스마트폰!",13.4,15.2,1],["all","그때 그 시절 퀴즈 시작!",0.9,2.8,false]],"boards":[["2002년",3.4,14.4,"이번 해"],["스마트폰은 한참 뒤예요",14.5,16.2,"다른 해"]],"chant":[0.9,2.9],"losers":["moon"],"id":"that-year","name":"그때 그 시절 퀴즈"},{"bubbles":[["dog","1, 2",3.4,4.5,false],["bunny","3, 4, 5",4.7,5.8,false],["bear","6",6.3,7.1,1],["cat","7, 8, 9",7.3,8.7,false],["cat","28, 29, 30!",10.2,12.4,false],["moon","...31",14.0,16.0,1],["all","배스킨라빈스 써리원!",0.9,2.8,false]],"boards":[["27까지 왔어요",9.3,12.7,"잠시 뒤"]],"faces":[["moon",11.0,15.6,"wide","sad",1]],"chant":[0.9,2.9],"losers":["moon"],"id":"baskin-31","name":"배스킨라빈스 31"},{"losers":["cat"],"failAt":15.2,"bubbles":[["dog","공!",3.5,4.5,1],["cat","공!",6.3,7.3,1],["bunny","칠!",9.4,10.4,1],["moon","빵!",11.4,12.4,1],["bunny","으악!",13.3,14.6,1],["cat","...으악?",15.0,16.0,0],["all","공공칠빵!",0.9,2.8,0]],"passes":[["dog","cat",3.5,4.7,0],["cat","bunny",6.3,7.5,0],["bunny","moon",9.4,10.6,0],["moon","bear",11.4,12.7,0]],"shocks":[["bunny",13.3,14.8]],"chant":[0.9,2.9],"id":"zero-zero-seven","name":"공공칠빵"},{"bubbles":[["dog","토끼 셋!",6.3,8.3,false],["bunny","토끼 토끼 토끼!",9.4,11.0,false],["bunny","고양이 둘!",11.3,12.8,false],["cat","고양이 고양이 고양이!",13.4,15.5,false],["all","팅팅탱탱 프라이팬 놀이!",0.9,2.8,false]],"labels":[["cat","세 번?",14.6,15.95,1]],"passes":[["dog","bunny",6.5,8.3,false],["bunny","cat",11.4,12.8,false]],"cheers":[["all",3.3,5.8]],"chant":[0.9,2.9],"losers":["cat"],"id":"frying-pan","name":"프라이팬 놀이"},{"bubbles":[["bunny","40!",6.3,7.2,1],["dog","다운!",7.4,8.6,1],["bear","15!",9.3,10.2,1],["dog","업!",10.4,11.3,1],["cat","27!",13.4,15.0,1],["dog","정답!",15.1,16.0,1],["all","업다운 시작!",0.9,2.8,false]],"boards":[["정답은 27",3.5,5.8,"진행자만 알아요"],["16 ~ 39",11.5,12.8,"남은 범위"]],"toks":[["cap","dog","dog",3.3,15.6]],"chant":[0.9,2.9],"losers":["cat"],"id":"up-down","name":"업다운"},{"bubbles":[["cat","통과!",10.8,12.4,1],["bear","으악!",13.6,15.2,1],["moon","으악!",13.6,15.2,1],["all","병뚜껑 치기 시작!",0.9,2.8,false]],"labels":[["dog","툭!",6.4,7.0,false],["bunny","툭!",7.8,8.4,false],["bear","툭!",9.1,9.6,false],["cat","끊었다!",10.6,12.6,1]],"cheers":[["cat",10.8,12.6]],"toks":[["cap","dog","dog",3.4,7.0],["cap","dog","bunny",7.0,7.7],["cap","bunny","bunny",7.7,8.3],["cap","bunny","bear",8.3,9.0],["cap","bear","bear",9.0,9.6],["cap","bear","cat",9.6,10.2],["cap","cat","cat",10.2,12.8]],"chant":[0.9,2.9],"losers":["bear","moon"],"failAt":13.6,"id":"cap-flick","name":"병뚜껑 치기"},{"bubbles":[["dog","사랑해.",3.4,5.5,false],["bunny","뭐라고?",6.3,7.4,false],["dog","사랑해!",7.6,8.8,false],["bunny","사랑해.",9.4,11.0,false],["bear","푸흡!",13.4,15.4,1],["all","사랑해 게임 시작!",0.9,2.8,false]],"labels":[["bear","참는 중",10.6,12.8,false]],"passes":[["dog","bunny",3.5,5.5,false],["bunny","bear",9.5,11.0,false]],"laughs":[[["bear"],13.4,15.5]],"faces":[["bear",10.6,13.3,"closed","sad",false]],"chant":[0.9,2.9],"losers":["bear"],"id":"love-you","name":"사랑해 게임"},{"bubbles":[["dog","사과도 있고",3.4,5.6,false],["bunny","사과, 배추도 있고",6.3,8.6,false],["bear","사과, 배추, 생선도 있고",9.3,12.6,false],["cat","사과, 생선... 어?",13.4,15.6,false],["all","시장에 가면~",0.9,2.8,false]],"boards":[["빠뜨린 것 · 배추",14.6,16.1,""]],"chant":[0.9,2.9],"losers":["cat"],"id":"market","name":"시장에 가면"},{"bubbles":[["dog","조!",6.4,7.4,1],["cat","참새!",7.6,8.7,1],["dog","목!",9.4,10.4,1],["bunny","소나무!",10.6,12.0,1],["dog","어!",13.3,14.2,1],["moon","독수리!",14.4,15.8,1],["all","어목조 게임 시작!",0.9,2.8,false]],"boards":[["어 물고기 · 목 나무 · 조 새",3.4,5.8,"약속"],["어는 물고기예요",15.1,16.2,""]],"passes":[["dog","cat",6.3,7.5,false],["dog","bunny",9.4,10.5,false],["dog","moon",13.2,14.3,false]],"chant":[0.9,2.9],"losers":["moon"],"id":"fish-tree-bird","name":"어목조 게임"},{"bubbles":[["dog","[간]장공장장",6.3,8.6,false],["bunny","간[장]공장장",9.3,10.9,false],["bear","간장[공]장장",11.1,12.8,false],["cat","[간]장공장장?",13.4,15.6,false],["all","절대음감 시작!",0.9,2.8,false]],"labels":[["dog","첫 글자",6.3,8.6,false],["bunny","둘째",9.3,10.9,false],["bear","셋째",11.1,12.8,false],["cat","넷째인데",14.5,16.0,1]],"boards":[["간장공장장",3.3,5.9,"제시어"]],"chant":[0.9,2.9],"losers":["cat"],"id":"perfect-pitch","name":"절대음감"},{"losers":["moon"],"failAt":15.4,"labels":[["bear","세 모",3.4,8.9,1],["cat","두 모",3.5,8.9,0],["bunny","네 모",3.5,8.9,0],["moon","한 모",3.6,8.9,0],["dog","다섯 모",3.6,8.9,0],["bunny","세 모",9.3,12.9,1],["bear","두 모",9.4,12.9,0],["dog","네 모",9.4,12.9,0],["cat","한 모",9.5,12.9,0],["moon","다섯 모",9.5,12.9,0],["cat","세 모",13.2,15.9,1],["moon","두 모",13.3,15.9,0],["bear","네 모",13.3,15.9,0],["dog","한 모",13.4,15.9,0],["bunny","다섯 모",13.4,15.9,0]],"bubbles":[["bear","두부, 네 모!",6.3,8.5,0],["bunny","두부, 한 모!",9.7,12.0,0],["cat","두부, 두 모!",13.5,14.8,0],["moon","어? 나야?",15.2,16.0,0],["all","두부 두부 두부!",0.9,2.8,0]],"passes":[["bear","bunny",6.5,8.6,0],["bunny","cat",9.9,12.2,0],["cat","moon",13.6,14.9,0]],"chant":[0.9,2.9],"id":"tofu","name":"두부 게임"},{"bubbles":[["dog","안녕, 클레오파트라~",3.4,5.7,false],["bunny","세상에서 제일가는~",6.3,8.7,false],["bear","포테이토칩!",9.4,12.4,1],["cat","안녕, 클레오... 켁!",13.4,15.8,false],["all","안녕, 클레오파트라!",0.9,2.8,false]],"labels":[["dog","낮은 음",3.4,5.7,false],["bunny","더 높게",6.3,8.7,false],["bear","더 높게!",9.4,12.4,1],["cat","삑!",15.0,16.0,1]],"stands":[["bear",9.4,12.6],["cat",13.4,15.5]],"chant":[0.9,2.9],"losers":["cat"],"id":"cleopatra","name":"클레오파트라"},{"bubbles":[["all","타이타닉 시작!",0.9,2.8,false]],"labels":[["dog","쪼르륵",6.4,7.4,false],["bunny","한 방울",7.6,8.7,false],["cat","조심조심",9.5,10.9,false],["moon","쪼르륵",11.1,12.5,false],["dog","쪼륵...",13.4,14.8,false]],"boards":[["잔이 점점 가라앉아요",9.3,12.7,""],["퐁당!",14.9,16.0,"가라앉았어요"]],"toks":[["cup","bear","bear",3.3,16.0]],"chant":[0.9,2.9],"losers":["dog"],"noBottle":true,"failAt":15.0,"id":"titanic","name":"타이타닉"},{"bubbles":[["dog","제로 제로 셋!",6.3,7.5,false],["bunny","제로 제로 둘!",9.3,10.5,false],["all","제로 제로!",0.9,2.8,false]],"labels":[["dog","엄지 1",7.4,8.85,false],["bunny","엄지 0",7.4,8.85,false],["bear","엄지 2",7.4,8.85,false],["cat","엄지 1",7.4,8.85,false],["moon","엄지 0",7.4,8.85,false],["dog","엄지 0",10.4,12.8,false],["bunny","엄지 1",10.4,12.8,1],["bear","엄지 0",10.4,12.8,false],["cat","엄지 1",10.4,12.8,1],["moon","엄지 0",10.4,12.8,false],["dog","탈출",13.4,15.5,false],["bunny","탈출",13.7,15.5,false],["bear","탈출",14.0,15.5,false],["cat","탈출",14.3,15.5,false],["moon","손 남음",14.6,16.0,1]],"boards":[["엄지 4개 · 땡!",7.7,8.9,""],["엄지 2개 · 정답!",10.8,12.8,""],["몇 판 뒤",13.2,15.5,""]],"passes":[["dog","bear",3.4,5.8,1],["bunny","bear",3.4,5.8,1],["cat","bear",3.4,5.8,1],["moon","bear",3.4,5.8,1]],"cheers":[["bunny",11.2,12.6]],"chant":[0.9,2.9],"losers":["moon"],"id":"zero","name":"제로 게임"},{"bubbles":[["dog","곰!",3.7,5.0,1],["bear","네!",5.2,5.95,1],["bear","반달!",6.5,7.6,1],["moon","네!",7.8,8.8,1],["moon","고양이!",9.8,11.4,1],["bunny","네!",13.3,14.5,1],["cat","나였는데?",14.7,16.0,false],["all","출석부 출석부!",0.9,2.8,false]],"boards":[["손은 토끼, 이름은 고양이",9.3,12.8,"속임수"]],"passes":[["dog","cat",3.5,5.2,false],["bear","dog",6.4,7.7,false],["moon","bunny",9.6,12.6,false]],"raises":[["bear",5.2,5.95,"R"],["moon",7.8,8.8,"R"],["bunny",13.3,14.5,"R"]],"chant":[0.9,2.9],"losers":["bunny"],"id":"roll-call","name":"출석부 게임"},{"bubbles":[["cat","진실!",6.5,7.9,1],["dog","요즘 가장 큰 고민은?",9.3,11.2,false],["cat","음... 비밀!",11.4,12.8,false],["all","진실 혹은 도전 시작!",0.9,2.8,false]],"boards":[["진실 · 도전",6.2,8.8,"하나를 골라요"],["답을 못 했어요",13.2,15.6,""]],"faces":[["cat",13.2,15.6,"closed","sad",1]],"spin":[3.5,5.6,"cat"],"chant":[0.9,2.9],"losers":["cat"],"id":"truth-or-dare","name":"진실 혹은 도전"},{"bubbles":[["dog","오리?",9.4,10.4,false],["bunny","펭귄!",10.8,12.2,1],["all","몸으로 말해요 시작!",0.9,2.8,false]],"labels":[["bear","뒤뚱뒤뚱",6.6,8.8,false],[["dog","bunny","bear"],"2개",13.5,15.6,1],[["cat","moon"],"4개",13.5,15.6,false]],"boards":[["제시어 · 펭귄",3.4,5.8,"곰만 봐요"],["정답!",11.4,12.8,""],["시간 끝",13.2,16.0,"1분"]],"stands":[["bear",6.2,12.8]],"cheers":[["bear",6.4,8.8],["bear",9.4,10.6]],"chant":[0.9,2.9],"losers":["dog","bunny","bear"],"id":"charades","name":"몸으로 말해요"},{"bubbles":[["dog","동문…",3.6,5.4,1],["bear","서답!",6.3,7.5,1],["bear","작심…",9.6,11.0,1],["moon","삼일!",11.2,12.5,1],["moon","이심…",13.3,14.5,1],["bunny","이심... 이심...",14.6,16.0,false],["all","네 글자 이어말하기 시작!",0.9,2.8,false]],"boards":[["동문서답 · 정답!",7.4,8.8,""],["3초 끝!",15.3,16.2,""]],"passes":[["dog","bear",3.5,5.6,false],["bear","moon",9.5,11.0,false],["moon","bunny",13.2,14.6,false]],"chant":[0.9,2.9],"losers":["bunny"],"id":"four-letters","name":"네 글자 이어말하기"},{"bubbles":[["dog","내가 왕!",6.4,8.2,1],["dog","2번이 4번에게 덕담!",9.3,10.9,false],["bear","올해도 건강해!",11.1,12.7,false],["dog","1번은 노래 한 곡!",13.2,14.6,false],["bunny","거절! 카드로!",14.8,16.2,false],["all","왕게임 시작!",0.9,2.8,false]],"labels":[["dog","왕",3.6,16.2,1],["bunny","1번",3.6,5.8,false],["bear","2번",3.6,5.8,false],["cat","3번",3.6,5.8,false],["moon","4번",3.6,5.8,false],["bear","2번",10.6,12.9,1],["moon","4번",10.6,12.9,1],["bunny","1번",14.0,16.2,1]],"raises":[["dog",6.3,8.8,"R"]],"chant":[0.9,2.9],"losers":["bunny"],"soft":true,"id":"king","name":"왕게임"},{"bubbles":[["dog","어제 뭐 했어?",6.3,8.4,false],["bunny","집에 있었어.",9.3,10.8,false],["moon","영화 봤는데 재밌더라.",11.0,12.7,false],["cat","대박!",13.4,15.0,1],["all","금지어 게임 시작!",0.9,2.8,false]],"labels":[["dog","진짜",3.5,15.6,false],["bunny","아니",3.5,15.6,false],["bear","근데",3.5,15.6,false],["cat","대박",3.5,13.4,false],["moon","맞아",3.5,15.6,false],["cat","대박",13.4,16.0,1]],"boards":[["내 금지어는 나만 몰라요",3.4,5.8,""],["금지어를 말했어요",15.0,16.2,""]],"chant":[0.9,2.9],"losers":["cat"],"id":"forbidden-word","name":"금지어 게임"},{"bubbles":[["dog","최근에 크게 웃은 일은?",3.5,5.7,false],["dog","어제 본 강아지 영상!",6.3,8.4,false],["bunny","학창 시절 별명은?",9.8,11.2,false],["bunny","당근 도둑!",11.4,12.7,false],["bear","음... 패스!",14.2,15.8,1],["all","질문 카드 시작!",0.9,2.8,false]],"toks":[["phone","dog","dog",3.3,8.7],["phone","dog","bunny",8.7,9.6],["phone","bunny","bunny",9.6,13.0],["phone","bunny","bear",13.0,13.8],["phone","bear","bear",13.8,16.2]],"chant":[0.9,2.9],"losers":["bear"],"id":"question-cards","name":"질문 카드"},{"bubbles":[["dog","만약에 복권에 당첨되면?",3.4,5.7,false],["bear","부모님 집부터!",6.3,8.4,false],["bear","만약에 하늘을 난다면?",9.4,11.2,false],["moon","어... 음...",11.4,12.8,false],["moon","몰라!",14.7,15.9,1],["all","만약에 게임 시작!",0.9,2.8,false]],"boards":[["3초",13.2,14.0,"남은 시간"],["2초",14.0,14.799999999999999,"남은 시간"],["1초",14.799999999999999,15.6,"남은 시간"],["끝!",15.6,16.3,"남은 시간"]],"passes":[["dog","bear",3.5,5.7,false],["bear","moon",9.5,11.2,false]],"chant":[0.9,2.9],"losers":["moon"],"id":"what-if","name":"만약에 게임"},{"bubbles":[["bunny","내가 좋아하는 음식은?",3.5,5.7,false],["bear","떡볶이!",9.4,11.0,1],["bear","어?!",14.4,15.8,1],["all","나를 맞혀 봐 시작!",0.9,2.8,false]],"labels":[["bunny","적는 중",6.4,8.8,false]],"boards":[["적어 둔 답 · 마라탕",13.2,16.0,"뒤집어 보니"]],"toks":[["phone","bunny","bunny",3.3,6.0],["card","bunny","bunny",6.3,13.0]],"chant":[0.9,2.9],"losers":["bear"],"id":"know-me","name":"나를 맞혀 봐"},{"bubbles":[["all","하나, 둘, 셋!",6.3,7.4,false],["all","하나, 둘, 셋!",13.2,14.0,false],["all","누가 더 게임 시작!",0.9,2.8,false]],"labels":[["bunny","곰!",7.5,9.2,false],["bear","나!",7.5,9.2,false],["bunny","곰!",14.1,16.0,1],["bear","토끼!",14.1,16.0,1]],"boards":[["누가 더 먼저 사과해?",3.4,9.2,"질문"],["통과!",9.4,10.3,"같은 사람"],["누가 더 늦잠을 자?",10.5,15.5,"다음 질문"]],"chant":[0.9,2.9],"losers":["bunny","bear"],"failAt":14.6,"id":"who-more","name":"누가 더 게임"},{"bubbles":[["dog","웃겨 봐!",6.5,8.4,false],["cat","코가 벌렁거려!",9.6,11.6,false],["bunny","푸흡!",13.4,15.3,1],["all","하나, 둘, 셋!",0.9,2.8,false]],"labels":[["bunny","부들부들",10.2,12.8,false]],"boards":[["10초",6.3,8.8,"버티는 중"],["20초",9.3,12.7,"버티는 중"]],"laughs":[[["bunny"],13.4,15.5]],"faces":[[["bunny","bear"],3.4,13.3,"wide","smile",false]],"turns":[["bunny",1,3.4,13.3],["bear",-1,3.4,16.0]],"chant":[0.9,2.9],"losers":["bunny"],"id":"staring","name":"눈싸움"},{"bubbles":[["bunny","참, 참, 참!",6.3,7.8,1],["bear","참, 참, 참!",10.5,11.9,1],["bunny","아...",13.6,15.2,false],["all","가위 바위 보!",0.9,2.8,false]],"labels":[["bunny","왼쪽",7.7,8.85,false],["bear","오른쪽",7.7,8.85,false],["bear","오른쪽",11.8,12.9,1],["bunny","오른쪽",11.8,12.9,1]],"boards":[["토끼가 공격, 곰이 수비",3.5,5.8,""],["피했어요 · 이제 곰이 공격",9.3,10.4,""],["같은 쪽!",13.2,15.5,""]],"passes":[["bunny","dog",7.6,8.8,1],["bear","cat",11.7,12.9,1]],"turns":[["bear",1,7.6,8.85],["bunny",1,11.7,13.3]],"chant":[0.9,2.9],"losers":["bunny"],"id":"cham-cham-cham","name":"참참참"},{"bubbles":[["bunny","빠!",6.4,7.5,1],["bear","묵!",9.4,10.5,1],["bunny","따라 냈다...",13.4,15.4,false],["all","가위 바위 보!",0.9,2.8,false]],"labels":[["bunny","주먹",3.5,5.8,false],["bear","가위",3.5,5.8,false],["bunny","보",6.5,8.7,false],["bear","가위",6.5,8.7,false],["bear","주먹",9.5,12.7,1],["bunny","주먹",9.5,12.7,1]],"boards":[["토끼가 공격",4.5,5.8,"주먹이 가위를 이겨요"],["이번엔 곰이 공격",7.7,8.8,"가위가 보를 이겨요"],["같은 모양!",10.8,12.7,"공격한 곰의 승리"]],"chant":[0.9,2.9],"losers":["bunny"],"id":"muk-jji-ppa","name":"묵찌빠"},{"bubbles":[["bunny","매워요?",6.3,7.3,false],["dog","아니요.",7.5,8.6,false],["bear","겨울에 먹어요?",9.3,10.6,false],["dog","네!",10.8,11.5,1],["cat","길에서 팔아요?",11.6,12.8,false],["dog","네!",13.2,13.9,1],["moon","붕어빵!",14.0,15.4,1],["dog","정답...",15.4,16.2,false],["all","스무고개 시작!",0.9,2.8,false]],"boards":[["주제 · 음식",3.8,14.0,"답은 강아지만 알아요"]],"toks":[["card","dog","dog",3.4,15.4]],"chant":[0.9,2.9],"losers":["dog"],"id":"twenty-questions","name":"스무고개"},{"bubbles":[["dog","과일 세 가지!",3.4,5.6,false],["bunny","사과, 배, 귤!",6.4,8.4,false],["bunny","우리나라 산 세 가지!",9.3,11.2,false],["bear","한라산, 지리산...",11.4,12.9,false],["bear","어... 어...",13.4,15.6,false],["all","5초 게임 시작!",0.9,2.8,false]],"boards":[["5초",6.2,8.9,"남은 시간"],["3초",13.2,14.0,"남은 시간"],["2초",14.0,14.799999999999999,"남은 시간"],["1초",14.799999999999999,15.6,"남은 시간"],["끝!",15.6,16.3,"남은 시간"]],"passes":[["dog","bunny",3.5,5.6,false],["bunny","bear",9.4,11.2,false]],"chant":[0.9,2.9],"losers":["bear"],"id":"five-seconds","name":"5초 게임"},{"bubbles":[["dog","기차!",3.4,4.4,1],["bunny","차표!",4.6,5.7,1],["bear","표범!",6.3,7.3,1],["cat","범인!",7.5,8.6,1],["moon","인사!",9.4,10.4,1],["dog","사과!",10.6,11.6,1],["bunny","과... 과...",13.3,15.6,false],["all","끝말잇기 시작!",0.9,2.8,false]],"boards":[["\"과\"로 시작하는 낱말",11.7,12.9,"토끼 차례"],["3초",13.2,14.0,"남은 시간"],["2초",14.0,14.799999999999999,"남은 시간"],["1초",14.799999999999999,15.6,"남은 시간"],["끝!",15.6,16.3,"남은 시간"]],"chant":[0.9,2.9],"losers":["bunny"],"id":"word-chain","name":"끝말잇기"},{"bubbles":[["bunny","홀이게 짝이게?",6.3,8.6,false],["bear","짝!",9.4,10.6,1],["bunny","홀이야!",13.3,14.5,1],["bear","두 개인 줄...",14.7,16.0,false],["all","홀짝 시작!",0.9,2.8,false]],"boards":[["쥔 개수는 세 개",3.6,5.8,"토끼만 알아요"],["하나, 둘, 셋 · 홀!",11.0,12.8,"펴 보니"]],"toks":[["fist","bunny","bunny",3.4,10.9]],"chant":[0.9,2.9],"losers":["bear"],"id":"odd-even","name":"홀짝"}];
+const T0 = .6, T1 = 16.98, now = document.getElementById('hero-now');
+let bag = [], act = null, t = T0, last = 0, seen = true;
+function nextAct() {
+  if (!bag.length) { bag = ACTS.map((_, i) => i); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } if (act && ACTS[bag[bag.length - 1]] === act) bag.unshift(bag.pop()); }
+  act = ACTS[bag.pop()]; setScript(act); t = T0; host.dataset.act = act.name;
+  if (now) { now.textContent = '지금 하는 게임 · ' + act.name; now.href = '/game/' + act.id + '/'; now.hidden = false; }
 }
-deck.setAttribute('display', 'none');
-let act = ACTS[Math.floor(Math.random() * ACTS.length)], actT = 0, total = 0, last = 0, seen = true;
-const nextAct = () => { let n; do { n = ACTS[Math.floor(Math.random() * ACTS.length)]; } while (ACTS.length > 1 && n === act); return n; };
-renderAct(act, 0, 0);
-host.appendChild(S); host.classList.add('live'); host.dataset.act = act.name;
-// 보일 때만, 초당 30장까지만 그린다. 한 판이 끝나면 다음 판을 뽑는다
+nextAct(); renderAt(t); host.classList.add('live');
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitEpoch++; });
+// 보일 때만, 초당 30장까지만 그린다
 if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(host);
-function frame(now) {
+function frame(ts) {
   requestAnimationFrame(frame);
-  if (!last) last = now;
-  const dt = now - last;
-  if (!seen || document.hidden) { last = now; return; }
+  if (!last) last = ts;
+  const dt = ts - last;
+  if (!seen || document.hidden) { last = ts; return; }
   if (dt < 32) return;
-  last = now; const step = Math.min(dt, 100) / 1000; actT += step; total += step;
-  if (actT >= act.L) { actT -= act.L; act = nextAct(); host.dataset.act = act.name; }
-  renderAct(act, actT, total);
+  last = ts; t += Math.min(dt, 100) / 1000;
+  if (t >= T1) nextAct();
+  renderAt(t);
 }
 requestAnimationFrame(frame);
 })();

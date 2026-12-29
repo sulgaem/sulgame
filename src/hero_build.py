@@ -1,115 +1,84 @@
 #!/usr/bin/env python3
 """첫 화면의 움직이는 마스코트(assets/hero.js)를 만든다. 실행: python3 src/hero_build.py
-그림 그리는 코드는 게임 영상 장면(src/video/tofu-scene.html)의 것을 그대로 쓰고, 12초짜리 끊김 없는 되풀이 대본만 새로 붙인다."""
-import pathlib, re
+게임 영상과 같은 엔진(src/video/engine.html)과 같은 대본(src/video/gen-scripts.py)을 쓴다.
+영상이 있는 모든 게임을 한 판씩, 순서는 그때그때 뽑아서 이어 보여 준다."""
+import importlib.util, json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-src = (ROOT / 'src/video/tofu-scene.html').read_text(encoding='utf-8')
-js = src[src.index('<script>') + 8:src.index('</script>')]
-js = js[:js.index('/* ---------- 위아래 고정 영역')]                       # 자막·로고·대본은 뺀다
-a, b = js.index('/* ---------- 배경: 어두운 스튜디오'), js.index('/* ---------- 마스코트')
-js = js[:a] + js[b:]                                                        # 배경도 뺀다(첫 화면의 초록 판 위에 그린다)
-js = js.replace("const S = document.getElementById('s');", "const S = document.createElementNS(NS, 'svg');\nS.setAttribute('viewBox', '0 270 1080 1130'); S.setAttribute('class', 'hero-live'); S.setAttribute('aria-hidden', 'true');")
-js = js.replace("'g' + (gid++)", "'hg' + (gid++)").replace("id: 'sh'", "id: 'hsh'").replace("id: 'soft'", "id: 'hsoft'")
-js = re.sub(r",?\s*filter: 'url\(#sh\)'", '', js)                           # 매 장면 그림자 계산은 휴대폰에 무겁다
-assert 'url(#sh)' not in js and "getElementById('s')" not in js
-loop = r'''
-/* ---------- 첫 화면 되풀이: 영상이 있는 게임을 한 판씩, 순서는 그때그때 뽑는다 ----------
-   판마다 처음과 끝이 같은 앉은 자세라서 어떤 순서로 이어도 끊기지 않는다. 새 영상이 생기면 ACTS에 한 판을 더한다. */
-const TAU = Math.PI * 2;
-const ORDER = CAST.map(c => c.key);
-const X = Object.fromEntries(CAST.map(c => [c.key, c.x]));
-const lookAt = (key, target) => [clamp((X[target] - X[key]) / 60, -9, 9), 0];
-const span = (t, t0, t1, i = .22, o = .22) => (t < t0 || t > t1 ? 0 : Math.min(easeOut(prog(t, t0, i)), 1 - easeInOut(prog(t, t1 - o, o))));
-const NAMES = { 1: '한 모', 2: '두 모', 3: '세 모', 4: '네 모', 5: '다섯 모' };
-const moOf = (center, key) => { const n = ORDER.length, d = ((ORDER.indexOf(key) - ORDER.indexOf(center)) % n + n) % n; return [3, 2, 1, 5, 4][d]; };
-const others = k => ORDER.filter(x => x !== k);
-const ACTS = [
-  { name: '공공칠빵', L: 12,
-    bubbles: [['dog', '공!', .6, 1.5, true], ['cat', '공!', 1.7, 2.6, true], ['bunny', '칠!', 2.8, 3.7, true], ['moon', '빵!', 3.9, 4.9, true], ['bunny', '으악!', 5.0, 6.5], ['cat', '으악!', 5.0, 6.5], ['bear', '한 판 더!', 9.0, 10.8]],
-    passes: [['dog', 'cat', .55, 1.55], ['cat', 'bunny', 1.65, 2.65], ['bunny', 'moon', 2.75, 3.75], ['moon', 'bear', 3.85, 4.95]],
-    shocks: [['bunny', 4.95, 6.6], ['cat', 4.95, 6.6]], laugh: [[ORDER, 6.7, 8.4]], sway: [8.5, 11.8],
-    extra(t, st) { if (t >= 4.2 && t < 6.5) { st.bear.eyes = 'wide'; st.bear.mouth = 'open'; } const k = span(t, 9.0, 10.8, .25, .3); if (k > 0) { st.bear.armR = lerp(st.bear.armR, 150, k); st.bear.bounce += 6 * k; } } },
-  { name: '눈치게임', L: 10.8,
-    bubbles: [['cat', '눈치게임 시작!', .5, 1.7], ['dog', '1!', 2.1, 3.0, true], ['bear', '2!', 3.4, 4.3, true], ['bunny', '3!', 5.0, 6.1, true], ['moon', '3!', 5.0, 6.1, true]],
-    stands: [['dog', 2.0, 7.7], ['bear', 3.3, 7.7], ['bunny', 4.9, 7.7], ['moon', 4.9, 7.7]],
-    stamps: [['bunny', 6.25, 7.5, -7], ['moon', 6.25, 7.5, 6]], laugh: [[['dog', 'bear', 'cat'], 6.4, 7.7]], sway: [8.3, 10.6],
-    extra(t, st) { if (t >= 6.1 && t < 7.6) ['bunny', 'moon'].forEach(k => { st[k].eyes = 'wide'; st[k].mouth = 'shock'; st[k].sweat = clamp((t - 6.1) * 3, 0, .9) * (1 - prog(t, 7.3, .3)); }); } },
-  { name: '바니바니', L: 12,
-    bubbles: [['moon', '바니바니', .6, 1.75], ['moon', '바니바니!', 1.9, 2.9], ['bunny', '바니바니', 3.1, 5.0], ['dog', '당근당근', 3.4, 5.0], ['bear', '당근당근', 3.4, 5.0], ['bunny', '바니바니!', 5.3, 6.3], ['cat', '바니바니', 6.5, 8.3], ['bear', '당근당근', 6.8, 8.3], ['moon', '당근당근', 6.8, 8.3]],
-    ears: [['moon', .5, 1.85], ['bunny', 3.0, 5.2], ['cat', 6.4, 8.4]],
-    passes: [['moon', 'bunny', 1.9, 2.95], ['bunny', 'cat', 5.3, 6.3]],
-    carrots: [['dog', 3.35, 5.1], ['bear', 3.35, 5.1], ['bear', 6.75, 8.4], ['moon', 6.75, 8.4]], laugh: [[ORDER, 8.7, 10.1]], sway: [10.2, 11.8] },
-  { name: '두부 게임', L: 12,
-    turns: [[.5, 3.15, 'bear'], [3.3, 5.75, 'bunny'], [5.9, 10.4, 'cat']],
-    bubbles: [['bear', '두부, 네 모!', 1.6, 3.0], ['bunny', '두부, 한 모!', 4.2, 5.6], ['cat', '두부, 두 모!', 6.6, 8.0], ['moon', '어? 나야?', 8.3, 9.3]],
-    passes: [['bear', 'bunny', 1.8, 3.05], ['bunny', 'cat', 4.4, 5.65], ['cat', 'moon', 6.8, 8.05]], laugh: [[others('moon'), 9.4, 10.5]], sway: [10.6, 11.8],
-    extra(t, st) { if (t >= 6.9 && t < 8.3) { st.moon.eyes = 'closed'; st.moon.look = [0, -3]; } if (t >= 8.3 && t < 9.4) { st.moon.eyes = 'wide'; st.moon.mouth = t < 9.0 ? 'open' : 'shock'; st.moon.sweat = clamp((t - 8.3) * 3, 0, .9); const k = span(t, 8.3, 9.4); st.moon.armL = lerp(14, 110, k); st.moon.armR = lerp(14, 110, k); } } },
-];
-function renderAct(A, t, T) {
-  const st = {};
-  CAST.forEach((c, i) => { st[c.key] = { s: 0, bounce: 4 + 4 * Math.sin(TAU * T / 1.2 + i * 1.3), mouth: 'smile', eyes: 'open', look: [0, 0], armL: 14, armR: 14, squash: 0 }; });
-  CAST.forEach((c, i) => { if ((T + i * 1.37) % 4.3 < .13) st[c.key].eyes = 'closed'; });                    // 가끔 눈을 깜빡인다
-  (A.bubbles || []).forEach(([key, , t0, t1]) => { if (t >= t0 && t < t1) { if (Math.sin((t - t0) * 14) > -.3) st[key].mouth = 'open'; CAST.forEach(c => { if (c.key !== key) st[c.key].look = lookAt(c.key, key); }); } });
-  (A.stands || []).forEach(([key, t0, t1]) => { const k = span(t, t0, t1, .25, .35); if (k > 0) { st[key].s = k; st[key].armL = lerp(14, 40, k); st[key].armR = lerp(14, 40, k); } });
-  (A.ears || []).forEach(([key, t0, t1]) => { const k = span(t, t0, t1); if (k > 0) { const w = 10 * Math.sin((t - t0) * 11); st[key].armL = lerp(14, 163 + w, k); st[key].armR = lerp(14, 163 - w, k); st[key].bounce += 6 * k * Math.abs(Math.sin((t - t0) * 5.5)); } });
-  let arrowK = 0, arrowFrom = null, arrowTo = null;
-  (A.passes || []).forEach(([key, to, t0, t1]) => {
-    const k = span(t, t0, t1, .2, .2); if (k <= 0) return;
-    const right = X[to] > X[key];
-    st[key][right ? 'armR' : 'armL'] = lerp(14, 104 + 6 * Math.sin((t - t0) * 9), k); st[key][right ? 'armL' : 'armR'] = lerp(14, 60, k);
-    st[key].tilt = (right ? 7 : -7) * k; st[key].look = lookAt(key, to); st[to].look = lookAt(to, key);
-    arrowK = t > t1 - .16 || (A.turns && Math.abs(X[to] - X[key]) < 260) ? 0 : prog(t, t0 + .1, .45); arrowFrom = chars[key]; arrowTo = chars[to];
-  });
-  (A.carrots || []).forEach(([key, t0, t1]) => { const k = span(t, t0, t1); if (k > 0) { const w = Math.sin((t - t0) * 10); st[key].armL = lerp(14, 128 + 16 * w, k); st[key].armR = lerp(14, 128 - 16 * w, k); st[key].bounce += 5 * k * Math.abs(w); } });
-  (A.shocks || []).forEach(([key, t0, t1]) => { const k = span(t, t0, t1, .16, .22); if (k > 0) { const w = 7 * Math.sin((t - t0) * 16); st[key].armL = lerp(14, 158 + w, k); st[key].armR = lerp(14, 158 - w, k); st[key].eyes = 'wide'; st[key].mouth = 'shock'; st[key].bounce += 9 * k * Math.abs(Math.sin((t - t0) * 7)); } });
-  (A.laugh || []).forEach(([keys, t0, t1]) => { if (t >= t0 && t < t1) keys.forEach((k, i) => { st[k].mouth = 'laugh'; st[k].eyes = 'closed'; st[k].bounce += 10 * span(t, t0, t1, .2, .3) * Math.abs(Math.sin((t - t0) * 9 + i)); }); });
-  if (A.sway) { const k = span(t, A.sway[0], A.sway[1], .5, .6); if (k > 0) CAST.forEach((c, i) => { const w = Math.sin(TAU * T / 1.2 + i * 1.3); st[c.key].armL = lerp(st[c.key].armL, 52 + 22 * w, k); st[c.key].armR = lerp(st[c.key].armR, 52 - 22 * w, k); }); }
-  if (A.extra) A.extra(t, st);
-  CAST.forEach(c => setChar(chars[c.key], st[c.key]));
-  CAST.forEach(c => { let k = 0, w = 0; (A.ears || []).concat(A.shocks || []).forEach(([key, t0, t1]) => { if (key === c.key) { const v = span(t, t0, t1, .16, .22); if (v > k) { k = v; w = 8 * Math.sin((t - t0) * 12); } } }); setPaws(chars[c.key], k, w); });
-  const pop = (t0, t1) => t < t0 || t > t1 ? 0 : Math.min(prog(t, t0, .2), 1 - prog(t, t1 - .14, .14));
-  // 두부 게임의 이름표
-  let up = 0;
-  CAST.forEach((c, i) => {
-    let k = 0, text = '', hot = false;
-    (A.turns || []).forEach(([t0, t1, center]) => { const mo = moOf(center, c.key), wait = Math.abs(mo - 3) * .12; const v = t < t0 + wait || t > t1 ? 0 : Math.min(prog(t, t0 + wait, .22), 1 - prog(t, t1 - .12, .12)); if (v > k) { k = v; text = NAMES[mo]; hot = mo === 3; } });
-    let pulse = 0; if (A.turns) A.passes.forEach(([, to, p0, p1]) => { if (to === c.key && t >= p0 && t < p1) pulse = Math.abs(Math.sin((t - p0) * 7)); });
-    setLabel(labels[i], chars[c.key], text, k * (1 + .22 * pulse), hot || pulse > 0); up = Math.max(up, Math.min(k, 1));
-  });
-  window.LABEL_UP = 88 * up; window.BUBBLE_CEIL = up > 0 ? Math.min(...CAST.map(c => chars[c.key].topY)) - 46 - 38 - 18 : 1e9;
-  let slot = 0;
-  (A.bubbles || []).forEach(([key, text, t0, t1, big]) => { const k = pop(t0, t1); if (k > 0 && slot < bubbles.length) setBubble(bubbles[slot++], chars[key], text, k, !!big); });
-  for (; slot < bubbles.length; slot++) setBubble(bubbles[slot], chars.dog, '', 0);
-  let ss = 0;
-  (A.stamps || []).forEach(([key, t0, t1, rot]) => { const k = pop(t0, t1); if (k > 0 && ss < stamps.length) setStamp(stamps[ss++], chars[key], k, rot); });
-  for (; ss < stamps.length; ss++) setStamp(stamps[ss], chars.dog, 0, 0);
-  let cs = 0;
-  (A.carrots || []).forEach(([key, t0, t1]) => { const k = pop(t0, t1); if (k > 0 && cs < carrots.length - 1) { const w = 10 * Math.sin((t - t0) * 10); setCarrot(carrots[cs++], chars[key], -1, k, w); setCarrot(carrots[cs++], chars[key], 1, k, -w); } });
-  for (; cs < carrots.length; cs++) setCarrot(carrots[cs], chars.dog, 1, 0);
-  if (arrowFrom) setArrow(arrowFrom, arrowTo, arrowK, 470); else setArrow(chars.dog, chars.bear, 0, 470);
+spec = importlib.util.spec_from_file_location('scripts', ROOT / 'src/video/gen-scripts.py'); scripts = importlib.util.module_from_spec(spec); spec.loader.exec_module(scripts)
+D, B, R, C, M, ALL = 'dog', 'bunny', 'bear', 'cat', 'moon', 'all'
+# 따로 만든 영상 네 편(눈치게임, 바니바니, 공공칠빵, 두부)은 첫 화면용 대본을 여기 둔다
+EXTRA = {
+    'nunchi': dict(intro='눈치게임 시작!', losers=[B, M], failAt=14.0,
+                   stands=[[D, 3.4, 16.2], [R, 6.3, 16.2], [C, 9.4, 16.2], [[B, M], 13.3, 16.2]],
+                   bubbles=[[D, '1!', 3.4, 4.4, 1], [R, '2!', 6.3, 7.3, 1], [C, '3!', 9.4, 10.4, 1], [B, '4!', 13.3, 14.5, 1], [M, '4!', 13.3, 14.5, 1]],
+                   boards=[['동시에 외쳤어요', 14.6, 16.0, '']]),
+    'bunny': dict(intro='하늘에서 내려온 토끼가 하는 말!', losers=[M], failAt=15.3,
+                  ears=[[M, 3.4, 5.7], [B, 6.3, 8.8], [C, 9.4, 12.7], [D, 13.3, 15.4]],
+                  carrots=[[D, 6.6, 8.8], [R, 6.6, 8.8], [R, 9.7, 12.7], [M, 9.7, 12.7], [B, 13.6, 15.4]],
+                  bubbles=[[M, '바니바니', 3.5, 5.5, 0], [B, '바니바니', 6.4, 8.6, 0], [D, '당근당근', 6.8, 8.6, 0], [R, '당근당근', 6.8, 8.6, 0], [C, '바니바니', 9.5, 12.4, 0], [R, '당근당근', 9.9, 12.4, 0], [M, '당근당근', 9.9, 12.4, 0],
+                           [D, '바니바니', 13.4, 15.2, 0], [B, '당근당근', 13.8, 15.2, 0], [M, '어?', 15.2, 16.0, 1]],
+                  passes=[[M, B, 5.0, 5.9, 0], [B, C, 8.0, 8.9, 0], [C, D, 12.0, 12.9, 0]]),
+    'zero-zero-seven': dict(intro='공공칠빵!', losers=[C], failAt=15.2,
+                            bubbles=[[D, '공!', 3.5, 4.5, 1], [C, '공!', 6.3, 7.3, 1], [B, '칠!', 9.4, 10.4, 1], [M, '빵!', 11.4, 12.4, 1], [B, '으악!', 13.3, 14.6, 1], [C, '...으악?', 15.0, 16.0, 0]],
+                            passes=[[D, C, 3.5, 4.7, 0], [C, B, 6.3, 7.5, 0], [B, M, 9.4, 10.6, 0], [M, R, 11.4, 12.7, 0]], shocks=[[B, 13.3, 14.8]]),
+    'tofu': dict(intro='두부 두부 두부!', losers=[M], failAt=15.4,
+                 labels=[[R, '세 모', 3.4, 8.9, 1], [C, '두 모', 3.5, 8.9, 0], [B, '네 모', 3.5, 8.9, 0], [M, '한 모', 3.6, 8.9, 0], [D, '다섯 모', 3.6, 8.9, 0],
+                         [B, '세 모', 9.3, 12.9, 1], [R, '두 모', 9.4, 12.9, 0], [D, '네 모', 9.4, 12.9, 0], [C, '한 모', 9.5, 12.9, 0], [M, '다섯 모', 9.5, 12.9, 0],
+                         [C, '세 모', 13.2, 15.9, 1], [M, '두 모', 13.3, 15.9, 0], [R, '네 모', 13.3, 15.9, 0], [D, '한 모', 13.4, 15.9, 0], [B, '다섯 모', 13.4, 15.9, 0]],
+                 bubbles=[[R, '두부, 네 모!', 6.3, 8.5, 0], [B, '두부, 한 모!', 9.7, 12.0, 0], [C, '두부, 두 모!', 13.5, 14.8, 0], [M, '어? 나야?', 15.2, 16.0, 0]],
+                 passes=[[R, B, 6.5, 8.6, 0], [B, C, 9.9, 12.2, 0], [C, M, 13.6, 14.9, 0]]),
 }
-deck.setAttribute('display', 'none');
-let act = ACTS[Math.floor(Math.random() * ACTS.length)], actT = 0, total = 0, last = 0, seen = true;
-const nextAct = () => { let n; do { n = ACTS[Math.floor(Math.random() * ACTS.length)]; } while (ACTS.length > 1 && n === act); return n; };
-renderAct(act, 0, 0);
-host.appendChild(S); host.classList.add('live'); host.dataset.act = act.name;
-// 보일 때만, 초당 30장까지만 그린다. 한 판이 끝나면 다음 판을 뽑는다
+acts = []
+for g in scripts.GAMES.values():
+    gid = g['id']
+    if gid in scripts.S: sc = {k: v for k, v in scripts.S[gid].items() if k not in ('caps', 'card', 'check', 'poster') and v not in ([], None)}
+    elif gid in EXTRA:
+        sc = dict(EXTRA[gid]); sc['chant'] = [.9, 2.9]; sc.setdefault('bubbles', []).append([ALL, sc.pop('intro'), .9, 2.8, 0])
+    else: continue
+    sc['id'] = gid; sc['name'] = g['name']; acts.append(sc)
+
+src = (ROOT / 'src/video/engine.html').read_text(encoding='utf-8')
+js = src[src.index('<script>') + 8:src.index('</script>')]
+def cut(js, a, b, keep=''):
+    i, j = js.index(a), js.index(b); return js[:i] + keep + js[j:]
+js = cut(js, '/* ---------- 배경: 어두운 스튜디오', '/* ---------- 마스코트')            # 첫 화면의 초록 판 위에 그린다
+js = cut(js, '/* ---------- 위아래 고정 영역', '/* ---------- 공용 재생기')                # 로고와 자막은 뺀다
+js = cut(js, '  // 자막\n', 'window.audit = function', '};\n')                         # 자막 그리는 부분
+js = js[:js.index('window.audit = function')]
+js = js.replace("const S = document.getElementById('s');", "const S = document.createElementNS(NS, 'svg');\nS.setAttribute('viewBox', '0 180 1080 1220'); S.setAttribute('class', 'hero-live'); S.setAttribute('aria-hidden', 'true');\nhost.insertBefore(S, host.firstChild);")
+js = js.replace("'g' + (gid++)", "'hg' + (gid++)").replace("id: 'sh'", "id: 'hsh'").replace("id: 'soft'", "id: 'hsoft'")
+js = re.sub(r",?\s*filter: 'url\(#sh\)'", '', js)                                       # 매 장면 그림자 계산은 휴대폰에 무겁다
+js = js.replace('window.setScript = function', 'const setScript = function').replace('window.renderAt = function', 'const renderAt = function').replace('  window.EVENTS = EVENTS;\n', '')
+assert 'url(#sh)' not in js and "getElementById('s')" not in js and 'capL1' not in js and 'window.renderAt =' not in js and 'window.setScript =' not in js
+loop = r'''
+/* ---------- 한 판씩 이어 하기: 구호부터 걸리는 순간까지 보여 주고, 다음 게임을 뽑는다 ---------- */
+const ACTS = __ACTS__;
+const T0 = .6, T1 = 16.98, now = document.getElementById('hero-now');
+let bag = [], act = null, t = T0, last = 0, seen = true;
+function nextAct() {
+  if (!bag.length) { bag = ACTS.map((_, i) => i); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } if (act && ACTS[bag[bag.length - 1]] === act) bag.unshift(bag.pop()); }
+  act = ACTS[bag.pop()]; setScript(act); t = T0; host.dataset.act = act.name;
+  if (now) { now.textContent = '지금 하는 게임 · ' + act.name; now.href = '/game/' + act.id + '/'; now.hidden = false; }
+}
+nextAct(); renderAt(t); host.classList.add('live');
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitEpoch++; });
+// 보일 때만, 초당 30장까지만 그린다
 if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(host);
-function frame(now) {
+function frame(ts) {
   requestAnimationFrame(frame);
-  if (!last) last = now;
-  const dt = now - last;
-  if (!seen || document.hidden) { last = now; return; }
+  if (!last) last = ts;
+  const dt = ts - last;
+  if (!seen || document.hidden) { last = ts; return; }
   if (dt < 32) return;
-  last = now; const step = Math.min(dt, 100) / 1000; actT += step; total += step;
-  if (actT >= act.L) { actT -= act.L; act = nextAct(); host.dataset.act = act.name; }
-  renderAct(act, actT, total);
+  last = ts; t += Math.min(dt, 100) / 1000;
+  if (t >= T1) nextAct();
+  renderAt(t);
 }
 requestAnimationFrame(frame);
-'''
+'''.replace('__ACTS__', json.dumps(acts, ensure_ascii=False, separators=(',', ':')))
 out = ('/* 술껨 첫 화면: 술게임 하는 마스코트 다섯. src/hero_build.py 가 만든 파일이라 직접 고치지 않는다. */\n'
        "(function () {\n'use strict';\nconst host = document.querySelector('.hero-art');\n"
        "if (!host || !window.requestAnimationFrame || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;\n"
        + js + loop + '})();\n')
 (ROOT / 'assets/hero.js').write_text(out, encoding='utf-8')
-print('hero.js', len(out), 'bytes')
+print('hero.js', len(out.encode()), 'bytes |', len(acts), 'games')

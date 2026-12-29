@@ -15,7 +15,9 @@ const span = (t, t0, t1, i = .22, o = .22) => (t < t0 || t > t1 ? 0 : Math.min(e
 const pop = (t, t0, t1) => t < t0 || t > t1 ? 0 : Math.min(prog(t, t0, .24), 1 - prog(t, t1 - .14, .14));
 const who = w => w === 'all' ? ORDER : Array.isArray(w) ? w : [w];
 // 글자 폭에 맞춰 크기를 줄인다
-function fit(node, str, size, max) { node.textContent = str; node.setAttribute('font-size', size); const w = node.getComputedTextLength(); if (w > max) { size = size * max / w; node.setAttribute('font-size', size); return [max, size]; } return [w, size]; }
+let fitEpoch = 0;
+function fit(node, str, size, max) { const key = fitEpoch + '|' + str + '|' + size + '|' + max; if (node._fk === key) return node._fv; node._fk = key; node._fv = fit0(node, str, size, max); return node._fv; }
+function fit0(node, str, size, max) { node.textContent = str; node.setAttribute('font-size', size); const w = node.getComputedTextLength(); if (w > max) { size = size * max / w; node.setAttribute('font-size', size); return [max, size]; } return [w, size]; }
 // 위쪽 알림판: 주제, 제시어, 숫자
 const board = el('g', { opacity: 0 }, fx);
 const boardRect = el('rect', { rx: 34, fill: '#FFFDF8', stroke: '#F2B826', 'stroke-width': 10, filter: 'url(#sh)' }, board);
