@@ -38,6 +38,9 @@ with sync_playwright() as pw:
         tmp.write_text(doc, encoding='utf-8')
         pg.goto(tmp.as_uri()); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(150)
         pg.screenshot(path=str(out))
+        # 색 수를 줄여 용량을 낮춥니다. 평면 색 위주라 눈에 띄는 차이는 없습니다.
+        from PIL import Image
+        Image.open(out).convert('RGB').quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out, optimize=True)
     b.close()
 tmp.unlink()
 print('og images:', len(jobs))

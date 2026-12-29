@@ -52,6 +52,15 @@ def meta_html(g):
     return out
 
 
+# 글꼴: 사이트에 나오는 글자만 남겨 직접 싣습니다. 글자는 이 파일의 문구, 게임 데이터, 스크립트에서 모읍니다.
+import fonts
+_site_chars = set()
+for _f in (pathlib.Path(__file__), ROOT / 'src' / 'games.json', ROOT / 'assets' / 'app.js'):
+    _site_chars |= set(_f.read_text(encoding='utf-8'))
+_site_chars |= set('←→↑↓○●·…©−×')   # 문구에 엔티티로 들어가 원문에 안 보이는 기호
+FONT_PRELOAD = ''.join(f'<link rel="preload" href="{u}" as="font" type="font/woff2" crossorigin>\n' for u in fonts.make(_site_chars))
+
+
 def stamp(rel):
     data = (ROOT / rel).read_bytes()
     return hashlib.sha1(data).hexdigest()[:8]
@@ -78,9 +87,7 @@ def head(title, desc, path, image='/og.png', extra=''):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {extra}<link rel="icon" href="{ICON}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
+{FONT_PRELOAD}<link rel="stylesheet" href="/assets/fonts.css?v={stamp('assets/fonts.css')}">
 <link rel="stylesheet" href="/assets/app.css?v={stamp('assets/app.css')}">
 </head>
 '''
@@ -488,11 +495,11 @@ PRIVACY = f'''    <p class="lead">시행일 {TODAY}</p>
     <h2>수집하는 개인정보</h2>
     <p>술껨은 회원 가입이 없으며, 이름, 연락처 같은 개인정보를 직접 수집하지 않습니다.</p>
     <h2>이용자 기기에 저장되는 정보</h2>
-    <p>담아 둔 게임 세트, 큰 글씨 설정, 마지막으로 고른 자리와 필터는 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+    <p>담아 둔 게임 세트, 큰 글씨 설정, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터는 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
     <h2>외부 서비스가 처리하는 정보</h2>
     <ul>
       <li>사이트는 GitHub Pages에서 제공됩니다. 접속 과정에서 GitHub이 보안과 운영을 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다.</li>
-      <li>글꼴은 Google Fonts에서 불러옵니다. 이 과정에서 이용자의 IP 주소가 Google에 전달될 수 있습니다.</li>
+      <li>글꼴은 술껨 사이트에서 직접 제공하며, 글꼴을 불러올 때 다른 업체로 정보가 전달되지 않습니다.</li>
     </ul>
     <h2>방문 통계</h2>
     <p>현재 방문 통계 도구를 쓰지 않습니다. 도입하게 되면 수집 항목과 목적을 이 방침에 먼저 반영합니다.</p>
