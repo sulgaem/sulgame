@@ -40,6 +40,12 @@ THEMES = {
                        5, 9, 12, None, 9, None, 5, None, 4, 7, 12, None, 7, None, 4, None, 2, 5, 9, None, 7, None, 5, 2, 0, None, 12, None, 0, None, None, None],
                   bass=[0, 12, 0, 12, 0, 12, 0, 12, 5, 17, 5, 17, 0, 12, 0, 12, 5, 17, 5, 17, 0, 12, 0, 12, 7, 19, 7, 19, 0, 12, 7, 19],
                   bass_len=.30, kick=[0], clap=[2], hat=(.05, .09), block=[]),
+    # 공공칠빵: 살금살금 다가가다 "빵" 하고 터지는 느낌. 손가락 튕기는 소리와 끊어 치는 베이스
+    'zero-zero-seven': dict(bpm=108, root=2, lead='square', lead_len=.09, lead_rel=.06, lead_gain=.085, swing=.10, hop=0,
+                            mel=[0, None, None, 7, None, 10, None, None, 9, None, 7, None, 5, None, None, None, 0, None, None, 7, None, 10, None, 12, None, None, 10, None, 9, 7, None, None,
+                                 3, None, None, 10, None, 12, None, None, 14, None, 12, None, 10, None, None, None, 9, None, 7, None, 5, None, 3, None, 0, None, None, None, 12, None, None, None],
+                            bass=[0, None, 0, 10, None, 0, None, 7, 0, None, 0, 10, None, 5, 7, None, -2, None, -2, 8, None, -2, None, 5, 0, None, 0, 10, None, 7, 5, None],
+                            bass_len=.26, kick=[0], clap=[], hat=(.0, .06), block=[2]),
 }
 def music(buf, dur, theme='default'):
     th = THEMES[theme]; beat = 60 / th['bpm']; step = beat / 2; steps = int(dur / step); root = th['root']

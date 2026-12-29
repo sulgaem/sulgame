@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="5ad6e8de30">
+<html lang="ko" data-build="76405a801e">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,13 +45,13 @@
     <a class="back" href="/#games">← 게임 목록</a>
     <h1 id="d-name">공공칠빵</h1>
     <p class="lead" id="d-one">&quot;빵!&quot; 맞은 사람의 양옆이 &quot;으악!&quot;</p>
-    <div class="meta" id="d-meta"><span>4명 이상</span><span>5분</span><span>난이도 보통</span><span>또래끼리</span></div>
+    <div class="meta" id="d-meta"><span>4명 이상</span><span>5분</span><span>난이도 보통</span><span>또래끼리</span><span class="vid">영상</span></div>
     <div class="d-body">
-      <div class="vwrap">
+      <div class="vwrap has-video">
         <div class="video" id="player">
-          <video id="vid" hidden playsinline controls preload="metadata"></video>
-          <span class="ai-badge" id="ai-badge" hidden>AI로 만든 영상</span>
-          <div class="ani" id="ani">
+          <video id="vid" src="/video/zero-zero-seven.mp4?v=1" poster="/video/zero-zero-seven.jpg?v=1" playsinline controls preload="metadata"></video>
+          <span class="ai-badge" id="ai-badge">AI로 만든 영상</span>
+          <div class="ani" id="ani" hidden>
             <small>자막 미리보기 · 영상 준비 중</small>
             <div class="ani-mid" aria-live="polite"><b id="ani-step">4명 이상 · 5분</b><strong id="ani-text">공공칠빵</strong></div>
             <div>
@@ -59,6 +59,10 @@
               <button type="button" class="ani-btn" id="ani-toggle">20초 미리보기 재생</button>
             </div>
           </div>
+        </div>
+        <div class="cuts" id="cuts">
+          <h2>컷 바로 가기</h2>
+          <div class="cutlist"><button class="chip" type="button" data-cut="0"><b>0:00</b> 시작 구호</button><button class="chip" type="button" data-cut="3"><b>0:03</b> &quot;공!&quot;</button><button class="chip" type="button" data-cut="6"><b>0:06</b> &quot;공!&quot; 다음 &quot;칠!&quot;</button><button class="chip" type="button" data-cut="9"><b>0:09</b> &quot;빵!&quot;과 &quot;으악!&quot;</button><button class="chip" type="button" data-cut="13"><b>0:13</b> 늦으면 걸려요</button><button class="chip" type="button" data-cut="17"><b>0:17</b> 벌칙</button></div>
         </div>
         <div class="shots">
           <h2>이런 자리에 좋아요</h2>
@@ -78,7 +82,7 @@
               <button type="button" id="next" aria-label="다음 카드">→</button>
             </div>
           </div>
-          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>첫 사람이 누군가를 가리키며 &quot;공!&quot;을 외쳐요.</span></div><div class="hw"><b>2</b><span>지목받은 사람이 다른 사람에게 &quot;공!&quot;, 그다음 사람이 또 다른 사람에게 &quot;칠!&quot;을 넘겨요.</span></div><div class="hw"><b>3</b><span>&quot;칠&quot;을 받은 사람이 총 쏘는 손짓으로 누군가를 가리키며 &quot;빵!&quot;을 외쳐요.</span></div><div class="hw"><b>4</b><span>&quot;빵&quot;을 맞은 사람의 양옆 두 사람이 두 손을 들며 &quot;으악!&quot; 해요. 틀리거나 늦으면 걸려요.</span></div></div>
+          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>첫 사람이 누군가를 가리키며 &quot;공!&quot;을 외쳐요.</span><button class="cutbtn" type="button" data-cut="3" data-scroll="1">영상에서 보기 · 0:03</button></div><div class="hw"><b>2</b><span>지목받은 사람이 다른 사람에게 &quot;공!&quot;, 그다음 사람이 또 다른 사람에게 &quot;칠!&quot;을 넘겨요.</span><button class="cutbtn" type="button" data-cut="6" data-scroll="1">영상에서 보기 · 0:06</button></div><div class="hw"><b>3</b><span>&quot;칠&quot;을 받은 사람이 총 쏘는 손짓으로 누군가를 가리키며 &quot;빵!&quot;을 외쳐요.</span><button class="cutbtn" type="button" data-cut="9" data-scroll="1">영상에서 보기 · 0:09</button></div><div class="hw"><b>4</b><span>&quot;빵&quot;을 맞은 사람의 양옆 두 사람이 두 손을 들며 &quot;으악!&quot; 해요. 틀리거나 늦으면 걸려요.</span><button class="cutbtn" type="button" data-cut="13" data-scroll="1">영상에서 보기 · 0:13</button></div></div>
         </div>
         <div class="note how">
           <h3>이렇게 진행해요</h3>
@@ -196,8 +200,8 @@
     </div>
   </div>
 </div>
-<script>window.SULGAME_GAME={"id":"zero-zero-seven","name":"공공칠빵","one":"\"빵!\" 맞은 사람의 양옆이 \"으악!\"","sit":["campus","friends"],"min":4,"max":99,"gen":"peer","level":2,"nonalc":false,"time":"5분","cards":["첫 사람이 누군가를 가리키며 \"공!\"을 외쳐요.","지목받은 사람이 다른 사람에게 \"공!\", 그다음 사람이 또 다른 사람에게 \"칠!\"을 넘겨요.","\"칠\"을 받은 사람이 총 쏘는 손짓으로 누군가를 가리키며 \"빵!\"을 외쳐요.","\"빵\"을 맞은 사람의 양옆 두 사람이 두 손을 들며 \"으악!\" 해요. 틀리거나 늦으면 걸려요."],"variant":"소리 없이 손짓과 표정만으로 하는 \"침묵의 공공칠빵\"도 인기예요.","ex":["\"공!\" \"공!\" \"칠!\"이 세 사람을 거쳐 가요.","네 번째 사람이 A를 가리키며 \"빵!\"","A의 왼쪽 사람만 \"으악!\" 하고 오른쪽 사람은 가만히 있어서 걸려요."],"var":[{"q":"양옆 중 한 명만 \"으악\" 했다면?","a":"하지 않은 사람만 걸려요."},{"q":"\"빵\"이 누구를 가리켰는지 애매하다면?","a":"쏜 사람이 걸려요."}],"modes":{"mild":"속도를 늦추고 \"으악\" 대신 만세만 해요.","comic":"\"으악\" 대신 각자 정한 리액션을 해요.","flirt":"\"빵\" 대신 손하트를 쏴요. 맞은 사람의 양옆은 \"꺄\" 하고 받아요."},"kind":"rhythm","talk":[{"who":"A","say":"B를 가리키며 \"공!\""},{"who":"B","say":"C를 가리키며 \"공!\""},{"who":"C","say":"D를 가리키며 \"칠!\""},{"who":"D","say":"B에게 총을 쏘는 손짓으로 \"빵!\""},{"who":"A","say":"B의 옆이라 두 손을 들고 \"으악!\""},{"who":"C","say":"B의 옆인데 가만히 있음"},{"who":"모두","say":"\"C도 B 옆자리잖아, 으악 해야지. 걸렸다!\""}],"pens":{"standard":"틀리거나 늦은 사람이 한 잔.","mild":"틀리거나 늦은 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 총 맞은 연기를 5초 동안 해요.","flirt":"걸린 사람은 자기를 쏜 사람에게 손하트를 돌려줘요."},"poll":{"q":"쏜 사람이 맞은 사람의 옆자리라면?","a":"쏜 사람도 \"으악\" 한다","b":"쏜 사람은 안 해도 된다"},"penalties":["다음 판은 소리 없이 손짓만","\"으악\" 리액션 세 가지 버전 보여 주기","총 맞은 연기 5초","다음 판 첫 \"공\" 맡기","슬로 모션으로 \"빵\" 맞기","만세 세 번"],"chant":["공","공","칠","빵!"],"next":["frying-pan","perfect-pitch"]};</script>
-<script src="/assets/data.js?v=4dc64fb4"></script>
+<script>window.SULGAME_GAME={"id":"zero-zero-seven","name":"공공칠빵","one":"\"빵!\" 맞은 사람의 양옆이 \"으악!\"","sit":["campus","friends"],"min":4,"max":99,"gen":"peer","level":2,"nonalc":false,"time":"5분","cards":["첫 사람이 누군가를 가리키며 \"공!\"을 외쳐요.","지목받은 사람이 다른 사람에게 \"공!\", 그다음 사람이 또 다른 사람에게 \"칠!\"을 넘겨요.","\"칠\"을 받은 사람이 총 쏘는 손짓으로 누군가를 가리키며 \"빵!\"을 외쳐요.","\"빵\"을 맞은 사람의 양옆 두 사람이 두 손을 들며 \"으악!\" 해요. 틀리거나 늦으면 걸려요."],"variant":"소리 없이 손짓과 표정만으로 하는 \"침묵의 공공칠빵\"도 인기예요.","ex":["\"공!\" \"공!\" \"칠!\"이 세 사람을 거쳐 가요.","네 번째 사람이 A를 가리키며 \"빵!\"","A의 왼쪽 사람만 \"으악!\" 하고 오른쪽 사람은 가만히 있어서 걸려요."],"var":[{"q":"양옆 중 한 명만 \"으악\" 했다면?","a":"하지 않은 사람만 걸려요."},{"q":"\"빵\"이 누구를 가리켰는지 애매하다면?","a":"쏜 사람이 걸려요."}],"modes":{"mild":"속도를 늦추고 \"으악\" 대신 만세만 해요.","comic":"\"으악\" 대신 각자 정한 리액션을 해요.","flirt":"\"빵\" 대신 손하트를 쏴요. 맞은 사람의 양옆은 \"꺄\" 하고 받아요."},"kind":"rhythm","talk":[{"who":"A","say":"B를 가리키며 \"공!\""},{"who":"B","say":"C를 가리키며 \"공!\""},{"who":"C","say":"D를 가리키며 \"칠!\""},{"who":"D","say":"B에게 총을 쏘는 손짓으로 \"빵!\""},{"who":"A","say":"B의 옆이라 두 손을 들고 \"으악!\""},{"who":"C","say":"B의 옆인데 가만히 있음"},{"who":"모두","say":"\"C도 B 옆자리잖아, 으악 해야지. 걸렸다!\""}],"pens":{"standard":"틀리거나 늦은 사람이 한 잔.","mild":"틀리거나 늦은 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 총 맞은 연기를 5초 동안 해요.","flirt":"걸린 사람은 자기를 쏜 사람에게 손하트를 돌려줘요."},"poll":{"q":"쏜 사람이 맞은 사람의 옆자리라면?","a":"쏜 사람도 \"으악\" 한다","b":"쏜 사람은 안 해도 된다"},"penalties":["다음 판은 소리 없이 손짓만","\"으악\" 리액션 세 가지 버전 보여 주기","총 맞은 연기 5초","다음 판 첫 \"공\" 맡기","슬로 모션으로 \"빵\" 맞기","만세 세 번"],"chant":["공","공","칠","빵!"],"video":"/video/zero-zero-seven.mp4?v=1","poster":"/video/zero-zero-seven.jpg?v=1","cuts":[{"t":0,"n":"시작 구호"},{"t":3,"n":"\"공!\"","card":1},{"t":6,"n":"\"공!\" 다음 \"칠!\"","card":2},{"t":9,"n":"\"빵!\"과 \"으악!\"","card":3},{"t":13,"n":"늦으면 걸려요","card":4},{"t":17,"n":"벌칙"}],"next":["frying-pan","perfect-pitch"]};</script>
+<script src="/assets/data.js?v=44d785bb"></script>
 <script src="/assets/app.js?v=da88ce0a"></script>
 </body>
 </html>
