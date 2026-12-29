@@ -6,4 +6,3 @@ node_modules
 wrangler.jsonc
 .assetsignore
 README.md
-CNAME
