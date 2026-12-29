@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko" data-build="307a5b2f0d">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>술자리 도구: 한 명 뽑기, 순서 정하기, 팀 나누기 · 술껨</title>
+<meta name="description" content="이름을 넣고 한 명 뽑기, 순서 정하기, 팀 나누기를 바로 할 수 있어요. 가입 없이 무료로 써요.">
+<link rel="canonical" href="https://sulgame.com/tools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="술껨">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="술자리 도구: 한 명 뽑기, 순서 정하기, 팀 나누기 · 술껨">
+<meta property="og:description" content="이름을 넣고 한 명 뽑기, 순서 정하기, 팀 나누기를 바로 할 수 있어요. 가입 없이 무료로 써요.">
+<meta property="og:url" content="https://sulgame.com/tools/">
+<meta property="og:image" content="https://sulgame.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png">
+<link rel="alternate" type="application/rss+xml" title="술껨 새 게임" href="/rss.xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1E5A43">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="술껨">
+<link rel="preload" href="/assets/fonts/plex-400-korean.1387cc46.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.7b0c843b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=e586a1be">
+<link rel="stylesheet" href="/assets/app.css?v=c2164d44">
+</head>
+<body data-page="tools">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath><g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
+    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/game/question-cards/">질문 카드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
+    <div class="top-right"><button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
+  </div>
+</header>
+<main>
+<article class="doc tools">
+  <div class="wrap">
+    <a class="back" href="/">← 술껨 첫 화면</a>
+    <h1>술자리 도구</h1>
+    <p class="lead">한 명 뽑기, 순서 정하기, 팀 나누기. 게임을 시작하기 전에 여기서 정해요.</p>
+    <div class="note">
+      <h2>함께하는 사람</h2>
+      <p class="beat-help">이름을 쉼표나 줄바꿈으로 나눠 적어요. 비워 두면 1번, 2번으로 불러요. 이름은 이 휴대폰에만 저장돼요.</p>
+      <textarea id="tl-names" rows="2" placeholder="민지, 준호, 서연, 도윤" aria-label="함께하는 사람 이름"></textarea>
+      <div class="tool-nav" id="tl-count"><button class="tbtn" type="button" data-tl="minus" aria-label="한 명 줄이기">−</button><b class="tool-n" id="tl-n">4명</b><button class="tbtn" type="button" data-tl="plus" aria-label="한 명 늘리기">+</button></div>
+    </div>
+    <div class="tl-grid">
+      <section class="note" id="pick">
+        <h2>한 명 뽑기</h2>
+        <p class="beat-help">술래, 다음 진행자, 벌칙 받을 사람을 정할 때 써요.</p>
+        <p class="tool-card" id="tl-pick-out" aria-live="polite">누가 될까요?</p>
+        <button class="tbtn wide main" type="button" data-tl="pick">한 명 뽑기</button>
+      </section>
+      <section class="note" id="order">
+        <h2>순서 정하기</h2>
+        <p class="beat-help">시작 순서나 앉는 자리를 정할 때 써요.</p>
+        <ol class="tl-list" id="tl-order-out" aria-live="polite"></ol>
+        <button class="tbtn wide main" type="button" data-tl="order">순서 섞기</button>
+      </section>
+      <section class="note" id="team">
+        <h2>팀 나누기</h2>
+        <p class="beat-help">몸으로 말해요, 윷놀이처럼 팀으로 하는 게임에 써요.</p>
+        <div class="modes" id="tl-teams"><button class="chip" type="button" data-tl="t2" aria-pressed="true">두 팀</button><button class="chip" type="button" data-tl="t3" aria-pressed="false">세 팀</button><button class="chip" type="button" data-tl="t4" aria-pressed="false">네 팀</button></div>
+        <div class="tl-teams" id="tl-team-out" aria-live="polite"></div>
+        <button class="tbtn wide main" type="button" data-tl="team">팀 나누기</button>
+      </section>
+    </div>
+  </div>
+</article>
+</main>
+<section class="draw" id="draw">
+  <div class="wrap">
+    <div>
+      <h2>벌칙은 뽑기로 정해요</h2>
+      <p>걸린 사람이 한 장 뽑습니다. 게임에서 고른 맛과 같은 덱을 고르세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
+      <div class="decks" id="decks"></div>
+      <p class="draw-desc" id="draw-desc"></p>
+      <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
+    </div>
+    <div class="hw result" id="result" aria-live="polite">
+      <b id="draw-deck">순한맛 벌칙</b>
+      <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <nav class="flinks" aria-label="안내">
+      <a href="/about/">서비스 소개</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/tools/">술자리 도구</a>
+        <a href="/#install">앱처럼 설치</a>
+      
+    </nav>
+    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라옵니다.</p>
+    <p>게임은 온 가족이 함께, 술 벌칙은 성인만. 미성년자나 못 마시는 사람은 술 없이 벌칙으로 즐겨 주세요. 지나친 음주는 건강에 해롭습니다.</p>
+    <p>© 술껨</p>
+  </div>
+</footer>
+<dialog class="guide" id="install-dialog" aria-labelledby="install-title">
+  <h2 id="install-title">술껨을 홈 화면에 추가하기</h2>
+  <ol id="install-steps"></ol>
+  <button class="btn" type="button" id="install-close">닫기</button>
+</dialog>
+<div class="tray" id="tray" hidden>
+  <div class="wrap">
+    <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
+    <div class="tray-act">
+      <button class="btn" type="button" id="set-link">세트 링크 복사</button>
+      <button class="tray-clear" type="button" id="set-copy">규칙 글 복사</button>
+      <button class="tray-clear" type="button" id="set-clear">비우기</button>
+    </div>
+    <div id="set-fallback" hidden>
+      <p class="copy-help">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사하세요.</p>
+      <textarea id="set-text" readonly aria-label="오늘의 게임 세트 규칙 글"></textarea>
+    </div>
+  </div>
+</div>
+<script src="/assets/data.js?v=4f734755"></script>
+<script src="/assets/app.js?v=40303689"></script>
+</body>
+</html>

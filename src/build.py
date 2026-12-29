@@ -14,7 +14,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / 'src/games.json').read_text(encoding='utf-8'))
 # 빌드 번호: 내용이 바뀌면 달라집니다. 기기에 남은 옛 화면을 알아채는 데 씁니다.
-BUILD = hashlib.sha1(b''.join((ROOT / f).read_bytes() for f in ('src/games.json', 'src/build.py', 'src/sw.js', 'assets/app.js', 'assets/app.css'))).hexdigest()[:10]
+BUILD = hashlib.sha1(b''.join((ROOT / f).read_bytes() for f in ('src/games.json', 'src/build.py', 'src/game_icons.py', 'src/sw.js', 'assets/app.js', 'assets/app.css', 'assets/hero.js'))).hexdigest()[:10]
 SITS, LEVEL, GEN, GAMES, DECKS = D['SITS'], D['LEVEL'], D['GEN'], D['GAMES'], D['DECKS']
 SITE = 'https://sulgame.com'
 TODAY = datetime.date.today().isoformat()
@@ -59,7 +59,7 @@ def meta_html(g):
 # 글꼴: 사이트에 나오는 글자만 남겨 직접 싣습니다. 글자는 이 파일의 문구, 게임 데이터, 스크립트에서 모읍니다.
 import fonts
 _site_chars = set()
-for _f in (pathlib.Path(__file__), ROOT / 'src' / 'games.json', ROOT / 'assets' / 'app.js'):
+for _f in (pathlib.Path(__file__), ROOT / 'src' / 'games.json', ROOT / 'assets' / 'app.js', ROOT / 'assets' / 'hero.js'):
     _site_chars |= set(_f.read_text(encoding='utf-8'))
 _site_chars |= set('←→↑↓○●·…©−×')   # 문구에 엔티티로 들어가 원문에 안 보이는 기호
 FONT_PRELOAD = ''.join(f'<link rel="preload" href="{u}" as="font" type="font/woff2" crossorigin>\n' for u in fonts.make(_site_chars))
@@ -68,6 +68,12 @@ FONT_PRELOAD = ''.join(f'<link rel="preload" href="{u}" as="font" type="font/wof
 def stamp(rel):
     data = (ROOT / rel).read_bytes()
     return hashlib.sha1(data).hexdigest()[:8]
+
+
+# 게임 아이콘 묶음 파일을 먼저 써 두고, 주소에 내용 지문을 붙입니다.
+import game_icons
+(ROOT / 'assets' / 'icons.svg').write_text(game_icons.sprite(), encoding='utf-8')
+ICON_URL = f'/assets/icons.svg?v={stamp("assets/icons.svg")}'
 
 
 def head(title, desc, path, image='/og.png', extra=''):
@@ -121,7 +127,7 @@ INTRO_HTML = (f'''<dialog class="intro" id="intro" aria-label="술껨 소개 영
 HEADER = f'''<header class="top">
   <div class="wrap">
     <a class="logo" href="/">{LOGO_MARK}술껨</a>
-    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/game/question-cards/">질문 카드</a><a href="/#draw">벌칙 카드</a></nav>
+    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/game/question-cards/">질문 카드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
     <div class="top-right">{INTRO_BUTTON}<button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
@@ -180,7 +186,8 @@ def footer():
       <a href="/about/">서비스 소개</a>
       <a href="/terms/">이용약관</a>
       <a href="/privacy/">개인정보처리방침</a>
-      <a href="/#install">앱처럼 설치</a>
+      <a href="/tools/">술자리 도구</a>
+        <a href="/#install">앱처럼 설치</a>
       {contact}
     </nav>
     <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라옵니다.</p>
@@ -207,7 +214,9 @@ KIND_SHORT = {'rhythm': '박자', 'deck': '카드', 'quiz': '퀴즈', 'secret': 
 
 def pae(g, extra=''):
     # 게임 패: 화투패처럼 생긴 작은 카드. 게임 이름 첫 글자와 종류를 보여 줍니다.
-    return f'<span class="pae{extra}" aria-hidden="true"><b>{e(g["name"].strip()[0])}</b><i>{KIND_SHORT[g["kind"]]}</i></span>'
+    pic = (f'<svg class="pic" viewBox="0 0 48 48"><use href="{ICON_URL}#i-{g["id"]}"/></svg>' if g['id'] in game_icons.ICONS
+           else f'<b>{e(g["name"].strip()[0])}</b>')
+    return f'<span class="pae{extra}" aria-hidden="true">{pic}<i>{KIND_SHORT[g["kind"]]}</i></span>'
 
 
 def card(g):
@@ -270,7 +279,7 @@ def home():
   <div class="wrap">
     <div class="today-grid">
       <a class="today-card pick" id="today-game" href="/">
-        <span class="pae big" aria-hidden="true"><b id="today-mark"></b><i id="today-kind"></i></span>
+        <span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use id="today-mark" href="#"/></svg><i id="today-kind"></i></span>
         <span class="today-body"><small>오늘의 한 판</small><b id="today-name"></b><span id="today-one"></span><em>규칙 보고 바로 시작</em></span>
       </a>
       <div class="today-card ask">
@@ -279,6 +288,7 @@ def home():
       </div>
     </div>
     <div class="recent"><span>처음이라면 이것부터</span><div class="chips-row">{starter}</div></div>
+    <div class="recent"><span>술자리 도구</span><div class="chips-row"><a href="/tools/#pick">한 명 뽑기</a><a href="/tools/#order">순서 정하기</a><a href="/tools/#team">팀 나누기</a></div></div>
     <div class="recent" id="recent" hidden><span>최근에 본 게임</span><div id="recent-list"></div></div>
   </div>
 </section>
@@ -324,7 +334,8 @@ def home():
   </div>
 </section>
 </main>
-{DRAW}{INSTALL}{footer()}{TRAY}{INTRO_HTML}{today_script}{scripts()}</body>
+{DRAW}{INSTALL}{footer()}{TRAY}{INTRO_HTML}{today_script}{scripts()}<script src="/assets/hero.js?v={stamp('assets/hero.js')}" defer></script>
+</body>
 </html>
 '''
 
@@ -464,8 +475,8 @@ def game(g):
 <section class="detail" id="detail">
   <div class="wrap">
     <a class="back" href="/#games">← 게임 목록</a>
-    <h1 id="d-name">{e(g['name'])}</h1>
-    <p class="lead" id="d-one">{e(g['one'])}</p>
+    <div class="d-head k-{g['kind']}">{pae(g, ' big')}<div><h1 id="d-name">{e(g['name'])}</h1>
+    <p class="lead" id="d-one">{e(g['one'])}</p></div></div>
     <div class="meta" id="d-meta">{meta_html(g)}</div>
     <div class="d-body{"" if has_video else " novid"}">
       <div class="vwrap{" has-video" if has_video else ""}">
@@ -686,7 +697,7 @@ PRIVACY = f'''    <p class="lead">시행일 {TODAY}</p>
     <h2>수집하는 개인정보</h2>
     <p>술껨은 회원 가입이 없으며, 이름, 연락처 같은 개인정보를 직접 수집하지 않습니다.</p>
     <h2>이용자 기기에 저장되는 정보</h2>
-    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 고른 질문 묶음은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 고른 질문 묶음, 술자리 도구에 적은 이름은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
     <h2>외부 서비스가 처리하는 정보</h2>
     <ul>
       <li>사이트는 GitHub Pages에서 제공됩니다. 접속 과정에서 GitHub이 보안과 운영을 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다.</li>
@@ -715,6 +726,49 @@ def not_found():
 </article>
 </main>
 {footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
+</html>
+'''
+
+
+def tools_page():
+    return head('술자리 도구: 한 명 뽑기, 순서 정하기, 팀 나누기 · 술껨', '이름을 넣고 한 명 뽑기, 순서 정하기, 팀 나누기를 바로 할 수 있어요. 가입 없이 무료로 써요.', '/tools/') + f'''<body data-page="tools">
+{HEADER}<main>
+<article class="doc tools">
+  <div class="wrap">
+    <a class="back" href="/">← 술껨 첫 화면</a>
+    <h1>술자리 도구</h1>
+    <p class="lead">한 명 뽑기, 순서 정하기, 팀 나누기. 게임을 시작하기 전에 여기서 정해요.</p>
+    <div class="note">
+      <h2>함께하는 사람</h2>
+      <p class="beat-help">이름을 쉼표나 줄바꿈으로 나눠 적어요. 비워 두면 1번, 2번으로 불러요. 이름은 이 휴대폰에만 저장돼요.</p>
+      <textarea id="tl-names" rows="2" placeholder="민지, 준호, 서연, 도윤" aria-label="함께하는 사람 이름"></textarea>
+      <div class="tool-nav" id="tl-count"><button class="tbtn" type="button" data-tl="minus" aria-label="한 명 줄이기">−</button><b class="tool-n" id="tl-n">4명</b><button class="tbtn" type="button" data-tl="plus" aria-label="한 명 늘리기">+</button></div>
+    </div>
+    <div class="tl-grid">
+      <section class="note" id="pick">
+        <h2>한 명 뽑기</h2>
+        <p class="beat-help">술래, 다음 진행자, 벌칙 받을 사람을 정할 때 써요.</p>
+        <p class="tool-card" id="tl-pick-out" aria-live="polite">누가 될까요?</p>
+        <button class="tbtn wide main" type="button" data-tl="pick">한 명 뽑기</button>
+      </section>
+      <section class="note" id="order">
+        <h2>순서 정하기</h2>
+        <p class="beat-help">시작 순서나 앉는 자리를 정할 때 써요.</p>
+        <ol class="tl-list" id="tl-order-out" aria-live="polite"></ol>
+        <button class="tbtn wide main" type="button" data-tl="order">순서 섞기</button>
+      </section>
+      <section class="note" id="team">
+        <h2>팀 나누기</h2>
+        <p class="beat-help">몸으로 말해요, 윷놀이처럼 팀으로 하는 게임에 써요.</p>
+        <div class="modes" id="tl-teams"><button class="chip" type="button" data-tl="t2" aria-pressed="true">두 팀</button><button class="chip" type="button" data-tl="t3" aria-pressed="false">세 팀</button><button class="chip" type="button" data-tl="t4" aria-pressed="false">네 팀</button></div>
+        <div class="tl-teams" id="tl-team-out" aria-live="polite"></div>
+        <button class="tbtn wide main" type="button" data-tl="team">팀 나누기</button>
+      </section>
+    </div>
+  </div>
+</article>
+</main>
+{DRAW}{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
 </html>
 '''
 
@@ -762,6 +816,7 @@ def main():
     # 목록·세트 화면에 필요한 가벼운 정보만 data.js에 싣고, 게임 한 판의 상세 내용은 그 게임 페이지에 넣습니다.
     LIGHT = ('id', 'name', 'one', 'sit', 'min', 'max', 'gen', 'level', 'nonalc', 'time', 'cards', 'variant', 'kind', 'video')
     light = dict(D, GAMES=[{k: g[k] for k in LIGHT if k in g} for g in GAMES])
+    light['ICON'] = ICON_URL
     data_js = 'window.SULGAME=' + json.dumps(light, ensure_ascii=False, separators=(',', ':')) + ';\n'
     write('assets/data.js', data_js)
     write('index.html', home())
@@ -772,6 +827,7 @@ def main():
     write('privacy/index.html', doc('개인정보처리방침', '술껨이 개인정보를 어떻게 다루는지 안내합니다.', '/privacy/', PRIVACY))
     write('404.html', not_found())
     write('set/index.html', set_page())
+    write('tools/index.html', tools_page())
     for sit in SITS:
         write(f'for/{sit["id"]}/index.html', sit_page(sit))
     # 앱처럼 설치하기: 안내 파일과, 한 번 받은 페이지를 인터넷 없이도 여는 서비스 워커를 씁니다.
@@ -781,13 +837,13 @@ def main():
                           {'src': '/icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}
     write('build.txt', BUILD + '\n')
     write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
-    pages = ['/', '/set/', '/about/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
+    pages = ['/', '/set/', '/tools/', '/about/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
     assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js')]
-    assets += sorted('/assets/fonts/' + f.name for f in (ROOT / 'assets' / 'fonts').glob('*.woff2')) + ['/icons/icon-192.png', '/assets/hero-mascots.webp']
+    assets += sorted('/assets/fonts/' + f.name for f in (ROOT / 'assets' / 'fonts').glob('*.woff2')) + ['/icons/icon-192.png', '/assets/hero-mascots.webp', ICON_URL, f'/assets/hero.js?v={stamp("assets/hero.js")}']
     version = hashlib.sha1(''.join(assets + [stamp('index.html')] + [stamp(f'game/{g["id"]}/index.html') for g in GAMES]).encode()).hexdigest()[:10]
     sw = (ROOT / 'src' / 'sw.js').read_text(encoding='utf-8')
     write('sw.js', sw.replace('__VERSION__', version).replace('__PAGES__', json.dumps(pages)).replace('__ASSETS__', json.dumps(assets)))
-    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/about/', '/terms/', '/privacy/']
+    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/tools/', '/about/', '/terms/', '/privacy/']
     urls = ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in paths)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')

@@ -26,21 +26,27 @@ def page(g):
 <div class="brand">{MARK}술껨</div><div class="name" style="font-size:{size}px">{html.escape(g['name'])}</div>
 <div class="one">{html.escape(g['one'])}</div><div class="chips"><span>{people(g)}</span><span>{g['time']}</span><span>규칙 카드 4장</span></div></div>
 <div class="fan"><div class="c" style="transform:translateX(-92px) rotate(-10deg)">1</div><div class="c" style="transform:rotate(0deg)">2</div><div class="c" style="transform:translateX(92px) rotate(10deg)">3</div></div></body></html>'''
-HOME = f'''<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><style>{CSS}</style><body class="home">
-<div class="lock">{MARK}술껨</div><div class="tag">술게임 규칙, 20초면 끝</div><div class="url">sulgame.com</div></body></html>'''
+ART = (ROOT / 'assets' / 'hero-mascots.webp').as_uri()
+HOME = f'''<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><style>{CSS}
+.share{{background:radial-gradient(90% 120% at 80% 62%,#2C7558 0%,#1E5A43 60%);padding:0 0 0 70px;gap:10px;align-items:center}}
+.share .t{{flex:none;width:520px}}.share .lock{{display:flex;align-items:center;gap:22px;font:400 150px/1 Jua,sans-serif;color:#FFFDF8}}.share .lock svg{{height:150px}}
+.share .tag{{font-size:50px;line-height:1.3;margin-top:34px}}.share .url{{font-size:34px;color:#FFE08A;margin-top:22px}}
+.share img{{width:600px;align-self:flex-end;filter:drop-shadow(0 18px 24px rgba(0,0,0,.3))}}</style><body class="share">
+<div class="t"><div class="lock">{MARK}술껨</div><div class="tag">술게임 규칙,<br>20초면 끝</div><div class="url">sulgame.com</div></div><img src="{ART}"></body></html>'''
 (ROOT / 'og').mkdir(exist_ok=True)
 tmp = ROOT / 'src' / '_og.html'
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--allow-file-access-from-files'])
     pg = b.new_page(viewport={'width': 1200, 'height': 630})
-    jobs = [(HOME, ROOT / 'og.png')] + [(page(g), ROOT / 'og' / f"{g['id']}.png") for g in D['GAMES']]
+    import sys
+    jobs = [(HOME, ROOT / 'og.png')] + ([] if 'home' in sys.argv[1:] else [(page(g), ROOT / 'og' / f"{g['id']}.png") for g in D['GAMES']])
     for doc, out in jobs:
         tmp.write_text(doc, encoding='utf-8')
         pg.goto(tmp.as_uri()); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(150)
         pg.screenshot(path=str(out))
         # 색 수를 줄여 용량을 낮춥니다. 평면 색 위주라 눈에 띄는 차이는 없습니다.
         from PIL import Image
-        Image.open(out).convert('RGB').quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out, optimize=True)
+        Image.open(out).convert('RGB').quantize(colors=255 if out.name == 'og.png' else 128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out, optimize=True)
     b.close()
 tmp.unlink()
 print('og images:', len(jobs))

@@ -19,6 +19,7 @@
     if (Array.isArray(s)) state.set = s.filter(id => GAMES.some(g => g.id === id));
     state.big = localStorage.getItem('sulkkem-big') === '1';
     state.mode = localStorage.getItem('sulgame-mode') || '';
+    const lastSit = localStorage.getItem('sulgame-sit'); if (lastSit && SITS.some(x => x.id === lastSit)) state.sit = lastSit;   // 지난번에 고른 자리로 엽니다
     const f = JSON.parse(sessionStorage.getItem('sulgame-filters') || 'null');
     if (f && typeof f === 'object') {
       for (const k of ['sit', 'size', 'gen', 'kind', 'q']) if (typeof f[k] === 'string') state[k] = f[k];
@@ -33,6 +34,7 @@
       localStorage.setItem('sulkkem-set', JSON.stringify(state.set));
       localStorage.setItem('sulkkem-big', state.big ? '1' : '0');
       if (state.mode) localStorage.setItem('sulgame-mode', state.mode);
+      localStorage.setItem('sulgame-sit', state.sit);
       sessionStorage.setItem('sulgame-filters', JSON.stringify({ sit: state.sit, size: state.size, gen: state.gen, kind: state.kind, nonalc: state.nonalc, q: state.q }));
     } catch (e) { /* 무시 */ }
   }
@@ -60,9 +62,10 @@
   function metaHTML(g) {
     return '<span>' + people(g) + '</span><span>' + g.time + '</span><span>난이도 ' + LEVEL[g.level] + '</span><span>' + GEN[g.gen] + '</span>' + (g.nonalc ? '<span class="soft">술 없이도 가능</span>' : '') + (g.video ? '<span class="vid">영상</span>' : '');
   }
+  const ICON = window.SULGAME.ICON || '/assets/icons.svg';
   const KIND_SHORT = { rhythm: '박자', deck: '카드', quiz: '퀴즈', secret: '역할' };
   function cardHTML(g) {
-    return '<article class="g k-' + g.kind + '"><span class="pae" aria-hidden="true"><b>' + g.name.trim().charAt(0) + '</b><i>' + KIND_SHORT[g.kind] + '</i></span><a href="/game/' + g.id + '/"><h3>' + g.name + '</h3><p>' + g.one + '</p></a>'
+    return '<article class="g k-' + g.kind + '"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="' + ICON + '#i-' + g.id + '"/></svg><i>' + KIND_SHORT[g.kind] + '</i></span><a href="/game/' + g.id + '/"><h3>' + g.name + '</h3><p>' + g.one + '</p></a>'
       + '<div class="gfoot"><span class="gmeta"><b>' + people(g) + '</b><span>' + g.time + '</span><span>' + LEVEL[g.level] + '</span></span>'
       + (g.nonalc ? '<i class="tag soft">술 없이 가능</i>' : '') + (g.video ? '<i class="tag vid">영상</i>' : '')
       + '<button class="add" type="button" data-add="' + g.id + '" aria-label="' + g.name + ' 세트에 담기"></button></div></article>';
@@ -742,7 +745,7 @@
   function paintToday() {
     const box = $('#today'); if (!box) return;
     const pool = GAMES.filter(g => g.level <= 2), g = pool[mixNo(dayNo) % pool.length], qs = window.SULGAME_TODAY || [];
-    $('#today-game').href = '/game/' + g.id + '/'; $('#today-name').textContent = g.name; $('#today-mark').textContent = g.name.trim().charAt(0); $('#today-kind').textContent = KIND_SHORT[g.kind]; $('#today-game').className = 'today-card pick k-' + g.kind; $('#today-one').textContent = g.one + ' · ' + people(g) + ' · ' + g.time;
+    $('#today-game').href = '/game/' + g.id + '/'; $('#today-name').textContent = g.name; $('#today-mark').setAttribute('href', ICON + '#i-' + g.id); $('#today-kind').textContent = KIND_SHORT[g.kind]; $('#today-game').className = 'today-card pick k-' + g.kind; $('#today-one').textContent = g.one + ' · ' + people(g) + ' · ' + g.time;
     if (qs.length) $('#today-q').textContent = qs[(mixNo(dayNo + 17) + todayShift) % qs.length];
     box.hidden = false;
     let recent = []; try { recent = JSON.parse(localStorage.getItem('sulgame-recent') || '[]'); } catch (e) { recent = []; }
@@ -760,6 +763,42 @@
       recent = [current.id].concat(recent.filter(id => id !== current.id)).slice(0, 6);
       localStorage.setItem('sulgame-recent', JSON.stringify(recent));
     } catch (e) { /* 무시 */ }
+  }
+
+  // 술자리 도구: 한 명 뽑기, 순서 정하기, 팀 나누기. 이름은 이 기기에만 적어 둡니다.
+  if (page === 'tools') {
+    const area = $('#tl-names'); let tn = 4, teams = 2, spin = 0;
+    try {
+      const saved = localStorage.getItem('sulgame-names');
+      const fromBoard = (JSON.parse(localStorage.getItem('sulgame-board') || '{}').names || []).filter(Boolean);
+      area.value = saved !== null ? saved : fromBoard.join(', ');
+      tn = Math.min(20, Math.max(2, +localStorage.getItem('sulgame-tools-n') || 4));
+    } catch (e) { /* 무시 */ }
+    const names = () => area.value.split(/[,\n]/).map(x => x.trim()).filter(Boolean).slice(0, 30);
+    const crowd = () => { const a = names(); return a.length >= 2 ? a : Array.from({ length: tn }, (_, i) => (i + 1) + '번'); };
+    const keep = () => { try { localStorage.setItem('sulgame-names', area.value); localStorage.setItem('sulgame-tools-n', tn); } catch (e) { /* 무시 */ } };
+    const paintCount = () => { const typed = names().length >= 2; $('#tl-n').textContent = crowd().length + '명'; document.querySelectorAll('#tl-count .tbtn').forEach(b => { b.disabled = typed; }); };
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const act = a => {
+      const people = crowd();
+      if (a === 'plus' || a === 'minus') { tn = Math.min(20, Math.max(2, tn + (a === 'plus' ? 1 : -1))); keep(); paintCount(); return; }
+      if (a === 'pick') {
+        const out = $('#tl-pick-out'), who = people[rand(people.length)]; clearInterval(spin); out.classList.remove('done');
+        if (still) { out.textContent = who; out.classList.add('done'); return; }
+        let k = 0; spin = setInterval(() => { out.textContent = people[k++ % people.length]; if (k > 14) { clearInterval(spin); out.textContent = who; out.classList.add('done'); } }, 80);
+        return;
+      }
+      if (a === 'order') { $('#tl-order-out').innerHTML = mixed(people).map(x => '<li>' + esc(x) + '</li>').join(''); return; }
+      if (/^t[234]$/.test(a)) { teams = +a.slice(1); document.querySelectorAll('#tl-teams .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.tl === a)); return; }
+      if (a === 'team') {
+        const m = mixed(people), n = Math.min(teams, m.length), groups = Array.from({ length: n }, () => []);
+        m.forEach((x, i) => groups[i % n].push(x));
+        $('#tl-team-out').innerHTML = groups.map((g, i) => '<div class="tl-team"><b>' + (i + 1) + '팀</b><span>' + g.map(esc).join(', ') + '</span></div>').join('');
+      }
+    };
+    document.addEventListener('click', e => { const t = e.target.closest('[data-tl]'); if (t) act(t.dataset.tl); });
+    area.addEventListener('input', () => { keep(); paintCount(); });
+    paintCount();
   }
 
   // 새 버전 확인: 기기에 남은 옛 화면을 보고 있으면 새 내용으로 바꿉니다.
