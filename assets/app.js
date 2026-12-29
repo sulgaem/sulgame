@@ -119,7 +119,10 @@
     const sit = SITS.find(s => s.id === state.sit);
     const q = state.q.trim();
     $('#count').textContent = q ? '모든 자리에서 찾은 게임 ' + list.length + '개' : sit.name + ' 게임 ' + list.length + '개';
-    $('#grid').innerHTML = list.length ? list.map(cardHTML).join('')
+    // 첫 화면이 길어지지 않게 여덟 개만 먼저 보여 주고, 찾기나 조건을 쓸 때는 전부 보여 줍니다.
+    const key = state.sit; if (renderList.key !== key) { renderList.key = key; renderList.all = false; }
+    const cut = !q && !used && !renderList.all && list.length > 10 ? 8 : list.length;
+    $('#grid').innerHTML = list.length ? list.slice(0, cut).map(cardHTML).join('') + (cut < list.length ? '<button class="morebtn" type="button" id="more">' + sit.name + ' 게임 ' + (list.length - cut) + '개 더 보기</button>' : '')
       : '<div class="empty">' + (q ? '찾는 게임이 아직 없어요. 초성(ㅂㄴ)이나 "2명", "술 없이" 같은 조건으로도 찾을 수 있어요.' : '조건에 맞는 게임이 아직 없어요.') + '<button type="button" id="reset">' + (q ? '검색 지우기' : '필터 모두 풀기') + '</button></div>';
     renderTray();
   }
@@ -715,6 +718,7 @@
     else if (t.id === 'set-share' && pageSet.length) copyText(setLinkText(pageSet), t, '복사했어요. 단톡방에 붙여 넣으세요', $('#page-fallback'), $('#page-text'));
     else if (t.id === 'set-save' && pageSet.length) { state.set = pageSet.map(g => g.id); save(); renderTray(); t.textContent = '내 세트에 담았어요'; }
     else if (t.id === 'set-clear') { state.set = []; save(); renderTray(); }
+    else if (t.id === 'more') { renderList.all = true; renderList(); }
     else if (t.dataset.fav) toggleFav(t.dataset.fav);
     else if (t.dataset.vkeep) { const g = GAMES.find(x => x.id === t.dataset.vkeep); t.textContent = '저장하는 중…'; keepVideo(g, true).then(on => { toast(on ? '영상을 받아 뒀어요. 인터넷이 없어도 이 게임 영상이 나와요.' : '받아 둔 영상을 지웠어요.'); paintKeep(); const v = $('#vid'); if (v && v.paused) { try { v.load(); } catch (e) { /* 무시 */ } } }, () => { toast('저장하지 못했어요. 인터넷 연결을 확인해 주세요.'); paintKeep(); }); }
     else if (t.id === 'set-vkeep' && pageSet.length) { t.textContent = '받는 중…'; Promise.all(pageSet.filter(g => g.video).map(g => keepVideo(g, false).catch(() => null))).then(() => { toast('세트의 영상을 받아 뒀어요.'); paintKeep(); }); }

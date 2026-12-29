@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="d63c91af90">
+<html lang="ko" data-build="25d797301c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/plex-400-korean.bd7f2e89.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bhs-korean.a3f09c33.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=adb06f2b">
-<link rel="stylesheet" href="/assets/app.css?v=a8d8b3c3">
+<link rel="stylesheet" href="/assets/app.css?v=190031d2">
 </head>
 <body data-page="game" data-game="market">
 <header class="top">
@@ -45,7 +45,7 @@
     <a class="back" href="/#games">← 게임 목록</a>
     <div class="d-head k-word"><span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-market"/></svg><i>단어</i></span><div><h1 id="d-name">시장에 가면</h1>
     <p class="lead" id="d-one">앞사람 물건을 다 외우고 하나 더</p></div></div>
-    <div class="meta" id="d-meta"><span>3명 이상</span><span>5분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span><span class="vid">영상</span></div>
+    <div class="meta" id="d-meta"><span>3명 이상</span><span>5분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div>
     <div class="d-body">
       <div class="vwrap has-video">
         <div class="video" id="player">
@@ -63,6 +63,11 @@
         <div class="cuts" id="cuts">
           <h2>컷 바로 가기</h2>
           <div class="cutlist"><button class="chip" type="button" data-cut="0"><b>0:00</b> 시작</button><button class="chip" type="button" data-cut="3"><b>0:03</b> 첫째 규칙</button><button class="chip" type="button" data-cut="6"><b>0:06</b> 둘째 규칙</button><button class="chip" type="button" data-cut="9"><b>0:09</b> 셋째 규칙</button><button class="chip" type="button" data-cut="13"><b>0:13</b> 걸리는 순간</button><button class="chip" type="button" data-cut="17"><b>0:17</b> 벌칙</button></div>
+        </div>
+        <div class="vact">
+          <a href="/video/market.mp4" download="술껨-시장에 가면.mp4">영상 내려받기</a>
+          <button type="button" data-vkeep="market" hidden>인터넷 없이도 보게 저장</button>
+          <a href="/shorts/?g=market">영상 넘겨 보기</a>
         </div>
         <div class="shots">
           <h2>이런 자리에 좋아요</h2>
@@ -135,8 +140,6 @@
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
           <button class="btn line" type="button" data-fav="market" data-fav-text aria-pressed="false">찜하기</button>
-          <a class="btn line" href="/video/market.mp4" download="술껨-시장에 가면.mp4">영상 내려받기</a>
-          <button class="btn line" type="button" data-vkeep="market" hidden>인터넷 없이도 보게 저장</button>
           <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
         <div id="copy-fallback" hidden>
@@ -214,6 +217,6 @@
 </div>
 <script>window.SULGAME_GAME={"id":"market","name":"시장에 가면","one":"앞사람 물건을 다 외우고 하나 더","sit":["family","reunion","friends"],"min":3,"max":99,"gen":"both","level":2,"nonalc":true,"time":"5분","cards":["첫 사람이 \"시장에 가면 사과도 있고\"처럼 물건 하나를 말해요.","다음 사람은 앞에 나온 물건을 순서대로 다 말하고 하나를 더해요.","순서를 틀리거나 하나라도 빠뜨리면 걸려요.","박자를 놓치고 머뭇거려도 걸려요."],"variant":"\"마트에 가면\", \"할머니 댁에 가면\"으로 장소를 바꾸면 나오는 물건이 달라져요.","ex":["\"시장에 가면 사과도 있고.\"","\"시장에 가면 사과도 있고, 생선도 있고.\"","다섯 번째 사람이 생선을 빼먹어서 걸려요."],"var":[{"q":"순서가 하나만 바뀌었다면?","a":"순서도 맞아야 해요. 걸려요."},{"q":"비슷한 물건으로 바꿔 말했다면?","a":"앞사람이 말한 그대로여야 해요."}],"modes":{"mild":"옆 사람이 첫 글자 힌트를 한 번 줄 수 있어요.","comic":"물건마다 동작을 붙여요. 동작도 순서대로 해야 해요."},"chant":["시장에","가면","○○도","있고"],"kind":"word","talk":[{"who":"모두","say":"\"시장에 가면~\""},{"who":"A","say":"\"사과도 있고\""},{"who":"B","say":"\"사과도 있고, 생선도 있고\""},{"who":"C","say":"\"사과도 있고, 생선도 있고, 떡볶이도 있고\""},{"who":"D","say":"\"사과도 있고, 떡볶이도 있고...\""},{"who":"모두","say":"\"생선이 빠졌어. D 걸렸다!\""}],"pens":{"standard":"순서를 틀리거나 막힌 사람이 한 잔.","mild":"순서를 틀리거나 막힌 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 시장 상인 목소리로 \"골라, 골라\"를 외쳐요."},"poll":{"q":"시장에 없을 것 같은 물건을 말하면?","a":"손을 들어 정하고, 없다는 쪽이 많으면 걸린다","b":"무엇이든 인정"},"penalties":["시장 상인 목소리로 \"골라, 골라\" 외치기","지금까지 나온 물건을 거꾸로 말하기","다음 판 첫 물건 정하기","과일 이름 다섯 개를 3초 안에 말하기","다음 판은 \"마트에 가면\"으로 바꾸기","방금 빠뜨린 물건을 몸으로 표현하기"],"play":"rhythm","chantSay":[["시장에 가면,",2],["사과도 있고!",2]],"video":"/video/market.mp4?v=1","poster":"/video/market.jpg?v=1","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["perfect-pitch","tofu"]};</script>
 <script src="/assets/data.js?v=b4e3065a"></script>
-<script src="/assets/app.js?v=f708df86"></script>
+<script src="/assets/app.js?v=83c03094"></script>
 </body>
 </html>

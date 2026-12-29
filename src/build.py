@@ -61,7 +61,7 @@ def meta_html(g):
            f"<span>난이도 {LEVEL[str(g['level'])]}</span><span>{GEN[g['gen']]}</span>")
     if g['nonalc']:
         out += '<span class="soft">술 없이도 가능</span>'
-    if g.get('video'):
+    if g.get('video') and not all(x.get('video') for x in GAMES):
         out += '<span class="vid">영상</span>'
     return out
 
@@ -561,7 +561,12 @@ def game(g):
             </div>
           </div>
         </div>
-{cuts_html}        <div class="shots">
+{cuts_html}{f'''        <div class="vact">
+          <a href="{g["video"].split("?")[0]}" download="술껨-{e(g["name"])}.mp4">영상 내려받기</a>
+          <button type="button" data-vkeep="{g["id"]}" hidden>인터넷 없이도 보게 저장</button>
+          <a href="/shorts/?g={g["id"]}">영상 넘겨 보기</a>
+        </div>
+''' if g.get("video") else ""}        <div class="shots">
           <h2>이런 자리에 좋아요</h2>
           <p class="sits">{sit_links}</p>
         </div>
@@ -614,9 +619,7 @@ def game(g):
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
-          <button class="btn line" type="button" data-fav="{g['id']}" data-fav-text aria-pressed="false">찜하기</button>{f'''
-          <a class="btn line" href="{g["video"].split("?")[0]}" download="술껨-{e(g["name"])}.mp4">영상 내려받기</a>
-          <button class="btn line" type="button" data-vkeep="{g["id"]}" hidden>인터넷 없이도 보게 저장</button>''' if g.get("video") else ""}
+          <button class="btn line" type="button" data-fav="{g['id']}" data-fav-text aria-pressed="false">찜하기</button>
           <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
         <div id="copy-fallback" hidden>

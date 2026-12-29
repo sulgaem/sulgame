@@ -616,3 +616,10 @@ body[data-page="play"] .tray{display:none}body[data-page="play"].has-tray{paddin
 .friend b,.friend p{color:#1C1B19}.friend i{color:#5B5148}
 @media (max-width:819px){.friends{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.friends::-webkit-scrollbar{display:none}.friend{flex:0 0 158px;scroll-snap-align:start}}
 .doc .friends{margin:14px 0 22px}
+
+/* 영상 바로 아래의 작은 단추 줄 */
+.vact{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 2px 4px;font-size:13.5px;font-weight:600}
+.vact a,.vact button{background:none;border:0;padding:6px 0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font:inherit}
+.vact [aria-pressed="true"]{color:var(--red-text)}
+/* 목록은 여덟 개만 먼저 보여 준다 */
+.morebtn{grid-column:1/-1;justify-self:center;margin-top:6px;padding:13px 26px;border-radius:999px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);font:700 15.5px/1 var(--body)}

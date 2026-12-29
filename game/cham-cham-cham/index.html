@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="d63c91af90">
+<html lang="ko" data-build="25d797301c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/plex-400-korean.bd7f2e89.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bhs-korean.a3f09c33.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=adb06f2b">
-<link rel="stylesheet" href="/assets/app.css?v=a8d8b3c3">
+<link rel="stylesheet" href="/assets/app.css?v=190031d2">
 </head>
 <body data-page="game" data-game="cham-cham-cham">
 <header class="top">
@@ -45,7 +45,7 @@
     <a class="back" href="/#games">← 게임 목록</a>
     <div class="d-head k-face"><span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-cham-cham-cham"/></svg><i>표정</i></span><div><h1 id="d-name">참참참</h1>
     <p class="lead" id="d-one">손이 가리킨 쪽으로 고개를 돌리면 걸려요</p></div></div>
-    <div class="meta" id="d-meta"><span>2명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span><span class="vid">영상</span></div>
+    <div class="meta" id="d-meta"><span>2명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div>
     <div class="d-body">
       <div class="vwrap has-video">
         <div class="video" id="player">
@@ -63,6 +63,11 @@
         <div class="cuts" id="cuts">
           <h2>컷 바로 가기</h2>
           <div class="cutlist"><button class="chip" type="button" data-cut="0"><b>0:00</b> 시작</button><button class="chip" type="button" data-cut="3"><b>0:03</b> 첫째 규칙</button><button class="chip" type="button" data-cut="6"><b>0:06</b> 둘째 규칙</button><button class="chip" type="button" data-cut="9"><b>0:09</b> 셋째 규칙</button><button class="chip" type="button" data-cut="13"><b>0:13</b> 걸리는 순간</button><button class="chip" type="button" data-cut="17"><b>0:17</b> 벌칙</button></div>
+        </div>
+        <div class="vact">
+          <a href="/video/cham-cham-cham.mp4" download="술껨-참참참.mp4">영상 내려받기</a>
+          <button type="button" data-vkeep="cham-cham-cham" hidden>인터넷 없이도 보게 저장</button>
+          <a href="/shorts/?g=cham-cham-cham">영상 넘겨 보기</a>
         </div>
         <div class="shots">
           <h2>이런 자리에 좋아요</h2>
@@ -135,8 +140,6 @@
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
           <button class="btn line" type="button" data-fav="cham-cham-cham" data-fav-text aria-pressed="false">찜하기</button>
-          <a class="btn line" href="/video/cham-cham-cham.mp4" download="술껨-참참참.mp4">영상 내려받기</a>
-          <button class="btn line" type="button" data-vkeep="cham-cham-cham" hidden>인터넷 없이도 보게 저장</button>
           <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
         <div id="copy-fallback" hidden>
@@ -214,6 +217,6 @@
 </div>
 <script>window.SULGAME_GAME={"id":"cham-cham-cham","name":"참참참","one":"손이 가리킨 쪽으로 고개를 돌리면 걸려요","sit":["couple","family","friends","campus"],"min":2,"max":99,"gen":"both","level":1,"nonalc":true,"time":"3분","cards":["가위바위보로 공격과 수비를 정해요.","공격하는 사람이 손바닥을 상대 얼굴 앞에 세우고 \"참, 참, 참!\"을 외쳐요.","세 번째 \"참\"에 공격은 손을 왼쪽이나 오른쪽으로 꺾고, 수비는 동시에 고개를 돌려요.","손과 고개가 같은 쪽이면 수비가 걸려요. 다른 쪽이면 공격과 수비를 바꿔요."],"variant":"위와 아래까지 넣어 네 방향으로 하면 훨씬 어려워져요.","ex":["가위바위보에서 이긴 A가 공격이에요.","\"참, 참, 참!\" A의 손은 왼쪽, B의 고개는 오른쪽. B가 피했어요.","이번엔 B가 공격. A의 고개가 손을 따라가서 A가 걸려요."],"var":[{"q":"고개를 늦게 돌렸다면?","a":"손을 보고 돌린 거라 수비가 걸려요. 세 번째 \"참\"과 동시에 돌려요."},{"q":"고개를 안 돌리고 정면을 봤다면?","a":"수비가 걸려요. 꼭 한쪽으로 돌려야 해요."}],"modes":{"mild":"세 판 중 두 판을 먼저 피하면 이겨요. 벌칙은 없어요.","comic":"\"참참참\" 대신 서로의 이름을 세 번 불러요.","flirt":"수비가 걸리면 공격한 사람이 건배할지 손뼉을 마주칠지 정해요."},"kind":"face","play":"rhythm","chant":["참","참","참!"],"how":[{"tag":"휴대폰 없이","text":"규칙 카드만 같이 보고 휴대폰은 내려놓아요. 구호 듣기로 박자를 한 번 맞춰 보면 좋아요."},{"tag":"여럿이면","text":"두 사람씩 붙어요. 이긴 사람이 옆 사람과 이어서 붙고, 연달아 세 번 이기면 한 사람을 지목해요."}],"talk":[{"who":"둘이","say":"\"가위, 바위, 보!\" A가 이겨서 공격이에요."},{"who":"A","say":"손바닥을 세우고 \"참, 참, 참!\" 손을 왼쪽으로 꺾어요."},{"who":"B","say":"고개를 오른쪽으로 돌려요. \"피했다!\""},{"who":"B","say":"이번엔 B가 \"참, 참, 참!\" 손을 오른쪽으로."},{"who":"A","say":"고개가 오른쪽으로 따라가요. \"아...\""},{"who":"B","say":"\"같은 쪽! A 걸렸어.\""}],"pens":{"standard":"걸린 사람이 한 잔.","mild":"걸린 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 고개를 돌린 채로 다음 판까지 있어요.","flirt":"걸린 사람이 이긴 사람과 손뼉을 마주치고 건배해요."},"poll":{"q":"방향은 몇 가지로 하나요?","a":"왼쪽과 오른쪽 두 가지","b":"위아래까지 네 가지"},"penalties":["고개를 돌린 채로 다음 판까지 있기","다음 판은 눈 감고 수비하기","이긴 사람에게 엄지 척 세 번","양쪽으로 고개 돌리기 다섯 번","다음 판 심판 맡기","가장 자신 있는 방향 미리 말하고 하기"],"chantSay":[["참, 참, 참!",3]],"video":"/video/cham-cham-cham.mp4?v=2","poster":"/video/cham-cham-cham.jpg?v=2","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["muk-jji-ppa","intro-quiz"]};</script>
 <script src="/assets/data.js?v=b4e3065a"></script>
-<script src="/assets/app.js?v=f708df86"></script>
+<script src="/assets/app.js?v=83c03094"></script>
 </body>
 </html>
