@@ -251,7 +251,7 @@ dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 .deck-card:hover{border-color:var(--red)}
 .deck-card b{font-size:17px}
 .deck-card em{font-style:normal;font-size:13px;font-weight:700;color:var(--muted)}
-.deck-card span{grid-column:1/-1;font-size:14px;color:var(--muted);line-height:1.5}
+.deck-card span{grid-column:1/-1;font-size:14px;font-weight:400;color:var(--muted);line-height:1.5}
 .cardlist{list-style:none;counter-reset:c;margin:12px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
 .cardlist li{counter-increment:c;display:flex;gap:10px;align-items:baseline;background:var(--card);color:var(--card-ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:700;line-height:1.45}
 .cardlist li::before{content:counter(c);flex:none;min-width:1.5em;font-size:13px;color:#BF1E1E;font-variant-numeric:tabular-nums}
