@@ -20,9 +20,13 @@ SITE = 'https://sulgame.com'
 TODAY = datetime.date.today().isoformat()
 NAVER_VERIFY = '7842c04527d806ae07b2d9a482256d955dfa1f54'
 GOOGLE_VERIFY = ''
-CONTACT_EMAIL = ''
+CONTACT_EMAIL = 'youadokgon@naver.com'
 # 방문 통계: 구글 애널리틱스 측정 ID(G-로 시작)를 넣으면 켜진다. 비워 두면 아무것도 불러오지 않는다.
 GA_ID = ''
+# 클라우드플레어 방문 통계: 대시보드에서 켜면 자동으로 붙는다. 켰으면 True로 두어 개인정보처리방침에 알린다.
+# 자동으로 안 붙을 때는 CF_BEACON에 사이트 토큰을 넣으면 직접 붙인다.
+CF_STATS = True
+CF_BEACON = ''
 # 술껨 친구들: 마스코트 다섯의 이름과 소개
 FRIENDS = (('dog', '설기', '흰 강아지', '시작 구호 담당이에요. 목소리가 제일 커요.'),
            ('bunny', '앵두', '분홍 토끼', '박자 게임의 고수예요. 바니바니는 진 적이 없대요.'),
@@ -84,6 +88,7 @@ def stamp(rel):
 import game_icons
 (ROOT / 'assets' / 'icons.svg').write_text(game_icons.sprite(), encoding='utf-8')
 ICON_URL = f'/assets/icons.svg?v={stamp("assets/icons.svg")}'
+CF_SNIPPET = ("<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"" + CF_BEACON + "\"}'></script>\n") if CF_BEACON else ''
 
 
 # 방문 통계 스크립트: 측정 ID가 있을 때만 들어간다
@@ -122,7 +127,7 @@ def head(title, desc, path, image='/og.png', extra=''):
 <meta name="apple-mobile-web-app-title" content="술껨">
 {FONT_PRELOAD}<link rel="stylesheet" href="/assets/fonts.css?v={stamp('assets/fonts.css')}">
 <link rel="stylesheet" href="/assets/app.css?v={stamp('assets/app.css')}">
-{GA_SNIPPET}</head>
+{GA_SNIPPET}{CF_SNIPPET}</head>
 '''
 
 
@@ -288,8 +293,9 @@ def home():
                         for n, x in enumerate(SITS))
     video_tiles = ''.join(f'<a class="tile vid" href="/game/{g["id"]}/"><img src="/video/{g["id"]}-thumb.webp" width="300" height="400" loading="lazy" alt=""><em>20초</em><b>{e(g["name"])}</b></a>' for g in (next(x for x in GAMES if x['id'] == i) for i in FEATURED_VIDEO) if g.get('video'))
     tool_tiles = ''.join(f'<a class="tile c{c}" href="{h}">{use(sym)}<b>{t}</b><span>{d}</span></a>' for c, h, sym, t, d in (
-        (6, '/play/', 't-play', '진행 모드', '코스 짜서 한 판씩'), (2, '/play/?lucky=1', 't-lucky', '복불복 한 판', '게임·술래·벌칙 한 번에'), (1, '/tools/#bomb', 't-bomb', '폭탄 돌리기', '터지면 걸려요'), (3, '/tools/#finger', 't-finger', '손가락 뽑기', '화면에 올리면 뽑아요'), (4, '/tools/#wheel', 't-wheel', '룰렛', '돌려서 정하기'), (5, '/tools/#ladder', 't-ladder', '사다리 타기', '내려가 봐야 알아요'), (7, '/tools/#dice', 't-dice', '주사위·동전', '굴리고 던지기'), (2, '/tools/#pick', 't-pick', '한 명 뽑기', '술래 정하기'), (3, '/tools/#order', 't-order', '순서 정하기', '시작 순서'), (4, '/tools/#team', 't-team', '팀 나누기', '두 팀~네 팀'),
-        (1, '/game/question-cards/', 'i-question-cards', '질문 카드', '넘겨 가며 한 장씩'), (5, '#draw', 't-draw', '벌칙 뽑기', '카드 180장'), (6, '/stamps/', 't-stamp', '게임 도장판', '해 본 게임 모으기')))
+        (3, '/play/', 't-play', '진행 모드', '코스 짜서 한 판씩'), (1, '/play/?lucky=1', 't-lucky', '복불복 한 판', '게임·술래·벌칙 한 번에'), (2, '/tools/#bomb', 't-bomb', '폭탄 돌리기', '터지면 걸려요'),
+        (4, '/tools/#finger', 't-finger', '손가락 뽑기', '화면에 올리면 뽑아요'), (1, '/tools/#wheel', 't-wheel', '룰렛', '돌려서 정하기'), (3, '/tools/#ladder', 't-ladder', '사다리 타기', '내려가 봐야 알아요'),
+        (2, '#draw', 't-draw', '벌칙 뽑기', '카드 180장')))
     kind_groups = ''.join(
         f'<details class="kgroup k-{k}"><summary><i></i>{KIND[k]}<span>{sum(1 for g in GAMES if g["kind"] == k)}개</span></summary><ul>'
         + ''.join(f'<li><a href="/game/{g["id"]}/">{e(g["name"])}</a></li>' for g in GAMES if g['kind'] == k) + '</ul></details>'
@@ -345,6 +351,10 @@ def home():
       <div class="row-h"><h2>어떤 자리인가요?</h2><a href="#games">전체 게임 {len(GAMES)}개</a></div>
       <div class="tiles">{sit_tiles}</div>
     </div>
+    <div class="row">
+      <div class="row-h"><h2>영상으로 배우는 게임</h2><a href="/shorts/">{sum(1 for g in GAMES if g.get("video"))}편 넘겨 보기</a></div>
+      <div class="tiles vids">{video_tiles}</div>
+    </div>
     <div class="row" id="today" hidden>
       <div class="row-h"><h2>오늘의 추천</h2></div>
       <div class="today-grid">
@@ -359,24 +369,12 @@ def home():
       </div>
     </div>
     <div class="row">
-      <div class="row-h"><h2>처음이라면 이것부터</h2></div>
-      <div class="tiles">{starter}</div>
-    </div>
-    <div class="row">
-      <div class="row-h"><h2>둘이서 하기 좋은 게임</h2><a href="/for/couple/">{sum(1 for g in GAMES if 'couple' in g['sit'])}개 모두 보기</a></div>
-      <div class="tiles">{duo}</div>
-    </div>
-    <div class="row">
-      <div class="row-h"><h2>영상으로 배우는 게임</h2><a href="/shorts/">{sum(1 for g in GAMES if g.get("video"))}편 넘겨 보기</a></div>
-      <div class="tiles vids">{video_tiles}</div>
-    </div>
-    <div class="row">
       <div class="row-h"><h2>폰으로 바로 놀기</h2><a href="/tools/">미니게임 모두 보기</a></div>
       <div class="tiles">{tool_tiles}</div>
     </div>
     <div class="row">
-      <div class="row-h"><h2>술껨 친구들</h2><a href="/shorts/">영상에서 만나기</a></div>
-      {FRIENDS_HTML}
+      <div class="row-h"><h2>둘이서 하기 좋은 게임</h2><a href="/for/couple/">{sum(1 for g in GAMES if 'couple' in g['sit'])}개 모두 보기</a></div>
+      <div class="tiles">{duo}</div>
     </div>
     <div class="row" id="favrow" hidden>
       <div class="row-h"><h2>찜한 게임</h2><a href="/set/">내 세트</a></div>
@@ -736,6 +734,8 @@ def doc(title, desc, path, body):
 '''
 
 
+STATS_TEXT = ('방문 통계를 내기 위해 Cloudflare Web Analytics를 씁니다. 방문한 페이지, 기기와 브라우저 종류, 대략적인 지역, 페이지가 열리는 속도 같은 정보가 Cloudflare에서 처리됩니다. '
+              'Cloudflare는 이 통계가 방문자의 개인 정보를 수집하거나 사용하지 않는다고 밝히고 있으며, 술껨은 이름이나 연락처를 수집하지 않습니다.')
 CONTACT_LINE = (f'문의는 <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>로 보내 주세요.'
                 if CONTACT_EMAIL else '문의 창구는 준비 중이며, 마련되는 대로 이 페이지에 안내합니다.')
 
@@ -801,7 +801,7 @@ PRIVACY = f'''    <p class="lead">시행일 {TODAY}</p>
       <li>글꼴은 술껨 사이트에서 직접 제공하며, 글꼴을 불러올 때 다른 업체로 정보가 전달되지 않습니다.</li>
     </ul>
     <h2>방문 통계</h2>
-    <p>{'방문 통계를 내기 위해 Google Analytics를 씁니다. 방문한 페이지, 누른 기능, 기기와 브라우저 종류, 대략적인 지역 정보가 쿠키와 함께 Google에 전달되어 처리됩니다. 이름이나 연락처는 수집하지 않습니다. 브라우저에서 쿠키를 차단하거나 Google이 제공하는 차단 부가 기능을 설치하면 수집을 거부할 수 있습니다.' if GA_ID else '현재 방문 통계 도구를 쓰지 않습니다. 도입하게 되면 수집 항목과 목적을 이 방침에 먼저 반영합니다.'}</p>
+    <p>{STATS_TEXT if CF_STATS else ('방문 통계를 내기 위해 Google Analytics를 씁니다. 방문한 페이지, 누른 기능, 기기와 브라우저 종류, 대략적인 지역 정보가 쿠키와 함께 Google에 전달되어 처리됩니다. 이름이나 연락처는 수집하지 않습니다. 브라우저에서 쿠키를 차단하거나 Google이 제공하는 차단 부가 기능을 설치하면 수집을 거부할 수 있습니다.' if GA_ID else '현재 방문 통계 도구를 쓰지 않습니다. 도입하게 되면 수집 항목과 목적을 이 방침에 먼저 반영합니다.')}</p>
     <h2>방침의 변경</h2>
     <p>방침을 바꿀 때에는 시행일과 바뀐 내용을 이 페이지에 알립니다.</p>
     <h2>문의</h2>
@@ -876,6 +876,7 @@ def tools_page():
         <button class="tbtn wide main" type="button" data-tl="team">팀 나누기</button>
       </section>
     </div>
+    <p class="stamp-link"><a href="/play/">진행 모드로 코스 짜기</a> <a href="/stamps/">게임 도장판 보기</a></p>
   </div>
 </article>
 </main>

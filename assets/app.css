@@ -1,5 +1,5 @@
 :root{/* 화투판: 담요색 띠 위에 빨간 테 카드. 휴대폰 한 손 폭 우선, 넓은 화면은 카드 2~4열 */
---bg:#EDF1EB;--surface:#FFFFFF;--ink:#16211B;--muted:#56665C;--line:#D3DCD4;--red:#D62A2A;--felt:#1E5A43;--on-felt:#F3F7F1;--gold:#F2B826;--gold-text:#F7C948;--red-text:#D62A2A;--on-gold:#2A2203;--card:#FFFDF8;--card-ink:#1C1B19;
+--bg:#EDF1EB;--surface:#FFFFFF;--ink:#16211B;--muted:#56665C;--line:#D3DCD4;--red:#D62A2A;--felt:#1E5A43;--on-felt:#F3F7F1;--gold:#F2B826;--gold-text:#F7C948;--red-text:#BF1E1E;--on-gold:#2A2203;--card:#FFFDF8;--card-ink:#1C1B19;
 --display:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1D17;--surface:#172A22;--ink:#ECF2EC;--muted:#9DB1A5;--line:#2B4338;--red:#E8443C;--felt:#0C3B2B;--on-felt:#F3F7F1;--gold:#F5C542;--gold-text:#F5C542;--red-text:#FF7B72;--on-gold:#2A2203;--card:#FBF8F0;--card-ink:#1C1B19;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0F1D17;--surface:#172A22;--ink:#ECF2EC;--muted:#9DB1A5;--line:#2B4338;--red:#E8443C;--felt:#0C3B2B;--on-felt:#F3F7F1;--gold:#F5C542;--gold-text:#F5C542;--red-text:#FF7B72;--on-gold:#2A2203;--card:#FBF8F0;--card-ink:#1C1B19;color-scheme:dark}
@@ -762,3 +762,16 @@ details.kgroup ul{padding:2px 12px 14px}
 @keyframes tappop{0%{transform:translateY(8px) scale(.3);opacity:0}28%{transform:translateY(-10px) scale(1.12) rotate(var(--tr));opacity:1}100%{transform:translateY(-48px) scale(.92) rotate(var(--tr));opacity:0}}
 /* ---------- 넓은 화면: 위쪽 메뉴 줄과 첫 화면 그림을 나눠 보이게 ---------- */
 @media (min-width:761px){.top{position:relative;z-index:6;background:#15402F;box-shadow:0 1px 0 rgb(255 255 255/.12),0 8px 20px rgb(0 0 0/.22)}}
+
+/* ---------- 디자인 정리: 타일 색을 네 가지로, 타일 이름은 본문 글꼴로 ---------- */
+.tile.c1,.tile.c5{--t:#FBE3A0}.tile.c2,.tile.c6{--t:#F8CFCB}.tile.c3,.tile.c7{--t:#CDE7D5}.tile.c4{--t:#EFE6D3}
+.tile b{font:700 16px/1.25 var(--body);letter-spacing:-.01em}
+.tile.vid b{font:700 15.5px/1.25 var(--body)}
+.mini-card b{font:700 17px/1.25 var(--body)}
+@media (min-width:761px){.tile b{font-size:16.5px}}
+/* ---------- 게임 화면: 휴대폰에서는 표시 칩을 한 줄로 줄여 영상이 바로 보이게 ---------- */
+@media (max-width:760px){
+  .detail .meta{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px 10px;padding:0 20px;font-size:12.5px}
+  .detail .meta::-webkit-scrollbar{display:none}
+  .detail .meta span{flex:none;white-space:nowrap}
+}

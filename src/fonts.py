@@ -15,8 +15,6 @@ LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-
 # (CSS 글꼴 이름, 굵기, 원본 한글 파일, 원본 라틴 파일 또는 None, 고정 글자 또는 None)
 FACES = [
     ('IBM Plex Sans KR', 400, 'plex-400-korean', 'plex-400-latin', None),
-    ('IBM Plex Sans KR', 500, 'plex-500-korean', 'plex-500-latin', None),
-    ('IBM Plex Sans KR', 600, 'plex-600-korean', 'plex-600-latin', None),
     ('IBM Plex Sans KR', 700, 'plex-700-korean', 'plex-700-latin', None),
     ('Black Han Sans', 400, 'bhs-korean', 'bhs-latin', None),
     ('Jua', 400, 'jua-korean', None, '술껨'),   # 로고에만 씁니다.
