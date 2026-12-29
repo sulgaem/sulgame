@@ -178,10 +178,31 @@
     $('#set-save').hidden = !shared;
   }
 
+  // 소개 영상: 첫 화면에 처음 들어오면 소리 없이 한 번 뜨고, 상단 버튼으로 다시 볼 수 있습니다.
+  const intro = $('#intro');
+  const introVideo = $('#intro-video');
+  function openIntro(auto) {
+    if (!intro || intro.open) return;
+    introVideo.muted = !!auto;
+    $('#intro-sound').hidden = !auto;
+    $('#intro-close').textContent = auto ? '건너뛰기' : '닫기';
+    try { intro.showModal(); } catch (e) { return; }
+    const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!(auto && calm)) { const p = introVideo.play(); if (p && p.catch) p.catch(() => {}); }
+  }
+  if (intro) {
+    intro.addEventListener('close', () => { introVideo.pause(); try { localStorage.setItem('sulgame-intro-seen', '1'); } catch (e) { /* 무시 */ } });
+    intro.addEventListener('click', e => { if (e.target === intro) intro.close(); });
+    introVideo.addEventListener('ended', () => { $('#intro-close').textContent = '게임 보러 가기'; });
+  }
+
   document.addEventListener('click', e => {
     const t = e.target.closest('button');
     if (!t) return;
-    if (t.dataset.sit) { state.sit = t.dataset.sit; state.q = ''; $('#q').value = ''; save(); renderList(); }
+    if (t.id === 'intro-open') openIntro(false);
+    else if (t.id === 'intro-close') intro.close();
+    else if (t.id === 'intro-sound') { introVideo.muted = false; t.hidden = true; const p = introVideo.play(); if (p && p.catch) p.catch(() => {}); }
+    else if (t.dataset.sit) { state.sit = t.dataset.sit; state.q = ''; $('#q').value = ''; save(); renderList(); }
     else if (t.dataset.add) toggleSet(t.dataset.add);
     else if (t.id === 'd-add' && current) toggleSet(current.id);
     else if (t.id === 'set-link') copyText(setLinkText(setItems()), t, '복사했어요', $('#set-fallback'), $('#set-text'));
@@ -218,6 +239,11 @@
   if (page === 'game') setupGame();
   if (page === 'set') setupSetPage();
   applyBig();
+  if (intro && page === 'home') {
+    let seen = true;
+    try { seen = localStorage.getItem('sulgame-intro-seen') === '1'; } catch (e) { /* 저장소를 못 쓰면 자동으로 띄우지 않음 */ }
+    if (!seen) openIntro(true);
+  }
   renderDraw(false);
   renderTray();
 })();

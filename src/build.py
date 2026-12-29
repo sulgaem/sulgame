@@ -19,6 +19,12 @@ TODAY = datetime.date.today().isoformat()
 NAVER_VERIFY = '7842c04527d806ae07b2d9a482256d955dfa1f54'
 GOOGLE_VERIFY = ''
 CONTACT_EMAIL = ''
+# 소개(인트로) 영상. 파일을 video/intro.mp4 로 넣고 아래 경로를 채우면 첫 화면에 처음 들어온 사람에게 한 번 뜨고,
+# 상단의 '소개 영상' 버튼으로 언제든 다시 볼 수 있다. 비워 두면 버튼과 창이 모두 나오지 않는다.
+import os
+INTRO_VIDEO = os.environ.get('SULGAME_INTRO', '')
+INTRO_POSTER = ''
+INTRO_IS_AI = True
 e = html.escape
 
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
@@ -77,10 +83,23 @@ def head(title, desc, path, image='/og.png', extra=''):
 '''
 
 
+INTRO_BUTTON = '<button class="bigbtn" type="button" id="intro-open">소개 영상</button>' if INTRO_VIDEO else ''
+INTRO_HTML = (f'''<dialog class="intro" id="intro" aria-label="술껨 소개 영상">
+  <div class="intro-frame">
+    <video id="intro-video" src="{INTRO_VIDEO}" {('poster="' + INTRO_POSTER + '" ') if INTRO_POSTER else ''}playsinline controls preload="metadata"></video>
+    {'<span class="ai-badge">AI로 만든 영상</span>' if INTRO_IS_AI else ''}
+  </div>
+  <div class="intro-bar">
+    <button type="button" class="intro-sound" id="intro-sound" hidden>소리 켜기</button>
+    <button type="button" class="btn" id="intro-close">건너뛰기</button>
+  </div>
+</dialog>
+''' if INTRO_VIDEO else '')
+
 HEADER = f'''<header class="top">
   <div class="wrap">
     <a class="logo" href="/">{LOGO_MARK}술껨</a>
-    <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button><span class="adult">19세 이상</span></div>
+    <div class="top-right">{INTRO_BUTTON}<button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button><span class="adult">19세 이상</span></div>
   </div>
 </header>
 '''
@@ -210,7 +229,7 @@ def home():
   </div>
 </section>
 </main>
-{DRAW}{footer()}{TRAY}{scripts()}</body>
+{DRAW}{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
 </html>
 '''
 
@@ -296,7 +315,7 @@ def game(g):
   </div>
 </section>
 </main>
-{DRAW}{footer()}{TRAY}{scripts()}</body>
+{DRAW}{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
 </html>
 '''
 
@@ -312,7 +331,7 @@ def doc(title, desc, path, body):
   </div>
 </article>
 </main>
-{footer()}{TRAY}{scripts()}</body>
+{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
 </html>
 '''
 
@@ -398,7 +417,7 @@ def not_found():
   </div>
 </article>
 </main>
-{footer()}{TRAY}{scripts()}</body>
+{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
 </html>
 '''
 
@@ -425,7 +444,7 @@ def set_page():
   </div>
 </article>
 </main>
-{DRAW}{footer()}{TRAY}{scripts()}</body>
+{DRAW}{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
 </html>
 '''
 
