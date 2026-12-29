@@ -912,6 +912,22 @@
 
   document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.setname) { const x = state.sets[+t.dataset.setname]; if (x) { x.n = t.value.trim().slice(0, 20) || x.n; save(); toast('이름을 바꿨어요.'); } } });
   paintFav(); paintKeep();
+  // 휴대폰에서 화면을 누르면 그 자리에 작은 소주잔이 톡 튀어나옵니다. 설정에서 끌 수 있어요.
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const PIC = '<svg viewBox="0 0 32 36" aria-hidden="true"><path d="M5 4 H27 L24 32 H8 Z" fill="#FFFDF8" stroke="#1C1B19" stroke-width="2.4" stroke-linejoin="round"/><path d="M7.4 16 H24.6 L23.2 30 H8.8 Z" fill="#F2B826"/></svg>';
+    let last = 0;
+    document.addEventListener('pointerdown', ev => {
+      if (ev.pointerType === 'mouse' || !ev.isPrimary) return;
+      try { if (localStorage.getItem('sulgame-tap') === '0') return; } catch (e) { /* 저장소를 못 쓰면 그냥 보여 줍니다 */ }
+      if (ev.target.closest && ev.target.closest('input,textarea,select,.finger')) return;
+      const now = Date.now(); if (now - last < 140) return; last = now;
+      const el = document.createElement('i'); el.className = 'tap-pop'; el.setAttribute('aria-hidden', 'true');
+      el.style.left = ev.clientX + 'px'; el.style.top = ev.clientY + 'px'; el.style.setProperty('--tr', Math.round(Math.random() * 36 - 18) + 'deg'); el.innerHTML = PIC;
+      document.body.appendChild(el); setTimeout(() => el.remove(), 720);
+    }, { passive: true });
+  })();
+
   // 넓은 화면: 한 줄 타일을 화살표로 넘깁니다. 넘칠 때만 화살표가 보입니다.
   document.querySelectorAll('.rows .row').forEach(row => {
     const t = row.querySelector('.tiles'); if (!t) return;

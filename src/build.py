@@ -141,22 +141,23 @@ INTRO_HTML = (f'''<dialog class="intro" id="intro" aria-label="술껨 소개 영
 
 # 첫 화면 배경에 떠다니는 작은 그림: 소주잔, 병뚜껑, 반짝이. 장식이라 화면 읽기 도구에는 숨깁니다.
 _GLASS = '<svg viewBox="0 0 32 36"><path d="M5 4 H27 L24 32 H8 Z" fill="none" stroke="#FFFDF8" stroke-width="2.4" stroke-linejoin="round"/><path d="M7.6 17 H24.4 L23 30 H9 Z" fill="#F2B826"/></svg>'
-_CAP = '<svg viewBox="0 0 32 32"><path d="M16 3 l3 2.6 4-.6 1.4 3.8 3.8 1.4-.6 4 2.6 3-2.6 3 .6 4-3.8 1.4-1.4 3.8-4-.6-3 2.6-3-2.6-4 .6-1.4-3.8-3.8-1.4.6-4-2.6-3 2.6-3-.6-4 3.8-1.4 1.4-3.8 4 .6z" fill="none" stroke="#FFFDF8" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16.2" r="5.4" fill="#D62A2A"/></svg>'
+_CAP = '<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="6.5" fill="#FFFDF8" stroke="#1C1B19" stroke-width="2.2"/><circle cx="11" cy="11" r="2.6" fill="#D62A2A"/><circle cx="16" cy="16" r="2.6" fill="#D62A2A"/><circle cx="21" cy="21" r="2.6" fill="#D62A2A"/></svg>'   # 주사위
+_CARD = '<svg viewBox="0 0 30 38"><rect x="3" y="3" width="24" height="32" rx="5" fill="#FFFDF8" stroke="#D62A2A" stroke-width="2.8"/><path d="M15 10 V21" stroke="#D62A2A" stroke-width="3.4" stroke-linecap="round"/><circle cx="15" cy="27.5" r="2.1" fill="#D62A2A"/></svg>'   # 벌칙 카드
 _SPARK = '<svg viewBox="0 0 32 32"><path d="M16 3 C17 11 21 15 29 16 C21 17 17 21 16 29 C15 21 11 17 3 16 C11 15 15 11 16 3Z" fill="#F2B826"/></svg>'
 _BOTTLE = '<svg viewBox="0 0 24 44"><path d="M9 3 H15 V12 C15 16 20 17 20 23 V38 a3 3 0 0 1-3 3 H7 a3 3 0 0 1-3-3 V23 C4 17 9 16 9 12 Z" fill="#3E8A4E" stroke="#FFFDF8" stroke-width="2.2" stroke-linejoin="round"/><rect x="6.4" y="25" width="11.2" height="8" rx="1.5" fill="#FFFDF8"/></svg>'
 FLOATIES = '<div class="floaties" aria-hidden="true">' + ''.join(
     f'<i style="--x:{x}%;--y:{y}%;--mx:{mx}%;--my:{my}%;--w:{w}px;--r:{r}deg;--d:{d}s;--o:{o}">{pic}</i>'
     # 그림, 넓은 화면 위치(x, y), 휴대폰 위치(mx, my), 크기, 기울기, 한 번 오가는 시간, 진하기
     for pic, x, y, mx, my, w, r, d, o in (
-        (_GLASS, 47, 9, 86, 5, 40, 12, 7, .8), (_CAP, 31, 6, 4, 60, 30, 10, 9, .6), (_SPARK, 56, 24, 93, 46, 22, 0, 5, .9),
+        (_GLASS, 47, 9, 86, 5, 40, 12, 7, .8), (_CAP, 31, 6, 4, 60, 30, 10, 9, .85), (_SPARK, 56, 24, 93, 46, 22, 0, 5, .9),
         (_BOTTLE, 95, 12, 90, 66, 34, 16, 10, .75), (_GLASS, 3, 22, 3, 84, 44, -14, 8, .7), (_SPARK, 12, 9, 12, 70, 20, 0, 6, .85),
-        (_CAP, 71, 5, 50, 50, 28, -8, 8, .6), (_GLASS, 93, 62, 50, 50, 42, 10, 9, .7), (_SPARK, 88, 38, 50, 50, 22, 0, 7, .85),
-        (_CAP, 5, 70, 50, 50, 32, 14, 10, .55))) + '</div>'
+        (_CARD, 71, 5, 50, 50, 28, -8, 8, .85), (_GLASS, 93, 62, 50, 50, 42, 10, 9, .7), (_SPARK, 88, 38, 50, 50, 22, 0, 7, .85),
+        (_CARD, 5, 70, 50, 50, 30, 14, 10, .8))) + '</div>'
 
 HEADER = f'''<header class="top">
   <div class="wrap">
     <a class="logo" href="/">{LOGO_MARK}술껨</a>
-    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/shorts/">영상</a><a href="/play/">진행 모드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
+    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/shorts/">영상</a><a href="/play/">진행 모드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">미니게임</a></nav>
     <div class="top-right">{INTRO_BUTTON}<button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button><a class="gear" href="/settings/" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3.9a7.6 7.6 0 0 0-2.6-1.5L14.1 2.5H9.9l-.4 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-.9-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4.2l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3.9 2-3.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a></div>
   </div>
 </header>
@@ -225,7 +226,7 @@ def footer():
       <a href="/about/">서비스 소개</a>
       <a href="/terms/">이용약관</a>
       <a href="/privacy/">개인정보처리방침</a>
-      <a href="/tools/">술자리 도구</a>
+      <a href="/tools/">미니게임</a>
         <a href="/#install">앱처럼 설치</a>
       <a href="/settings/">설정</a>
       {contact}
@@ -370,7 +371,7 @@ def home():
       <div class="tiles vids">{video_tiles}</div>
     </div>
     <div class="row">
-      <div class="row-h"><h2>술자리 도구</h2><a href="/tools/">모두 보기</a></div>
+      <div class="row-h"><h2>폰으로 바로 놀기</h2><a href="/tools/">미니게임 모두 보기</a></div>
       <div class="tiles">{tool_tiles}</div>
     </div>
     <div class="row">
@@ -793,7 +794,7 @@ PRIVACY = f'''    <p class="lead">시행일 {TODAY}</p>
     <h2>수집하는 개인정보</h2>
     <p>술껨은 회원 가입이 없으며, 이름, 연락처 같은 개인정보를 직접 수집하지 않습니다.</p>
     <h2>이용자 기기에 저장되는 정보</h2>
-    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 찜한 게임, 해 본 게임 도장, 저장한 세트, 미리 받아 둔 영상, 진행 모드의 진행 상황, 고른 질문 묶음, 술자리 도구에 적은 이름은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 찜한 게임, 해 본 게임 도장, 저장한 세트, 미리 받아 둔 영상, 진행 모드의 진행 상황, 고른 질문 묶음, 미니게임 화면에 적은 이름은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
     <h2>외부 서비스가 처리하는 정보</h2>
     <ul>
       <li>사이트는 Cloudflare를 통해 제공됩니다. 접속 과정에서 Cloudflare가 보안과 운영을 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다.</li>
@@ -835,12 +836,12 @@ MINI_CARDS = '\n      '.join(f'<button class="mini-card" type="button" data-mini
 
 
 def tools_page():
-    return head('술자리 도구와 미니게임: 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기 · 술껨', '폰 하나로 하는 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기, 주사위와 한 명 뽑기, 순서 정하기, 팀 나누기. 가입 없이 무료로 써요.', '/tools/') + f'''<body data-page="tools">
+    return head('미니게임: 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기 · 술껨', '폰 하나로 하는 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기, 주사위와 한 명 뽑기, 순서 정하기, 팀 나누기. 가입 없이 무료로 써요.', '/tools/') + f'''<body data-page="tools">
 {HEADER}<main>
 <article class="doc tools">
   <div class="wrap">
     <a class="back" href="/">← 술껨 첫 화면</a>
-    <h1>술자리 도구</h1>
+    <h1>미니게임</h1>
     <p class="lead">폰 하나로 하는 미니게임과, 술래·순서·팀을 정하는 도구예요.</p>
     <h2 class="tl-h">폰으로 하는 미니게임</h2>
     <p class="lead">휴대폰 하나를 가운데 두거나 돌려 가며 바로 해요. 준비물이 없어요.</p>
@@ -931,7 +932,7 @@ def settings_page():
     <h1>설정</h1>
     <p class="lead">가입이 없어서 설정과 기록은 모두 이 휴대폰에만 저장돼요.</p>
     <h2>화면과 소리</h2>
-    <ul class="set-list"><li><div><b>큰 글씨</b><span>글자를 크게 보여 줘요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="big" aria-label="큰 글씨"><span></span><i>끔</i></button></li><li><div><b>미니게임 효과음</b><span>폭탄, 룰렛, 주사위 소리</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="sfx" aria-label="미니게임 효과음"><span></span><i>끔</i></button></li><li><div><b>진동</b><span>걸렸을 때 휴대폰이 떨려요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="vib" aria-label="진동"><span></span><i>끔</i></button></li><li><div><b>화면 꺼짐 막기</b><span>진행 모드와 미니게임 중에 화면을 켜 둬요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="awake" aria-label="화면 꺼짐 막기"><span></span><i>끔</i></button></li></ul>
+    <ul class="set-list"><li><div><b>큰 글씨</b><span>글자를 크게 보여 줘요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="big" aria-label="큰 글씨"><span></span><i>끔</i></button></li><li><div><b>미니게임 효과음</b><span>폭탄, 룰렛, 주사위 소리</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="sfx" aria-label="미니게임 효과음"><span></span><i>끔</i></button></li><li><div><b>진동</b><span>걸렸을 때 휴대폰이 떨려요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="vib" aria-label="진동"><span></span><i>끔</i></button></li><li><div><b>화면 꺼짐 막기</b><span>진행 모드와 미니게임 중에 화면을 켜 둬요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="awake" aria-label="화면 꺼짐 막기"><span></span><i>끔</i></button></li><li><div><b>누르면 술잔 효과</b><span>휴대폰에서 화면을 누른 자리에 작은 술잔이 톡 튀어나와요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="tap" aria-label="누르면 술잔 효과"><span></span><i>끔</i></button></li></ul>
     <h2>이 휴대폰에 저장된 것</h2>
     <ul class="set-list data"><li><div><b>함께하는 사람 이름</b><span>도구와 진행 모드에 적은 이름</span></div><em data-count="names">-</em><button class="tray-clear" type="button" data-clear="names" data-name="함께하는 사람 이름">지우기</button></li><li><div><b>찜한 게임</b><span>하트를 누른 게임</span></div><em data-count="fav">-</em><button class="tray-clear" type="button" data-clear="fav" data-name="찜한 게임">지우기</button></li><li><div><b>게임 세트</b><span>담아 둔 세트와 저장한 세트</span></div><em data-count="sets">-</em><button class="tray-clear" type="button" data-clear="sets" data-name="게임 세트">지우기</button></li><li><div><b>게임 도장</b><span>도장판에 찍힌 도장</span></div><em data-count="stamps">-</em><button class="tray-clear" type="button" data-clear="stamps" data-name="게임 도장">지우기</button></li><li><div><b>최근에 본 게임</b><span>첫 화면에 보이는 기록</span></div><em data-count="recent">-</em><button class="tray-clear" type="button" data-clear="recent" data-name="최근에 본 게임">지우기</button></li><li><div><b>모임 룰과 횟수판</b><span>고른 맛, 우리 모임 룰, 걸린 횟수</span></div><em data-count="rules">-</em><button class="tray-clear" type="button" data-clear="rules" data-name="모임 룰과 횟수판">지우기</button></li><li><div><b>내려받은 영상</b><span>인터넷 없이 보려고 저장한 영상</span></div><em data-count="video">-</em><button class="tray-clear" type="button" data-clear="video" data-name="내려받은 영상">지우기</button></li></ul>
     <button class="btn line" type="button" id="clear-all">저장된 기록 모두 지우기</button>

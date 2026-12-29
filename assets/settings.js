@@ -9,7 +9,7 @@
   const mine = k => k.indexOf('sulgame-') === 0 || k.indexOf('sulkkem-') === 0;
   const videos = async () => { try { if (!window.caches) return 0; const c = await caches.open('sulvideo-v1'); return (await c.keys()).length; } catch (e) { return 0; } };
   // 켜고 끄는 설정: 값이 '0'이면 끔, 없으면 켬
-  const FLAGS = { sfx: 'sulgame-sfx', vib: 'sulgame-vib', awake: 'sulgame-awake' };
+  const FLAGS = { sfx: 'sulgame-sfx', vib: 'sulgame-vib', awake: 'sulgame-awake', tap: 'sulgame-tap' };
   function paintFlags() {
     Object.keys(FLAGS).forEach(f => { const b = root.querySelector('[data-flag="' + f + '"]'); if (b) { const on = get(FLAGS[f]) !== '0'; b.setAttribute('aria-checked', on); b.querySelector('i').textContent = on ? '켬' : '끔'; } });
     const big = root.querySelector('[data-flag="big"]'); if (big) { const on = get('sulkkem-big') === '1'; big.setAttribute('aria-checked', on); big.querySelector('i').textContent = on ? '켬' : '끔'; }
