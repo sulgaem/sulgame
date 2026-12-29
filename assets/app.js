@@ -1,7 +1,7 @@
 /* 술껨 화면 동작. 게임 데이터는 assets/data.js(src/games.json에서 생성)에 있습니다.
    영상이 준비된 게임은 games.json에 "video": "/video/nunchi.mp4"처럼 경로를 넣으면 자막 미리보기 대신 재생됩니다. */
 (function () {
-  const { SITS, LEVEL, GEN, GAMES, DECKS } = window.SULGAME;
+  const { SITS, LEVEL, GEN, GAMES, DECKS, KINDS } = window.SULGAME;
   const SITE = 'https://sulgame.com/';
   const $ = s => document.querySelector(s);
   const page = document.body.dataset.page;
@@ -25,7 +25,7 @@
       for (const k of ['sit', 'size', 'gen', 'kind', 'q']) if (typeof f[k] === 'string') state[k] = f[k];
       if (typeof f.nonalc === 'boolean') state.nonalc = f.nonalc;
       if (!SITS.some(x => x.id === state.sit)) state.sit = 'family';
-      if (!['all', 'rhythm', 'deck', 'quiz', 'secret'].includes(state.kind)) state.kind = 'all';
+      if (state.kind !== 'all' && !KINDS.some(k => k.id === state.kind)) state.kind = 'all';
     }
   } catch (e) { /* 저장소를 못 쓰는 환경에서는 기본값으로 동작 */ }
 
@@ -57,13 +57,16 @@
   }
   function found() {
     const q = norm(state.q);
-    return q ? GAMES.filter(g => norm(g.name).includes(q) || norm(g.one).includes(q)) : GAMES.filter(match);
+    if (q) return GAMES.filter(g => norm(g.name).includes(q) || norm(g.one).includes(q));
+    // 고른 자리를 첫 번째로 꼽은 게임이 먼저 나옵니다.
+    const hit = GAMES.filter(match);
+    return hit.filter(g => g.sit[0] === state.sit).concat(hit.filter(g => g.sit[0] !== state.sit));
   }
   function metaHTML(g) {
     return '<span>' + people(g) + '</span><span>' + g.time + '</span><span>난이도 ' + LEVEL[g.level] + '</span><span>' + GEN[g.gen] + '</span>' + (g.nonalc ? '<span class="soft">술 없이도 가능</span>' : '') + (g.video ? '<span class="vid">영상</span>' : '');
   }
   const ICON = window.SULGAME.ICON || '/assets/icons.svg';
-  const KIND_SHORT = { rhythm: '박자', deck: '카드', quiz: '퀴즈', secret: '역할' };
+  const KIND_SHORT = Object.fromEntries(KINDS.map(k => [k.id, k.short]));
   function cardHTML(g) {
     return '<article class="g k-' + g.kind + '"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="' + ICON + '#i-' + g.id + '"/></svg><i>' + KIND_SHORT[g.kind] + '</i></span><a href="/game/' + g.id + '/"><h3>' + g.name + '</h3><p>' + g.one + '</p></a>'
       + '<div class="gfoot"><span class="gmeta"><b>' + people(g) + '</b><span>' + g.time + '</span><span>' + LEVEL[g.level] + '</span></span>'

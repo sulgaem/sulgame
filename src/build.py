@@ -217,8 +217,10 @@ def scripts():
             f'<script src="/assets/app.js?v={stamp("assets/app.js")}"></script>\n')
 
 
-KIND = {'rhythm': '박자·구호', 'deck': '주제 카드', 'quiz': '퀴즈', 'secret': '역할·비밀'}
-KIND_SHORT = {'rhythm': '박자', 'deck': '카드', 'quiz': '퀴즈', 'secret': '역할'}
+KINDS = D['KINDS']
+KIND = {k['id']: k['name'] for k in KINDS}
+KIND_SHORT = {k['id']: k['short'] for k in KINDS}
+KIND_CHIPS = '\n'.join(f'        <button class="chip" type="button" data-k="kind" data-v="{k["id"]}" aria-pressed="false">{k["name"]}</button>' for k in KINDS)
 
 
 def pae(g, extra=''):
@@ -242,6 +244,8 @@ def home():
     use = lambda sym: f'<svg viewBox="0 0 48 48" aria-hidden="true"><use href="{ICON_URL}#{sym}"/></svg>'
     starter = ''.join(f'<a class="tile c{n % 7 + 1}" href="/game/{g["id"]}/">{use("i-" + g["id"])}<b>{e(g["name"])}</b><span>{people(g)} · {e(g["time"])}</span></a>'
                       for n, g in enumerate(next(x for x in GAMES if x['id'] == i) for i in ('nunchi', 'three-six-nine', 'baskin-31', 'balance', 'question-cards', 'liar', 'king')))
+    duo = ''.join(f'<a class="tile c{n % 7 + 1}" href="/game/{g["id"]}/">{use("i-" + g["id"])}<b>{e(g["name"])}</b><span>{people(g)} · {e(g["time"])}</span></a>'
+                  for n, g in enumerate(next(x for x in GAMES if x['id'] == i) for i in ('know-me', 'who-more', 'five-seconds', 'cham-cham-cham', 'muk-jji-ppa', 'staring', 'twenty-questions', 'question-cards', 'what-if')))
     sit_tiles = ''.join(f'<a class="tile c{n + 1}" href="/for/{x["id"]}/" data-sitgo="{x["id"]}" title="{e(SIT_PAGES[x["id"]][0])}">{use("s-" + x["id"])}<b>{e(x["name"])}</b><span>게임 {sum(1 for g in GAMES if x["id"] in g["sit"])}개</span></a>'
                         for n, x in enumerate(SITS))
     video_tiles = ''.join(f'<a class="tile vid" href="/game/{g["id"]}/"><img src="/video/{g["id"]}-thumb.webp" width="300" height="400" loading="lazy" alt=""><em>20초</em><b>{e(g["name"])}</b></a>' for g in GAMES if g.get('video'))
@@ -251,7 +255,7 @@ def home():
     kind_groups = ''.join(
         f'<div class="kgroup k-{k}"><h4><i></i>{KIND[k]}<span>{sum(1 for g in GAMES if g["kind"] == k)}</span></h4><ul>'
         + ''.join(f'<li><a href="/game/{g["id"]}/">{e(g["name"])}</a></li>' for g in GAMES if g['kind'] == k) + '</ul></div>'
-        for k in ('rhythm', 'deck', 'quiz', 'secret'))
+        for k in KIND)
     today_script = '<script>window.SULGAME_TODAY=' + json.dumps(qs, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n'
     verify = ''
     if NAVER_VERIFY:
@@ -315,6 +319,10 @@ def home():
       <div class="tiles">{starter}</div>
     </div>
     <div class="row">
+      <div class="row-h"><h2>둘이서 하기 좋은 게임</h2><a href="/for/couple/">{sum(1 for g in GAMES if 'couple' in g['sit'])}개 모두 보기</a></div>
+      <div class="tiles">{duo}</div>
+    </div>
+    <div class="row">
       <div class="row-h"><h2>영상으로 배우는 게임</h2></div>
       <div class="tiles vids">{video_tiles}</div>
     </div>
@@ -344,10 +352,7 @@ def home():
       </div>
       <div class="fgroup"><span>종류</span>
         <button class="chip" type="button" data-k="kind" data-v="all" aria-pressed="true">전체</button>
-        <button class="chip" type="button" data-k="kind" data-v="rhythm" aria-pressed="false">박자·구호</button>
-        <button class="chip" type="button" data-k="kind" data-v="deck" aria-pressed="false">주제 카드</button>
-        <button class="chip" type="button" data-k="kind" data-v="quiz" aria-pressed="false">퀴즈</button>
-        <button class="chip" type="button" data-k="kind" data-v="secret" aria-pressed="false">역할·비밀</button>
+{KIND_CHIPS}
       </div>
       <div class="fgroup">
         <button class="chip" type="button" data-k="nonalc" data-v="toggle" aria-pressed="false">술 없이도 가능</button>
@@ -456,7 +461,7 @@ def game(g):
           {inner}
         </div>
 '''
-    how = g.get('how') or HOW.get((g.get('tool') or {}).get('sub')) or HOW[g['kind']]
+    how = g.get('how') or HOW.get((g.get('tool') or {}).get('sub')) or HOW[g['play']]
     how_html = ('        <div class="note how">\n          <h3>이렇게 진행해요</h3>\n          <ul class="howlist">'
                 + ''.join(f'<li><b>{e(h["tag"])}</b><span>{e(h["text"])}</span></li>' for h in how) + '</ul>\n        </div>\n')
     info_html = ''
@@ -601,7 +606,7 @@ SIT_PAGES = {
     'family': ('명절 가족 술자리 게임 모음', '명절에 가족과 하기 좋은 게임', '세대가 섞여도, 술을 안 마셔도 다 같이 할 수 있는 게임을 모았어요.'),
     'campus': ('대학 MT 술게임 모음', 'MT와 개강총회에서 하는 술게임', '가기 전에 미리 보면 처음 가는 자리도 걱정 없어요.'),
     'friends': ('친구 모임 술게임 모음', '친구 모임에서 하기 좋은 술게임', '오랜만에 모인 자리를 바로 달궈 줄 게임을 모았어요.'),
-    'couple': ('연인끼리 둘이서 하는 게임 모음', '연인끼리 둘이서 하기 좋은 게임', '둘만 있어도 되는 게임과, 서로를 더 알게 되는 질문 카드를 모았어요.'),
+    'couple': ('연인끼리 둘이서 하는 게임 모음', '연인끼리 둘이서 하기 좋은 게임', '둘만 있어도 되는 게임을 모았어요. 서로를 맞히는 퀴즈, 손으로 겨루는 대결, 질문 카드까지 있어요.'),
     'couples': ('커플 모임 게임 모음', '커플 모임에서 하기 좋은 게임', '커플 대항으로 하거나 서로의 짝을 맞혀 보는 게임을 모았어요.'),
     'work': ('회식 게임 모음', '회식 분위기를 띄우는 게임', '준비물 없이 바로 시작할 수 있고, 술을 못 마셔도 낄 수 있는 게임 위주예요.'),
     'reunion': ('동창회 모임 게임 모음', '동창회와 계모임에서 하기 좋은 게임', '규칙이 쉽고 옛 이야기가 절로 나오는 게임을 모았어요.'),
@@ -610,7 +615,7 @@ SIT_PAGES = {
 
 # 게임 종류별 기본 진행 방식. 게임에 how가 있으면 그것을 씁니다.
 HOW = {
-    'rhythm': [{'tag': '휴대폰 없이', 'text': '규칙 카드와 영상을 같이 본 뒤 휴대폰은 내려놓아요. 박자 게임은 두 손이 비어야 해요.'},
+    'rhythm': [{'tag': '휴대폰 없이', 'text': '규칙 카드와 영상을 같이 본 뒤 휴대폰은 내려놓아요. 하는 동안에는 두 손이 비어야 해요.'},
                {'tag': '걸렸을 때만', 'text': '걸린 사람만 휴대폰을 집어 벌칙 한 장을 뽑고, 횟수판에서 자기 이름을 한 번 눌러요.'}],
     'deck': [{'tag': '휴대폰 하나', 'text': '휴대폰 하나를 돌려요. 자기 차례에 카드 한 장을 넘겨 읽고 옆 사람에게 건네요.'},
              {'tag': '진행자 한 명', 'text': '사람이 많으면 한 명이 진행자가 되어 카드를 읽어 줘요. 진행자는 판마다 바꿔요.'}],
@@ -630,7 +635,7 @@ HOW = {
 
 def sit_page(sit):
     title, h1, lead = SIT_PAGES[sit['id']]
-    games = [g for g in GAMES if sit['id'] in g['sit']]
+    games = sorted((g for g in GAMES if sit['id'] in g['sit']), key=lambda g: g['sit'][0] != sit['id'])
     grid = ''.join(card(g) for g in games)
     others = ''.join(f'<li><a href="/for/{s["id"]}/">{s["name"]}</a></li>' for s in SITS if s['id'] != sit['id'])
     return head(f'{title} · 술껨', f'{lead} 규칙 카드와 예시로 20초 만에 배우는 게임 {len(games)}개.', f'/for/{sit["id"]}/') + f'''<body data-page="list">

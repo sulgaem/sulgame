@@ -65,6 +65,19 @@ ICONS = {
 
 
 # 자리와 도구 아이콘 (첫 화면의 바로가기 타일용)
+# 둘이서 하는 게임 아홉 개
+ICONS.update({
+    'know-me': f'<path d="M24 42 C10 31 4 23 4 15 C4 8 9 4 15 4 C19 4 22 6 24 10 C26 6 29 4 33 4 C39 4 44 8 44 15 C44 23 38 31 24 42 Z" fill="{R}" {S}/>' + T(24, 28, '?', 20),
+    'who-more': f'<path d="M4 10 H24 V4 L36 14 L24 24 V18 H4 Z" fill="{G}" {S}/><path d="M44 30 H24 V24 L12 34 L24 44 V38 H44 Z" fill="{R}" {S}/>',
+    'staring': f'<path d="M3 24 Q24 4 45 24 Q24 44 3 24 Z" fill="{W}" {S}/><circle cx="24" cy="24" r="9" fill="{F}" {S}/><circle cx="24" cy="24" r="3.6" fill="{K}"/><circle cx="27.5" cy="20.5" r="2" fill="{W}"/><path d="M9 9 L12 13 M24 4 V9 M39 9 L36 13" fill="none" {S}/>',
+    'cham-cham-cham': f'<circle cx="24" cy="29" r="14" fill="{SKIN}" {S}/><circle cx="16" cy="27" r="2.2" fill="{K}"/><circle cx="25" cy="27" r="2.2" fill="{K}"/><path d="M16 35 Q20 38 25 35" fill="none" {S}/><path d="M10 9 H38 M10 9 L15 4.5 M10 9 L15 13.5 M38 9 L33 4.5 M38 9 L33 13.5" fill="none" stroke="{R}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+    'muk-jji-ppa': f'<circle cx="12" cy="15" r="8.5" fill="{R}" {S}/><rect x="27" y="6" width="16" height="18" rx="4" fill="{W}" {S}/><path d="M31 11 H39 M31 15 H39 M31 19 H36" fill="none" stroke="{K}" stroke-width="1.8" stroke-linecap="round"/><path d="M17 42 L22 27 M31 42 L26 27" fill="none" stroke="{K}" stroke-width="8" stroke-linecap="round"/><path d="M17 42 L22 27 M31 42 L26 27" fill="none" stroke="{G}" stroke-width="3.6" stroke-linecap="round"/>',
+    'twenty-questions': f'<circle cx="21" cy="26" r="17" fill="{F}" {S}/>' + T(21, 32, 20, 17) + f'<circle cx="38" cy="11" r="8.5" fill="{G}" {S}/>' + T(38, 15.5, '?', 13, K),
+    'five-seconds': f'<rect x="20" y="2" width="8" height="6" rx="2" fill="{K}"/><path d="M37 11 L41 7" fill="none" {S}/><circle cx="24" cy="27" r="17" fill="{W}" {S}/><path d="M24 27 V14 A13 13 0 0 1 37 27 Z" fill="{G}"/>' + T(24, 35, 5, 20, R),
+    'word-chain': f'<rect x="3" y="15" width="24" height="18" rx="9" fill="none" stroke="{K}" stroke-width="8.4"/><rect x="3" y="15" width="24" height="18" rx="9" fill="none" stroke="{R}" stroke-width="3.6"/><rect x="21" y="15" width="24" height="18" rx="9" fill="none" stroke="{K}" stroke-width="8.4"/><rect x="21" y="15" width="24" height="18" rx="9" fill="none" stroke="{G}" stroke-width="3.6"/><path d="M21 24 Q21 15 27 15" fill="none" stroke="{K}" stroke-width="8.4"/><path d="M21 25 Q21 15 28 15" fill="none" stroke="{R}" stroke-width="3.6"/>',
+    'odd-even': f'<rect x="3" y="12" width="19" height="24" rx="5" fill="{R}" {S}/><circle cx="12.5" cy="24" r="3.4" fill="{W}"/><rect x="26" y="12" width="19" height="24" rx="5" fill="{F}" {S}/><circle cx="35.5" cy="18.5" r="3.2" fill="{W}"/><circle cx="35.5" cy="29.5" r="3.2" fill="{W}"/>',
+})
+
 EXTRA = {
     's-family': f'<path d="M5 23 L24 6 L43 23" fill="none" {S}/><path d="M9 21 V43 H39 V21 L24 8 Z" fill="{W}" {S}/><path d="M24 37 C17 32 15 28 17 25 C19 22 23 23 24 26 C25 23 29 22 31 25 C33 28 31 32 24 37 Z" fill="{R}" stroke="{K}" stroke-width="1.8" stroke-linejoin="round"/>',
     's-campus': f'<path d="M24 6 L44 42 H4 Z" fill="{G}" {S}/><path d="M24 20 L33 42 H15 Z" fill="{F}" {S}/><path d="M24 6 V2 L31 4 L24 6" fill="{R}" stroke="{K}" stroke-width="1.8" stroke-linejoin="round"/>',

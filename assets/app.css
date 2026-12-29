@@ -345,7 +345,7 @@ details.board[open] summary{margin-bottom:6px}
   .novid #sec-play .sec-h{margin-top:0}
 }
 /* ===== 눈에 띄는 정돈: 게임마다 패 한 장, 초록 판 위의 빨간 테 카드 ===== */
-.k-rhythm{--k:#D62A2A;--kf:#FFFFFF}.k-deck{--k:#F2B826;--kf:#2A2203}.k-quiz{--k:#1E5A43;--kf:#F3F7F1}.k-secret{--k:#16211B;--kf:#F3F7F1}
+.k-rhythm{--k:#D62A2A;--kf:#FFFFFF}.k-number{--k:#EE7B22;--kf:#2A1503}.k-hand{--k:#8A5A2E;--kf:#FFFFFF}.k-face{--k:#C4366C;--kf:#FFFFFF}.k-word{--k:#2B5FA8;--kf:#FFFFFF}.k-quiz{--k:#1E5A43;--kf:#F3F7F1}.k-talk{--k:#F2B826;--kf:#2A2203}.k-secret{--k:#16211B;--kf:#F3F7F1}
 .pae{flex:none;display:grid;grid-template-rows:1fr auto;justify-items:center;width:58px;height:76px;background:#FFFDF8;border:4px solid #D62A2A;border-radius:10px;overflow:hidden;transform:rotate(-5deg);box-shadow:0 4px 10px rgb(0 0 0/.16);transition:transform .15s}
 .pae b{align-self:center;font:400 30px/1 var(--display);color:#C62222}
 .pae i{width:100%;text-align:center;font-style:normal;font-size:11.5px;font-weight:700;line-height:1.7;background:var(--k,#D62A2A);color:var(--kf,#fff)}
@@ -521,3 +521,6 @@ details.board[open] summary{margin-bottom:6px}
   .draw,.install,footer{scroll-margin-top:0}
 }
 
+
+/* 종류 여덟 가지: 묶음 목록은 넓은 화면에서 두 줄로 */
+@media (min-width:900px){.kindlist{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.kindlist>h3,.kindlist>p{grid-column:1/-1}}
