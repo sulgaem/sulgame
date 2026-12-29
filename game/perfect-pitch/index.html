@@ -74,20 +74,26 @@
           <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>
         </div>
         <div class="note">
-          <h3>예시 한 판</h3>
-          <ol id="d-ex"><li>첫 사람이 &quot;간&quot;만 높게 &quot;간장공장장&quot;.</li><li>둘째 사람이 둘째 글자 &quot;장&quot;만 높게 말해요.</li><li>셋째 사람이 &quot;공&quot; 대신 넷째 글자를 높여서 걸려요.</li></ol>
+          <h3>실전 대화</h3>
+          <div class="talk"><p><b>모두</b><span>제시어는 &quot;간장공장장&quot;. 올릴 글자 뒤에 화살표를 붙였어요.</span></p><p><b>A</b><span>&quot;간↑장공장장&quot;</span></p><p><b>B</b><span>&quot;간장↑공장장&quot;</span></p><p><b>C</b><span>&quot;간장공↑장장&quot;</span></p><p><b>D</b><span>&quot;간장공장장↑&quot;</span></p><p><b>모두</b><span>&quot;넷째 글자를 올려야지. D 걸렸다!&quot;</span></p></div>
         </div>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
           <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
           <p id="mode-text">제시어를 &quot;경찰청창살&quot;처럼 더 어려운 말로 바꾸면 난도가 올라가요.</p>
-          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <p class="pen" id="d-penalty">글자를 틀리거나 발음이 꼬인 사람이 한 잔.</p>
           <button class="btn" type="button" id="pen-draw">걸렸다! 벌칙 뽑기</button>
           <p class="pen-card" id="pen-card" hidden></p>
         </div>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>높인 글자가 맞는지 애매하다면?</dt><dd>절반 넘는 사람이 인정하면 통과예요.</dd><dt>발음이 꼬였지만 끝까지 말했다면?</dt><dd>글자가 하나라도 틀리면 걸려요.</dd></dl>
+        </div>
+        <div class="note">
+          <h3>우리 모임 국룰 정하기</h3>
+          <p class="poll-q">다섯 글자를 다 돌면?</p>
+          <div class="poll" id="poll"><button class="chip" type="button" data-poll="a" aria-pressed="false">첫 글자로 돌아가 계속한다</button><button class="chip" type="button" data-poll="b" aria-pressed="false">새 제시어로 바꾼다</button></div>
+          <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
         </div>
 
         <div class="actions">
@@ -151,7 +157,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=832d8005"></script>
+<script src="/assets/data.js?v=8007d570"></script>
 <script src="/assets/app.js?v=74cf5126"></script>
 </body>
 </html>

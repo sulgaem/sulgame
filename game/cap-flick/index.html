@@ -67,20 +67,26 @@
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>소주 병뚜껑에 달린 꼬리를 단단하게 꼬아서 세워요.</span></div><div class="hw"><b>2</b><span>한 사람씩 돌아가며 손가락으로 꼬리를 한 번씩 튕겨요.</span></div><div class="hw"><b>3</b><span>꼬리를 끊어 날린 사람은 통과예요.</span></div><div class="hw"><b>4</b><span>끊은 사람의 양옆 두 사람이 걸려요.</span></div></div>
         </div>
         <div class="note">
-          <h3>예시 한 판</h3>
-          <ol id="d-ex"><li>뚜껑을 돌려 가며 한 번씩 튕겨요.</li><li>세 바퀴째에 꼬리가 달랑달랑해져요.</li><li>한 사람이 톡 쳐서 끊자 양옆 두 사람이 걸려요.</li></ol>
+          <h3>실전 대화</h3>
+          <div class="talk"><p><b>A</b><span>뚜껑 꼬리를 꼬아 세우고 &quot;나부터.&quot; 톡.</span></p><p><b>B</b><span>톡. &quot;안 끊어지네.&quot;</span></p><p><b>C</b><span>톡. 꼬리가 날아가요. &quot;끊었다!&quot;</span></p><p><b>모두</b><span>&quot;C 양옆, B랑 D 걸렸다!&quot;</span></p><p><b>D</b><span>&quot;나는 쳐 보지도 못했는데...&quot;</span></p></div>
         </div>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
           <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
           <p id="mode-text">끊은 사람의 바로 앞 차례만 걸리는 룰도 있어요. 시작 전에 정하세요.</p>
-          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <p class="pen" id="d-penalty">끊은 사람의 양옆 두 사람이 한 잔.</p>
           <button class="btn" type="button" id="pen-draw">걸렸다! 벌칙 뽑기</button>
           <p class="pen-card" id="pen-card" hidden></p>
         </div>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>꼬리가 꺾였지만 뚜껑에 붙어 있다면?</dt><dd>떨어져 날아가야 끊어진 거예요. 계속 진행해요.</dd><dt>손가락으로 튕기지 않고 손톱으로 긁었다면?</dt><dd>반칙이에요. 긁은 사람이 걸려요.</dd></dl>
+        </div>
+        <div class="note">
+          <h3>우리 모임 국룰 정하기</h3>
+          <p class="poll-q">헛손질도 한 번으로 치나요?</p>
+          <div class="poll" id="poll"><button class="chip" type="button" data-poll="a" aria-pressed="false">친다, 다음 사람 차례</button><button class="chip" type="button" data-poll="b" aria-pressed="false">뚜껑에 닿을 때까지 다시</button></div>
+          <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
         </div>
 
         <div class="actions">
@@ -144,7 +150,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=832d8005"></script>
+<script src="/assets/data.js?v=8007d570"></script>
 <script src="/assets/app.js?v=74cf5126"></script>
 </body>
 </html>
