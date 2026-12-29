@@ -1,0 +1,9 @@
+# 사이트로 내보내지 않을 것: 제작 소스와 설정 파일
+.git
+.github
+src
+node_modules
+wrangler.jsonc
+.assetsignore
+README.md
+CNAME

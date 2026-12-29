@@ -1,0 +1,10 @@
+{
+  // 클라우드플레어에서 이 저장소를 정적 사이트로 올리기 위한 설정입니다. 깃허브 페이지스에는 영향이 없습니다.
+  "name": "sulgame",
+  "compatibility_date": "2026-12-29",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
