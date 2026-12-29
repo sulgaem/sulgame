@@ -17,10 +17,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23D62A2A'/%3E%3Cpath d='M19 15h26l-4 34H23z' fill='%23FFFDF8' stroke='%23FFFDF8' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='%23D62A2A' stroke='%23D62A2A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preload" href="/assets/fonts/plex-400-korean.297c0c64.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.b285503e.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=14531a0c">
-<link rel="stylesheet" href="/assets/app.css?v=21f9e7f3">
+<link rel="preload" href="/assets/fonts/plex-400-korean.5a70d6a4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.4fa65834.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=22f9dadc">
+<link rel="stylesheet" href="/assets/app.css?v=a5ad7a17">
 </head>
 <body data-page="game" data-game="nunchi">
 <header class="top">
@@ -50,6 +50,10 @@
             </div>
           </div>
         </div>
+        <div class="cuts" id="cuts">
+          <h3>컷 바로 가기</h3>
+          <div class="cutlist"><button class="chip" type="button" data-cut="0"><b>0:00</b> 시작</button><button class="chip" type="button" data-cut="3"><b>0:03</b> 일어나며 &quot;1!&quot;</button><button class="chip" type="button" data-cut="6"><b>0:06</b> 다음 숫자</button><button class="chip" type="button" data-cut="9"><b>0:09</b> 동시에 외치면</button><button class="chip" type="button" data-cut="13"><b>0:13</b> 끝까지 남으면</button><button class="chip" type="button" data-cut="17"><b>0:17</b> 벌칙</button></div>
+        </div>
         <div class="shots">
           <h3>이런 자리에 좋아요</h3>
           <p class="sits"><a href="/for/family/">가족·명절</a> · <a href="/for/campus/">대학·MT</a> · <a href="/for/friends/">친구 모임</a> · <a href="/for/work/">회식</a></p>
@@ -64,7 +68,7 @@
               <button type="button" id="next" aria-label="다음 카드">→</button>
             </div>
           </div>
-          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>누군가 &quot;눈치게임 시작!&quot;을 외치면 시작해요.</span></div><div class="hw"><b>2</b><span>아무나 일어나면서 1부터 차례로 숫자를 외쳐요.</span></div><div class="hw"><b>3</b><span>두 사람이 같은 숫자를 동시에 외치면 둘 다 걸려요.</span></div><div class="hw"><b>4</b><span>끝까지 못 일어난 마지막 한 사람도 걸려요.</span></div></div>
+          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>누군가 &quot;눈치게임 시작!&quot;을 외치면 시작해요.</span><button class="cutbtn" type="button" data-cut="0" data-scroll="1">영상에서 보기 · 0:00</button></div><div class="hw"><b>2</b><span>아무나 일어나면서 1부터 차례로 숫자를 외쳐요.</span><button class="cutbtn" type="button" data-cut="3" data-scroll="1">영상에서 보기 · 0:03</button></div><div class="hw"><b>3</b><span>두 사람이 같은 숫자를 동시에 외치면 둘 다 걸려요.</span><button class="cutbtn" type="button" data-cut="9" data-scroll="1">영상에서 보기 · 0:09</button></div><div class="hw"><b>4</b><span>끝까지 못 일어난 마지막 한 사람도 걸려요.</span><button class="cutbtn" type="button" data-cut="13" data-scroll="1">영상에서 보기 · 0:13</button></div></div>
         </div>
         <div class="note">
           <h3>시작 구호</h3>
@@ -109,8 +113,9 @@
 </section>
 <section class="more">
   <div class="wrap">
-    <h2>같은 자리에서 하기 좋은 게임</h2>
-    <div class="grid"><article class="g"><a href="/game/three-six-nine/"><h3>3·6·9</h3><p>3, 6, 9가 나오면 말 대신 박수</p><div class="meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="three-six-nine" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/generation-quiz/"><h3>세대 공감 퀴즈</h3><p>요즘 말 대 옛날 말, 서로의 세대를 맞혀요</p><div class="meta"><span>4명 이상</span><span>10분</span><span>난이도 쉬움</span><span>세대 혼합</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="generation-quiz" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/intro-quiz/"><h3>전주 허밍·가사 낭독 퀴즈</h3><p>허밍과 낭독만 듣고 노래 제목 맞히기</p><div class="meta"><span>3명 이상</span><span>10분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="intro-quiz" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/yut-mission/"><h3>윷놀이 미션판</h3><p>윷판 모서리에 미션을 심어 둔 명절판</p><div class="meta"><span>4~12명</span><span>20분</span><span>난이도 보통</span><span>세대 혼합</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="yut-mission" aria-pressed="false">세트에 담기</button></article></div>
+    <h2>다음 코스 추천</h2>
+    <p class="more-lead">이 게임 다음에 이어서 하기 좋은 게임이에요.</p>
+    <div class="grid two"><article class="g"><a href="/game/intro-quiz/"><h3>전주 허밍·가사 낭독 퀴즈</h3><p>허밍과 낭독만 듣고 노래 제목 맞히기</p><div class="meta"><span>3명 이상</span><span>10분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="intro-quiz" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/yut-mission/"><h3>윷놀이 미션판</h3><p>윷판 모서리에 미션을 심어 둔 명절판</p><div class="meta"><span>4~12명</span><span>20분</span><span>난이도 보통</span><span>세대 혼합</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="yut-mission" aria-pressed="false">세트에 담기</button></article></div>
   </div>
 </section>
 </main>
@@ -155,7 +160,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=b6d8dab4"></script>
-<script src="/assets/app.js?v=c35b0c2d"></script>
+<script src="/assets/data.js?v=03d319f8"></script>
+<script src="/assets/app.js?v=cb42b315"></script>
 </body>
 </html>

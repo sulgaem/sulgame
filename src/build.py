@@ -200,7 +200,8 @@ def home():
       <h1>규칙 설명하다 식는 술자리, 20초면 끝.</h1>
       <p>영상 한 번, 카드 네 장. 가기 전에 단톡방에 던져 두면 모두가 규칙을 알고 옵니다.</p>
       <div class="cta">
-        <button class="btn" id="random" type="button">아무거나 한 판 뽑기</button>
+        <button class="btn" id="course" type="button">오늘 모임 3코스 추천</button>
+        <button class="btn ghost" id="random" type="button">아무거나 한 판 뽑기</button>
         <a class="btn ghost" href="#draw">세뱃돈 미션 뽑기</a>
       </div>
     </div>
@@ -253,7 +254,20 @@ def game(g):
     gid = g['id']
     title = f"{g['name']} 하는 법 · 술껨"
     desc = f"{g['one']}. {people(g)}, {g['time']}. 규칙 카드 네 장과 예시 한 판으로 20초 만에 배워요."
-    rules = ''.join(f'<div class="hw"><b>{i + 1}</b><span>{e(c)}</span></div>' for i, c in enumerate(g['cards']))
+    cuts = g.get('cuts') if g.get('video') else None
+    cut_of = {c['card']: c for c in cuts or [] if c.get('card')}
+    def cut_btn(i):
+        c = cut_of.get(i)
+        return f'<button class="cutbtn" type="button" data-cut="{c["t"]}" data-scroll="1">영상에서 보기 · 0:{c["t"]:02d}</button>' if c else ''
+    rules = ''.join(f'<div class="hw"><b>{i + 1}</b><span>{e(c)}</span>{cut_btn(i + 1)}</div>' for i, c in enumerate(g['cards']))
+    cuts_html = ''
+    if cuts:
+        chips = ''.join(f'<button class="chip" type="button" data-cut="{c["t"]}"><b>0:{c["t"]:02d}</b> {e(c["n"])}</button>' for c in cuts)
+        cuts_html = f'''        <div class="cuts" id="cuts">
+          <h3>컷 바로 가기</h3>
+          <div class="cutlist">{chips}</div>
+        </div>
+'''
     ex = ''.join(f'<li>{e(x)}</li>' for x in g['ex'])
     penalty = g.get('pens', {}).get('standard', '걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.')
     if g.get('talk'):
@@ -308,7 +322,13 @@ def game(g):
     has_video = bool(g.get('video'))
     vid_attr = (f' src="{g["video"]}"' + (f' poster="{g["poster"]}"' if g.get('poster') else '')) if has_video else ' hidden'
     
-    related = [x for x in GAMES if x['id'] != gid and set(x['sit']) & set(g['sit'])][:4]
+    # 다음 코스: 같은 자리에서 할 수 있는 게임 중 난이도가 한 단계 높은 것, 같은 것 순으로 두 개.
+    # 목록에서 이 게임 뒤에 오는 것부터 골라 페이지마다 추천이 겹치지 않게 합니다.
+    at = GAMES.index(g)
+    order = GAMES[at + 1:] + GAMES[:at]
+    cand = [x for x in order if set(x['sit']) & set(g['sit'])]
+    rank = lambda x: 0 if x['level'] == g['level'] + 1 else 1 if x['level'] == g['level'] else 2
+    related = sorted(cand, key=rank)[:2]
     rel = ''.join(card(x) for x in related)
     return head(title, desc, f'/game/{gid}/', image=f'/og/{gid}.png') + f'''<body data-page="game" data-game="{gid}">
 {HEADER}<main>
@@ -332,7 +352,7 @@ def game(g):
             </div>
           </div>
         </div>
-        <div class="shots">
+{cuts_html}        <div class="shots">
           <h3>이런 자리에 좋아요</h3>
           <p class="sits">{sit_links}</p>
         </div>
@@ -379,8 +399,9 @@ def game(g):
 </section>
 <section class="more">
   <div class="wrap">
-    <h2>같은 자리에서 하기 좋은 게임</h2>
-    <div class="grid">{rel}</div>
+    <h2>다음 코스 추천</h2>
+    <p class="more-lead">이 게임 다음에 이어서 하기 좋은 게임이에요.</p>
+    <div class="grid two">{rel}</div>
   </div>
 </section>
 </main>

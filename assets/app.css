@@ -217,3 +217,12 @@ dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 .tool-card.list{place-items:stretch;text-align:left}
 .tool-card.list small{text-align:center}
 .tool-card.list span b{font-size:18px}
+.cuts h3{font:700 13px/1.4 var(--body);color:var(--muted);margin-bottom:6px}
+.cutlist{display:flex;flex-wrap:wrap;gap:6px}
+.cutlist .chip{padding:7px 12px;min-height:38px}
+.cutlist .chip b{font-variant-numeric:tabular-nums;color:var(--red);margin-right:4px}
+.cutlist .chip[aria-pressed="true"] b{color:inherit}
+.cutbtn{margin-top:auto;align-self:flex-start;background:none;border:1.5px solid var(--red);color:var(--red);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.more-lead{color:var(--muted);margin:-6px 0 14px}
+@media (min-width:761px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}}
+@media (max-width:760px){.vwrap.has-video .cuts{width:min(100%,320px);margin:0 auto}}

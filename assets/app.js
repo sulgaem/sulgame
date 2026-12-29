@@ -326,6 +326,7 @@
     else paintFrame();
     setMode(state.mode || (current.sit[0] === 'family' ? 'mild' : 'standard'), false);
     if (current.tool && !order.length) resetTool(false);
+    if ($('#cuts')) { vid.addEventListener('timeupdate', markCut); vid.addEventListener('seeked', markCut); }
     if (current.poll) { let v = ''; try { v = localStorage.getItem('sulgame-rule-' + current.id) || ''; } catch (e) { /* 무시 */ } if (v === 'a' || v === 'b') setPoll(v, false); }
     $('#rules').addEventListener('keydown', e => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.currentTarget.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 222, behavior: 'smooth' }); }
@@ -334,14 +335,42 @@
 
   // 세트 페이지: 주소의 ?g=이름,이름 으로 받은 게임을 보여 주고, 없으면 내가 담아 둔 세트를 보여 줍니다.
   let pageSet = [];
+  // 컷 바로 가기: 누른 컷의 시작 시각으로 옮겨 재생합니다.
+  function seekCut(sec, scroll) {
+    const v = $('#vid'); if (!v || v.hidden) return;
+    try { v.currentTime = sec; } catch (e) { /* 아직 영상 정보를 못 읽은 경우 */ }
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+    if (scroll) v.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function markCut() {
+    const v = $('#vid'), chips = document.querySelectorAll('#cuts .chip'); let on = -1;
+    chips.forEach((c, i) => { if (v.currentTime + 0.05 >= +c.dataset.cut) on = i; });
+    chips.forEach((c, i) => c.setAttribute('aria-pressed', i === on));
+  }
+  // 오늘 모임 3코스: 지금 고른 자리와 필터에 맞는 게임에서 몸풀기(쉬움), 본게임(보통 이상), 마무리(5분 이하)를 하나씩 고릅니다.
+  function goCourse() {
+    const pool = GAMES.filter(match), mins = g => parseInt(g.time, 10) || 0, picked = [];
+    const pick = tests => {
+      for (const test of tests) {
+        const c = pool.filter(g => !picked.includes(g) && test(g));
+        if (c.length) { picked.push(c[Math.floor(Math.random() * c.length)]); return; }
+      }
+    };
+    pick([g => g.level === 1 && mins(g) <= 5, g => g.level === 1, () => true]);
+    pick([g => g.level === 2, g => g.level === 3, () => true]);
+    pick([g => mins(g) <= 5 && g.level <= 2, g => mins(g) <= 10, () => true]);
+    if (!picked.length) { const b = $('#course'); b.textContent = '조건에 맞는 게임이 없어요. 필터를 풀어 보세요'; setTimeout(() => { b.textContent = '오늘 모임 3코스 추천'; }, 2200); return; }
+    location.href = '/set/?g=' + picked.map(g => g.id).join(',') + '&course=1';
+  }
   function setupSetPage() {
     const q = new URLSearchParams(location.search).get('g') || '';
     let ids = [...new Set(q.split(',').filter(id => GAMES.some(g => g.id === id)))].slice(0, 12);
     const shared = ids.length > 0;
     if (!shared) ids = state.set.slice();
     pageSet = ids.map(id => GAMES.find(g => g.id === id));
-    $('#set-title').textContent = pageSet.length ? '오늘의 게임 세트 ' + pageSet.length + '개' : '아직 담은 게임이 없어요';
-    $('#set-lead').textContent = shared ? '함께할 게임을 미리 보고 오세요. 게임 이름을 누르면 예시와 영상을 볼 수 있어요.'
+    const course = shared && new URLSearchParams(location.search).get('course') === '1';
+    $('#set-title').textContent = course ? '오늘 모임 ' + pageSet.length + '코스' : pageSet.length ? '오늘의 게임 세트 ' + pageSet.length + '개' : '아직 담은 게임이 없어요';
+    $('#set-lead').textContent = course ? '몸풀기, 본게임, 마무리 순서로 골랐어요. 마음에 안 들면 첫 화면에서 다시 뽑아 보세요.' : shared ? '함께할 게임을 미리 보고 오세요. 게임 이름을 누르면 예시와 영상을 볼 수 있어요.'
       : pageSet.length ? '내가 담아 둔 게임이에요. 링크를 복사해 단톡방에 공유하세요.' : '첫 화면에서 게임을 담으면 여기에 모여요.';
     $('#set-list').innerHTML = pageSet.map((g, i) => '<article class="setitem"><h2><a href="/game/' + g.id + '/">' + (i + 1) + '. ' + g.name + '</a></h2><p class="lead">' + g.one + '</p><div class="meta">' + metaHTML(g) + '</div><ol>' + g.cards.map(c => '<li>' + c + '</li>').join('') + '</ol></article>').join('');
     $('#set-share').hidden = !pageSet.length;
@@ -391,6 +420,8 @@
       save(); renderList();
     }
     else if (t.id === 'reset') { state.size = 'all'; state.gen = 'all'; state.nonalc = false; state.q = ''; $('#q').value = ''; save(); renderList(); }
+    else if (t.dataset.cut) seekCut(+t.dataset.cut, !!t.dataset.scroll);
+    else if (t.id === 'course') goCourse();
     else if (t.id === 'random') {
       const pool = found(); const list = pool.length ? pool : GAMES;
       location.href = '/game/' + list[Math.floor(Math.random() * list.length)].id + '/';
