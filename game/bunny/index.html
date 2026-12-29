@@ -45,13 +45,13 @@
     <a class="back" href="/#games">← 게임 목록</a>
     <h1 id="d-name">바니바니</h1>
     <p class="lead" id="d-one">&quot;바니바니&quot;와 &quot;당근당근&quot;을 박자에 맞춰</p>
-    <div class="meta" id="d-meta"><span>5~12명</span><span>5분</span><span>난이도 어려움</span><span>또래끼리</span></div>
+    <div class="meta" id="d-meta"><span>5~12명</span><span>5분</span><span>난이도 어려움</span><span>또래끼리</span><span class="vid">영상</span></div>
     <div class="d-body">
-      <div class="vwrap">
+      <div class="vwrap has-video">
         <div class="video" id="player">
-          <video id="vid" hidden playsinline controls preload="metadata"></video>
-          <span class="ai-badge" id="ai-badge" hidden>AI로 만든 영상</span>
-          <div class="ani" id="ani">
+          <video id="vid" src="/video/bunny.mp4?v=1" poster="/video/bunny.jpg?v=1" playsinline controls preload="metadata"></video>
+          <span class="ai-badge" id="ai-badge">AI로 만든 영상</span>
+          <div class="ani" id="ani" hidden>
             <small>자막 미리보기 · 영상 준비 중</small>
             <div class="ani-mid" aria-live="polite"><b id="ani-step">5~12명 · 5분</b><strong id="ani-text">바니바니</strong></div>
             <div>
@@ -59,6 +59,10 @@
               <button type="button" class="ani-btn" id="ani-toggle">20초 미리보기 재생</button>
             </div>
           </div>
+        </div>
+        <div class="cuts" id="cuts">
+          <h3>컷 바로 가기</h3>
+          <div class="cutlist"><button class="chip" type="button" data-cut="0"><b>0:00</b> 시작 구호</button><button class="chip" type="button" data-cut="3"><b>0:03</b> &quot;바니바니&quot;</button><button class="chip" type="button" data-cut="6"><b>0:06</b> 넘기기</button><button class="chip" type="button" data-cut="9"><b>0:09</b> 양옆은 &quot;당근당근&quot;</button><button class="chip" type="button" data-cut="13"><b>0:13</b> 늦으면 걸려요</button><button class="chip" type="button" data-cut="17"><b>0:17</b> 벌칙</button></div>
         </div>
         <div class="shots">
           <h3>이런 자리에 좋아요</h3>
@@ -74,7 +78,7 @@
               <button type="button" id="next" aria-label="다음 카드">→</button>
             </div>
           </div>
-          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>지목받은 사람이 두 손을 토끼 귀처럼 들고 &quot;바니바니&quot;를 두 번 외쳐요.</span></div><div class="hw"><b>2</b><span>첫 번째는 자기 쪽으로, 두 번째는 다른 사람을 가리키며 넘겨요.</span></div><div class="hw"><b>3</b><span>바니를 외치는 사람의 양옆 사람은 동시에 &quot;당근당근&quot;을 외쳐요.</span></div><div class="hw"><b>4</b><span>박자를 놓치거나 구호를 헷갈린 사람이 걸려요.</span></div></div>
+          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>지목받은 사람이 두 손을 토끼 귀처럼 들고 &quot;바니바니&quot;를 두 번 외쳐요.</span><button class="cutbtn" type="button" data-cut="3" data-scroll="1">영상에서 보기 · 0:03</button></div><div class="hw"><b>2</b><span>첫 번째는 자기 쪽으로, 두 번째는 다른 사람을 가리키며 넘겨요.</span><button class="cutbtn" type="button" data-cut="6" data-scroll="1">영상에서 보기 · 0:06</button></div><div class="hw"><b>3</b><span>바니를 외치는 사람의 양옆 사람은 동시에 &quot;당근당근&quot;을 외쳐요.</span><button class="cutbtn" type="button" data-cut="9" data-scroll="1">영상에서 보기 · 0:09</button></div><div class="hw"><b>4</b><span>박자를 놓치거나 구호를 헷갈린 사람이 걸려요.</span><button class="cutbtn" type="button" data-cut="13" data-scroll="1">영상에서 보기 · 0:13</button></div></div>
         </div>
         <div class="note">
           <h3>시작 구호</h3>
@@ -179,8 +183,8 @@
     </div>
   </div>
 </div>
-<script>window.SULGAME_GAME={"id":"bunny","name":"바니바니","one":"\"바니바니\"와 \"당근당근\"을 박자에 맞춰","sit":["campus"],"min":5,"max":12,"gen":"peer","level":3,"nonalc":false,"time":"5분","cards":["지목받은 사람이 두 손을 토끼 귀처럼 들고 \"바니바니\"를 두 번 외쳐요.","첫 번째는 자기 쪽으로, 두 번째는 다른 사람을 가리키며 넘겨요.","바니를 외치는 사람의 양옆 사람은 동시에 \"당근당근\"을 외쳐요.","박자를 놓치거나 구호를 헷갈린 사람이 걸려요."],"variant":"동작과 구호는 모임마다 조금씩 달라요. 시작 전에 한 번 맞춰 보세요.","ex":["A가 자기 쪽으로 \"바니바니\", B를 가리키며 \"바니바니\".","그동안 A의 양옆 두 사람은 \"당근당근\".","넘겨받은 B의 옆 사람이 \"당근당근\"을 놓쳐서 걸려요."],"var":[{"q":"손은 A를 가리켰는데 눈은 B를 봤다면?","a":"손끝이 기준이에요. 손끝도 애매하면 지목한 사람이 걸려요."},{"q":"양옆이 아닌 사람이 \"당근당근\"을 했다면?","a":"잘못 외친 그 사람이 걸려요."}],"modes":{"mild":"속도를 절반으로 늦춰요.","comic":"\"바니\" 대신 각자 정한 동물 소리로 해요.","flirt":"넘길 때 반드시 눈을 마주쳐야 해요. 눈을 피하면 걸려요."},"chant":["하늘에서","내려온","토끼가","하는 말"],"kind":"rhythm","talk":[{"who":"모두","say":"\"하늘에서 내려온 토끼가 하는 말!\""},{"who":"A","say":"자기 쪽으로 \"바니바니\", 맞은편 C를 가리키며 \"바니바니!\""},{"who":"B, D","say":"A의 양옆이라 동시에 \"당근당근!\""},{"who":"C","say":"자기 쪽으로 \"바니바니\", A를 가리키며 \"바니바니!\""},{"who":"D","say":"\"당근당근!\""},{"who":"B","say":"한 박자 늦게 \"당... 근?\""},{"who":"모두","say":"\"B 늦었다, 걸렸어!\""}],"pens":{"standard":"틀리거나 늦은 사람이 한 잔.","mild":"틀리거나 늦은 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 다음 판까지 말끝에 \"당근\"을 붙여요.","flirt":"걸린 사람은 자기에게 바니를 넘긴 사람과 눈을 맞추고 건배해요."},"poll":{"q":"\"당근당근\"은 몇 번 외치나요?","a":"두 번만","b":"바니가 넘어갈 때까지 계속"},"penalties":["다음 판까지 말끝에 \"당근\" 붙이기","토끼 귀 만들고 10초 버티기","깡충깡충 세 번 뛰기","다음 판 시작 구호 혼자 외치기","당근 먹는 흉내 5초","가장 느린 \"바니바니\" 시범 보이기"],"next":["strawberry","frying-pan"]};</script>
-<script src="/assets/data.js?v=b9b6f671"></script>
+<script>window.SULGAME_GAME={"id":"bunny","name":"바니바니","one":"\"바니바니\"와 \"당근당근\"을 박자에 맞춰","sit":["campus"],"min":5,"max":12,"gen":"peer","level":3,"nonalc":false,"time":"5분","cards":["지목받은 사람이 두 손을 토끼 귀처럼 들고 \"바니바니\"를 두 번 외쳐요.","첫 번째는 자기 쪽으로, 두 번째는 다른 사람을 가리키며 넘겨요.","바니를 외치는 사람의 양옆 사람은 동시에 \"당근당근\"을 외쳐요.","박자를 놓치거나 구호를 헷갈린 사람이 걸려요."],"variant":"동작과 구호는 모임마다 조금씩 달라요. 시작 전에 한 번 맞춰 보세요.","ex":["A가 자기 쪽으로 \"바니바니\", B를 가리키며 \"바니바니\".","그동안 A의 양옆 두 사람은 \"당근당근\".","넘겨받은 B의 옆 사람이 \"당근당근\"을 놓쳐서 걸려요."],"var":[{"q":"손은 A를 가리켰는데 눈은 B를 봤다면?","a":"손끝이 기준이에요. 손끝도 애매하면 지목한 사람이 걸려요."},{"q":"양옆이 아닌 사람이 \"당근당근\"을 했다면?","a":"잘못 외친 그 사람이 걸려요."}],"modes":{"mild":"속도를 절반으로 늦춰요.","comic":"\"바니\" 대신 각자 정한 동물 소리로 해요.","flirt":"넘길 때 반드시 눈을 마주쳐야 해요. 눈을 피하면 걸려요."},"chant":["하늘에서","내려온","토끼가","하는 말"],"kind":"rhythm","talk":[{"who":"모두","say":"\"하늘에서 내려온 토끼가 하는 말!\""},{"who":"A","say":"자기 쪽으로 \"바니바니\", 맞은편 C를 가리키며 \"바니바니!\""},{"who":"B, D","say":"A의 양옆이라 동시에 \"당근당근!\""},{"who":"C","say":"자기 쪽으로 \"바니바니\", A를 가리키며 \"바니바니!\""},{"who":"D","say":"\"당근당근!\""},{"who":"B","say":"한 박자 늦게 \"당... 근?\""},{"who":"모두","say":"\"B 늦었다, 걸렸어!\""}],"pens":{"standard":"틀리거나 늦은 사람이 한 잔.","mild":"틀리거나 늦은 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 다음 판까지 말끝에 \"당근\"을 붙여요.","flirt":"걸린 사람은 자기에게 바니를 넘긴 사람과 눈을 맞추고 건배해요."},"poll":{"q":"\"당근당근\"은 몇 번 외치나요?","a":"두 번만","b":"바니가 넘어갈 때까지 계속"},"penalties":["다음 판까지 말끝에 \"당근\" 붙이기","토끼 귀 만들고 10초 버티기","깡충깡충 세 번 뛰기","다음 판 시작 구호 혼자 외치기","당근 먹는 흉내 5초","가장 느린 \"바니바니\" 시범 보이기"],"video":"/video/bunny.mp4?v=1","poster":"/video/bunny.jpg?v=1","cuts":[{"t":0,"n":"시작 구호"},{"t":3,"n":"\"바니바니\"","card":1},{"t":6,"n":"넘기기","card":2},{"t":9,"n":"양옆은 \"당근당근\"","card":3},{"t":13,"n":"늦으면 걸려요","card":4},{"t":17,"n":"벌칙"}],"next":["strawberry","frying-pan"]};</script>
+<script src="/assets/data.js?v=1a66d445"></script>
 <script src="/assets/app.js?v=0fd69948"></script>
 </body>
 </html>

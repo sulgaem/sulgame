@@ -218,7 +218,7 @@ def home():
         {'@type': 'Organization', '@id': SITE + '/#org', 'name': '술껨', 'url': SITE + '/', 'logo': SITE + '/icons/icon-512.png'}]}
     verify += '<script type="application/ld+json">' + json.dumps(site_ld, ensure_ascii=False, separators=(',', ':')) + '</script>\n'
     tabs = ''.join(
-        f'<button class="tab" type="button" data-sit=""{s["id"]}" aria-pressed="{"true" if s["id"] == "family" else "false"}">'
+        f'<button class="tab" type="button" data-sit="{s["id"]}" aria-pressed="{"true" if s["id"] == "family" else "false"}">'
         f'{s["name"]}{"<small>" + s["note"] + "</small>" if s.get("note") else ""}</button>' for s in SITS)
     family = [g for g in GAMES if 'family' in g['sit']]
     grid = ''.join(card(g) for g in family)
