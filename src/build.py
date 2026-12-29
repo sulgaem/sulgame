@@ -21,6 +21,16 @@ TODAY = datetime.date.today().isoformat()
 NAVER_VERIFY = '7842c04527d806ae07b2d9a482256d955dfa1f54'
 GOOGLE_VERIFY = ''
 CONTACT_EMAIL = ''
+# 방문 통계: 구글 애널리틱스 측정 ID(G-로 시작)를 넣으면 켜진다. 비워 두면 아무것도 불러오지 않는다.
+GA_ID = ''
+# 술껨 친구들: 마스코트 다섯의 이름과 소개
+FRIENDS = (('dog', '설기', '흰 강아지', '시작 구호 담당이에요. 목소리가 제일 커요.'),
+           ('bunny', '앵두', '분홍 토끼', '박자 게임의 고수예요. 바니바니는 진 적이 없대요.'),
+           ('bear', '호두', '곰', '규칙 설명 담당이에요. 헷갈리면 호두를 보세요.'),
+           ('cat', '후추', '회색 고양이', '눈치 싸움의 달인이에요. 표정으로는 아무것도 알 수 없어요.'),
+           ('moon', '반달', '반달곰', '제일 자주 걸려요. 그래도 제일 크게 웃어요.'))
+FRIENDS_HTML = '<div class="friends">' + ''.join(
+    f'<div class="friend f-{k}"><img src="/assets/friends/{k}.webp" alt="" width="220" height="300" loading="lazy"><b>{n}</b><i>{sp}</i><p>{d}</p></div>' for k, n, sp, d in FRIENDS) + '</div>'
 # 소개(인트로) 영상. 파일을 video/intro.mp4 로 넣고 아래 경로를 채우면 첫 화면에 처음 들어온 사람에게 한 번 뜨고,
 # 상단의 '소개 영상' 버튼으로 언제든 다시 볼 수 있다. 비워 두면 버튼과 창이 모두 나오지 않는다.
 import os
@@ -76,6 +86,11 @@ import game_icons
 ICON_URL = f'/assets/icons.svg?v={stamp("assets/icons.svg")}'
 
 
+# 방문 통계 스크립트: 측정 ID가 있을 때만 들어간다
+GA_SNIPPET = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
+              f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>\n") if GA_ID else ''
+
+
 def head(title, desc, path, image='/og.png', extra=''):
     url = SITE + path
     return f'''<!DOCTYPE html>
@@ -107,7 +122,7 @@ def head(title, desc, path, image='/og.png', extra=''):
 <meta name="apple-mobile-web-app-title" content="술껨">
 {FONT_PRELOAD}<link rel="stylesheet" href="/assets/fonts.css?v={stamp('assets/fonts.css')}">
 <link rel="stylesheet" href="/assets/app.css?v={stamp('assets/app.css')}">
-</head>
+{GA_SNIPPET}</head>
 '''
 
 
@@ -341,6 +356,10 @@ def home():
     <div class="row">
       <div class="row-h"><h2>술자리 도구</h2><a href="/tools/">모두 보기</a></div>
       <div class="tiles">{tool_tiles}</div>
+    </div>
+    <div class="row">
+      <div class="row-h"><h2>술껨 친구들</h2><a href="/shorts/">영상에서 만나기</a></div>
+      {FRIENDS_HTML}
     </div>
     <div class="row" id="favrow" hidden>
       <div class="row-h"><h2>찜한 게임</h2><a href="/set/">내 세트</a></div>
@@ -715,6 +734,9 @@ ABOUT = f'''    <p class="lead">술껨은 술자리 게임 규칙을 20초 영�
     </ul>
     <h2>게임 규칙에 대하여</h2>
     <p>규칙은 널리 알려진 기본 룰을 기준으로 정리했습니다. 지역과 모임마다 다를 수 있어서 게임마다 변형 룰을 함께 적어 둡니다.</p>
+    <h2 id="friends">술껨 친구들</h2>
+    <p>게임 영상과 첫 화면에 나오는 마스코트 다섯이에요. 모두 술껨이 직접 만든 캐릭터입니다.</p>
+    {FRIENDS_HTML}
     <h2>영상에 대하여</h2>
     <p>술껨의 게임 영상은 생성형 인공지능으로 만듭니다. 영상에 나오는 인물은 모두 가상의 인물이며, 해당 영상에는 "AI로 만든 영상" 표시가 붙습니다.{'' if ALL_VIDEO else ' 영상이 아직 없는 게임은 규칙 카드와 실전 대화로 설명합니다.'}</p>
     <h2>문의</h2>
@@ -757,7 +779,7 @@ PRIVACY = f'''    <p class="lead">시행일 {TODAY}</p>
       <li>글꼴은 술껨 사이트에서 직접 제공하며, 글꼴을 불러올 때 다른 업체로 정보가 전달되지 않습니다.</li>
     </ul>
     <h2>방문 통계</h2>
-    <p>현재 방문 통계 도구를 쓰지 않습니다. 도입하게 되면 수집 항목과 목적을 이 방침에 먼저 반영합니다.</p>
+    <p>{'방문 통계를 내기 위해 Google Analytics를 씁니다. 방문한 페이지, 누른 기능, 기기와 브라우저 종류, 대략적인 지역 정보가 쿠키와 함께 Google에 전달되어 처리됩니다. 이름이나 연락처는 수집하지 않습니다. 브라우저에서 쿠키를 차단하거나 Google이 제공하는 차단 부가 기능을 설치하면 수집을 거부할 수 있습니다.' if GA_ID else '현재 방문 통계 도구를 쓰지 않습니다. 도입하게 되면 수집 항목과 목적을 이 방침에 먼저 반영합니다.'}</p>
     <h2>방침의 변경</h2>
     <p>방침을 바꿀 때에는 시행일과 바뀐 내용을 이 페이지에 알립니다.</p>
     <h2>문의</h2>

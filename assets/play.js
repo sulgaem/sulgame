@@ -84,7 +84,7 @@
     if (scroll !== false) window.scrollTo(0, 0);
   }
   const go = step => { S.step = step; render(); };
-  function next() { S.video = false; if (S.i < S.ids.length - 1) { S.i++; go('rules'); } else go('end'); }
+  function next() { S.video = false; if (S.i < S.ids.length - 1) { S.i++; go('rules'); } else { SUL.track('party_end', { games: S.ids.length, hits: Object.values(S.hits).reduce((x, y) => x + y, 0) }); go('end'); } }
   root.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.set) { const k = t.dataset.set; S[k] = k === 'count' ? +t.dataset.v : t.dataset.v; if (k === 'sit') { try { localStorage.setItem('sulgame-sit', S.sit); } catch (err) { /* 무시 */ } } render(false); return; }
@@ -94,7 +94,7 @@
     if (a === 'plus' || a === 'minus') { S.n = Math.min(20, Math.max(2, S.n + (a === 'plus' ? 1 : -1))); render(false); }
     else if (a === 'plan') { plan(); S.i = 0; go('course'); }
     else if (a === 'setup' || a === 'fresh') { if (a === 'fresh') { S.hits = {}; S.ids = []; } S.i = 0; history.replaceState(null, '', '/play/'); go('setup'); }
-    else if (a === 'begin' || a === 'again') { S.i = 0; S.video = false; go('rules'); }
+    else if (a === 'begin' || a === 'again') { S.i = 0; S.video = false; SUL.track('party_start', { games: S.ids.length, people: names().length, deck: S.deck }); go('rules'); }
     else if (a === 'start') go('playing');
     else if (a === 'rules') go('rules');
     else if (a === 'video') { S.video = !S.video; render(false); }

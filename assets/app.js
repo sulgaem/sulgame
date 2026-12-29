@@ -83,7 +83,7 @@
     return hit.filter(first).concat(hit.filter(g => !first(g)));
   }
   function found() {
-    if (state.q.trim()) return search(state.q);
+    if (state.q.trim()) { clearTimeout(found.t); const q = state.q.trim(); found.t = setTimeout(() => track('search', { search_term: q }), 1500); return search(state.q); }
     // 고른 자리를 첫 번째로 꼽은 게임이 먼저 나옵니다.
     const hit = GAMES.filter(match);
     return hit.filter(g => g.sit[0] === state.sit).concat(hit.filter(g => g.sit[0] !== state.sit));
@@ -161,7 +161,7 @@
   }
   function toggleFav(id) {
     const i = state.fav.indexOf(id);
-    if (i >= 0) state.fav.splice(i, 1); else { state.fav.unshift(id); toast('찜했어요. 내 세트에서 모아 볼 수 있어요.'); }
+    if (i >= 0) state.fav.splice(i, 1); else { state.fav.unshift(id); toast('찜했어요. 내 세트에서 모아 볼 수 있어요.'); track('fav_add', { game: id }); }
     save(); paintFav(); if (page === 'set') paintMine();
   }
   // 지금 담은 세트를 이름 붙여 저장해 둡니다. 같은 구성은 한 번만 저장합니다.
@@ -184,9 +184,11 @@
         + '<div class="actions"><a class="btn line" href="/play/?g=' + favs.slice(0, 12).map(g => g.id).join(',') + '">찜한 게임으로 진행 모드</a></div>' : '<p class="lead">게임 카드의 하트를 누르면 여기에 모여요.</p>');
     box.hidden = false;
   }
+  // 방문 통계: 측정 도구가 켜져 있을 때만 '어떤 기능을 썼는지'를 보냅니다. 이름이나 적은 글은 보내지 않습니다.
+  const track = (name, params) => { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) { /* 무시 */ } };
   function toggleSet(id) {
     const i = state.set.indexOf(id);
-    if (i >= 0) state.set.splice(i, 1); else state.set.push(id);
+    if (i >= 0) state.set.splice(i, 1); else { state.set.push(id); track('set_add', { game: id }); }
     save(); renderTray();
   }
 
@@ -532,6 +534,7 @@
     if (current.timer) { tm.left = current.timer.sec; paintTimer(); }
     if (current.tool && !order.length) resetTool(true);
     if (room) setTimeout(() => $('#tool').scrollIntoView({ block: 'start' }), 60);
+    vid.addEventListener('play', () => { if (!vid.dataset.seen) { vid.dataset.seen = '1'; track('video_play', { game: current.id }); } });
     if ($('#cuts')) { vid.addEventListener('timeupdate', markCut); vid.addEventListener('seeked', markCut); }
     if (current.poll) { let v = ''; try { v = localStorage.getItem('sulgame-rule-' + current.id) || ''; } catch (e) { /* 무시 */ } if (v === 'a' || v === 'b') setPoll(v, false); }
     $('#rules').addEventListener('keydown', e => {
@@ -699,11 +702,11 @@
     else if (t.dataset.sit) { state.sit = t.dataset.sit; state.q = ''; $('#q').value = ''; save(); renderList(); }
     else if (t.dataset.mode) setMode(t.dataset.mode, true);
     else if (t.dataset.pack) setPack(t.dataset.pack);
-    else if (t.id === 'chant-play') chantPlay();
+    else if (t.id === 'chant-play') { chantPlay(); if (current) track('chant_play', { game: current.id }); }
     else if (t.id === 'share' && current) shareGame(t);
     else if (t.id === 'today-next') { todayShift++; paintToday(); }
     else if (t.dataset.poll) setPoll(t.getAttribute('aria-pressed') === 'true' ? '' : t.dataset.poll, true);
-    else if (t.id === 'pen-draw' && current) drawPenalty();
+    else if (t.id === 'pen-draw' && current) { drawPenalty(); track('penalty_draw', { game: current.id }); }
     else if (t.dataset.tool) toolAct(t.dataset.tool);
     else if (t.dataset.add) toggleSet(t.dataset.add);
     else if (t.id === 'd-add' && current) toggleSet(current.id);
@@ -824,6 +827,7 @@
 
   // 공유하기: 휴대폰의 공유 창을 띄우고, 없으면 주소를 복사합니다.
   function shareGame(btn) {
+    track('share', { game: current.id });
     const data = { title: current.name + ' · 술껨', text: current.name + ' - ' + current.one, url: url(current) };
     if (navigator.share) { navigator.share(data).catch(() => {}); return; }
     copyText(data.text + '\n' + data.url, btn, '주소를 복사했어요', $('#copy-fallback'), $('#copy-text'));
@@ -904,7 +908,7 @@
 
   document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.setname) { const x = state.sets[+t.dataset.setname]; if (x) { x.n = t.value.trim().slice(0, 20) || x.n; save(); toast('이름을 바꿨어요.'); } } });
   paintFav(); paintKeep();
-  window.SUL = { toggleSet: toggleSet, toggleFav: toggleFav, hasSet: id => state.set.includes(id), hasFav: id => state.fav.includes(id), toast: toast, people: people,
+  window.SUL = { toggleSet: toggleSet, toggleFav: toggleFav, hasSet: id => state.set.includes(id), hasFav: id => state.fav.includes(id), toast: toast, people: people, track: track,
     copy: (text, btn, ok) => { const no = () => toast('복사하지 못했어요. 브라우저의 공유 메뉴를 써 주세요.'); try { navigator.clipboard.writeText(text).then(() => { btn.textContent = ok; }, no); } catch (e) { no(); } } };
 
   // 술자리 도구: 한 명 뽑기, 순서 정하기, 팀 나누기. 이름은 이 기기에만 적어 둡니다.

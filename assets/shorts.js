@@ -36,7 +36,7 @@
   }
   let cur = -1;
   function show(i) {
-    if (i === cur) return; cur = i;
+    if (i === cur) return; cur = i; SUL.track('shorts_view', { game: list[i].id, position: i + 1 });
     vids.forEach((v, k) => {
       if (Math.abs(k - i) <= 1) { if (!v.getAttribute('src')) { v.preload = k === i ? 'auto' : 'metadata'; v.src = list[k].video; } }
       if (k === i) { v.muted = !sound; const p = v.play(); if (p && p.catch) p.catch(() => {}); items[k].classList.remove('paused'); }
