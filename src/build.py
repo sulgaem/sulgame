@@ -210,6 +210,7 @@ def card(g):
 def home():
     # 오늘의 질문: 질문 카드의 친구 묶음에서 날짜에 따라 한 장을 고릅니다.
     qs = next(pk['items'] for g in GAMES if g['id'] == 'question-cards' for pk in g['tool']['packs'] if pk['id'] == 'friend')
+    starter = ''.join(f'<a href="/game/{i}/">{e(next(g["name"] for g in GAMES if g["id"] == i))}</a>' for i in ('nunchi', 'three-six-nine', 'baskin-31', 'balance', 'question-cards'))
     today_script = '<script>window.SULGAME_TODAY=' + json.dumps(qs, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n'
     verify = ''
     if NAVER_VERIFY:
@@ -263,6 +264,7 @@ def home():
         <div class="today-act"><button class="tbtn" type="button" id="today-next">다른 질문</button><a class="tbtn" href="/game/question-cards/">질문 카드로 이어 하기</a></div>
       </div>
     </div>
+    <div class="recent"><span>처음이라면 이것부터</span><div class="chips-row">{starter}</div></div>
     <div class="recent" id="recent" hidden><span>최근에 본 게임</span><div id="recent-list"></div></div>
   </div>
 </section>
@@ -350,7 +352,7 @@ def game(g):
     if cuts:
         chips = ''.join(f'<button class="chip" type="button" data-cut="{c["t"]}"><b>0:{c["t"]:02d}</b> {e(c["n"])}</button>' for c in cuts)
         cuts_html = f'''        <div class="cuts" id="cuts">
-          <h3>컷 바로 가기</h3>
+          <h2>컷 바로 가기</h2>
           <div class="cutlist">{chips}</div>
         </div>
 '''
@@ -464,7 +466,7 @@ def game(g):
           </div>
         </div>
 {cuts_html}        <div class="shots">
-          <h3>이런 자리에 좋아요</h3>
+          <h2>이런 자리에 좋아요</h2>
           <p class="sits">{sit_links}</p>
         </div>
       </div>
@@ -572,6 +574,7 @@ def sit_page(sit):
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
     <p class="count">{sit["name"]} 게임 {len(games)}개</p>
+    <h2 class="vh">게임 목록</h2>
     <div class="grid">{grid}</div>
     <nav class="allgames" aria-label="다른 자리">
       <h3>다른 자리의 게임</h3>

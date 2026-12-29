@@ -93,7 +93,7 @@ html.big body{zoom:1.14}
 .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
 .ani-btn{background:var(--gold);color:var(--on-gold);border:0;border-radius:999px;padding:8px 10px;font-size:13px;font-weight:700;width:100%}
 .note ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
-.shots h3,.side h3{font:700 13px/1.4 var(--body);color:var(--muted);margin-bottom:6px}
+.shots h2,.shots h3,.side h3{font:700 13px/1.4 var(--body);color:var(--muted);margin-bottom:6px}
 .shots ol{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
 .shots li{display:grid;grid-template-columns:62px 1fr;gap:8px}
 .shots li b{font-variant-numeric:tabular-nums;color:var(--red-text);font-weight:700}
@@ -221,7 +221,7 @@ dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 .tool-card.list{place-items:stretch;text-align:left}
 .tool-card.list small{text-align:center}
 .tool-card.list span b{font-size:18px}
-.cuts h3{font:700 13px/1.4 var(--body);color:var(--muted);margin-bottom:6px}
+.cuts h2,.cuts h3{font:700 13px/1.4 var(--body);color:var(--muted);margin-bottom:6px}
 .cutlist{display:flex;flex-wrap:wrap;gap:6px}
 .cutlist .chip{padding:7px 12px;min-height:38px}
 .cutlist .chip b{font-variant-numeric:tabular-nums;color:var(--red-text);margin-right:4px}
@@ -300,10 +300,10 @@ a.today-card:hover{border-color:var(--red)}
 .today-act .tbtn{min-height:42px;padding:8px 14px;font-size:14.5px}
 .recent{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .recent>span{font-size:13px;font-weight:600;color:var(--muted)}
-#recent-list{display:flex;flex-wrap:wrap;gap:6px}
-#recent-list a{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:500;text-decoration:none;color:inherit}
+#recent-list,.chips-row{display:flex;flex-wrap:wrap;gap:6px}
+#recent-list a,.chips-row a{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:500;text-decoration:none;color:inherit}
 .quick{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .quick a{display:inline-block;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;color:inherit;font-weight:600}
 @media (max-width:720px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}}
 @media (prefers-reduced-motion:reduce){.beats span{transition:none}}
-
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
