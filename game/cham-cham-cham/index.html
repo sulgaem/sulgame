@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="633e86e33f">
+<html lang="ko" data-build="acca1bc7d4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.a4c4e89c.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.34f89949.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=7e891c88">
-<link rel="stylesheet" href="/assets/app.css?v=e66c409f">
+<link rel="preload" href="/assets/fonts/plex-400-korean.6ccd5a99.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.aa985dc2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=48c294af">
+<link rel="stylesheet" href="/assets/app.css?v=ade941a4">
 </head>
 <body data-page="game" data-game="cham-cham-cham">
 <header class="top">
@@ -166,7 +166,11 @@
       <p>걸린 사람이 한 장 뽑아요. 맛으로 고르거나, 자리와 특별한 날에 맞는 미션으로 바꿔 보세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
       <p class="draw-desc" id="draw-desc"></p>
-      <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
+      <div class="mine-edit" id="mine-edit" hidden>
+        <textarea id="mine-text" rows="5" maxlength="2600" placeholder="한 줄에 한 장씩 적어요&#10;다음 모임 총무 맡기&#10;단톡방 이름 정하기" aria-label="내 벌칙 카드, 한 줄에 한 장"></textarea>
+        <div class="mine-acts"><button class="mine-save" type="button" id="mine-save">카드 저장</button><span id="mine-msg" role="status"></span></div>
+      </div>
+      <div class="draw-acts"><button class="btn" type="button" id="draw-btn">한 장 뽑기</button><a class="draw-all" id="draw-all" href="/cards/">카드 모두 보기</a></div>
     </div>
     <div class="hw result" id="result" aria-live="polite">
       <b id="draw-deck">순한맛 벌칙</b>
@@ -181,7 +185,8 @@
       <a href="/terms/">이용약관</a>
       <a href="/privacy/">개인정보처리방침</a>
       <a href="/tools/">미니게임</a>
-        <a href="/#install">앱처럼 설치</a>
+      <a href="/cards/">벌칙 카드 모음</a>
+      <a href="/#install">앱처럼 설치</a>
       <a href="/settings/">설정</a>
       <a href="mailto:youadokgon@naver.com">문의 youadokgon@naver.com</a>
     </nav>
@@ -218,7 +223,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"cham-cham-cham","name":"참참참","one":"손이 가리킨 쪽으로 고개를 돌리면 걸려요","sit":["couple","family","friends","campus"],"min":2,"max":99,"gen":"both","level":1,"nonalc":true,"time":"3분","cards":["가위바위보로 공격과 수비를 정해요.","공격하는 사람이 손바닥을 상대 얼굴 앞에 세우고 \"참, 참, 참!\"을 외쳐요.","세 번째 \"참\"에 공격은 손을 왼쪽이나 오른쪽으로 꺾고, 수비는 동시에 고개를 돌려요.","손과 고개가 같은 쪽이면 수비가 걸려요. 다른 쪽이면 공격과 수비를 바꿔요."],"variant":"위와 아래까지 넣어 네 방향으로 하면 훨씬 어려워져요.","ex":["가위바위보에서 이긴 A가 공격이에요.","\"참, 참, 참!\" A의 손은 왼쪽, B의 고개는 오른쪽. B가 피했어요.","이번엔 B가 공격. A의 고개가 손을 따라가서 A가 걸려요."],"var":[{"q":"고개를 늦게 돌렸다면?","a":"손을 보고 돌린 거라 수비가 걸려요. 세 번째 \"참\"과 동시에 돌려요."},{"q":"고개를 안 돌리고 정면을 봤다면?","a":"수비가 걸려요. 꼭 한쪽으로 돌려야 해요."}],"modes":{"mild":"세 판 중 두 판을 먼저 피하면 이겨요. 벌칙은 없어요.","comic":"\"참참참\" 대신 서로의 이름을 세 번 불러요.","flirt":"수비가 걸리면 공격한 사람이 건배할지 손뼉을 마주칠지 정해요."},"kind":"face","play":"rhythm","chant":["참","참","참!"],"how":[{"tag":"휴대폰 없이","text":"규칙 카드만 같이 보고 휴대폰은 내려놓아요. 구호 듣기로 박자를 한 번 맞춰 보면 좋아요."},{"tag":"여럿이면","text":"두 사람씩 붙어요. 이긴 사람이 옆 사람과 이어서 붙고, 연달아 세 번 이기면 한 사람을 지목해요."}],"talk":[{"who":"둘이","say":"\"가위, 바위, 보!\" A가 이겨서 공격이에요."},{"who":"A","say":"손바닥을 세우고 \"참, 참, 참!\" 손을 왼쪽으로 꺾어요."},{"who":"B","say":"고개를 오른쪽으로 돌려요. \"피했다!\""},{"who":"B","say":"이번엔 B가 \"참, 참, 참!\" 손을 오른쪽으로."},{"who":"A","say":"고개가 오른쪽으로 따라가요. \"아...\""},{"who":"B","say":"\"같은 쪽! A 걸렸어.\""}],"pens":{"standard":"걸린 사람이 한 잔.","mild":"걸린 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 고개를 돌린 채로 다음 판까지 있어요.","flirt":"걸린 사람이 이긴 사람과 손뼉을 마주치고 건배해요."},"poll":{"q":"방향은 몇 가지로 하나요?","a":"왼쪽과 오른쪽 두 가지","b":"위아래까지 네 가지"},"penalties":["고개를 돌린 채로 다음 판까지 있기","다음 판은 눈 감고 수비하기","이긴 사람에게 엄지 척 세 번","양쪽으로 고개 돌리기 다섯 번","다음 판 심판 맡기","가장 자신 있는 방향 미리 말하고 하기"],"chantSay":[["참, 참, 참!",3]],"video":"/video/cham-cham-cham.mp4?v=7","poster":"/video/cham-cham-cham.jpg?v=7","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["muk-jji-ppa","indian-poker"]};</script>
-<script src="/assets/data.js?v=65490efc"></script>
-<script src="/assets/app.js?v=e0aa7f76"></script>
+<script src="/assets/data.js?v=e92d01bb"></script>
+<script src="/assets/app.js?v=486bd2fa"></script>
 </body>
 </html>

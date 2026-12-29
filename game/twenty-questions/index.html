@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="633e86e33f">
+<html lang="ko" data-build="acca1bc7d4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.a4c4e89c.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.34f89949.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=7e891c88">
-<link rel="stylesheet" href="/assets/app.css?v=e66c409f">
+<link rel="preload" href="/assets/fonts/plex-400-korean.6ccd5a99.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.aa985dc2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=48c294af">
+<link rel="stylesheet" href="/assets/app.css?v=ade941a4">
 </head>
 <body data-page="game" data-game="twenty-questions">
 <header class="top">
@@ -168,7 +168,11 @@
       <p>걸린 사람이 한 장 뽑아요. 맛으로 고르거나, 자리와 특별한 날에 맞는 미션으로 바꿔 보세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
       <p class="draw-desc" id="draw-desc"></p>
-      <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
+      <div class="mine-edit" id="mine-edit" hidden>
+        <textarea id="mine-text" rows="5" maxlength="2600" placeholder="한 줄에 한 장씩 적어요&#10;다음 모임 총무 맡기&#10;단톡방 이름 정하기" aria-label="내 벌칙 카드, 한 줄에 한 장"></textarea>
+        <div class="mine-acts"><button class="mine-save" type="button" id="mine-save">카드 저장</button><span id="mine-msg" role="status"></span></div>
+      </div>
+      <div class="draw-acts"><button class="btn" type="button" id="draw-btn">한 장 뽑기</button><a class="draw-all" id="draw-all" href="/cards/">카드 모두 보기</a></div>
     </div>
     <div class="hw result" id="result" aria-live="polite">
       <b id="draw-deck">순한맛 벌칙</b>
@@ -183,7 +187,8 @@
       <a href="/terms/">이용약관</a>
       <a href="/privacy/">개인정보처리방침</a>
       <a href="/tools/">미니게임</a>
-        <a href="/#install">앱처럼 설치</a>
+      <a href="/cards/">벌칙 카드 모음</a>
+      <a href="/#install">앱처럼 설치</a>
       <a href="/settings/">설정</a>
       <a href="mailto:youadokgon@naver.com">문의 youadokgon@naver.com</a>
     </nav>
@@ -220,7 +225,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"twenty-questions","name":"스무고개","one":"\"네\", \"아니요\"만 듣고 스무 번 안에 맞혀요","sit":["couple","family","friends","campus"],"min":2,"max":8,"gen":"both","level":1,"nonalc":true,"time":"10분","cards":["한 사람이 답을 하나 정하고, 동물, 음식, 물건 같은 주제만 알려 줘요.","나머지가 \"네\", \"아니요\"로 답할 수 있는 질문을 돌아가며 해요.","질문은 모두 합쳐 스무 번까지예요. 정답을 말해 보는 것도 한 번으로 세요.","스무 번 안에 맞히면 답을 정한 사람이, 못 맞히면 질문한 쪽이 걸려요."],"variant":"빨리 끝내고 싶으면 열 고개로 줄여요.","ex":["A가 답을 정하고 \"주제는 동물\"이라고 해요.","B가 \"다리가 네 개야?\" A는 \"아니요\". \"물에 살아?\" \"네\".","일곱 번째에 B가 \"펭귄!\" 정답이라 A가 걸려요."],"var":[{"q":"\"네\", \"아니요\"로 답하기 애매한 질문이라면?","a":"\"애매해요\"라고 답하고 질문 한 번으로 세요."},{"q":"답을 정한 사람이 잘못 대답했다면?","a":"알게 된 순간 바로잡아요. 그 판은 답을 정한 사람이 걸려요."}],"modes":{"mild":"힌트를 한 번 줄 수 있어요. 첫 글자나 글자 수를 알려 줘요.","comic":"대답을 \"네\", \"아니요\" 대신 고개와 표정으로만 해요.","flirt":"답을 둘만 아는 것으로 정해요. 예: 같이 간 곳, 같이 먹은 음식."},"kind":"quiz","play":"quiz","tool":{"type":"deck","label":"제시어 카드","help":"답을 정하는 사람만 화면을 봐요. 한 장 넘겨 그 낱말을 답으로 정하고, 주제만 알려 줘요.","items":["동물 · 펭귄","동물 · 기린","동물 · 고슴도치","동물 · 문어","동물 · 캥거루","동물 · 다람쥐","음식 · 김밥","음식 · 호떡","음식 · 냉면","음식 · 붕어빵","음식 · 팥빙수","음식 · 떡국","물건 · 우산","물건 · 리모컨","물건 · 손톱깎이","물건 · 선풍기","물건 · 자전거","물건 · 베개","장소 · 찜질방","장소 · 편의점","장소 · 놀이공원","장소 · 도서관","장소 · 노래방","장소 · 캠핑장","직업 · 소방관","직업 · 미용사","직업 · 택배 기사","직업 · 요리사","운동 · 줄넘기","운동 · 볼링","과일 · 수박","과일 · 귤","탈것 · 지하철","탈것 · 케이블카","날씨 · 무지개","날씨 · 첫눈"]},"how":[{"tag":"답 정하는 사람만","text":"답을 정하는 사람만 휴대폰을 봐요. 제시어를 한 장 뽑고 화면을 엎어 둬요."},{"tag":"질문 세기","text":"질문 수는 손가락으로 세거나, 아래 횟수판에 '질문'이라고 적고 한 번씩 눌러요."}],"talk":[{"who":"A","say":"카드를 혼자 보고 엎어요. \"주제는 음식!\""},{"who":"B","say":"\"매워요?\""},{"who":"A","say":"\"아니요.\""},{"who":"B","say":"\"겨울에 먹어요?\""},{"who":"A","say":"\"네.\""},{"who":"B","say":"\"길에서 팔아요?\" \"네.\" \"그럼... 붕어빵!\""},{"who":"A","say":"\"정답! 여섯 번 만에 맞혔네. 내가 걸렸어.\""}],"pens":{"standard":"스무 번 안에 맞히면 답을 정한 사람이 한 잔, 못 맞히면 질문한 쪽이 한 잔.","mild":"진 쪽이 벌칙 카드 한 장.","comic":"진 쪽은 답을 몸으로 표현해요.","flirt":"진 쪽이 이긴 쪽에 칭찬 한마디를 해요."},"poll":{"q":"정답을 말해 보는 것도 질문 수에 넣나요?","a":"한 번으로 센다","b":"세지 않는다"},"penalties":["답을 몸으로 표현하기","다음 판 답 정하기 맡기","방금 답으로 삼행시 짓기","다음 판은 질문을 다섯 번만 하기","가장 엉뚱했던 질문 다시 말하기","이긴 쪽 칭찬 한마디 하기"],"video":"/video/twenty-questions.mp4?v=7","poster":"/video/twenty-questions.jpg?v=7","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["indian-poker","i-am-ground"]};</script>
-<script src="/assets/data.js?v=65490efc"></script>
-<script src="/assets/app.js?v=e0aa7f76"></script>
+<script src="/assets/data.js?v=e92d01bb"></script>
+<script src="/assets/app.js?v=486bd2fa"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="633e86e33f">
+<html lang="ko" data-build="acca1bc7d4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.a4c4e89c.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.34f89949.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=7e891c88">
-<link rel="stylesheet" href="/assets/app.css?v=e66c409f">
+<link rel="preload" href="/assets/fonts/plex-400-korean.6ccd5a99.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.aa985dc2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=48c294af">
+<link rel="stylesheet" href="/assets/app.css?v=ade941a4">
 </head>
 <body data-page="game" data-game="that-year">
 <header class="top">
@@ -174,7 +174,11 @@
       <p>걸린 사람이 한 장 뽑아요. 맛으로 고르거나, 자리와 특별한 날에 맞는 미션으로 바꿔 보세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
       <p class="draw-desc" id="draw-desc"></p>
-      <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
+      <div class="mine-edit" id="mine-edit" hidden>
+        <textarea id="mine-text" rows="5" maxlength="2600" placeholder="한 줄에 한 장씩 적어요&#10;다음 모임 총무 맡기&#10;단톡방 이름 정하기" aria-label="내 벌칙 카드, 한 줄에 한 장"></textarea>
+        <div class="mine-acts"><button class="mine-save" type="button" id="mine-save">카드 저장</button><span id="mine-msg" role="status"></span></div>
+      </div>
+      <div class="draw-acts"><button class="btn" type="button" id="draw-btn">한 장 뽑기</button><a class="draw-all" id="draw-all" href="/cards/">카드 모두 보기</a></div>
     </div>
     <div class="hw result" id="result" aria-live="polite">
       <b id="draw-deck">순한맛 벌칙</b>
@@ -189,7 +193,8 @@
       <a href="/terms/">이용약관</a>
       <a href="/privacy/">개인정보처리방침</a>
       <a href="/tools/">미니게임</a>
-        <a href="/#install">앱처럼 설치</a>
+      <a href="/cards/">벌칙 카드 모음</a>
+      <a href="/#install">앱처럼 설치</a>
       <a href="/settings/">설정</a>
       <a href="mailto:youadokgon@naver.com">문의 youadokgon@naver.com</a>
     </nav>
@@ -226,7 +231,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"that-year","name":"그때 그 시절 퀴즈","one":"졸업한 해의 유행을 누가 더 기억하나","sit":["reunion"],"min":4,"max":99,"gen":"peer","level":1,"nonalc":true,"time":"10분","cards":["진행자가 졸업한 해나 입학한 해를 하나 정해요.","그해 유행한 노래, 드라마, 물건을 돌아가며 하나씩 말해요.","이미 나온 답이나 다른 해의 유행을 말하면 걸려요.","5초 안에 떠올리지 못해도 걸려요."],"variant":"담임 선생님 성함, 매점 인기 메뉴처럼 우리 학교 문제로 바꾸면 더 뜨거워져요.","ex":["진행자: \"2002년!\"","\"월드컵 응원\", \"붉은 티셔츠\"가 나와요.","다음 사람이 5초 동안 못 떠올려서 걸려요."],"var":[{"q":"그해가 맞는지 애매하다면?","a":"절반 넘는 사람이 맞다고 하면 인정해요. 검색은 마지막 수단이에요."},{"q":"여러 해에 걸쳐 유행한 것이라면?","a":"그해에도 유행했다면 인정해요."}],"modes":{"mild":"못 떠올리면 그 시절 추억 하나를 말하고 통과해요.","comic":"답할 때 그 시절 유행하던 포즈를 같이 해요."},"kind":"quiz","tool":{"type":"quiz","label":"연도 카드","help":"진행자용 예시예요. 여기 없는 답은 모임에서 판정해요.","items":[{"tag":"그해의 유행","q":"1988년 하면?","a":"서울 올림픽, 마스코트 호돌이"},{"tag":"그해의 유행","q":"1992년 하면?","a":"서태지와 아이들 데뷔, 황영조 올림픽 마라톤 금메달"},{"tag":"그해의 유행","q":"1993년 하면?","a":"대전 엑스포, 마스코트 꿈돌이"},{"tag":"그해의 유행","q":"1994년 하면?","a":"드라마 '서울의 달', '사랑을 그대 품안에', '마지막 승부'"},{"tag":"그해의 유행","q":"1995년 하면?","a":"드라마 '모래시계'"},{"tag":"그해의 유행","q":"1997년 하면?","a":"영화 '접속', 젝스키스와 S.E.S. 데뷔, 외환 위기"},{"tag":"그해의 유행","q":"1998년 하면?","a":"스타크래프트 출시, 핑클 데뷔, 박세리 US 여자오픈 우승"},{"tag":"그해의 유행","q":"1999년 하면?","a":"영화 '쉬리', god 데뷔, 세기말과 Y2K"},{"tag":"그해의 유행","q":"2000년 하면?","a":"드라마 '가을동화', 보아 데뷔, 시드니 올림픽"},{"tag":"그해의 유행","q":"2002년 하면?","a":"한일 월드컵 4강, 드라마 '겨울연가'"},{"tag":"그해의 유행","q":"2003년 하면?","a":"드라마 '대장금', 영화 '살인의 추억', '올드보이'"},{"tag":"그해의 유행","q":"2004년 하면?","a":"드라마 '파리의 연인', '미안하다 사랑한다'"},{"tag":"그해의 유행","q":"2005년 하면?","a":"드라마 '내 이름은 김삼순', 슈퍼주니어 데뷔"},{"tag":"그해의 유행","q":"2006년 하면?","a":"영화 '괴물', 드라마 '주몽', 빅뱅 데뷔"},{"tag":"그해의 유행","q":"2007년 하면?","a":"원더걸스 'Tell Me', 소녀시대 데뷔, 드라마 '커피프린스 1호점'"},{"tag":"그해의 유행","q":"2008년 하면?","a":"베이징 올림픽 야구 금메달, 원더걸스 'Nobody', 드라마 '베토벤 바이러스'"},{"tag":"그해의 유행","q":"2009년 하면?","a":"드라마 '꽃보다 남자', 소녀시대 'Gee', 영화 '해운대'"},{"tag":"그해의 유행","q":"2010년 하면?","a":"김연아 밴쿠버 올림픽 금메달, 카카오톡 출시, 드라마 '시크릿 가든'"},{"tag":"그해의 유행","q":"2012년 하면?","a":"싸이 '강남스타일', 드라마 '응답하라 1997', 애니팡"},{"tag":"그해의 유행","q":"2014년 하면?","a":"영화 '명량', '겨울왕국', 허니버터칩"},{"tag":"그해의 유행","q":"2016년 하면?","a":"드라마 '태양의 후예', 알파고와 이세돌 대국, 포켓몬 고"},{"tag":"그해의 유행","q":"2018년 하면?","a":"평창 동계 올림픽, 영화 '보헤미안 랩소디'"},{"tag":"그해의 유행","q":"2020년 하면?","a":"영화 '기생충' 아카데미 작품상, 달고나 커피, 드라마 '이태원 클라쓰'"}]},"talk":[{"who":"진행자","say":"\"우리가 졸업한 2002년으로 간다!\""},{"who":"A","say":"\"월드컵 4강!\""},{"who":"B","say":"\"겨울연가!\""},{"who":"C","say":"\"강남스타일!\""},{"who":"모두","say":"\"그건 2012년이야, C 걸렸다!\""}],"pens":{"standard":"다른 해를 말했거나 5초를 넘긴 사람이 한 잔.","mild":"걸린 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 그해 유행하던 춤이나 말투를 하나 따라 해요."},"poll":{"q":"연도가 헷갈리는 답은?","a":"휴대폰으로 확인한다","b":"다수결로 정한다"},"penalties":["그해 유행하던 말투나 춤 하나 따라 하기","그 시절 내 별명 공개하기","다음 판 연도 정하기","그때 좋아하던 가수 이름 말하기","학창 시절 장래 희망 말하기","옆 사람의 그 시절 모습 상상해서 말하기"],"timer":{"sec":5,"label":"답할 시간 5초"},"play":"quiz","video":"/video/that-year.mp4?v=7","poster":"/video/that-year.jpg?v=7","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["market","fish-tree-bird"]};</script>
-<script src="/assets/data.js?v=65490efc"></script>
-<script src="/assets/app.js?v=e0aa7f76"></script>
+<script src="/assets/data.js?v=e92d01bb"></script>
+<script src="/assets/app.js?v=486bd2fa"></script>
 </body>
 </html>

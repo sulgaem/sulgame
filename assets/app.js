@@ -219,7 +219,22 @@
   const DECK_MODE = { soft: 'mild', drink: 'standard', comic: 'comic', flirt: 'flirt' };
   const bags = {};
   // 덱 묶음: 맛(게임에서 고른 맛과 짝), 자리(누구와 하느냐), 특별한 날(명절과 기념일)
-  const GROUPS = [['taste', '맛'], ['sit', '자리'], ['day', '특별한 날']], groupDeck = {};
+  const GROUPS = [['taste', '맛'], ['sit', '자리'], ['day', '특별한 날'], ['mine', '내 카드']], groupDeck = {};
+  // 내 카드: 직접 적은 벌칙. 이 휴대폰에만 저장하고, 한 줄에 한 장, 60장까지.
+  const MINE_KEY = 'sulgame-mycards';
+  function cleanMine(text) {
+    const seen = {};
+    return String(text).split(/\n/).map(t => t.replace(/\s+/g, ' ').trim().slice(0, 40)).filter(t => t && !seen[t] && (seen[t] = 1)).slice(0, 60);
+  }
+  function loadMine() { try { const v = JSON.parse(localStorage.getItem(MINE_KEY) || '[]'); return Array.isArray(v) ? cleanMine(v.join('\n')) : []; } catch (e) { return []; } }
+  DECKS.mine = { name: '우리 모임 카드', short: '내 카드', group: 'mine', desc: '우리 모임에서 직접 적은 벌칙이에요.', items: loadMine() };
+  function saveMine() {
+    const items = cleanMine($('#mine-text').value), msg = $('#mine-msg');
+    try { if (items.length) localStorage.setItem(MINE_KEY, JSON.stringify(items)); else localStorage.removeItem(MINE_KEY); } catch (e) { msg.textContent = '저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.'; return; }
+    DECKS.mine.items = items; bags.mine = null; state.card = ''; $('#mine-text').value = items.join('\n');
+    msg.textContent = items.length ? items.length + '장 저장했어요.' : '카드를 모두 지웠어요.'; renderDraw(true);
+    track('mycards_save', { cards: items.length });
+  }
   function monthDay() { const n = new Date(); return window.__md || String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
   function inSeason(d) { const md = monthDay(); return !!(d && d.when && d.when.some(w => w[0] <= md && md <= w[1])); }
   // 한 묶음의 덱 목록. 제철인 덱을 앞에 두고, 기간이 짧은 것(크리스마스)이 긴 것(송년회)보다 먼저 옵니다.
@@ -249,6 +264,7 @@
   }
   function nextCard(key) {
     const pool = deckPool(key);
+    if (!pool.length) return { t: '', own: false };
     if (!bags[key] || !bags[key].length) {
       const bag = pool.map((_, i) => i);
       for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = bag[i]; bag[i] = bag[j]; bag[j] = x; }
@@ -263,11 +279,16 @@
     groupDeck[grp] = state.deck;
     // 묶음(맛, 자리, 특별한 날)을 먼저 고르고, 그 묶음의 덱만 보여 줍니다. 제철인 덱은 맨 앞에 "지금"을 달아요.
     $('#decks').innerHTML = '<div class="deck-tabs" role="group" aria-label="카드 묶음">' + GROUPS.map(g => '<button class="deck-tab" type="button" data-deck-group="' + g[0] + '" aria-pressed="' + (g[0] === grp) + '">' + g[1] + (g[0] === 'day' && groupKeys('day').some(k => inSeason(DECKS[k])) ? '<i aria-hidden="true"></i>' : '') + '</button>').join('') + '</div>'
-      + '<div class="deck-row">' + groupKeys(grp).map(k => '<button class="deck" type="button" data-deck="' + k + '" aria-pressed="' + (k === state.deck) + '">' + (DECKS[k].short || DECKS[k].name) + (inSeason(DECKS[k]) ? '<em>지금</em>' : '') + '</button>').join('') + '</div>';
+      + '<div class="deck-row"' + (grp === 'mine' ? ' hidden' : '') + '>' + groupKeys(grp).map(k => '<button class="deck" type="button" data-deck="' + k + '" aria-pressed="' + (k === state.deck) + '">' + (DECKS[k].short || DECKS[k].name) + (inSeason(DECKS[k]) ? '<em>지금</em>' : '') + '</button>').join('') + '</div>';
     if (draw || !state.card) { const c = nextCard(state.deck); state.card = c.t; state.cardOwn = c.own; }
+    const n = deckPool(state.deck).length, ed = $('#mine-edit'), all = $('#draw-all');
+    // 내 카드 편집기는 그 묶음일 때만 보이고, 적던 글이 지워지지 않게 열릴 때만 채웁니다.
+    if (ed) { if (grp === 'mine' && ed.hidden) { $('#mine-text').value = d.items.join('\n'); $('#mine-msg').textContent = ''; } ed.hidden = grp !== 'mine'; }
+    if (all) { all.hidden = grp === 'mine'; all.href = '/cards/' + state.deck + '/'; all.textContent = d.name + ' ' + n + '장 모두 보기'; }
+    $('#draw-btn').disabled = !n;
     $('#draw-deck').textContent = d.name + (state.cardOwn ? ' · 이 게임 전용' : '');
-    $('#draw-desc').textContent = d.desc + ' 모두 ' + deckPool(state.deck).length + '장.';
-    $('#draw-text').textContent = state.card;
+    $('#draw-desc').textContent = n ? d.desc + ' 모두 ' + n + '장.' + (grp === 'mine' ? ' 이 휴대폰에만 저장돼요.' : '') : '한 줄에 한 장씩 적고 "카드 저장"을 누르면 이 덱으로 뽑을 수 있어요. 적은 카드는 이 휴대폰에만 저장돼요.';
+    $('#draw-text').textContent = state.card || '카드를 먼저 적어 주세요';
     if (flip) { const r = $('#result'); r.classList.remove('flip'); void r.offsetWidth; r.classList.add('flip'); }
   }
 
@@ -772,6 +793,7 @@
     }
     else if (t.dataset.seasonDeck) { pickDeck(t.dataset.seasonDeck); $('#draw').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
     else if (t.dataset.deckGroup) pickGroup(t.dataset.deckGroup);
+    else if (t.id === 'mine-save') saveMine();
     else if (t.dataset.deck) pickDeck(t.dataset.deck);
     else if (t.id === 'draw-btn') renderDraw(true, true);
     else if (t.id === 'prev' || t.id === 'next') $('#rules').scrollBy({ left: (t.id === 'next' ? 1 : -1) * 222, behavior: 'smooth' });
@@ -791,6 +813,7 @@
     try { seen = localStorage.getItem('sulgame-intro-seen') === '1'; } catch (e) { /* 저장소를 못 쓰면 자동으로 띄우지 않음 */ }
     if (!seen) openIntro(true);
   }
+  { const ds = $('#draw') && $('#draw').dataset.start; if (ds && DECKS[ds]) state.deck = ds; }   // 덱 페이지에서는 그 덱으로 시작
   renderDraw(false);
   renderTray();
   paintBoard();

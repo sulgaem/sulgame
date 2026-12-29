@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="633e86e33f">
+<html lang="ko" data-build="acca1bc7d4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.a4c4e89c.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.34f89949.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=7e891c88">
-<link rel="stylesheet" href="/assets/app.css?v=e66c409f">
+<link rel="preload" href="/assets/fonts/plex-400-korean.6ccd5a99.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.aa985dc2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=48c294af">
+<link rel="stylesheet" href="/assets/app.css?v=ade941a4">
 </head>
 <body data-page="game" data-game="fold-finger">
 <header class="top">
@@ -168,7 +168,11 @@
       <p>걸린 사람이 한 장 뽑아요. 맛으로 고르거나, 자리와 특별한 날에 맞는 미션으로 바꿔 보세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
       <p class="draw-desc" id="draw-desc"></p>
-      <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
+      <div class="mine-edit" id="mine-edit" hidden>
+        <textarea id="mine-text" rows="5" maxlength="2600" placeholder="한 줄에 한 장씩 적어요&#10;다음 모임 총무 맡기&#10;단톡방 이름 정하기" aria-label="내 벌칙 카드, 한 줄에 한 장"></textarea>
+        <div class="mine-acts"><button class="mine-save" type="button" id="mine-save">카드 저장</button><span id="mine-msg" role="status"></span></div>
+      </div>
+      <div class="draw-acts"><button class="btn" type="button" id="draw-btn">한 장 뽑기</button><a class="draw-all" id="draw-all" href="/cards/">카드 모두 보기</a></div>
     </div>
     <div class="hw result" id="result" aria-live="polite">
       <b id="draw-deck">순한맛 벌칙</b>
@@ -183,7 +187,8 @@
       <a href="/terms/">이용약관</a>
       <a href="/privacy/">개인정보처리방침</a>
       <a href="/tools/">미니게임</a>
-        <a href="/#install">앱처럼 설치</a>
+      <a href="/cards/">벌칙 카드 모음</a>
+      <a href="/#install">앱처럼 설치</a>
       <a href="/settings/">설정</a>
       <a href="mailto:youadokgon@naver.com">문의 youadokgon@naver.com</a>
     </nav>
@@ -220,7 +225,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"fold-finger","name":"손병호 게임","one":"해당되면 손가락을 접는 고백 게임","sit":["family","campus","friends"],"min":3,"max":99,"gen":"both","level":1,"nonalc":true,"time":"5분","cards":["모두 한 손을 펴서 다섯 손가락을 보여 줘요.","차례인 사람이 \"올해 세뱃돈 받은 사람 접어\"처럼 조건을 말해요.","해당되는 사람은 손가락을 하나 접어요.","다섯 손가락을 가장 먼저 다 접은 사람이 걸려요."],"variant":"가족끼리는 \"작년에 여행 다녀온 사람\"처럼 근황이 나오는 조건이 재밌어요.","ex":["\"안경 쓴 사람 접어.\" 세 명이 하나씩 접어요.","\"오늘 늦잠 잔 사람 접어.\" 두 명이 접어요.","이모가 다섯 번째 손가락을 접어서 걸려요."],"var":[{"q":"해당되는데 안 접고 버틴다면?","a":"다른 사람이 증거를 대면 두 개를 접어요."},{"q":"조건을 낸 사람 본인도 해당된다면?","a":"본인도 접어야 해요."}],"modes":{"mild":"조건을 근황과 취향으로만 내요. 예: \"올해 여행 다녀온 사람 접어\".","comic":"접을 때마다 왜 해당되는지 한 줄 해명을 해야 해요.","flirt":"연애 조건만 내요. 예: \"먼저 고백해 본 사람 접어\"."},"kind":"talk","tool":{"type":"deck","label":"조건 카드","help":"조건이 안 떠오를 때 한 장씩 넘겨 읽어요. 맛을 바꾸면 카드 묶음도 바뀌어요.","items":["안경 쓴 사람 접어","오늘 지각한 사람 접어","아침을 안 먹고 온 사람 접어","휴대폰 배터리가 50% 아래인 사람 접어","형제자매가 있는 사람 접어","올해 여행을 다녀온 사람 접어","반려동물을 키우는 사람 접어","운전면허가 있는 사람 접어","오늘 커피를 마신 사람 접어","민트초코를 좋아하는 사람 접어","어제 12시 넘어서 잔 사람 접어","시계를 찬 사람 접어","왼손잡이인 사람 접어","이 자리에서 막내가 아닌 사람 접어","오늘 검은색 옷을 입은 사람 접어","탕수육을 찍어 먹는 사람 접어","올해 세뱃돈을 받은 사람 접어","알람을 세 개 이상 맞추는 사람 접어"],"byMode":{"flirt":["먼저 고백해 본 사람 접어","소개팅을 해 본 사람 접어","첫사랑을 아직 기억하는 사람 접어","이상형이 확실한 사람 접어","연애편지를 써 본 사람 접어","짝사랑을 1년 넘게 해 본 사람 접어","첫눈에 반해 본 사람 접어","커플 사진을 배경 화면으로 해 본 사람 접어","깜짝 선물을 준비해 본 사람 접어","이 자리에 궁금한 사람이 있는 사람 접어","장거리 연애를 해 본 사람 접어","고백을 받아 본 사람 접어","손 편지를 받아 본 사람 접어","기념일을 깜빡해 본 사람 접어","친구에서 연인이 된 적 있는 사람 접어","첫 데이트 장소를 기억하는 사람 접어"],"comic":["샤워하면서 노래 부르는 사람 접어","혼자 있을 때 춤춰 본 사람 접어","엘리베이터 거울 앞에서 포즈 잡아 본 사람 접어","오늘 거울 보고 \"괜찮은데?\" 한 사람 접어","지금 택배를 기다리는 사람 접어","문 앞에서 비밀번호를 까먹어 본 사람 접어","휴대폰을 손에 들고 휴대폰을 찾아 본 사람 접어","버스에서 졸다가 종점까지 가 본 사람 접어","이름을 잘못 불러 놓고 모른 척한 사람 접어","밀어야 하는 문을 당겨 본 사람 접어","혼잣말하다가 들켜 본 사람 접어","냉장고 문을 열고 왜 열었는지 잊어 본 사람 접어","양말을 짝짝이로 신고 나온 적 있는 사람 접어","엘리베이터에서 층 버튼을 안 누르고 기다려 본 사람 접어","안경을 쓰고 안경을 찾아 본 사람 접어","남의 차 문을 열려고 해 본 사람 접어"],"mild":["올해 여행을 다녀온 사람 접어","매운 음식을 좋아하는 사람 접어","아침형 인간인 사람 접어","요즘 운동을 하는 사람 접어","올해 책을 한 권 넘게 읽은 사람 접어","떡국을 두 그릇 먹은 사람 접어","강아지보다 고양이가 좋은 사람 접어","커피보다 차가 좋은 사람 접어","오늘 전을 부친 사람 접어","산보다 바다가 좋은 사람 접어","올해 새로 시작한 취미가 있는 사람 접어","단것을 좋아하는 사람 접어","최근 한 달 안에 영화를 본 사람 접어","요리를 할 줄 아는 사람 접어","여름보다 겨울이 좋은 사람 접어","오늘 가족에게 먼저 인사한 사람 접어"]}},"talk":[{"who":"모두","say":"한 손을 펴서 다섯 손가락을 보여 줘요."},{"who":"A","say":"\"안경 쓴 사람 접어!\""},{"who":"B, D","say":"\"나네.\" 하나씩 접어요."},{"who":"B","say":"\"오늘 지각한 사람 접어!\""},{"who":"A, D","say":"\"아...\" 하나씩 접어요."},{"who":"모두","say":"이렇게 돌다가 D가 다섯 손가락을 먼저 다 접어요. \"D 걸렸다!\""}],"pens":{"standard":"다섯 손가락을 먼저 다 접은 사람이 한 잔.","mild":"먼저 다 접은 사람이 벌칙 카드 한 장.","comic":"먼저 다 접은 사람은 접은 이유를 하나 골라 10초 해명해요.","flirt":"먼저 다 접은 사람은 가장 적게 접은 사람과 건배해요."},"poll":{"q":"아무도 해당되지 않는 조건을 냈다면?","a":"낸 사람이 하나 접는다","b":"그냥 넘어간다"},"penalties":["접은 이유 하나를 골라 10초 해명하기","다음 판 첫 조건 내기","가장 적게 접은 사람 칭찬하기","주먹 쥔 손으로 모두와 주먹 인사","접은 손가락 수만큼 박수 치기","다음 판은 왼손으로 하기"],"play":"deck","video":"/video/fold-finger.mp4?v=7","poster":"/video/fold-finger.jpg?v=7","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["initials","toast-relay"]};</script>
-<script src="/assets/data.js?v=65490efc"></script>
-<script src="/assets/app.js?v=e0aa7f76"></script>
+<script src="/assets/data.js?v=e92d01bb"></script>
+<script src="/assets/app.js?v=486bd2fa"></script>
 </body>
 </html>

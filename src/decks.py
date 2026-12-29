@@ -169,7 +169,7 @@ NEW['reunion'] = dict(name='추억 미션', short='동창회', group='sit', sits
 
 # 특별한 날: 명절과 기념일. when에 든 기간에는 "지금" 표시가 붙고 맨 앞에 온다.
 NEW['money'] = dict(OLD['money'], name='설날 세뱃돈 미션', short='설날', group='day', when=[['01-20', '02-15']], sits=['family'], desc='덕담과 세뱃돈이 오가는 설 명절 가족 미션이에요.')
-NEW['chuseok'] = dict(name='추석 한가위 미션', short='추석', group='day', when=[['09-10', '10-10']], sits=['family'], desc='보름달, 송편, 고향 이야기로 채운 추석 가족 미션이에요.', items=L('''
+NEW['chuseok'] = dict(name='추석 한가위 미션', short='추석', group='day', when=[['09-01', '10-10']], sits=['family'], desc='보름달, 송편, 고향 이야기로 채운 추석 가족 미션이에요.', items=L('''
 보름달 보고 소원 하나 말하기
 송편 하나 예쁘게 빚기 (없으면 빚는 흉내)
 전 부치기 10분 돕기

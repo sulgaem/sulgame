@@ -126,7 +126,7 @@ html.big body{zoom:1.14}
 .deck-row{display:flex;flex-wrap:wrap;gap:8px}
 .deck em{font-style:normal;font-size:11px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);vertical-align:1px}
 .chip.deck-more{border-style:dashed;color:var(--muted)}
-.deck{background:transparent;border:0;box-shadow:inset 0 0 0 2px rgb(243 247 241/.5);border-radius:999px;padding:7px 15px;font-weight:600;color:var(--on-felt)}
+.deck,.mine-save{background:transparent;border:0;box-shadow:inset 0 0 0 2px rgb(243 247 241/.5);border-radius:999px;padding:7px 15px;font-weight:600;color:var(--on-felt)}
 .deck[aria-pressed="true"]{background:var(--on-felt);color:var(--felt);box-shadow:none}
 .result{min-height:230px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(2deg)}
 .result b{font:400 22px/1 var(--display);color:var(--red-text)}
@@ -239,6 +239,22 @@ dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 @media (min-width:761px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}}
 @media (max-width:760px){.vwrap.has-video .cuts{width:min(100%,320px);margin:0 auto}}
 .draw-desc{font-size:14px;opacity:.85;margin:-8px 0 16px}
+.draw-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.draw-all{color:var(--on-felt);font-size:14px;font-weight:700;text-underline-offset:3px}
+.draw .btn:disabled{opacity:.45;cursor:default}
+.mine-edit{margin:0 0 16px;max-width:28em}
+.mine-edit textarea{display:block;width:100%;border:0;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.6;background:var(--card);color:var(--card-ink);resize:vertical}
+.mine-acts{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:14px}
+.deck-kind{font-size:14px;font-weight:700;color:var(--red-text);margin-bottom:2px}
+.deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:12px 0 8px}
+.deck-card{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:baseline;background:var(--surface);border:1.5px solid var(--line);border-left:6px solid var(--red);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.deck-card:hover{border-color:var(--red)}
+.deck-card b{font-size:17px}
+.deck-card em{font-style:normal;font-size:13px;font-weight:700;color:var(--muted)}
+.deck-card span{grid-column:1/-1;font-size:14px;color:var(--muted);line-height:1.5}
+.cardlist{list-style:none;counter-reset:c;margin:12px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.cardlist li{counter-increment:c;display:flex;gap:10px;align-items:baseline;background:var(--card);color:var(--card-ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:700;line-height:1.45}
+.cardlist li::before{content:counter(c);flex:none;min-width:1.5em;font-size:13px;color:#BF1E1E;font-variant-numeric:tabular-nums}
 .tool-pack{font-size:13px;font-weight:700;color:var(--red-text);margin-top:6px}
 #tool-a{white-space:pre-line}
 .seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}

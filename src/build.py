@@ -175,7 +175,11 @@ DRAW = '''<section class="draw" id="draw">
       <p>걸린 사람이 한 장 뽑아요. 맛으로 고르거나, 자리와 특별한 날에 맞는 미션으로 바꿔 보세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
       <p class="draw-desc" id="draw-desc"></p>
-      <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
+      <div class="mine-edit" id="mine-edit" hidden>
+        <textarea id="mine-text" rows="5" maxlength="2600" placeholder="한 줄에 한 장씩 적어요&#10;다음 모임 총무 맡기&#10;단톡방 이름 정하기" aria-label="내 벌칙 카드, 한 줄에 한 장"></textarea>
+        <div class="mine-acts"><button class="mine-save" type="button" id="mine-save">카드 저장</button><span id="mine-msg" role="status"></span></div>
+      </div>
+      <div class="draw-acts"><button class="btn" type="button" id="draw-btn">한 장 뽑기</button><a class="draw-all" id="draw-all" href="/cards/">카드 모두 보기</a></div>
     </div>
     <div class="hw result" id="result" aria-live="polite">
       <b id="draw-deck">순한맛 벌칙</b>
@@ -232,7 +236,8 @@ def footer():
       <a href="/terms/">이용약관</a>
       <a href="/privacy/">개인정보처리방침</a>
       <a href="/tools/">미니게임</a>
-        <a href="/#install">앱처럼 설치</a>
+      <a href="/cards/">벌칙 카드 모음</a>
+      <a href="/#install">앱처럼 설치</a>
       <a href="/settings/">설정</a>
       {contact}
     </nav>
@@ -697,6 +702,7 @@ def sit_page(sit):
     games = sorted((g for g in GAMES if sit['id'] in g['sit']), key=lambda g: g['sit'][0] != sit['id'])
     grid = ''.join(card(g) for g in games)
     others = ''.join(f'<li><a href="/for/{s["id"]}/">{s["name"]}</a></li>' for s in SITS if s['id'] != sit['id'])
+    decks = ''.join(f'<li><a href="/cards/{k}/">{e(d["name"])} {len(d["items"])}장</a></li>' for k, d in DECKS.items() if sit['id'] in d.get('sits', []))
     return head(f'{title} · 술껨', f'{lead} 규칙 카드와 예시로 20초 만에 배우는 게임 {len(games)}개.', f'/for/{sit["id"]}/') + f'''<body data-page="list">
 {HEADER}<main>
 <section class="games">
@@ -707,6 +713,10 @@ def sit_page(sit):
     <p class="count">{sit["name"]} 게임 {len(games)}개</p>
     <h2 class="vh">게임 목록</h2>
     <div class="grid">{grid}</div>
+    <nav class="allgames" aria-label="이 자리의 벌칙 카드">
+      <h3>이 자리에 맞는 벌칙 카드</h3>
+      <ul>{decks}<li><a href="/cards/">덱 {len(DECKS)}개 모두 보기</a></li></ul>
+    </nav>
     <nav class="allgames" aria-label="다른 자리">
       <h3>다른 자리의 게임</h3>
       <ul>{others}</ul>
@@ -715,6 +725,68 @@ def sit_page(sit):
 </section>
 </main>
 {DRAW}{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
+</html>
+'''
+
+
+DECK_GROUPS = (('taste', '맛으로 고르기', '게임에서 고른 맛과 같은 덱을 뽑아요.'), ('sit', '자리에 맞춰', '누구와 하느냐에 맞춘 미션이에요.'), ('day', '특별한 날', '명절과 기념일에 꺼내는 미션이에요. 그 시기가 되면 뽑기 화면 맨 앞에 나와요.'))
+CARD_TOTAL = sum(len(d['items']) for d in DECKS.values())
+
+
+def deck_tiles(keys):
+    return ''.join(f'<a class="deck-card" href="/cards/{k}/"><b>{e(DECKS[k]["name"])}</b><em>{len(DECKS[k]["items"])}장</em><span>{e(DECKS[k]["desc"])}</span></a>' for k in keys)
+
+
+def cards_index():
+    groups = ''.join(f'<h2>{name}</h2><p class="beat-help">{lead}</p><div class="deck-grid">{deck_tiles([k for k, d in DECKS.items() if d["group"] == g])}</div>' for g, name, lead in DECK_GROUPS)
+    return head(f'술자리 벌칙·미션 카드 {CARD_TOTAL}장 · 술껨', f'순한맛부터 설날 세뱃돈, 추석, 송년회, 회식, MT, 커플 미션까지. 걸린 사람이 한 장 뽑는 벌칙 카드 {len(DECKS)}덱 {CARD_TOTAL}장.', '/cards/') + f'''<body data-page="cards">
+{HEADER}<main>
+<article class="doc cards">
+  <div class="wrap">
+    <a class="back" href="/">← 술껨 첫 화면</a>
+    <h1>벌칙·미션 카드</h1>
+    <p class="lead">걸린 사람이 한 장 뽑아요. 맛, 자리, 특별한 날에 맞는 덱을 골라 보세요. 모두 {len(DECKS)}덱 {CARD_TOTAL}장이에요.</p>
+    <p><a class="btn" href="#draw">바로 한 장 뽑기</a></p>
+    {groups}
+    <h2>우리 모임만의 카드</h2>
+    <p>뽑기 화면의 "내 카드"에 한 줄에 한 장씩 적으면 우리 모임 벌칙으로 뽑을 수 있어요. 적은 카드는 이 휴대폰에만 저장돼요.</p>
+  </div>
+</article>
+</main>
+{DRAW}{footer()}{TRAY}{scripts()}</body>
+</html>
+'''
+
+
+def cards_page(k):
+    d = DECKS[k]; n = len(d['items']); group = next(name for g, name, _ in DECK_GROUPS if g == d['group'])
+    items = ''.join(f'<li>{e(t)}</li>' for t in d['items'])
+    same = deck_tiles([x for x, o in DECKS.items() if o['group'] == d['group'] and x != k])
+    sits = ''.join(f'<li><a href="/for/{s["id"]}/">{s["name"]} 게임</a></li>' for s in SITS if s['id'] in d.get('sits', []))
+    when = ''
+    if d.get('when'):
+        a, b = d['when'][0]; when = f'<p class="beat-help">{int(a[:2])}월 {int(a[3:])}일부터 {int(b[:2])}월 {int(b[3:])}일까지는 뽑기 화면 맨 앞에 "지금" 표시와 함께 나와요.</p>'
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'ItemList', 'name': d['name'], 'numberOfItems': n,
+                     'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t} for i, t in enumerate(d['items'])]}, ensure_ascii=False)
+    return head(f'{d["name"]} 카드 {n}장 · 술껨', f'{d["desc"]} 한 장씩 뽑거나 {n}장을 한눈에 볼 수 있어요.', f'/cards/{k}/', extra=f'<script type="application/ld+json">{ld}</script>\n') + f'''<body data-page="cards">
+{HEADER}<main>
+<article class="doc cards">
+  <div class="wrap">
+    <a class="back" href="/cards/">← 벌칙·미션 카드 모음</a>
+    <p class="deck-kind">{group}</p>
+    <h1>{e(d["name"])}</h1>
+    <p class="lead">{e(d["desc"])}</p>
+    {when}
+    <p><a class="btn" href="#draw">이 덱에서 한 장 뽑기</a></p>
+    <h2>카드 {n}장 모두 보기</h2>
+    <ol class="cardlist">{items}</ol>
+    {f'<nav class="allgames" aria-label="어울리는 자리"><h3>이 카드와 어울리는 게임</h3><ul>{sits}</ul></nav>' if sits else ''}
+    <h2>다른 {group} 덱</h2>
+    <div class="deck-grid">{same}</div>
+  </div>
+</article>
+</main>
+{DRAW.replace('id="draw"', f'id="draw" data-start="{k}"')}{footer()}{TRAY}{scripts()}</body>
 </html>
 '''
 
@@ -795,7 +867,7 @@ PRIVACY = f'''    <p class="lead">시행일 {TODAY}</p>
     <h2>수집하는 개인정보</h2>
     <p>술껨은 회원 가입이 없으며, 이름, 연락처 같은 개인정보를 직접 수집하지 않습니다.</p>
     <h2>이용자 기기에 저장되는 정보</h2>
-    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 찜한 게임, 해 본 게임 도장, 저장한 세트, 미리 받아 둔 영상, 진행 모드의 진행 상황, 고른 질문 묶음, 미니게임 화면에 적은 이름은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 찜한 게임, 해 본 게임 도장, 저장한 세트, 직접 적은 벌칙 카드, 미리 받아 둔 영상, 진행 모드의 진행 상황, 고른 질문 묶음, 미니게임 화면에 적은 이름은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
     <h2>외부 서비스가 처리하는 정보</h2>
     <ul>
       <li>사이트는 Cloudflare를 통해 제공됩니다. 접속 과정에서 Cloudflare가 보안과 운영을 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다.</li>
@@ -936,7 +1008,7 @@ def settings_page():
     <h2>화면과 소리</h2>
     <ul class="set-list"><li><div><b>큰 글씨</b><span>글자를 크게 보여 줘요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="big" aria-label="큰 글씨"><span></span><i>끔</i></button></li><li><div><b>미니게임 효과음</b><span>폭탄, 룰렛, 주사위 소리</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="sfx" aria-label="미니게임 효과음"><span></span><i>끔</i></button></li><li><div><b>진동</b><span>걸렸을 때 휴대폰이 떨려요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="vib" aria-label="진동"><span></span><i>끔</i></button></li><li><div><b>화면 꺼짐 막기</b><span>진행 모드와 미니게임 중에 화면을 켜 둬요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="awake" aria-label="화면 꺼짐 막기"><span></span><i>끔</i></button></li><li><div><b>누르면 술잔 효과</b><span>누른 자리에 작은 술잔이 톡 튀어나와요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="tap" aria-label="누르면 술잔 효과"><span></span><i>끔</i></button></li></ul>
     <h2>이 휴대폰에 저장된 것</h2>
-    <ul class="set-list data"><li><div><b>함께하는 사람 이름</b><span>도구와 진행 모드에 적은 이름</span></div><em data-count="names">-</em><button class="tray-clear" type="button" data-clear="names" data-name="함께하는 사람 이름">지우기</button></li><li><div><b>찜한 게임</b><span>하트를 누른 게임</span></div><em data-count="fav">-</em><button class="tray-clear" type="button" data-clear="fav" data-name="찜한 게임">지우기</button></li><li><div><b>게임 세트</b><span>담아 둔 세트와 저장한 세트</span></div><em data-count="sets">-</em><button class="tray-clear" type="button" data-clear="sets" data-name="게임 세트">지우기</button></li><li><div><b>게임 도장</b><span>도장판에 찍힌 도장</span></div><em data-count="stamps">-</em><button class="tray-clear" type="button" data-clear="stamps" data-name="게임 도장">지우기</button></li><li><div><b>최근에 본 게임</b><span>첫 화면에 보이는 기록</span></div><em data-count="recent">-</em><button class="tray-clear" type="button" data-clear="recent" data-name="최근에 본 게임">지우기</button></li><li><div><b>모임 룰과 횟수판</b><span>고른 맛, 우리 모임 룰, 걸린 횟수</span></div><em data-count="rules">-</em><button class="tray-clear" type="button" data-clear="rules" data-name="모임 룰과 횟수판">지우기</button></li><li><div><b>내려받은 영상</b><span>인터넷 없이 보려고 저장한 영상</span></div><em data-count="video">-</em><button class="tray-clear" type="button" data-clear="video" data-name="내려받은 영상">지우기</button></li></ul>
+    <ul class="set-list data"><li><div><b>함께하는 사람 이름</b><span>도구와 진행 모드에 적은 이름</span></div><em data-count="names">-</em><button class="tray-clear" type="button" data-clear="names" data-name="함께하는 사람 이름">지우기</button></li><li><div><b>찜한 게임</b><span>하트를 누른 게임</span></div><em data-count="fav">-</em><button class="tray-clear" type="button" data-clear="fav" data-name="찜한 게임">지우기</button></li><li><div><b>게임 세트</b><span>담아 둔 세트와 저장한 세트</span></div><em data-count="sets">-</em><button class="tray-clear" type="button" data-clear="sets" data-name="게임 세트">지우기</button></li><li><div><b>게임 도장</b><span>도장판에 찍힌 도장</span></div><em data-count="stamps">-</em><button class="tray-clear" type="button" data-clear="stamps" data-name="게임 도장">지우기</button></li><li><div><b>내 벌칙 카드</b><span>뽑기 화면에 직접 적은 카드</span></div><em data-count="cards">-</em><button class="tray-clear" type="button" data-clear="cards" data-name="내 벌칙 카드">지우기</button></li><li><div><b>최근에 본 게임</b><span>첫 화면에 보이는 기록</span></div><em data-count="recent">-</em><button class="tray-clear" type="button" data-clear="recent" data-name="최근에 본 게임">지우기</button></li><li><div><b>모임 룰과 횟수판</b><span>고른 맛, 우리 모임 룰, 걸린 횟수</span></div><em data-count="rules">-</em><button class="tray-clear" type="button" data-clear="rules" data-name="모임 룰과 횟수판">지우기</button></li><li><div><b>내려받은 영상</b><span>인터넷 없이 보려고 저장한 영상</span></div><em data-count="video">-</em><button class="tray-clear" type="button" data-clear="video" data-name="내려받은 영상">지우기</button></li></ul>
     <button class="btn line" type="button" id="clear-all">저장된 기록 모두 지우기</button>
     <h2>앱 정보</h2>
     <ul class="set-list">
@@ -1030,6 +1102,8 @@ def main():
     write('shorts/index.html', shorts_page())
     write('play/index.html', play_page())
     write('stamps/index.html', stamps_page())
+    write('cards/index.html', cards_index())
+    for k in DECKS: write(f'cards/{k}/index.html', cards_page(k))
     write('settings/index.html', settings_page())
     for sit in SITS:
         write(f'for/{sit["id"]}/index.html', sit_page(sit))
@@ -1047,13 +1121,13 @@ def main():
                                + [{'src': '/icons/shot-wide.jpg', 'sizes': '1280x800', 'type': 'image/jpeg', 'form_factor': 'wide', 'label': '술껨 첫 화면'}]}
     write('build.txt', BUILD + '\n')
     write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
-    pages = ['/', '/set/', '/tools/', '/shorts/', '/play/', '/stamps/', '/about/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
+    pages = ['/', '/set/', '/tools/', '/shorts/', '/play/', '/stamps/', '/about/', '/cards/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
     assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js', 'shorts.js', 'play.js', 'mini.js', 'settings.js')]
     assets += sorted('/assets/fonts/' + f.name for f in (ROOT / 'assets' / 'fonts').glob('*.woff2')) + ['/icons/icon-192.png', '/assets/hero-mascots.webp', ICON_URL, f'/assets/hero.js?v={stamp("assets/hero.js")}']
     version = hashlib.sha1(''.join(assets + [stamp('index.html')] + [stamp(f'game/{g["id"]}/index.html') for g in GAMES]).encode()).hexdigest()[:10]
     sw = (ROOT / 'src' / 'sw.js').read_text(encoding='utf-8')
     write('sw.js', sw.replace('__VERSION__', version).replace('__PAGES__', json.dumps(pages)).replace('__ASSETS__', json.dumps(assets)))
-    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/tools/', '/shorts/', '/play/', '/stamps/', '/settings/', '/about/', '/terms/', '/privacy/']
+    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + ['/cards/'] + [f'/cards/{k}/' for k in DECKS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/tools/', '/shorts/', '/play/', '/stamps/', '/settings/', '/about/', '/terms/', '/privacy/']
     urls = ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in paths)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')

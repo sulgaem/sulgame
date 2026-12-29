@@ -18,6 +18,7 @@
     names: { keys: () => ['sulgame-names', 'sulgame-tools-n'], count: () => (get('sulgame-names') || '').split(/[,\n]/).map(x => x.trim()).filter(Boolean).length, unit: '명' },
     fav: { keys: () => ['sulgame-fav'], count: () => list('sulgame-fav').length, unit: '개' },
     sets: { keys: () => ['sulgame-sets', 'sulkkem-set'], count: () => list('sulgame-sets').length + (list('sulkkem-set').length ? 1 : 0), unit: '개' },
+    cards: { keys: () => ['sulgame-mycards'], count: () => list('sulgame-mycards').length, unit: '장' },
     stamps: { keys: () => ['sulgame-stamps'], count: () => Object.keys(SUL.stamps()).length, unit: '개' },
     recent: { keys: () => ['sulgame-recent'], count: () => list('sulgame-recent').length, unit: '개' },
     rules: { keys: () => keys(k => k === 'sulgame-board' || k === 'sulgame-room' || k === 'sulgame-mode' || k.indexOf('sulgame-rule-') === 0 || k.indexOf('sulgame-pack-') === 0), count: () => DATA.rules.keys().length, unit: '건' }

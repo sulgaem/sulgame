@@ -63,12 +63,13 @@
   // 설정 화면에 보일 덱: 맛 네 가지와 어울리는 덱을 먼저, 나머지는 "더 보기"로
   function deckChips() {
     const label = k => [k, (DECKS[k].short || DECKS[k].name) + (SUL.inSeason(DECKS[k]) ? ' · 지금' : '')];
-    const first = SUL.groupKeys('taste').concat(suited().filter(k => DECKS[k].group !== 'taste'));
+    const first = SUL.groupKeys('taste').concat(suited().filter(k => DECKS[k].group !== 'taste'), DECKS.mine && DECKS.mine.items.length ? ['mine'] : []);
     if (first.indexOf(S.deck) < 0) first.push(S.deck);
-    const rest = Object.keys(DECKS).filter(k => first.indexOf(k) < 0);
+    const rest = Object.keys(DECKS).filter(k => first.indexOf(k) < 0 && DECKS[k].items.length);
     return chips('deck', first.map(label), S.deck) + (S.more ? chips('deck', rest.map(label), S.deck) : rest.length ? '<button class="chip deck-more" type="button" data-a="more-decks">다른 미션 ' + rest.length + '개</button>' : '');
   }
   function draw() {
+    if (!DECKS[S.deck] || !DECKS[S.deck].items.length) S.deck = 'soft';   // 내 카드를 지운 뒤에도 멈추지 않게
     let d = S.queue[S.deck]; if (!d || !d.length) d = S.queue[S.deck] = mix(DECKS[S.deck].items.map((_, i) => i));
     S.card = DECKS[S.deck].items[d.pop()];
   }

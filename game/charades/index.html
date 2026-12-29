@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="633e86e33f">
+<html lang="ko" data-build="acca1bc7d4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.a4c4e89c.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.34f89949.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=7e891c88">
-<link rel="stylesheet" href="/assets/app.css?v=e66c409f">
+<link rel="preload" href="/assets/fonts/plex-400-korean.6ccd5a99.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.aa985dc2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=48c294af">
+<link rel="stylesheet" href="/assets/app.css?v=ade941a4">
 </head>
 <body data-page="game" data-game="charades">
 <header class="top">
@@ -173,7 +173,11 @@
       <p>걸린 사람이 한 장 뽑아요. 맛으로 고르거나, 자리와 특별한 날에 맞는 미션으로 바꿔 보세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
       <p class="draw-desc" id="draw-desc"></p>
-      <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
+      <div class="mine-edit" id="mine-edit" hidden>
+        <textarea id="mine-text" rows="5" maxlength="2600" placeholder="한 줄에 한 장씩 적어요&#10;다음 모임 총무 맡기&#10;단톡방 이름 정하기" aria-label="내 벌칙 카드, 한 줄에 한 장"></textarea>
+        <div class="mine-acts"><button class="mine-save" type="button" id="mine-save">카드 저장</button><span id="mine-msg" role="status"></span></div>
+      </div>
+      <div class="draw-acts"><button class="btn" type="button" id="draw-btn">한 장 뽑기</button><a class="draw-all" id="draw-all" href="/cards/">카드 모두 보기</a></div>
     </div>
     <div class="hw result" id="result" aria-live="polite">
       <b id="draw-deck">순한맛 벌칙</b>
@@ -188,7 +192,8 @@
       <a href="/terms/">이용약관</a>
       <a href="/privacy/">개인정보처리방침</a>
       <a href="/tools/">미니게임</a>
-        <a href="/#install">앱처럼 설치</a>
+      <a href="/cards/">벌칙 카드 모음</a>
+      <a href="/#install">앱처럼 설치</a>
       <a href="/settings/">설정</a>
       <a href="mailto:youadokgon@naver.com">문의 youadokgon@naver.com</a>
     </nav>
@@ -225,7 +230,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"charades","name":"몸으로 말해요","one":"말 없이 몸으로만 제시어 설명하기","sit":["family","friends","work","reunion","couples"],"min":4,"max":20,"gen":"both","level":1,"nonalc":true,"time":"10분","cards":["두 팀으로 나눠요. 한 명이 앞에 나와 제시어를 혼자 확인해요.","말과 소리 없이 몸짓으로만 제시어를 설명해요.","같은 팀이 맞히면 다음 제시어로 넘어가요. 어려우면 \"통과\"할 수 있어요.","1분 동안 더 많이 맞힌 팀이 이기고, 진 팀이 벌칙을 받아요."],"variant":"팀을 나누기 어려우면 한 명씩 나와 모두가 맞히고, 가장 오래 걸린 사람이 걸리는 것으로 해요.","ex":["A가 제시어 \"수영\"을 보고 팔을 휘저어요.","같은 팀이 \"수영!\" 하고 맞혀서 다음 제시어로 넘어가요.","다음 제시어에서 A가 무심코 \"아니!\"라고 말해서 그 문제는 무효가 돼요."],"var":[{"q":"설명하다가 말이나 소리를 냈다면?","a":"그 제시어는 무효예요. 다음 제시어로 넘어가요."},{"q":"물건이나 글자를 가리켰다면?","a":"반칙이에요. 그 제시어는 무효예요."}],"modes":{"mild":"동물과 운동처럼 쉬운 제시어만 써요. 통과는 무제한이에요.","comic":"제시어가 상황극이에요. 과장할수록 잘 맞혀요."},"kind":"face","tool":{"type":"deck","label":"제시어 카드","help":"설명하는 사람만 화면을 봐요. 맞히면 \"다음 카드\", 어려우면 넘겨요.","items":["수영","줄넘기","양치질","낚시","운전","요리사","사진 찍기","볼링","라면 먹기","지하철 손잡이 잡기","엘리베이터 기다리기","우산 쓰기","피아노 치기","코끼리","펭귄","캥거루","축구 골키퍼","택배 받기","셀카 찍기","눈사람 만들기"],"byMode":{"mild":["토끼","코끼리","원숭이","펭귄","고양이","수영","축구","줄넘기","야구","자전거 타기","세수하기","밥 먹기","잠자기","윷놀이","절하기"],"comic":["지하철에서 졸다가 내릴 역을 지나친 사람","뜨거운 고구마를 먹는 사람","모기와 싸우는 사람","와이파이가 끊겨서 화난 사람","매운 떡볶이를 먹고 물을 찾는 사람","알람을 끄고 다시 자는 사람","다리에 쥐가 난 사람","택배 상자를 못 열어 애쓰는 사람","미끄러운 빙판길을 걷는 사람","엘리베이터 문에 낀 사람","무서운 영화를 보는 사람","젖은 양말을 밟은 사람","졸다가 책상에 머리를 박은 사람","너무 신 레몬을 먹은 사람","강아지에게 끌려가는 사람","버스를 놓쳐서 뛰는 사람"]}},"talk":[{"who":"진행자","say":"\"A팀부터, 1분 시작!\""},{"who":"A","say":"제시어 \"수영\"을 보고 팔을 크게 휘저어요."},{"who":"B","say":"\"수영!\""},{"who":"A","say":"다음 제시어 \"낚시\". 줄을 던지는 시늉을 해요."},{"who":"B","say":"\"줄넘기? 채찍?\""},{"who":"A","say":"답답해서 \"아니, 낚시!\""},{"who":"모두","say":"\"말했다! 그 문제는 무효.\""}],"pens":{"standard":"진 팀이 한 잔씩.","mild":"진 팀이 벌칙 카드 한 장.","comic":"진 팀은 이긴 팀이 고른 제시어를 다 같이 몸으로 표현해요."},"poll":{"q":"소리를 내도 되나요?","a":"말도 소리도 안 된다","b":"\"멍멍\" 같은 소리는 된다"},"penalties":["이긴 팀이 고른 제시어를 몸으로 표현하기","다음 판 시간 재기","방금 못 맞힌 제시어 다시 설명하기","가장 잘한 사람에게 박수 열 번","다음 판 첫 설명 맡기","동물 하나를 10초 동안 흉내 내기"],"timer":{"sec":60,"label":"설명 시간 1분"},"how":[{"tag":"휴대폰 하나","text":"설명하는 사람만 화면을 봐요. 타이머를 누르고 시작하고, 맞히면 다음 카드로 넘겨요."},{"tag":"팀 대항","text":"커플 모임이나 가족은 두 팀으로 나눠요. 한 팀이 끝나면 휴대폰을 상대 팀에 넘겨요."}],"play":"deck","video":"/video/charades.mp4?v=7","poster":"/video/charades.jpg?v=7","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["four-letters","forbidden-word"]};</script>
-<script src="/assets/data.js?v=65490efc"></script>
-<script src="/assets/app.js?v=e0aa7f76"></script>
+<script src="/assets/data.js?v=e92d01bb"></script>
+<script src="/assets/app.js?v=486bd2fa"></script>
 </body>
 </html>

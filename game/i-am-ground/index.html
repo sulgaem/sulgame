@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="633e86e33f">
+<html lang="ko" data-build="acca1bc7d4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.a4c4e89c.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.34f89949.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=7e891c88">
-<link rel="stylesheet" href="/assets/app.css?v=e66c409f">
+<link rel="preload" href="/assets/fonts/plex-400-korean.6ccd5a99.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.aa985dc2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=48c294af">
+<link rel="stylesheet" href="/assets/app.css?v=ade941a4">
 </head>
 <body data-page="game" data-game="i-am-ground">
 <header class="top">
@@ -166,7 +166,11 @@
       <p>걸린 사람이 한 장 뽑아요. 맛으로 고르거나, 자리와 특별한 날에 맞는 미션으로 바꿔 보세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
       <p class="draw-desc" id="draw-desc"></p>
-      <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
+      <div class="mine-edit" id="mine-edit" hidden>
+        <textarea id="mine-text" rows="5" maxlength="2600" placeholder="한 줄에 한 장씩 적어요&#10;다음 모임 총무 맡기&#10;단톡방 이름 정하기" aria-label="내 벌칙 카드, 한 줄에 한 장"></textarea>
+        <div class="mine-acts"><button class="mine-save" type="button" id="mine-save">카드 저장</button><span id="mine-msg" role="status"></span></div>
+      </div>
+      <div class="draw-acts"><button class="btn" type="button" id="draw-btn">한 장 뽑기</button><a class="draw-all" id="draw-all" href="/cards/">카드 모두 보기</a></div>
     </div>
     <div class="hw result" id="result" aria-live="polite">
       <b id="draw-deck">순한맛 벌칙</b>
@@ -181,7 +185,8 @@
       <a href="/terms/">이용약관</a>
       <a href="/privacy/">개인정보처리방침</a>
       <a href="/tools/">미니게임</a>
-        <a href="/#install">앱처럼 설치</a>
+      <a href="/cards/">벌칙 카드 모음</a>
+      <a href="/#install">앱처럼 설치</a>
       <a href="/settings/">설정</a>
       <a href="mailto:youadokgon@naver.com">문의 youadokgon@naver.com</a>
     </nav>
@@ -218,7 +223,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"i-am-ground","name":"아이엠그라운드","one":"박자에 맞춰 주제에 맞는 말 대기","sit":["campus","friends","family","work","reunion"],"min":3,"max":12,"gen":"both","level":2,"nonalc":true,"time":"5분","cards":["다 같이 무릎, 박수, 오른손 엄지, 왼손 엄지 순서로 네 박자를 만들어요.","첫 사람이 \"아이엠 그라운드, 과일 이름 대기!\"처럼 주제를 정해요.","차례대로 엄지 박자에 맞춰 주제에 맞는 말을 하나씩 외쳐요.","박자를 놓치거나, 앞에 나온 말을 또 하거나, 주제와 다른 말을 하면 걸려요."],"variant":"주제 대신 서로의 이름을 부르는 \"이름 대기\"로 하면 처음 만난 자리에서 이름 외우기에 좋아요.","ex":["\"아이엠 그라운드, 과일 이름 대기!\"","A \"사과\", B \"포도\", C \"수박\".","D가 \"사과\"를 또 말해서 걸려요."],"var":[{"q":"말은 했는데 박자가 밀렸다면?","a":"엄지 박자에 못 맞추면 걸려요."},{"q":"주제에 맞는지 애매하다면?","a":"다수결로 정해요. 절반이 넘게 맞다고 하면 통과예요."}],"modes":{"mild":"박자를 천천히 해요. 주제는 쉬운 것(과일, 동물)만 골라요.","comic":"말할 때마다 그 말을 몸짓으로도 표현해요.","flirt":"주제를 \"옆 사람의 좋은 점 대기\"로 해요."},"kind":"rhythm","play":"rhythm","talk":[{"who":"모두","say":"\"아이엠 그라운드, 과일 이름 대기!\""},{"who":"A","say":"\"사과!\""},{"who":"B","say":"\"포도!\""},{"who":"C","say":"\"수박!\""},{"who":"D","say":"\"사과!\""},{"who":"모두","say":"\"사과 나왔어, D 걸렸다!\""}],"pens":{"standard":"걸린 사람이 한 잔.","mild":"걸린 사람이 벌칙 카드 한 장.","comic":"걸린 사람이 다음 주제를 가장 어려운 것으로 정해요.","flirt":"걸린 사람이 옆 사람과 건배해요."},"poll":{"q":"한 바퀴를 다 돌면?","a":"같은 주제로 계속","b":"주제를 바꾼다"},"penalties":["다음 판 주제 정하기","방금 나온 말 전부 다시 말하기","네 박자 혼자 두 번 치기","다음 판 박자 두 배 빠르게","과일 이름 다섯 개 3초 안에","옆 사람 이름으로 이행시"],"chant":["아이엠","그라운드","과일 이름","대기!"],"chantSay":[["아이엠 그라운드,",2],["과일 이름 대기!",2]],"video":"/video/i-am-ground.mp4?v=1","poster":"/video/i-am-ground.jpg?v=1","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["bunny","strawberry"]};</script>
-<script src="/assets/data.js?v=65490efc"></script>
-<script src="/assets/app.js?v=e0aa7f76"></script>
+<script src="/assets/data.js?v=e92d01bb"></script>
+<script src="/assets/app.js?v=486bd2fa"></script>
 </body>
 </html>
