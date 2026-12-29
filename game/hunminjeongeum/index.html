@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="a7b5e89770">
+<html lang="ko" data-build="633e86e33f">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.5df53db5.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.f531d346.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=e2b91ea3">
-<link rel="stylesheet" href="/assets/app.css?v=f4c7ffb9">
+<link rel="preload" href="/assets/fonts/plex-400-korean.a4c4e89c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.34f89949.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=7e891c88">
+<link rel="stylesheet" href="/assets/app.css?v=e66c409f">
 </head>
 <body data-page="game" data-game="hunminjeongeum">
 <header class="top">
@@ -49,7 +49,7 @@
     <div class="d-body">
       <div class="vwrap has-video">
         <div class="video" id="player">
-          <video id="vid" src="/video/hunminjeongeum.mp4?v=1" poster="/video/hunminjeongeum.jpg?v=1" playsinline controls preload="metadata"></video>
+          <video id="vid" src="/video/hunminjeongeum.mp4?v=7" poster="/video/hunminjeongeum.jpg?v=7" playsinline controls preload="metadata"></video>
           <span class="ai-badge" id="ai-badge">AI로 만든 영상</span>
           <div class="ani" id="ani" hidden>
             <small>자막 미리보기 · 영상 준비 중</small>
@@ -175,14 +175,14 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 게임에서 고른 맛과 같은 덱을 고르세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
+      <p>걸린 사람이 한 장 뽑아요. 맛으로 고르거나, 자리와 특별한 날에 맞는 미션으로 바꿔 보세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
       <p class="draw-desc" id="draw-desc"></p>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
     <div class="hw result" id="result" aria-live="polite">
       <b id="draw-deck">순한맛 벌칙</b>
-      <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
+      <span id="draw-text">다음 판 진행 맡기</span>
     </div>
   </div>
 </section>
@@ -229,8 +229,8 @@
     </div>
   </div>
 </div>
-<script>window.SULGAME_GAME={"id":"hunminjeongeum","name":"훈민정음","one":"정한 시간 동안 외래어를 쓰면 걸려요","sit":["friends","work"],"min":3,"max":99,"gen":"both","level":2,"nonalc":false,"time":"30분","cards":["시작 시간과 끝나는 시간을 정해요.","그동안 영어와 외래어를 쓰지 않고 대화해요.","외래어가 튀어나오면 들은 사람이 바로 짚어요.","짚인 사람이 걸려요. 짚다가 외래어를 쓰면 그 사람이 걸려요."],"variant":"\"오케이\", \"파이팅\"처럼 입에 붙은 말이 가장 많이 걸려요.","ex":["\"지금부터 30분, 시작!\"","\"이 안주 진짜 맛있다, 오케이?\" 오케이 때문에 걸려요.","짚던 사람이 \"아웃!\"이라고 외치면 그 사람도 걸려요."],"var":[{"q":"\"버스\", \"커피\"처럼 바꿀 말이 없는 외래어라면?","a":"시작 전에 허용 단어를 정해요. 안 정했다면 걸려요."},{"q":"짚는 말에 외래어가 섞였다면?","a":"짚은 사람이 대신 걸려요."}],"modes":{"mild":"시간을 10분으로 줄여요.","comic":"걸린 외래어를 우리말로 바꿔 말해야 벌칙이 끝나요. 예: \"파이팅\"은 \"힘내자\".","flirt":"외래어 없이 옆 사람을 칭찬해요. 칭찬하다 외래어가 나오면 걸려요."},"kind":"word","tool":{"type":"deck","label":"대화 주제 카드","help":"외래어가 저절로 튀어나오는 주제예요. 한 장 뽑아 그 이야기를 나눠요.","items":["어제 본 영상 이야기","좋아하는 커피 메뉴","요즘 하는 운동","최근에 산 물건","주말에 간 맛집","내 휴대폰 자랑","좋아하는 게임","편의점에서 자주 사는 것","가 보고 싶은 여행지","요즘 보는 드라마","내 컴퓨터 이야기","좋아하는 빵과 후식","오늘 회사나 학교에서 한 일","즐겨 듣는 노래","옷을 살 때 보는 것","좋아하는 운동 경기","자주 쓰는 앱","어제 먹은 저녁"]},"talk":[{"who":"A","say":"\"지금부터 10분, 우리말만 쓰기!\""},{"who":"B","say":"\"좋아. 어제 뭐 했어?\""},{"who":"C","say":"\"집에서 영화 봤지.\""},{"who":"D","say":"\"나는 친구랑 카페 갔어.\""},{"who":"A","say":"\"'카페' 나왔다. D 걸렸어!\""},{"who":"B","say":"\"오케이, 인정.\""},{"who":"C","say":"\"'오케이'도 외래어야. B도 걸렸다!\""}],"pens":{"standard":"외래어를 쓴 사람이 한 잔.","mild":"외래어를 쓴 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 그 외래어를 우리말로 바꿔 세 번 외쳐요.","flirt":"걸린 사람은 옆 사람을 우리말로만 칭찬해요."},"poll":{"q":"\"버스\"처럼 바꿀 우리말이 없는 외래어는?","a":"그래도 걸린다","b":"바꿀 말이 없으면 봐준다"},"penalties":["방금 쓴 외래어를 우리말로 바꿔 말하기","1분 동안 사극 말투로 말하기","외래어 없이 자기소개 하기","다음 판 시간 재기 담당","\"아메리카노\"를 우리말로 설명하기","걸린 단어로 삼행시 짓기"],"info":{"title":"자주 걸리는 말과 바꿔 말하기","help":"입에 붙은 외래어예요. 미리 우리말로 바꿔 두면 덜 걸려요.","rows":[["파이팅","힘내자"],["오케이","좋아, 알겠어"],["땡큐","고마워"],["쏘리","미안해"],["카페","찻집"],["메뉴","차림표"],["테이블","탁자, 상"],["컵","잔"],["게임","놀이"],["룰","규칙"],["팀","편"],["패스","넘기기"],["타임","잠깐"],["스타트","시작"],["원샷","한 번에 비우기"],["엘리베이터","승강기"],["핸드폰","손전화"],["치킨","닭튀김"]]},"timer":{"sec":600,"label":"우리말만 쓰는 시간 10분"},"play":"deck","video":"/video/hunminjeongeum.mp4?v=1","poster":"/video/hunminjeongeum.jpg?v=1","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["frying-pan","perfect-pitch"]};</script>
-<script src="/assets/data.js?v=8bad922d"></script>
-<script src="/assets/app.js?v=23decba3"></script>
+<script>window.SULGAME_GAME={"id":"hunminjeongeum","name":"훈민정음","one":"정한 시간 동안 외래어를 쓰면 걸려요","sit":["friends","work"],"min":3,"max":99,"gen":"both","level":2,"nonalc":false,"time":"30분","cards":["시작 시간과 끝나는 시간을 정해요.","그동안 영어와 외래어를 쓰지 않고 대화해요.","외래어가 튀어나오면 들은 사람이 바로 짚어요.","짚인 사람이 걸려요. 짚다가 외래어를 쓰면 그 사람이 걸려요."],"variant":"\"오케이\", \"파이팅\"처럼 입에 붙은 말이 가장 많이 걸려요.","ex":["\"지금부터 30분, 시작!\"","\"이 안주 진짜 맛있다, 오케이?\" 오케이 때문에 걸려요.","짚던 사람이 \"아웃!\"이라고 외치면 그 사람도 걸려요."],"var":[{"q":"\"버스\", \"커피\"처럼 바꿀 말이 없는 외래어라면?","a":"시작 전에 허용 단어를 정해요. 안 정했다면 걸려요."},{"q":"짚는 말에 외래어가 섞였다면?","a":"짚은 사람이 대신 걸려요."}],"modes":{"mild":"시간을 10분으로 줄여요.","comic":"걸린 외래어를 우리말로 바꿔 말해야 벌칙이 끝나요. 예: \"파이팅\"은 \"힘내자\".","flirt":"외래어 없이 옆 사람을 칭찬해요. 칭찬하다 외래어가 나오면 걸려요."},"kind":"word","tool":{"type":"deck","label":"대화 주제 카드","help":"외래어가 저절로 튀어나오는 주제예요. 한 장 뽑아 그 이야기를 나눠요.","items":["어제 본 영상 이야기","좋아하는 커피 메뉴","요즘 하는 운동","최근에 산 물건","주말에 간 맛집","내 휴대폰 자랑","좋아하는 게임","편의점에서 자주 사는 것","가 보고 싶은 여행지","요즘 보는 드라마","내 컴퓨터 이야기","좋아하는 빵과 후식","오늘 회사나 학교에서 한 일","즐겨 듣는 노래","옷을 살 때 보는 것","좋아하는 운동 경기","자주 쓰는 앱","어제 먹은 저녁"]},"talk":[{"who":"A","say":"\"지금부터 10분, 우리말만 쓰기!\""},{"who":"B","say":"\"좋아. 어제 뭐 했어?\""},{"who":"C","say":"\"집에서 영화 봤지.\""},{"who":"D","say":"\"나는 친구랑 카페 갔어.\""},{"who":"A","say":"\"'카페' 나왔다. D 걸렸어!\""},{"who":"B","say":"\"오케이, 인정.\""},{"who":"C","say":"\"'오케이'도 외래어야. B도 걸렸다!\""}],"pens":{"standard":"외래어를 쓴 사람이 한 잔.","mild":"외래어를 쓴 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 그 외래어를 우리말로 바꿔 세 번 외쳐요.","flirt":"걸린 사람은 옆 사람을 우리말로만 칭찬해요."},"poll":{"q":"\"버스\"처럼 바꿀 우리말이 없는 외래어는?","a":"그래도 걸린다","b":"바꿀 말이 없으면 봐준다"},"penalties":["방금 쓴 외래어를 우리말로 바꿔 말하기","1분 동안 사극 말투로 말하기","외래어 없이 자기소개 하기","다음 판 시간 재기 담당","\"아메리카노\"를 우리말로 설명하기","걸린 단어로 삼행시 짓기"],"info":{"title":"자주 걸리는 말과 바꿔 말하기","help":"입에 붙은 외래어예요. 미리 우리말로 바꿔 두면 덜 걸려요.","rows":[["파이팅","힘내자"],["오케이","좋아, 알겠어"],["땡큐","고마워"],["쏘리","미안해"],["카페","찻집"],["메뉴","차림표"],["테이블","탁자, 상"],["컵","잔"],["게임","놀이"],["룰","규칙"],["팀","편"],["패스","넘기기"],["타임","잠깐"],["스타트","시작"],["원샷","한 번에 비우기"],["엘리베이터","승강기"],["핸드폰","손전화"],["치킨","닭튀김"]]},"timer":{"sec":600,"label":"우리말만 쓰는 시간 10분"},"play":"deck","video":"/video/hunminjeongeum.mp4?v=7","poster":"/video/hunminjeongeum.jpg?v=7","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["frying-pan","perfect-pitch"]};</script>
+<script src="/assets/data.js?v=65490efc"></script>
+<script src="/assets/app.js?v=e0aa7f76"></script>
 </body>
 </html>

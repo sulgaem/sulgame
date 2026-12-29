@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="a7b5e89770">
+<html lang="ko" data-build="633e86e33f">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.5df53db5.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.f531d346.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=e2b91ea3">
-<link rel="stylesheet" href="/assets/app.css?v=f4c7ffb9">
+<link rel="preload" href="/assets/fonts/plex-400-korean.a4c4e89c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.34f89949.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=7e891c88">
+<link rel="stylesheet" href="/assets/app.css?v=e66c409f">
 </head>
 <body data-page="game" data-game="tofu">
 <header class="top">
@@ -168,14 +168,14 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 게임에서 고른 맛과 같은 덱을 고르세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
+      <p>걸린 사람이 한 장 뽑아요. 맛으로 고르거나, 자리와 특별한 날에 맞는 미션으로 바꿔 보세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
       <p class="draw-desc" id="draw-desc"></p>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
     <div class="hw result" id="result" aria-live="polite">
       <b id="draw-deck">순한맛 벌칙</b>
-      <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
+      <span id="draw-text">다음 판 진행 맡기</span>
     </div>
   </div>
 </section>
@@ -223,7 +223,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"tofu","name":"두부 게임","one":"나는 세 모, 왼쪽은 두 모, 오른쪽은 네 모","sit":["campus","friends"],"min":5,"max":12,"gen":"peer","level":3,"nonalc":false,"time":"5분","cards":["차례인 사람이 \"세 모\"예요. 왼쪽 옆이 두 모, 그 옆이 한 모, 오른쪽 옆이 네 모, 그 옆이 다섯 모가 돼요.","네 박자 중 뒤의 두 박자에 \"두부\", \"몇 모\"를 외쳐 다음 사람을 불러요.","불린 사람이 새로운 세 모가 되고, 그 사람을 기준으로 한 모부터 다섯 모가 다시 정해져요.","자기 자신인 \"세 모\"를 외치거나 자기 차례인 줄 모르고 놓치면 걸려요."],"variant":"일곱 명이 한 가족이 되는 \"순두부 게임\"도 있어요. 네 모가 기준이고 한 모부터 일곱 모까지 써요.","ex":["A가 \"두부, 네 모!\"를 외치면 A의 오른쪽 옆 사람 차례예요.","그 사람이 \"두부, 한 모!\"를 외치면 자기 왼쪽으로 두 칸 떨어진 사람 차례예요.","불린 사람이 자기 차례인 줄 모르고 가만히 있어서 걸려요."],"var":[{"q":"\"두부, 세 모\"를 외쳤다면?","a":"자기 자신을 부른 것이라 바로 걸려요."},{"q":"불린 사람 대신 옆 사람이 외쳤다면?","a":"대신 외친 사람이 걸려요. 원래 불린 사람은 통과예요."}],"modes":{"mild":"두 모와 네 모만 써요. 바로 옆 사람만 부르는 쉬운 판이에요.","comic":"\"두부\" 대신 직전에 걸린 사람이 정한 음식 이름으로 바꿔요.","flirt":"부를 때 그 사람과 눈을 마주쳐야 해요. 눈을 피하면 걸려요."},"chant":["두~부","두부","두부","으쌰 으쌰 으쌰 으쌰"],"kind":"rhythm","talk":[{"who":"모두","say":"\"두~부 두부 두부, 으쌰 으쌰 으쌰 으쌰!\" A의 오른쪽으로 B, C, D, E 순서로 앉았어요."},{"who":"A","say":"두 박자 쉬고 \"두부, 네 모!\""},{"who":"B","say":"A의 오른쪽 옆이라 자기 차례. \"두부, 두 모!\""},{"who":"A","say":"B의 왼쪽 옆이라 다시 자기 차례. \"두부, 다섯 모!\""},{"who":"C","say":"A의 오른쪽으로 두 칸인데 가만히 있음"},{"who":"모두","say":"\"C 차례잖아, 걸렸다!\""}],"pens":{"standard":"세 모를 외치거나 차례를 놓친 사람이 한 잔.","mild":"걸린 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 다음 판까지 두부처럼 흐물흐물 움직여요.","flirt":"걸린 사람은 자기를 부른 사람과 건배해요."},"poll":{"q":"가족은 몇 명으로 하나요?","a":"다섯 모까지 (기본)","b":"일곱 모까지 (순두부)"},"penalties":["다음 판 구호 혼자 외치기","두부처럼 흐물흐물 10초","한 모부터 다섯 모까지 누구인지 가리키며 말하기","다음 판 첫 술래 맡기","두부 요리 세 가지를 3초 안에 말하기","다음 판은 일곱 모까지 늘리기"],"info":{"title":"한눈에 보는 자리표","help":"차례인 사람(세 모)을 기준으로 한 자리표예요. 불린 사람이 새로 세 모가 돼요.","rows":[["한 모","왼쪽으로 두 번째"],["두 모","바로 왼쪽"],["세 모","나 (외치면 걸려요)"],["네 모","바로 오른쪽"],["다섯 모","오른쪽으로 두 번째"]]},"video":"/video/tofu.mp4?v=6","poster":"/video/tofu.jpg?v=6","cuts":[{"t":0,"n":"시작 구호"},{"t":3,"n":"차례인 사람이 \"세 모\"","card":1},{"t":6,"n":"\"두부, 몇 모\"","card":2},{"t":9,"n":"새 \"세 모\"","card":3},{"t":13,"n":"놓치면 걸려요","card":4},{"t":17,"n":"벌칙"}],"play":"rhythm","chantSay":[["두우부, 두부, 두부!",3],["으쌰, 으쌰, 으쌰, 으쌰!",1]],"next":["roll-call","mafia"]};</script>
-<script src="/assets/data.js?v=8bad922d"></script>
-<script src="/assets/app.js?v=23decba3"></script>
+<script src="/assets/data.js?v=65490efc"></script>
+<script src="/assets/app.js?v=e0aa7f76"></script>
 </body>
 </html>

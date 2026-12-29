@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="a7b5e89770">
+<html lang="ko" data-build="633e86e33f">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.5df53db5.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.f531d346.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=e2b91ea3">
-<link rel="stylesheet" href="/assets/app.css?v=f4c7ffb9">
+<link rel="preload" href="/assets/fonts/plex-400-korean.a4c4e89c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.34f89949.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=7e891c88">
+<link rel="stylesheet" href="/assets/app.css?v=e66c409f">
 </head>
 <body data-page="game" data-game="generation-quiz">
 <header class="top">
@@ -49,7 +49,7 @@
     <div class="d-body">
       <div class="vwrap has-video">
         <div class="video" id="player">
-          <video id="vid" src="/video/generation-quiz.mp4?v=1" poster="/video/generation-quiz.jpg?v=1" playsinline controls preload="metadata"></video>
+          <video id="vid" src="/video/generation-quiz.mp4?v=7" poster="/video/generation-quiz.jpg?v=7" playsinline controls preload="metadata"></video>
           <span class="ai-badge" id="ai-badge">AI로 만든 영상</span>
           <div class="ani" id="ani" hidden>
             <small>자막 미리보기 · 영상 준비 중</small>
@@ -166,14 +166,14 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 게임에서 고른 맛과 같은 덱을 고르세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
+      <p>걸린 사람이 한 장 뽑아요. 맛으로 고르거나, 자리와 특별한 날에 맞는 미션으로 바꿔 보세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
       <p class="draw-desc" id="draw-desc"></p>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
     <div class="hw result" id="result" aria-live="polite">
       <b id="draw-deck">순한맛 벌칙</b>
-      <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
+      <span id="draw-text">다음 판 진행 맡기</span>
     </div>
   </div>
 </section>
@@ -220,8 +220,8 @@
     </div>
   </div>
 </div>
-<script>window.SULGAME_GAME={"id":"generation-quiz","name":"세대 공감 퀴즈","one":"요즘 말 대 옛날 말, 서로의 세대를 맞혀요","sit":["family","reunion"],"min":4,"max":99,"gen":"mixed","level":1,"nonalc":true,"time":"10분","cards":["젊은 팀과 어른 팀으로 나눠 앉아요.","젊은 팀은 요즘 줄임말을, 어른 팀은 옛날 유행어를 문제로 내요.","상대 팀이 뜻을 맞히면 1점, 못 맞히면 낸 팀이 뜻을 알려 줘요.","다섯 문제씩 주고받고, 진 팀이 벌칙을 받아요."],"variant":"말 대신 그 시절 물건이나 유행한 놀이를 문제로 내도 좋아요.","ex":["젊은 팀: \"갓생이 무슨 뜻일까요?\"","어른 팀이 못 맞히면 뜻을 알려 주고 점수는 없어요.","어른 팀: \"따봉은 언제 쓰는 말일까요?\""],"var":[{"q":"뜻은 대충 맞는데 정확하지 않다면?","a":"출제 팀이 \"절반 인정\"을 외치면 0.5점이에요. 인정 여부는 출제 팀이 정해요."},{"q":"문제로 낸 말을 출제 팀도 설명하지 못한다면?","a":"그 문제는 무효이고 출제 팀이 1점을 잃어요."}],"modes":{"mild":"진 팀이 이긴 팀에게 덕담을 한마디씩 해요.","comic":"못 맞힌 말은 그 자리가 끝날 때까지 문장마다 넣어 써야 해요."},"kind":"quiz","tool":{"type":"quiz","label":"출제 카드","help":"출제하는 팀만 화면을 봐요. 상대 팀이 답한 뒤 정답을 펼쳐요.","items":[{"tag":"요즘 말","q":"갑분싸","a":"갑자기 분위기가 싸해짐"},{"tag":"옛날 말","q":"당근이지","a":"\"당연하지\"를 재미있게 바꾼 말"},{"tag":"요즘 말","q":"별다줄","a":"별걸 다 줄인다"},{"tag":"옛날 말","q":"방가방가","a":"\"반가워\"라는 PC 통신 시절 인사"},{"tag":"요즘 말","q":"얼죽아","a":"얼어 죽어도 아이스 아메리카노"},{"tag":"옛날 말","q":"삐삐","a":"숫자만 받을 수 있던 무선 호출기"},{"tag":"요즘 말","q":"스불재","a":"스스로 불러온 재앙"},{"tag":"옛날 말","q":"8282","a":"\"빨리빨리\"라는 뜻의 삐삐 숫자"},{"tag":"요즘 말","q":"억텐","a":"억지로 끌어올린 텐션"},{"tag":"옛날 말","q":"1004","a":"\"천사\"라는 뜻의 삐삐 숫자"},{"tag":"요즘 말","q":"점메추","a":"점심 메뉴 추천"},{"tag":"옛날 말","q":"하이루","a":"\"안녕\"이라는 PC 통신 시절 인사"},{"tag":"요즘 말","q":"알잘딱깔센","a":"알아서 잘, 딱 깔끔하고 센스 있게"},{"tag":"옛날 말","q":"캡이다","a":"\"최고다\"라는 뜻"},{"tag":"요즘 말","q":"내또출","a":"내일 또 출근"},{"tag":"옛날 말","q":"안습","a":"\"안구에 습기\"를 줄인 말. 안쓰럽다는 뜻"},{"tag":"요즘 말","q":"완내스","a":"완전 내 스타일"},{"tag":"옛날 말","q":"지못미","a":"지켜 주지 못해 미안해"},{"tag":"요즘 말","q":"갓생","a":"부지런하고 알차게 사는 삶"},{"tag":"옛날 말","q":"킹왕짱","a":"\"아주 최고\"라는 뜻"},{"tag":"요즘 말","q":"중꺾마","a":"중요한 것은 꺾이지 않는 마음"},{"tag":"옛날 말","q":"열공","a":"열심히 공부"},{"tag":"요즘 말","q":"오운완","a":"오늘 운동 완료"},{"tag":"옛날 말","q":"얼짱","a":"얼굴이 잘생긴 사람"},{"tag":"요즘 말","q":"꾸안꾸","a":"꾸민 듯 안 꾸민 듯"},{"tag":"옛날 말","q":"썰렁하다","a":"농담이 재미없어 분위기가 식었다는 뜻"},{"tag":"요즘 말","q":"많관부","a":"많은 관심 부탁드립니다"},{"tag":"요즘 말","q":"식집사","a":"식물을 정성껏 키우는 사람"}]},"talk":[{"who":"젊은 팀","say":"\"문제! 갑분싸의 뜻은?\""},{"who":"어른 팀","say":"\"갑자기... 분식집에서 싸움?\""},{"who":"젊은 팀","say":"\"땡! 갑자기 분위기가 싸해진다는 뜻이에요.\""},{"who":"어른 팀","say":"\"그럼 우리 차례. 삐삐로 8282를 받으면 무슨 뜻이게?\""},{"who":"젊은 팀","say":"\"빨리빨리!\""},{"who":"모두","say":"\"정답! 1대 1.\""}],"pens":{"standard":"다섯 문제 뒤 진 팀이 한 잔씩.","mild":"진 팀이 벌칙 카드 한 장.","comic":"진 팀은 상대 팀이 낸 말을 넣어 한 문장씩 말해요."},"poll":{"q":"뜻을 비슷하게 맞혔다면?","a":"핵심 뜻이 맞으면 정답","b":"풀어 쓴 말까지 맞아야 정답"},"penalties":["상대 팀이 낸 말을 넣어 한 문장 말하기","상대 세대의 유행어 하나 따라 하기","다음 판 문제 내기","상대 팀에 박수 열 번","내가 어릴 때 쓰던 유행어 하나 소개하기","상대 팀 한 명에게 덕담하기"],"play":"quiz","video":"/video/generation-quiz.mp4?v=1","poster":"/video/generation-quiz.jpg?v=1","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["intro-quiz","yut-mission"]};</script>
-<script src="/assets/data.js?v=8bad922d"></script>
-<script src="/assets/app.js?v=23decba3"></script>
+<script>window.SULGAME_GAME={"id":"generation-quiz","name":"세대 공감 퀴즈","one":"요즘 말 대 옛날 말, 서로의 세대를 맞혀요","sit":["family","reunion"],"min":4,"max":99,"gen":"mixed","level":1,"nonalc":true,"time":"10분","cards":["젊은 팀과 어른 팀으로 나눠 앉아요.","젊은 팀은 요즘 줄임말을, 어른 팀은 옛날 유행어를 문제로 내요.","상대 팀이 뜻을 맞히면 1점, 못 맞히면 낸 팀이 뜻을 알려 줘요.","다섯 문제씩 주고받고, 진 팀이 벌칙을 받아요."],"variant":"말 대신 그 시절 물건이나 유행한 놀이를 문제로 내도 좋아요.","ex":["젊은 팀: \"갓생이 무슨 뜻일까요?\"","어른 팀이 못 맞히면 뜻을 알려 주고 점수는 없어요.","어른 팀: \"따봉은 언제 쓰는 말일까요?\""],"var":[{"q":"뜻은 대충 맞는데 정확하지 않다면?","a":"출제 팀이 \"절반 인정\"을 외치면 0.5점이에요. 인정 여부는 출제 팀이 정해요."},{"q":"문제로 낸 말을 출제 팀도 설명하지 못한다면?","a":"그 문제는 무효이고 출제 팀이 1점을 잃어요."}],"modes":{"mild":"진 팀이 이긴 팀에게 덕담을 한마디씩 해요.","comic":"못 맞힌 말은 그 자리가 끝날 때까지 문장마다 넣어 써야 해요."},"kind":"quiz","tool":{"type":"quiz","label":"출제 카드","help":"출제하는 팀만 화면을 봐요. 상대 팀이 답한 뒤 정답을 펼쳐요.","items":[{"tag":"요즘 말","q":"갑분싸","a":"갑자기 분위기가 싸해짐"},{"tag":"옛날 말","q":"당근이지","a":"\"당연하지\"를 재미있게 바꾼 말"},{"tag":"요즘 말","q":"별다줄","a":"별걸 다 줄인다"},{"tag":"옛날 말","q":"방가방가","a":"\"반가워\"라는 PC 통신 시절 인사"},{"tag":"요즘 말","q":"얼죽아","a":"얼어 죽어도 아이스 아메리카노"},{"tag":"옛날 말","q":"삐삐","a":"숫자만 받을 수 있던 무선 호출기"},{"tag":"요즘 말","q":"스불재","a":"스스로 불러온 재앙"},{"tag":"옛날 말","q":"8282","a":"\"빨리빨리\"라는 뜻의 삐삐 숫자"},{"tag":"요즘 말","q":"억텐","a":"억지로 끌어올린 텐션"},{"tag":"옛날 말","q":"1004","a":"\"천사\"라는 뜻의 삐삐 숫자"},{"tag":"요즘 말","q":"점메추","a":"점심 메뉴 추천"},{"tag":"옛날 말","q":"하이루","a":"\"안녕\"이라는 PC 통신 시절 인사"},{"tag":"요즘 말","q":"알잘딱깔센","a":"알아서 잘, 딱 깔끔하고 센스 있게"},{"tag":"옛날 말","q":"캡이다","a":"\"최고다\"라는 뜻"},{"tag":"요즘 말","q":"내또출","a":"내일 또 출근"},{"tag":"옛날 말","q":"안습","a":"\"안구에 습기\"를 줄인 말. 안쓰럽다는 뜻"},{"tag":"요즘 말","q":"완내스","a":"완전 내 스타일"},{"tag":"옛날 말","q":"지못미","a":"지켜 주지 못해 미안해"},{"tag":"요즘 말","q":"갓생","a":"부지런하고 알차게 사는 삶"},{"tag":"옛날 말","q":"킹왕짱","a":"\"아주 최고\"라는 뜻"},{"tag":"요즘 말","q":"중꺾마","a":"중요한 것은 꺾이지 않는 마음"},{"tag":"옛날 말","q":"열공","a":"열심히 공부"},{"tag":"요즘 말","q":"오운완","a":"오늘 운동 완료"},{"tag":"옛날 말","q":"얼짱","a":"얼굴이 잘생긴 사람"},{"tag":"요즘 말","q":"꾸안꾸","a":"꾸민 듯 안 꾸민 듯"},{"tag":"옛날 말","q":"썰렁하다","a":"농담이 재미없어 분위기가 식었다는 뜻"},{"tag":"요즘 말","q":"많관부","a":"많은 관심 부탁드립니다"},{"tag":"요즘 말","q":"식집사","a":"식물을 정성껏 키우는 사람"}]},"talk":[{"who":"젊은 팀","say":"\"문제! 갑분싸의 뜻은?\""},{"who":"어른 팀","say":"\"갑자기... 분식집에서 싸움?\""},{"who":"젊은 팀","say":"\"땡! 갑자기 분위기가 싸해진다는 뜻이에요.\""},{"who":"어른 팀","say":"\"그럼 우리 차례. 삐삐로 8282를 받으면 무슨 뜻이게?\""},{"who":"젊은 팀","say":"\"빨리빨리!\""},{"who":"모두","say":"\"정답! 1대 1.\""}],"pens":{"standard":"다섯 문제 뒤 진 팀이 한 잔씩.","mild":"진 팀이 벌칙 카드 한 장.","comic":"진 팀은 상대 팀이 낸 말을 넣어 한 문장씩 말해요."},"poll":{"q":"뜻을 비슷하게 맞혔다면?","a":"핵심 뜻이 맞으면 정답","b":"풀어 쓴 말까지 맞아야 정답"},"penalties":["상대 팀이 낸 말을 넣어 한 문장 말하기","상대 세대의 유행어 하나 따라 하기","다음 판 문제 내기","상대 팀에 박수 열 번","내가 어릴 때 쓰던 유행어 하나 소개하기","상대 팀 한 명에게 덕담하기"],"play":"quiz","video":"/video/generation-quiz.mp4?v=7","poster":"/video/generation-quiz.jpg?v=7","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["intro-quiz","yut-mission"]};</script>
+<script src="/assets/data.js?v=65490efc"></script>
+<script src="/assets/app.js?v=e0aa7f76"></script>
 </body>
 </html>

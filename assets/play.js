@@ -51,8 +51,22 @@
   function makeTeams() { const m = mix(names()); S.teams = [m.filter((_, i) => i % 2 === 0), m.filter((_, i) => i % 2 === 1)]; }
   function lucky() {
     const p = pool(), g = p[rand(p.length)], n = names();
-    const decks = S.sit === 'family' ? ['soft', 'comic', 'money'] : S.sit === 'couple' || S.sit === 'couples' ? ['soft', 'comic', 'flirt'] : ['soft', 'drink', 'comic'];
+    const decks = suited();
     S.ids = [g.id]; S.i = 0; S.deck = decks[rand(decks.length)]; S.first = n[rand(n.length)]; S.mode = 'solo'; S.hits = {}; S.wins = [0, 0]; S.done = [];
+  }
+  // 고른 자리에 어울리는 덱: 맛 덱, 그 자리의 미션 덱, 지금 제철인 특별한 날 덱
+  function suited() {
+    const fits = k => !DECKS[k].sits || DECKS[k].sits.indexOf(S.sit) >= 0;
+    const base = S.sit === 'family' ? ['soft', 'comic'] : S.sit === 'couple' || S.sit === 'couples' ? ['soft', 'comic', 'flirt'] : ['soft', 'drink', 'comic'];
+    return base.concat(SUL.groupKeys('sit').filter(k => DECKS[k].sits.indexOf(S.sit) >= 0), SUL.groupKeys('day').filter(k => SUL.inSeason(DECKS[k]) && fits(k)));
+  }
+  // 설정 화면에 보일 덱: 맛 네 가지와 어울리는 덱을 먼저, 나머지는 "더 보기"로
+  function deckChips() {
+    const label = k => [k, (DECKS[k].short || DECKS[k].name) + (SUL.inSeason(DECKS[k]) ? ' · 지금' : '')];
+    const first = SUL.groupKeys('taste').concat(suited().filter(k => DECKS[k].group !== 'taste'));
+    if (first.indexOf(S.deck) < 0) first.push(S.deck);
+    const rest = Object.keys(DECKS).filter(k => first.indexOf(k) < 0);
+    return chips('deck', first.map(label), S.deck) + (S.more ? chips('deck', rest.map(label), S.deck) : rest.length ? '<button class="chip deck-more" type="button" data-a="more-decks">다른 미션 ' + rest.length + '개</button>' : '');
   }
   function draw() {
     let d = S.queue[S.deck]; if (!d || !d.length) d = S.queue[S.deck] = mix(DECKS[S.deck].items.map((_, i) => i));
@@ -66,7 +80,7 @@
       + '<div class="note"><h2>누구와 하나요?</h2><div class="modes">' + chips('sit', SITS.map(x => [x.id, x.name]), S.sit) + '</div></div>'
       + '<div class="note"><h2>함께하는 사람</h2><p class="beat-help">이름을 쉼표로 나눠 적어요. 비워 두면 1번, 2번으로 불러요.</p><textarea id="p-names" rows="2" placeholder="민지, 준호, 서연, 도윤" aria-label="함께하는 사람 이름">' + esc(S.namesText) + '</textarea>'
       + '<div class="tool-nav"><button class="tbtn" type="button" data-a="minus" aria-label="한 명 줄이기">−</button><b class="tool-n" id="p-n">' + names().length + '명</b><button class="tbtn" type="button" data-a="plus" aria-label="한 명 늘리기">+</button></div></div>'
-      + '<div class="note"><h2>벌칙은 어떤 맛으로?</h2><div class="modes">' + chips('deck', Object.keys(DECKS).map(k => [k, DECKS[k].name]), S.deck) + '</div><p class="beat-help">' + esc(DECKS[S.deck].desc) + '</p></div>'
+      + '<div class="note"><h2>벌칙 카드는 어떤 걸로?</h2><div class="modes">' + deckChips() + '</div><p class="beat-help"><b>' + esc(DECKS[S.deck].name) + '</b> · ' + esc(DECKS[S.deck].desc) + ' 모두 ' + DECKS[S.deck].items.length + '장.</p></div>'
       + '<div class="note"><h2>몇 게임 할까요?</h2><div class="modes">' + chips('count', [[3, '세 게임'], [5, '다섯 게임']], S.count) + '</div></div>'
       + '<div class="note"><h2>어떻게 겨룰까요?</h2><div class="modes">' + chips('mode', [['solo', '각자'], ['team', '두 팀으로']], S.mode) + '</div>'
       + (S.mode === 'team' ? '<div class="modes">' + chips('goal', [[3, '먼저 3점'], [5, '먼저 5점']], S.goal) + '</div><p class="beat-help">점수를 낸 팀을 누르면 점수판이 올라가요. 진 팀이 벌칙을 받아요.</p>' : '<p class="beat-help">걸린 사람이 벌칙 카드를 뽑아요.</p>') + '</div>'
@@ -160,7 +174,8 @@
       return;
     }
     const a = t.dataset.a; if (!a) return;
-    if (a === 'plus' || a === 'minus') { S.n = Math.min(20, Math.max(2, S.n + (a === 'plus' ? 1 : -1))); render(false); }
+    if (a === 'more-decks') { S.more = true; render(false); }
+    else if (a === 'plus' || a === 'minus') { S.n = Math.min(20, Math.max(2, S.n + (a === 'plus' ? 1 : -1))); render(false); }
     else if (a === 'plan') { if (S.mode === 'team' && names().length < 4) { SUL.toast('팀전은 네 명부터 할 수 있어요.'); return; } plan(); S.i = 0; S.first = ''; if (S.mode === 'team') makeTeams(); go('course'); }
     else if (a === 'lucky') { lucky(); SUL.track('party_lucky', { people: names().length }); go('lucky'); }
     else if (a === 'reteam') { makeTeams(); render(false); }

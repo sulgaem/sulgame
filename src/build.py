@@ -172,14 +172,14 @@ DRAW = '''<section class="draw" id="draw">
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 게임에서 고른 맛과 같은 덱을 고르세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
+      <p>걸린 사람이 한 장 뽑아요. 맛으로 고르거나, 자리와 특별한 날에 맞는 미션으로 바꿔 보세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
       <p class="draw-desc" id="draw-desc"></p>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
     <div class="hw result" id="result" aria-live="polite">
       <b id="draw-deck">순한맛 벌칙</b>
-      <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
+      <span id="draw-text">다음 판 진행 맡기</span>
     </div>
   </div>
 </section>
@@ -291,11 +291,11 @@ def home():
                   for n, g in enumerate(next(x for x in GAMES if x['id'] == i) for i in ('know-me', 'who-more', 'five-seconds', 'cham-cham-cham', 'muk-jji-ppa', 'staring', 'twenty-questions', 'question-cards', 'what-if')))
     sit_tiles = ''.join(f'<a class="tile c{n + 1}" href="/for/{x["id"]}/" data-sitgo="{x["id"]}" title="{e(SIT_PAGES[x["id"]][0])}">{use("s-" + x["id"])}<b>{e(x["name"])}</b><span>게임 {sum(1 for g in GAMES if x["id"] in g["sit"])}개</span></a>'
                         for n, x in enumerate(SITS))
-    video_tiles = ''.join(f'<a class="tile vid" href="/game/{g["id"]}/"><img src="/video/{g["id"]}-thumb.webp" width="300" height="400" loading="lazy" alt=""><em>20초</em><b>{e(g["name"])}</b></a>' for g in (next(x for x in GAMES if x['id'] == i) for i in FEATURED_VIDEO) if g.get('video'))
+    video_tiles = ''.join(f'<a class="tile vid" href="/game/{g["id"]}/"><img src="/video/{g["id"]}-thumb.webp?v={g["video"].split("v=")[-1]}" width="300" height="400" loading="lazy" alt=""><em>20초</em><b>{e(g["name"])}</b></a>' for g in (next(x for x in GAMES if x['id'] == i) for i in FEATURED_VIDEO) if g.get('video'))
     tool_tiles = ''.join(f'<a class="tile c{c}" href="{h}">{use(sym)}<b>{t}</b><span>{d}</span></a>' for c, h, sym, t, d in (
         (3, '/play/', 't-play', '진행 모드', '코스 짜서 한 판씩'), (1, '/play/?lucky=1', 't-lucky', '복불복 한 판', '게임·술래·벌칙 한 번에'), (2, '/tools/#bomb', 't-bomb', '폭탄 돌리기', '터지면 걸려요'),
         (4, '/tools/#finger', 't-finger', '손가락 뽑기', '화면에 올리면 뽑아요'), (1, '/tools/#wheel', 't-wheel', '룰렛', '돌려서 정하기'), (3, '/tools/#ladder', 't-ladder', '사다리 타기', '내려가 봐야 알아요'),
-        (2, '#draw', 't-draw', '벌칙 뽑기', '카드 180장')))
+        (2, '#draw', 't-draw', '벌칙 뽑기', f'카드 {sum(len(v["items"]) for v in DECKS.values())}장')))
     kind_groups = ''.join(
         f'<details class="kgroup k-{k}"><summary><i></i>{KIND[k]}<span>{sum(1 for g in GAMES if g["kind"] == k)}개</span></summary><ul>'
         + ''.join(f'<li><a href="/game/{g["id"]}/">{e(g["name"])}</a></li>' for g in GAMES if g['kind'] == k) + '</ul></details>'
@@ -345,6 +345,7 @@ def home():
     <div class="row season" id="season" hidden>
       <div class="row-h"><h2 id="season-name"></h2><a id="season-play" href="/play/">이 코스로 진행 모드</a></div>
       <p class="season-lead" id="season-lead"></p>
+      <button class="season-deck" type="button" id="season-deck" hidden></button>
       <div class="tiles" id="season-tiles"></div>
     </div>
     <div class="row">

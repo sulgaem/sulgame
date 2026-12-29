@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="a7b5e89770">
+<html lang="ko" data-build="633e86e33f">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.5df53db5.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.f531d346.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=e2b91ea3">
-<link rel="stylesheet" href="/assets/app.css?v=f4c7ffb9">
+<link rel="preload" href="/assets/fonts/plex-400-korean.a4c4e89c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.34f89949.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=7e891c88">
+<link rel="stylesheet" href="/assets/app.css?v=e66c409f">
 </head>
 <body data-page="game" data-game="mountain">
 <header class="top">
@@ -157,14 +157,14 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 게임에서 고른 맛과 같은 덱을 고르세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
+      <p>걸린 사람이 한 장 뽑아요. 맛으로 고르거나, 자리와 특별한 날에 맞는 미션으로 바꿔 보세요. 술을 안 마시는 사람은 순한맛으로 뽑아요.</p>
       <div class="decks" id="decks"></div>
       <p class="draw-desc" id="draw-desc"></p>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
     <div class="hw result" id="result" aria-live="polite">
       <b id="draw-deck">순한맛 벌칙</b>
-      <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
+      <span id="draw-text">다음 판 진행 맡기</span>
     </div>
   </div>
 </section>
@@ -212,7 +212,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"mountain","name":"산 넘어 산","one":"앞사람 동작에 하나씩 더해 전달하기","sit":["campus","friends","reunion","couples"],"min":4,"max":12,"gen":"peer","level":2,"nonalc":true,"time":"5분","cards":["첫 사람이 옆 사람에게 가벼운 동작 하나를 해요. 손뼉 마주치기나 엄지 척 같은 것요.","받은 사람은 그 동작을 그대로 한 뒤 새 동작 하나를 더해 다음 사람에게 전해요.","한 사람을 지날 때마다 동작이 하나씩 쌓여요. 순서대로 전부 해야 해요.","순서를 틀리거나 하나를 빼먹으면 걸려요. 불편한 동작은 하지 않아요."],"variant":"동작 대신 표정이나 소리를 쌓는 판으로 바꾸면 앉은 자리에서도 할 수 있어요.","ex":["A가 B에게 손뼉 마주치기.","B가 C에게 손뼉 마주치기, 엄지 척.","C가 D에게 엄지 척부터 해 버려서 순서가 틀려 걸려요."],"var":[{"q":"동작이 조금 달랐다면?","a":"모두가 알아볼 수 있으면 통과예요. 애매하면 다수결."},{"q":"받기 싫은 동작이라면?","a":"\"패스\"를 외치면 그 동작은 빼고, 넣은 사람이 다른 동작으로 바꿔요."}],"modes":{"mild":"몸이 닿지 않는 동작만 써요. 다섯 개가 쌓이면 처음부터 다시 해요.","comic":"동작마다 효과음을 입으로 내야 해요.","flirt":"옆 사람과 눈 맞추기, 손 하트 같은 동작을 섞어요."},"kind":"face","play":"rhythm","talk":[{"who":"A","say":"B에게 손뼉 마주치기."},{"who":"B","say":"C에게 손뼉, 엄지 척."},{"who":"C","say":"D에게 손뼉, 엄지 척, 어깨 으쓱."},{"who":"D","say":"A에게 손뼉, 어깨 으쓱..."},{"who":"모두","say":"\"엄지 척 빼먹었어, D 걸렸다!\""}],"pens":{"standard":"걸린 사람이 한 잔.","mild":"걸린 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 쌓인 동작을 혼자 처음부터 끝까지 해요.","flirt":"걸린 사람이 옆 사람과 건배해요."},"poll":{"q":"걸리면 동작은?","a":"처음부터 다시 쌓는다","b":"이어서 쌓는다"},"penalties":["쌓인 동작 혼자 전부 하기","다음 판 첫 동작 정하기","엄지 척 열 번","옆 사람과 손뼉 마주치기","방금 판 동작을 거꾸로 하기","새 동작 하나 만들어 시범 보이기"],"video":"/video/mountain.mp4?v=1","poster":"/video/mountain.jpg?v=1","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["bunny","strawberry"]};</script>
-<script src="/assets/data.js?v=8bad922d"></script>
-<script src="/assets/app.js?v=23decba3"></script>
+<script src="/assets/data.js?v=65490efc"></script>
+<script src="/assets/app.js?v=e0aa7f76"></script>
 </body>
 </html>

@@ -218,9 +218,33 @@
   const MODE_NAME = { mild: '순한맛', standard: '기본맛', comic: '병맛', flirt: '설렘맛' };
   const DECK_MODE = { soft: 'mild', drink: 'standard', comic: 'comic', flirt: 'flirt' };
   const bags = {};
+  // 덱 묶음: 맛(게임에서 고른 맛과 짝), 자리(누구와 하느냐), 특별한 날(명절과 기념일)
+  const GROUPS = [['taste', '맛'], ['sit', '자리'], ['day', '특별한 날']], groupDeck = {};
+  function monthDay() { const n = new Date(); return window.__md || String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
+  function inSeason(d) { const md = monthDay(); return !!(d && d.when && d.when.some(w => w[0] <= md && md <= w[1])); }
+  // 한 묶음의 덱 목록. 제철인 덱을 앞에 두고, 기간이 짧은 것(크리스마스)이 긴 것(송년회)보다 먼저 옵니다.
+  function span(d) { return d.when ? Math.min.apply(null, d.when.map(w => (+w[1].slice(0, 2) * 31 + +w[1].slice(3)) - (+w[0].slice(0, 2) * 31 + +w[0].slice(3)))) : 999; }
+  function groupKeys(g) {
+    const keys = Object.keys(DECKS).filter(k => (DECKS[k].group || 'taste') === g);
+    return keys.filter(k => inSeason(DECKS[k])).sort((a, b) => span(DECKS[a]) - span(DECKS[b])).concat(keys.filter(k => !inSeason(DECKS[k])));
+  }
+  // 묶음을 누르면 그 묶음에서 가장 어울리는 덱을 고릅니다: 방금 쓰던 덱, 고른 자리의 덱, 제철 덱 순서.
+  function pickGroup(g) {
+    const keys = groupKeys(g); if (!keys.length) return;
+    let k = groupDeck[g];
+    if (!k && g === 'taste') k = current ? MODES[curMode].deck : 'soft';
+    if (!k && g === 'sit') k = keys.find(x => (DECKS[x].sits || []).indexOf(state.sit) >= 0);
+    pickDeck(k || keys[0]);
+  }
+  function pickDeck(k) {
+    const m = DECK_MODE[k];
+    // 게임 페이지에서는 맛 덱을 고르면 그 게임의 맛도 같이 바뀝니다.
+    if (current && m && (m === 'standard' || (current.modes && current.modes[m]))) setMode(m, true);
+    else { state.deck = k; state.card = ''; renderDraw(true); }
+  }
   function deckPool(key) {
-    // 설렘맛과 세뱃돈 덱에는 게임 전용 벌칙을 섞지 않습니다. 맛에 맞는 카드만 나오게 하려는 것입니다.
-    const own = key !== 'money' && key !== 'flirt' && current && current.penalties ? current.penalties : [];
+    // 게임 전용 벌칙은 순한맛, 기본맛, 병맛에만 섞습니다. 설렘맛과 자리·특별한 날 미션은 그 덱의 카드만 나옵니다.
+    const own = (key === 'soft' || key === 'drink' || key === 'comic') && current && current.penalties ? current.penalties : [];
     return DECKS[key].items.map(t => ({ t: t, own: false })).concat(own.map(t => ({ t: t, own: true })));
   }
   function nextCard(key) {
@@ -235,8 +259,11 @@
   }
   function renderDraw(flip, draw) {
     if (!$('#draw')) return;
-    $('#decks').innerHTML = Object.keys(DECKS).map(k => '<button class="deck" type="button" data-deck="' + k + '" aria-pressed="' + (k === state.deck) + '">' + DECKS[k].name + '</button>').join('');
-    const d = DECKS[state.deck];
+    const d = DECKS[state.deck], grp = d.group || 'taste';
+    groupDeck[grp] = state.deck;
+    // 묶음(맛, 자리, 특별한 날)을 먼저 고르고, 그 묶음의 덱만 보여 줍니다. 제철인 덱은 맨 앞에 "지금"을 달아요.
+    $('#decks').innerHTML = '<div class="deck-tabs" role="group" aria-label="카드 묶음">' + GROUPS.map(g => '<button class="deck-tab" type="button" data-deck-group="' + g[0] + '" aria-pressed="' + (g[0] === grp) + '">' + g[1] + (g[0] === 'day' && groupKeys('day').some(k => inSeason(DECKS[k])) ? '<i aria-hidden="true"></i>' : '') + '</button>').join('') + '</div>'
+      + '<div class="deck-row">' + groupKeys(grp).map(k => '<button class="deck" type="button" data-deck="' + k + '" aria-pressed="' + (k === state.deck) + '">' + (DECKS[k].short || DECKS[k].name) + (inSeason(DECKS[k]) ? '<em>지금</em>' : '') + '</button>').join('') + '</div>';
     if (draw || !state.card) { const c = nextCard(state.deck); state.card = c.t; state.cardOwn = c.own; }
     $('#draw-deck').textContent = d.name + (state.cardOwn ? ' · 이 게임 전용' : '');
     $('#draw-desc').textContent = d.desc + ' 모두 ' + deckPool(state.deck).length + '장.';
@@ -743,12 +770,9 @@
       const pool = found(); const list = pool.length ? pool : GAMES;
       location.href = '/game/' + list[Math.floor(Math.random() * list.length)].id + '/';
     }
-    else if (t.dataset.deck) {
-      const m = DECK_MODE[t.dataset.deck];
-      // 게임 페이지에서는 덱을 고르면 그 게임의 맛도 같이 바뀝니다.
-      if (current && m && (m === 'standard' || (current.modes && current.modes[m]))) setMode(m, true);
-      else { state.deck = t.dataset.deck; state.card = ''; renderDraw(true); }
-    }
+    else if (t.dataset.seasonDeck) { pickDeck(t.dataset.seasonDeck); $('#draw').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    else if (t.dataset.deckGroup) pickGroup(t.dataset.deckGroup);
+    else if (t.dataset.deck) pickDeck(t.dataset.deck);
     else if (t.id === 'draw-btn') renderDraw(true, true);
     else if (t.id === 'prev' || t.id === 'next') $('#rules').scrollBy({ left: (t.id === 'next' ? 1 : -1) * 222, behavior: 'smooth' });
     else if (t.id === 'copy' && current) copyText(shareText(current), t, '복사했어요. 단톡방에 붙여 넣으세요', $('#copy-fallback'), $('#copy-text'));
@@ -858,6 +882,9 @@
     const s = list.find(x => x.from <= md && md <= x.to); if (!s) return;
     const gs = s.ids.map(id => GAMES.find(g => g.id === id)).filter(Boolean);
     $('#season-name').textContent = s.name + '에 하기 좋은 게임'; $('#season-lead').textContent = s.lead;
+    // 이 시기에 맞는 미션 덱이 있으면 바로 뽑으러 갈 수 있게 합니다.
+    const dk = groupKeys('day').find(k => inSeason(DECKS[k])), sb = $('#season-deck');
+    if (dk && sb && $('#draw')) { sb.dataset.seasonDeck = dk; sb.textContent = DECKS[dk].name + ' 카드 ' + DECKS[dk].items.length + '장 뽑기'; sb.hidden = false; }
     $('#season-play').href = '/play/?g=' + gs.slice(0, 5).map(g => g.id).join(',');
     $('#season-tiles').innerHTML = gs.map((g, n) => '<a class="tile c' + (n % 7 + 1) + '" href="/game/' + g.id + '/"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="' + ICON + '#i-' + g.id + '"/></svg><b>' + g.name + '</b><span>' + people(g) + ' · ' + g.time + '</span></a>').join('');
     box.hidden = false;
@@ -969,7 +996,7 @@
   });
   paintStamps();
 
-  window.SUL = { stamp: stamp, stamps: stamps, toggleSet: toggleSet, toggleFav: toggleFav, hasSet: id => state.set.includes(id), hasFav: id => state.fav.includes(id), toast: toast, people: people, track: track,
+  window.SUL = { inSeason: inSeason, groupKeys: groupKeys, stamp: stamp, stamps: stamps, toggleSet: toggleSet, toggleFav: toggleFav, hasSet: id => state.set.includes(id), hasFav: id => state.fav.includes(id), toast: toast, people: people, track: track,
     copy: (text, btn, ok) => { const no = () => toast('복사하지 못했어요. 브라우저의 공유 메뉴를 써 주세요.'); try { navigator.clipboard.writeText(text).then(() => { btn.textContent = ok; }, no); } catch (e) { no(); } } };
 
   // 술자리 도구: 한 명 뽑기, 순서 정하기, 팀 나누기. 이름은 이 기기에만 적어 둡니다.
