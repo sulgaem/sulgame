@@ -252,8 +252,26 @@ def home():
 
 def game(g):
     gid = g['id']
-    title = f"{g['name']} 하는 법 · 술껨"
-    desc = f"{g['one']}. {people(g)}, {g['time']}. 규칙 카드 네 장과 예시 한 판으로 20초 만에 배워요."
+    title = f"{g['name']} 하는 법, 규칙 정리 · 술껨"
+    extras = '규칙 카드 네 장, 실전 대화' + (f", 바로 쓰는 {g['tool']['label']}" if g.get('tool') else '') + ', 판정 기준까지 한 번에 봐요.'
+    desc = f"{g['one']}. {people(g)}, {g['time']}. {extras}"
+    # 검색엔진용 구조화 데이터: 화면에 보이는 규칙 카드와 판정 문답을 그대로 담습니다.
+    minutes = int(''.join(ch for ch in g['time'] if ch.isdigit()) or 5)
+    graph = [{
+        '@type': 'HowTo', 'name': f"{g['name']} 하는 법", 'description': g['one'], 'totalTime': f'PT{minutes}M',
+        'inLanguage': 'ko', 'url': f"{SITE}/game/{gid}/", 'image': f"{SITE}/og/{gid}.png",
+        'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': f'규칙 {i + 1}', 'text': c} for i, c in enumerate(g['cards'])],
+    }]
+    if g.get('var'):
+        graph.append({'@type': 'FAQPage', 'inLanguage': 'ko', 'mainEntity': [
+            {'@type': 'Question', 'name': v['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': v['a']}} for v in g['var']]})
+    graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': '술껨', 'item': SITE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': g['name'], 'item': f"{SITE}/game/{gid}/"}]})
+    ld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    own = json.dumps(g, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    head_extra = f'<script type="application/ld+json">{ld}</script>\n'
+    own_script = f'<script>window.SULGAME_GAME={own};</script>\n'
     cuts = g.get('cuts') if g.get('video') else None
     cut_of = {c['card']: c for c in cuts or [] if c.get('card')}
     def cut_btn(i):
@@ -330,7 +348,7 @@ def game(g):
     rank = lambda x: 0 if x['level'] == g['level'] + 1 else 1 if x['level'] == g['level'] else 2
     related = sorted(cand, key=rank)[:2]
     rel = ''.join(card(x) for x in related)
-    return head(title, desc, f'/game/{gid}/', image=f'/og/{gid}.png') + f'''<body data-page="game" data-game="{gid}">
+    return head(title, desc, f'/game/{gid}/', image=f'/og/{gid}.png', extra=head_extra) + f'''<body data-page="game" data-game="{gid}">
 {HEADER}<main>
 <section class="detail" id="detail">
   <div class="wrap">
@@ -405,7 +423,7 @@ def game(g):
   </div>
 </section>
 </main>
-{DRAW}{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
+{DRAW}{footer()}{TRAY}{INTRO_HTML}{own_script}{scripts()}</body>
 </html>
 '''
 
@@ -581,7 +599,10 @@ def write(rel, text):
 
 
 def main():
-    data_js = 'window.SULGAME=' + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + ';\n'
+    # 목록·세트 화면에 필요한 가벼운 정보만 data.js에 싣고, 게임 한 판의 상세 내용은 그 게임 페이지에 넣습니다.
+    LIGHT = ('id', 'name', 'one', 'sit', 'min', 'max', 'gen', 'level', 'nonalc', 'time', 'cards', 'variant', 'kind', 'video')
+    light = dict(D, GAMES=[{k: g[k] for k in LIGHT if k in g} for g in GAMES])
+    data_js = 'window.SULGAME=' + json.dumps(light, ensure_ascii=False, separators=(',', ':')) + ';\n'
     write('assets/data.js', data_js)
     write('index.html', home())
     for g in GAMES:

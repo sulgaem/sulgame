@@ -5,7 +5,9 @@
   const SITE = 'https://sulgame.com/';
   const $ = s => document.querySelector(s);
   const page = document.body.dataset.page;
-  const current = GAMES.find(g => g.id === document.body.dataset.game) || null;
+  // 목록에는 가벼운 정보만 있고, 지금 보는 게임의 상세 내용은 페이지에 함께 실려 옵니다.
+  const listed = GAMES.find(g => g.id === document.body.dataset.game) || null;
+  const current = listed ? Object.assign({}, listed, window.SULGAME_GAME || {}) : null;
   const state = { sit: 'family', size: 'all', gen: 'all', nonalc: false, q: '', deck: 'money', drawn: 0, set: [], big: false, mode: '' };
 
   // 예전 시안의 #game-이름 주소로 들어온 경우 새 주소로 보냅니다.
