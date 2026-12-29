@@ -68,8 +68,8 @@
     "조카가 \"2!\"",
     "엄마와 이모가 동시에 \"3!\" 둘 다 걸려요."
    ],
-   "video": "/video/nunchi.mp4?v=4",
-   "poster": "/video/nunchi.jpg?v=2",
+   "video": "/video/nunchi.mp4?v=6",
+   "poster": "/video/nunchi.jpg?v=6",
    "var": [
     {
      "q": "두 사람이 거의 동시에 일어났는데 한 명이 살짝 늦었다면?",
@@ -146,21 +146,23 @@
     },
     {
      "t": 6,
-     "n": "다음 숫자"
+     "n": "다음 숫자",
+     "card": 2
     },
     {
      "t": 9,
+     "n": "눈치 싸움",
+     "card": 2
+    },
+    {
+     "t": 13,
      "n": "동시에 외치면",
      "card": 3
     },
     {
-     "t": 13,
-     "n": "끝까지 남으면",
-     "card": 4
-    },
-    {
      "t": 17,
-     "n": "벌칙"
+     "n": "벌칙",
+     "card": 4
     }
    ],
    "play": "rhythm",
@@ -2166,8 +2168,8 @@
     "당근 먹는 흉내 5초",
     "가장 느린 \"바니바니\" 시범 보이기"
    ],
-   "video": "/video/bunny.mp4?v=3",
-   "poster": "/video/bunny.jpg?v=1",
+   "video": "/video/bunny.mp4?v=6",
+   "poster": "/video/bunny.jpg?v=6",
    "cuts": [
     {
      "t": 0,
@@ -2190,7 +2192,7 @@
     },
     {
      "t": 13,
-     "n": "늦으면 걸려요",
+     "n": "놓치면 걸려요",
      "card": 4
     },
     {
@@ -4196,8 +4198,8 @@
     "칠",
     "빵!"
    ],
-   "video": "/video/zero-zero-seven.mp4?v=1",
-   "poster": "/video/zero-zero-seven.jpg?v=1",
+   "video": "/video/zero-zero-seven.mp4?v=6",
+   "poster": "/video/zero-zero-seven.jpg?v=6",
    "cuts": [
     {
      "t": 0,
@@ -4210,17 +4212,17 @@
     },
     {
      "t": 6,
-     "n": "\"공!\" 다음 \"칠!\"",
+     "n": "또 \"공!\"",
      "card": 2
     },
     {
      "t": 9,
-     "n": "\"빵!\"과 \"으악!\"",
+     "n": "\"칠!\"과 \"빵!\"",
      "card": 3
     },
     {
      "t": 13,
-     "n": "늦으면 걸려요",
+     "n": "\"으악!\" 늦으면",
      "card": 4
     },
     {
@@ -5460,8 +5462,8 @@
      ]
     ]
    },
-   "video": "/video/tofu.mp4?v=1",
-   "poster": "/video/tofu.jpg?v=1",
+   "video": "/video/tofu.mp4?v=6",
+   "poster": "/video/tofu.jpg?v=6",
    "cuts": [
     {
      "t": 0,

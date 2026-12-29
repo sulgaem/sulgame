@@ -275,8 +275,8 @@ def home():
         (6, '/play/', 't-play', '진행 모드', '코스 짜서 한 판씩'), (2, '/play/?lucky=1', 't-lucky', '복불복 한 판', '게임·술래·벌칙 한 번에'), (1, '/tools/#bomb', 't-bomb', '폭탄 돌리기', '터지면 걸려요'), (3, '/tools/#finger', 't-finger', '손가락 뽑기', '화면에 올리면 뽑아요'), (4, '/tools/#wheel', 't-wheel', '룰렛', '돌려서 정하기'), (5, '/tools/#ladder', 't-ladder', '사다리 타기', '내려가 봐야 알아요'), (7, '/tools/#dice', 't-dice', '주사위·동전', '굴리고 던지기'), (2, '/tools/#pick', 't-pick', '한 명 뽑기', '술래 정하기'), (3, '/tools/#order', 't-order', '순서 정하기', '시작 순서'), (4, '/tools/#team', 't-team', '팀 나누기', '두 팀~네 팀'),
         (1, '/game/question-cards/', 'i-question-cards', '질문 카드', '넘겨 가며 한 장씩'), (5, '#draw', 't-draw', '벌칙 뽑기', '카드 180장'), (6, '/stamps/', 't-stamp', '게임 도장판', '해 본 게임 모으기')))
     kind_groups = ''.join(
-        f'<div class="kgroup k-{k}"><h4><i></i>{KIND[k]}<span>{sum(1 for g in GAMES if g["kind"] == k)}</span></h4><ul>'
-        + ''.join(f'<li><a href="/game/{g["id"]}/">{e(g["name"])}</a></li>' for g in GAMES if g['kind'] == k) + '</ul></div>'
+        f'<details class="kgroup k-{k}"><summary><i></i>{KIND[k]}<span>{sum(1 for g in GAMES if g["kind"] == k)}개</span></summary><ul>'
+        + ''.join(f'<li><a href="/game/{g["id"]}/">{e(g["name"])}</a></li>' for g in GAMES if g['kind'] == k) + '</ul></details>'
         for k in KIND)
     today_script = '<script>window.SULGAME_TODAY=' + json.dumps(qs, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n'
     verify = ''
@@ -398,7 +398,8 @@ def home():
     <div class="grid" id="grid">{grid}</div>
     <nav class="kindlist" aria-label="전체 게임">
       <h3>전체 게임 {len(GAMES)}개</h3>
-      {kind_groups}
+      <p class="kind-help">종류를 누르면 게임 이름이 펼쳐져요.</p>
+      <div class="kgrid">{kind_groups}</div>
     </nav>
   </div>
 </section>

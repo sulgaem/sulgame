@@ -690,3 +690,21 @@ body.mini-on{overflow:hidden}
 .stamp.on{border-style:solid;border-color:var(--ink)}.stamp.on svg{opacity:1;filter:none}.stamp.on b{color:var(--ink)}
 .stamp.on svg{outline:3px solid #D62A2A;outline-offset:5px;border-radius:50%;transform:rotate(-6deg)}.stamp{padding-top:18px}
 .stamp-link{margin:14px 0 0;font-weight:600}.doc .stamp-link a:not(.btn):not(.back),.stamp-link a{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink)}.stamp-link span{color:var(--muted);margin-left:6px}
+
+/* ---------- 전체 게임: 종류별로 접어 두기 ---------- */
+.kindlist{display:block;padding-bottom:20px}.kindlist h3{margin-bottom:4px}
+.kind-help{margin:0 0 14px;font-size:14.5px;color:var(--muted)}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+details.kgroup{margin:0;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
+details.kgroup[open]{grid-column:1/-1;border-color:var(--k)}
+.kgroup summary{display:flex;align-items:center;gap:6px;min-height:48px;padding:10px 10px;font:700 15px/1.3 var(--body);white-space:nowrap;cursor:pointer;list-style:none;border-radius:12px}
+.kgroup summary::-webkit-details-marker{display:none}
+.kgroup summary i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--k)}
+.kgroup summary span{font-weight:600;color:var(--muted);font-size:13px}
+.kgroup summary::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.kgroup[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details.kgroup ul{padding:2px 12px 14px}
+.kgroup a{background:var(--surface)}
+@media (min-width:760px){.kgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.kgroup summary::after{transition:none}}
+@media (max-width:350px){.kgroup summary{font-size:13.5px;padding:10px 8px;gap:5px}.kgroup summary span{font-size:12px}.kgroup summary i{width:10px;height:10px}.kgroup:not([open]) summary::after{display:none}}
