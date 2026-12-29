@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="553b03309c">
+<html lang="ko" data-build="5e47aa9329">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,16 +26,16 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.9d7791e5.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.6c9b0384.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=b4cfac93">
-<link rel="stylesheet" href="/assets/app.css?v=44f8b017">
+<link rel="preload" href="/assets/fonts/plex-400-korean.f22e5de8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.6dc05ceb.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=22a1232a">
+<link rel="stylesheet" href="/assets/app.css?v=358a66e2">
 </head>
 <body data-page="game" data-game="love-you">
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath><g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
-    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/game/question-cards/">질문 카드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
+    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/shorts/">영상</a><a href="/play/">진행 모드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
     <div class="top-right"><button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
@@ -43,7 +43,7 @@
 <section class="detail" id="detail">
   <div class="wrap">
     <a class="back" href="/#games">← 게임 목록</a>
-    <div class="d-head k-face"><span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-love-you"/></svg><i>표정</i></span><div><h1 id="d-name">사랑해 게임</h1>
+    <div class="d-head k-face"><span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-love-you"/></svg><i>표정</i></span><div><h1 id="d-name">사랑해 게임</h1>
     <p class="lead" id="d-one">&quot;사랑해&quot;를 듣고 웃으면 걸려요</p></div></div>
     <div class="meta" id="d-meta"><span>2명 이상</span><span>5분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span><span class="vid">영상</span></div>
     <div class="d-body">
@@ -136,6 +136,7 @@
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
+          <button class="btn line" type="button" data-fav="love-you" data-fav-text aria-pressed="false">찜하기</button>
           <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
         <div id="copy-fallback" hidden>
@@ -150,7 +151,7 @@
   <div class="wrap">
     <h2>다음 코스 추천</h2>
     <p class="more-lead">이 게임 다음에 이어서 하기 좋은 게임이에요.</p>
-    <div class="grid two"><article class="g k-word"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-market"/></svg><i>단어</i></span><a href="/game/market/"><h3>시장에 가면</h3><p>앞사람 물건을 다 외우고 하나 더</p></a><div class="gfoot"><span class="gmeta"><b>3명 이상</b><span>5분</span><span>보통</span></span><i class="tag soft">술 없이 가능</i><button class="add" type="button" data-add="market" aria-pressed="false" aria-label="시장에 가면 세트에 담기">담기</button></div></article><article class="g k-word"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-fish-tree-bird"/></svg><i>단어</i></span><a href="/game/fish-tree-bird/"><h3>어목조 게임</h3><p>어는 물고기, 목은 나무, 조는 새</p></a><div class="gfoot"><span class="gmeta"><b>3명 이상</b><span>5분</span><span>보통</span></span><i class="tag soft">술 없이 가능</i><button class="add" type="button" data-add="fish-tree-bird" aria-pressed="false" aria-label="어목조 게임 세트에 담기">담기</button></div></article></div>
+    <div class="grid two"><article class="g k-word"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-market"/></svg><i>단어</i></span><a href="/game/market/"><h3>시장에 가면</h3><p>앞사람 물건을 다 외우고 하나 더</p></a><div class="gfoot"><span class="gmeta"><b>3명 이상</b><span>5분</span><span>보통</span></span><i class="tag soft">술 없이 가능</i><button class="fav" type="button" data-fav="market" aria-pressed="false" aria-label="시장에 가면 찜하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C5 15.5 3 12 3 8.8 C3 6 5.1 4 7.7 4 C9.5 4 11 4.9 12 6.4 C13 4.9 14.5 4 16.3 4 C18.9 4 21 6 21 8.8 C21 12 19 15.5 12 20.5 Z"/></svg></button><button class="add" type="button" data-add="market" aria-pressed="false" aria-label="시장에 가면 세트에 담기">담기</button></div></article><article class="g k-word"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-fish-tree-bird"/></svg><i>단어</i></span><a href="/game/fish-tree-bird/"><h3>어목조 게임</h3><p>어는 물고기, 목은 나무, 조는 새</p></a><div class="gfoot"><span class="gmeta"><b>3명 이상</b><span>5분</span><span>보통</span></span><i class="tag soft">술 없이 가능</i><button class="fav" type="button" data-fav="fish-tree-bird" aria-pressed="false" aria-label="어목조 게임 찜하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C5 15.5 3 12 3 8.8 C3 6 5.1 4 7.7 4 C9.5 4 11 4.9 12 6.4 C13 4.9 14.5 4 16.3 4 C18.9 4 21 6 21 8.8 C21 12 19 15.5 12 20.5 Z"/></svg></button><button class="add" type="button" data-add="fish-tree-bird" aria-pressed="false" aria-label="어목조 게임 세트에 담기">담기</button></div></article></div>
   </div>
 </section>
 </main>
@@ -192,8 +193,8 @@
 <nav class="tabbar" aria-label="아래 메뉴">
   <a href="/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z"/></svg><span>홈</span></a>
   <a href="/#games" data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="10.5" height="14.5" rx="2" transform="rotate(-8 8.7 12.2)"/><rect x="10" y="4.5" width="10.5" height="14.5" rx="2" transform="rotate(8 15.2 11.7)"/></svg><span>게임</span></a>
-  <a class="tab-main" href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙 뽑기</span></a>
-  <a href="/tools/" data-tab="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9 V9.1 M12 12 V12.1 M15 15 V15.1"/></svg><span>도구</span></a>
+  <a class="tab-main" href="/shorts/" data-tab="shorts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5 L18 12 L9 17.5 Z"/></svg><span>영상</span></a>
+  <a href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙</span></a>
   <button type="button" id="tab-set" data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 H17 V20 L12 16 L7 20 Z"/></svg><span>내 세트</span></button>
 </nav>
 <div class="tray" id="tray" hidden>
@@ -201,6 +202,7 @@
     <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
     <div class="tray-act">
       <button class="btn" type="button" id="set-link">세트 링크 복사</button>
+      <button class="tray-clear" type="button" id="tray-keep">저장</button>
       <button class="tray-clear" type="button" id="set-copy">규칙 글 복사</button>
       <button class="tray-clear" type="button" id="set-clear">비우기</button>
     </div>
@@ -211,7 +213,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"love-you","name":"사랑해 게임","one":"\"사랑해\"를 듣고 웃으면 걸려요","sit":["family","friends","campus","reunion","couple","couples"],"min":2,"max":99,"gen":"both","level":1,"nonalc":true,"time":"5분","cards":["첫 사람이 옆 사람 눈을 보고 \"사랑해\"라고 말해요.","들은 사람은 다음 사람에게 \"사랑해\"를 넘기거나, \"뭐라고?\"로 되돌려 보내요.","\"뭐라고?\"를 들으면 같은 사람에게 다시 \"사랑해\"라고 해야 해요.","말하다가든 듣다가든 웃음이 터지면 걸려요."],"variant":"가족끼리는 \"사랑해\" 대신 \"용돈 주세요\"로 바꾸면 더 웃겨요.","ex":["아빠가 엄마에게 \"사랑해.\"","엄마가 정색하고 \"뭐라고?\"","아빠가 다시 말하다 웃음이 터져서 걸려요."],"var":[{"q":"입꼬리만 살짝 올라갔다면?","a":"이가 보이면 웃은 거예요."},{"q":"\"뭐라고?\"는 몇 번까지 할 수 있나요?","a":"한 사람에게 세 번까지예요."}],"modes":{"mild":"\"사랑해\" 대신 \"고마워\"나 \"용돈 주세요\"로 해요.","comic":"\"사랑해\"를 사투리나 로봇 말투로 해요.","flirt":"3초 동안 눈을 마주친 뒤에 말해요."},"kind":"face","tool":{"type":"deck","label":"말투 미션 카드","help":"차례마다 한 장 뽑아 그 말투로 \"사랑해\"를 말해요. 웃음 참기가 훨씬 어려워져요.","items":["사투리로","로봇 말투로","아나운서 말투로","속삭이듯이","사극 말투로","오페라 가수처럼","화난 척하면서","졸린 목소리로","랩 하듯이","5초 동안 아주 느리게","윙크하면서","손하트와 함께","영화 예고편 성우처럼","할아버지 목소리로","홈쇼핑 쇼호스트처럼","외국인 말투로"]},"talk":[{"who":"A","say":"B의 눈을 보고 \"사랑해.\""},{"who":"B","say":"표정을 굳히고 \"뭐라고?\""},{"who":"A","say":"다시 \"사랑해.\""},{"who":"B","say":"C를 보고 \"사랑해.\""},{"who":"C","say":"\"푸흡.\""},{"who":"모두","say":"\"웃었다, C 걸렸다!\""}],"pens":{"standard":"웃음이 터진 사람이 한 잔.","mild":"웃음이 터진 사람이 벌칙 카드 한 장.","comic":"웃은 사람은 뽑은 말투 카드로 모두에게 한 번씩 \"사랑해\"를 해요.","flirt":"웃은 사람은 자기를 웃긴 사람과 건배해요."},"poll":{"q":"\"사랑해\"는 누구에게 넘기나요?","a":"옆 사람에게만, 한 방향으로","b":"아무에게나 넘겨도 된다"},"penalties":["말투 카드를 뽑아 모두에게 한 번씩 말하기","가장 진지한 표정으로 10초 버티기","다음 판 첫 사람 맡기","웃음 참는 비결 한 가지 말하기","옆 사람에게 \"고마워\"를 진심으로 말하기","거울 보듯 자기에게 \"사랑해\" 하기"],"play":"deck","video":"/video/love-you.mp4?v=1","poster":"/video/love-you.jpg?v=1","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["market","fish-tree-bird"]};</script>
-<script src="/assets/data.js?v=5fa48a9e"></script>
-<script src="/assets/app.js?v=78f79e43"></script>
+<script src="/assets/data.js?v=ce499e49"></script>
+<script src="/assets/app.js?v=09fc723e"></script>
 </body>
 </html>

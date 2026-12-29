@@ -14,7 +14,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / 'src/games.json').read_text(encoding='utf-8'))
 # 빌드 번호: 내용이 바뀌면 달라집니다. 기기에 남은 옛 화면을 알아채는 데 씁니다.
-BUILD = hashlib.sha1(b''.join((ROOT / f).read_bytes() for f in ('src/games.json', 'src/build.py', 'src/game_icons.py', 'src/sw.js', 'assets/app.js', 'assets/app.css', 'assets/hero.js'))).hexdigest()[:10]
+BUILD = hashlib.sha1(b''.join((ROOT / f).read_bytes() for f in ('src/games.json', 'src/build.py', 'src/game_icons.py', 'src/sw.js', 'assets/app.js', 'assets/app.css', 'assets/hero.js', 'assets/shorts.js', 'assets/play.js'))).hexdigest()[:10]
 SITS, LEVEL, GEN, GAMES, DECKS = D['SITS'], D['LEVEL'], D['GEN'], D['GAMES'], D['DECKS']
 SITE = 'https://sulgame.com'
 TODAY = datetime.date.today().isoformat()
@@ -59,7 +59,7 @@ def meta_html(g):
 # 글꼴: 사이트에 나오는 글자만 남겨 직접 싣습니다. 글자는 이 파일의 문구, 게임 데이터, 스크립트에서 모읍니다.
 import fonts
 _site_chars = set()
-for _f in (pathlib.Path(__file__), ROOT / 'src' / 'games.json', ROOT / 'assets' / 'app.js', ROOT / 'assets' / 'hero.js'):
+for _f in (pathlib.Path(__file__), ROOT / 'src' / 'games.json', ROOT / 'assets' / 'app.js', ROOT / 'assets' / 'hero.js', ROOT / 'assets' / 'shorts.js', ROOT / 'assets' / 'play.js'):
     _site_chars |= set(_f.read_text(encoding='utf-8'))
 _site_chars |= set('←→↑↓○●·…©−×')   # 문구에 엔티티로 들어가 원문에 안 보이는 기호
 FONT_PRELOAD = ''.join(f'<link rel="preload" href="{u}" as="font" type="font/woff2" crossorigin>\n' for u in fonts.make(_site_chars))
@@ -127,7 +127,7 @@ INTRO_HTML = (f'''<dialog class="intro" id="intro" aria-label="술껨 소개 영
 HEADER = f'''<header class="top">
   <div class="wrap">
     <a class="logo" href="/">{LOGO_MARK}술껨</a>
-    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/game/question-cards/">질문 카드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
+    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/shorts/">영상</a><a href="/play/">진행 모드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
     <div class="top-right">{INTRO_BUTTON}<button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
@@ -153,8 +153,8 @@ DRAW = '''<section class="draw" id="draw">
 TABBAR = '''<nav class="tabbar" aria-label="아래 메뉴">
   <a href="/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z"/></svg><span>홈</span></a>
   <a href="/#games" data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="10.5" height="14.5" rx="2" transform="rotate(-8 8.7 12.2)"/><rect x="10" y="4.5" width="10.5" height="14.5" rx="2" transform="rotate(8 15.2 11.7)"/></svg><span>게임</span></a>
-  <a class="tab-main" href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙 뽑기</span></a>
-  <a href="/tools/" data-tab="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9 V9.1 M12 12 V12.1 M15 15 V15.1"/></svg><span>도구</span></a>
+  <a class="tab-main" href="/shorts/" data-tab="shorts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5 L18 12 L9 17.5 Z"/></svg><span>영상</span></a>
+  <a href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙</span></a>
   <button type="button" id="tab-set" data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 H17 V20 L12 16 L7 20 Z"/></svg><span>내 세트</span></button>
 </nav>
 '''
@@ -164,6 +164,7 @@ TRAY = TABBAR + '''<div class="tray" id="tray" hidden>
     <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
     <div class="tray-act">
       <button class="btn" type="button" id="set-link">세트 링크 복사</button>
+      <button class="tray-clear" type="button" id="tray-keep">저장</button>
       <button class="tray-clear" type="button" id="set-copy">규칙 글 복사</button>
       <button class="tray-clear" type="button" id="set-clear">비우기</button>
     </div>
@@ -232,11 +233,15 @@ def pae(g, extra=''):
     return f'<span class="pae{extra}" aria-hidden="true">{pic}<i>{KIND_SHORT[g["kind"]]}</i></span>'
 
 
+HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C5 15.5 3 12 3 8.8 C3 6 5.1 4 7.7 4 C9.5 4 11 4.9 12 6.4 C13 4.9 14.5 4 16.3 4 C18.9 4 21 6 21 8.8 C21 12 19 15.5 12 20.5 Z"/></svg>'
+
+
 def card(g):
     # 목록 카드: 제목과 한 줄 설명, 아래에 인원·시간·난이도와 담기 버튼. 카드 어디를 눌러도 게임으로 갑니다.
     tags = ('<i class="tag soft">술 없이 가능</i>' if g['nonalc'] else '') + ('<i class="tag vid">영상</i>' if g.get('video') and not ALL_VIDEO else '')
     return (f'<article class="g k-{g["kind"]}">{pae(g)}<a href="/game/{g["id"]}/"><h3>{e(g["name"])}</h3><p>{e(g["one"])}</p></a>'
             f'<div class="gfoot"><span class="gmeta"><b>{people(g)}</b><span>{e(g["time"])}</span><span>{LEVEL[str(g["level"])]}</span></span>{tags}'
+            f'<button class="fav" type="button" data-fav="{g["id"]}" aria-pressed="false" aria-label="{e(g["name"])} 찜하기">{HEART}</button>'
             f'<button class="add" type="button" data-add="{g["id"]}" aria-pressed="false" aria-label="{e(g["name"])} 세트에 담기">담기</button></div></article>')
 
 
@@ -252,7 +257,7 @@ def home():
                         for n, x in enumerate(SITS))
     video_tiles = ''.join(f'<a class="tile vid" href="/game/{g["id"]}/"><img src="/video/{g["id"]}-thumb.webp" width="300" height="400" loading="lazy" alt=""><em>20초</em><b>{e(g["name"])}</b></a>' for g in (next(x for x in GAMES if x['id'] == i) for i in FEATURED_VIDEO) if g.get('video'))
     tool_tiles = ''.join(f'<a class="tile c{c}" href="{h}">{use(sym)}<b>{t}</b><span>{d}</span></a>' for c, h, sym, t, d in (
-        (2, '/tools/#pick', 't-pick', '한 명 뽑기', '술래 정하기'), (3, '/tools/#order', 't-order', '순서 정하기', '시작 순서'), (4, '/tools/#team', 't-team', '팀 나누기', '두 팀~네 팀'),
+        (6, '/play/', 't-play', '진행 모드', '코스 짜서 한 판씩'), (2, '/tools/#pick', 't-pick', '한 명 뽑기', '술래 정하기'), (3, '/tools/#order', 't-order', '순서 정하기', '시작 순서'), (4, '/tools/#team', 't-team', '팀 나누기', '두 팀~네 팀'),
         (1, '/game/question-cards/', 'i-question-cards', '질문 카드', '넘겨 가며 한 장씩'), (5, '#draw', 't-draw', '벌칙 뽑기', '카드 180장')))
     kind_groups = ''.join(
         f'<div class="kgroup k-{k}"><h4><i></i>{KIND[k]}<span>{sum(1 for g in GAMES if g["kind"] == k)}</span></h4><ul>'
@@ -325,12 +330,16 @@ def home():
       <div class="tiles">{duo}</div>
     </div>
     <div class="row">
-      <div class="row-h"><h2>영상으로 배우는 게임</h2><a href="#games">{sum(1 for g in GAMES if g.get("video"))}편 모두 보기</a></div>
+      <div class="row-h"><h2>영상으로 배우는 게임</h2><a href="/shorts/">{sum(1 for g in GAMES if g.get("video"))}편 넘겨 보기</a></div>
       <div class="tiles vids">{video_tiles}</div>
     </div>
     <div class="row">
       <div class="row-h"><h2>술자리 도구</h2><a href="/tools/">모두 보기</a></div>
       <div class="tiles">{tool_tiles}</div>
+    </div>
+    <div class="row" id="favrow" hidden>
+      <div class="row-h"><h2>찜한 게임</h2><a href="/set/">내 세트</a></div>
+      <div class="tiles" id="fav-tiles"></div>
     </div>
     <div class="recent" id="recent" hidden><span>최근에 본 게임</span><div id="recent-list"></div></div>
   </div>
@@ -581,6 +590,7 @@ def game(g):
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
+          <button class="btn line" type="button" data-fav="{g['id']}" data-fav-text aria-pressed="false">찜하기</button>
           <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
         <div id="copy-fallback" hidden>
@@ -733,7 +743,7 @@ PRIVACY = f'''    <p class="lead">시행일 {TODAY}</p>
     <h2>수집하는 개인정보</h2>
     <p>술껨은 회원 가입이 없으며, 이름, 연락처 같은 개인정보를 직접 수집하지 않습니다.</p>
     <h2>이용자 기기에 저장되는 정보</h2>
-    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 고른 질문 묶음, 술자리 도구에 적은 이름은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 찜한 게임, 저장한 세트, 진행 모드의 진행 상황, 고른 질문 묶음, 술자리 도구에 적은 이름은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
     <h2>외부 서비스가 처리하는 정보</h2>
     <ul>
       <li>사이트는 GitHub Pages에서 제공됩니다. 접속 과정에서 GitHub이 보안과 운영을 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다.</li>
@@ -809,6 +819,36 @@ def tools_page():
 '''
 
 
+def shorts_page():
+    n = sum(1 for g in GAMES if g.get('video'))
+    links = ''.join(f'<li><a href="/game/{g["id"]}/">{e(g["name"])}</a></li>' for g in GAMES if g.get('video'))
+    return head(f'술게임 영상 {n}편 넘겨 보기 · 술껨', f'술게임 규칙을 20초 영상으로 넘겨 보세요. 위아래로 밀면 다음 게임이 나와요. 모두 {n}편.', '/shorts/') + f'''<body data-page="shorts">
+{HEADER}<main>
+<h1 class="vh">술게임 영상 {n}편</h1>
+<div class="shorts" id="shorts" tabindex="0" aria-label="게임 영상. 위아래로 넘겨 보세요."></div>
+<div class="s-nav"><button type="button" id="s-prev" aria-label="이전 영상">↑</button><button type="button" id="s-next" aria-label="다음 영상">↓</button></div>
+<noscript><ul class="quick">{links}</ul></noscript>
+</main>
+{TRAY}{scripts()}<script src="/assets/shorts.js?v={stamp('assets/shorts.js')}" defer></script></body>
+</html>
+'''
+
+
+def play_page():
+    return head('술자리 진행 모드: 코스 짜서 한 판씩 · 술껨', '인원과 자리만 고르면 게임 코스를 짜 드려요. 큰 글씨로 규칙을 보고, 걸린 사람과 벌칙까지 한 화면에서 진행해요.', '/play/') + f'''<body data-page="play">
+{HEADER}<main>
+<article class="party" id="party">
+  <div class="wrap">
+    <h1>술자리 진행 모드</h1>
+    <p class="lead">화면을 불러오는 중이에요.</p>
+  </div>
+</article>
+</main>
+{TRAY}{scripts()}<script src="/assets/play.js?v={stamp('assets/play.js')}" defer></script></body>
+</html>
+'''
+
+
 def set_page():
     return head('오늘의 게임 세트 · 술껨', '함께할 술자리 게임을 미리 보고 오세요. 규칙 카드와 예시가 들어 있어요.', '/set/',
                 extra='<meta name="robots" content="noindex">\n') + f'''<body data-page="set">
@@ -819,7 +859,9 @@ def set_page():
     <h1 id="set-title">오늘의 게임 세트</h1>
     <p class="lead" id="set-lead">게임을 불러오는 중이에요.</p>
     <div class="actions">
-      <button class="btn" type="button" id="set-run" hidden>순서대로 진행하기</button>
+      <button class="btn" type="button" id="set-play" hidden>진행 모드로 시작</button>
+      <button class="btn line" type="button" id="set-run" hidden>게임 페이지로 하나씩 보기</button>
+      <button class="btn line" type="button" id="set-keep" hidden>이 세트 저장</button>
       <button class="btn line" type="button" id="set-share" hidden>이 세트 링크 복사</button>
       <button class="btn line" type="button" id="set-save" hidden>내 세트에 담기</button>
     </div>
@@ -828,6 +870,7 @@ def set_page():
       <textarea id="page-text" readonly aria-label="세트 링크 글"></textarea>
     </div>
     <div class="setlist" id="set-list"></div>
+    <div class="mine" id="mine" hidden></div>
     <div class="setboard"><div class="note board" id="board">
           <h3>걸린 횟수판</h3>
           <p class="beat-help" id="board-lead">걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.</p>
@@ -864,6 +907,8 @@ def main():
     write('404.html', not_found())
     write('set/index.html', set_page())
     write('tools/index.html', tools_page())
+    write('shorts/index.html', shorts_page())
+    write('play/index.html', play_page())
     for sit in SITS:
         write(f'for/{sit["id"]}/index.html', sit_page(sit))
     # 앱처럼 설치하기: 안내 파일과, 한 번 받은 페이지를 인터넷 없이도 여는 서비스 워커를 씁니다.
@@ -873,13 +918,13 @@ def main():
                           {'src': '/icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}
     write('build.txt', BUILD + '\n')
     write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
-    pages = ['/', '/set/', '/tools/', '/about/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
-    assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js')]
+    pages = ['/', '/set/', '/tools/', '/shorts/', '/play/', '/about/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
+    assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js', 'shorts.js', 'play.js')]
     assets += sorted('/assets/fonts/' + f.name for f in (ROOT / 'assets' / 'fonts').glob('*.woff2')) + ['/icons/icon-192.png', '/assets/hero-mascots.webp', ICON_URL, f'/assets/hero.js?v={stamp("assets/hero.js")}']
     version = hashlib.sha1(''.join(assets + [stamp('index.html')] + [stamp(f'game/{g["id"]}/index.html') for g in GAMES]).encode()).hexdigest()[:10]
     sw = (ROOT / 'src' / 'sw.js').read_text(encoding='utf-8')
     write('sw.js', sw.replace('__VERSION__', version).replace('__PAGES__', json.dumps(pages)).replace('__ASSETS__', json.dumps(assets)))
-    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/tools/', '/about/', '/terms/', '/privacy/']
+    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/tools/', '/shorts/', '/play/', '/about/', '/terms/', '/privacy/']
     urls = ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in paths)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')

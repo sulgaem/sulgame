@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="553b03309c">
+<html lang="ko" data-build="5e47aa9329">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,16 +25,16 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.9d7791e5.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.6c9b0384.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=b4cfac93">
-<link rel="stylesheet" href="/assets/app.css?v=44f8b017">
+<link rel="preload" href="/assets/fonts/plex-400-korean.f22e5de8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.6dc05ceb.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=22a1232a">
+<link rel="stylesheet" href="/assets/app.css?v=358a66e2">
 </head>
 <body data-page="doc">
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath><g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
-    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/game/question-cards/">질문 카드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
+    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/shorts/">영상</a><a href="/play/">진행 모드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
     <div class="top-right"><button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
@@ -47,7 +47,7 @@
     <h2>수집하는 개인정보</h2>
     <p>술껨은 회원 가입이 없으며, 이름, 연락처 같은 개인정보를 직접 수집하지 않습니다.</p>
     <h2>이용자 기기에 저장되는 정보</h2>
-    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 고른 질문 묶음, 술자리 도구에 적은 이름은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 찜한 게임, 저장한 세트, 진행 모드의 진행 상황, 고른 질문 묶음, 술자리 도구에 적은 이름은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
     <h2>외부 서비스가 처리하는 정보</h2>
     <ul>
       <li>사이트는 GitHub Pages에서 제공됩니다. 접속 과정에서 GitHub이 보안과 운영을 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다.</li>
@@ -86,8 +86,8 @@
 <nav class="tabbar" aria-label="아래 메뉴">
   <a href="/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z"/></svg><span>홈</span></a>
   <a href="/#games" data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="10.5" height="14.5" rx="2" transform="rotate(-8 8.7 12.2)"/><rect x="10" y="4.5" width="10.5" height="14.5" rx="2" transform="rotate(8 15.2 11.7)"/></svg><span>게임</span></a>
-  <a class="tab-main" href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙 뽑기</span></a>
-  <a href="/tools/" data-tab="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9 V9.1 M12 12 V12.1 M15 15 V15.1"/></svg><span>도구</span></a>
+  <a class="tab-main" href="/shorts/" data-tab="shorts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5 L18 12 L9 17.5 Z"/></svg><span>영상</span></a>
+  <a href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙</span></a>
   <button type="button" id="tab-set" data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 H17 V20 L12 16 L7 20 Z"/></svg><span>내 세트</span></button>
 </nav>
 <div class="tray" id="tray" hidden>
@@ -95,6 +95,7 @@
     <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
     <div class="tray-act">
       <button class="btn" type="button" id="set-link">세트 링크 복사</button>
+      <button class="tray-clear" type="button" id="tray-keep">저장</button>
       <button class="tray-clear" type="button" id="set-copy">규칙 글 복사</button>
       <button class="tray-clear" type="button" id="set-clear">비우기</button>
     </div>
@@ -104,7 +105,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=5fa48a9e"></script>
-<script src="/assets/app.js?v=78f79e43"></script>
+<script src="/assets/data.js?v=ce499e49"></script>
+<script src="/assets/app.js?v=09fc723e"></script>
 </body>
 </html>

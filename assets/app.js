@@ -8,7 +8,7 @@
   // 목록에는 가벼운 정보만 있고, 지금 보는 게임의 상세 내용은 페이지에 함께 실려 옵니다.
   const listed = GAMES.find(g => g.id === document.body.dataset.game) || null;
   const current = listed ? Object.assign({}, listed, window.SULGAME_GAME || {}) : null;
-  const state = { sit: 'family', size: 'all', gen: 'all', kind: 'all', nonalc: false, q: '', deck: 'soft', drawn: 0, set: [], big: false, mode: '' };
+  const state = { sit: 'family', size: 'all', gen: 'all', kind: 'all', nonalc: false, q: '', deck: 'soft', drawn: 0, set: [], big: false, mode: '', fav: [], sets: [] };
 
   // 예전 시안의 #game-이름 주소로 들어온 경우 새 주소로 보냅니다.
   const old = location.hash.match(/^#game-([a-z0-9-]+)$/);
@@ -17,6 +17,9 @@
   try {
     const s = JSON.parse(localStorage.getItem('sulkkem-set') || '[]');
     if (Array.isArray(s)) state.set = s.filter(id => GAMES.some(g => g.id === id));
+    const fv = JSON.parse(localStorage.getItem('sulgame-fav') || '[]'); if (Array.isArray(fv)) state.fav = fv.filter(id => GAMES.some(g => g.id === id));
+    const ss = JSON.parse(localStorage.getItem('sulgame-sets') || '[]');
+    if (Array.isArray(ss)) state.sets = ss.filter(x => x && typeof x.n === 'string' && Array.isArray(x.g)).map(x => ({ n: x.n.slice(0, 20), g: x.g.filter(id => GAMES.some(g => g.id === id)).slice(0, 12) })).filter(x => x.g.length).slice(0, 12);
     state.big = localStorage.getItem('sulkkem-big') === '1';
     state.mode = localStorage.getItem('sulgame-mode') || '';
     const lastSit = localStorage.getItem('sulgame-sit'); if (lastSit && SITS.some(x => x.id === lastSit)) state.sit = lastSit;   // 지난번에 고른 자리로 엽니다
@@ -32,6 +35,7 @@
   function save() {
     try {
       localStorage.setItem('sulkkem-set', JSON.stringify(state.set));
+      localStorage.setItem('sulgame-fav', JSON.stringify(state.fav)); localStorage.setItem('sulgame-sets', JSON.stringify(state.sets));
       localStorage.setItem('sulkkem-big', state.big ? '1' : '0');
       if (state.mode) localStorage.setItem('sulgame-mode', state.mode);
       localStorage.setItem('sulgame-sit', state.sit);
@@ -63,15 +67,17 @@
     return hit.filter(g => g.sit[0] === state.sit).concat(hit.filter(g => g.sit[0] !== state.sit));
   }
   function metaHTML(g) {
-    return '<span>' + people(g) + '</span><span>' + g.time + '</span><span>난이도 ' + LEVEL[g.level] + '</span><span>' + GEN[g.gen] + '</span>' + (g.nonalc ? '<span class="soft">술 없이도 가능</span>' : '') + (g.video ? '<span class="vid">영상</span>' : '');
+    return '<span>' + people(g) + '</span><span>' + g.time + '</span><span>난이도 ' + LEVEL[g.level] + '</span><span>' + GEN[g.gen] + '</span>' + (g.nonalc ? '<span class="soft">술 없이도 가능</span>' : '') + (g.video && !ALLVID ? '<span class="vid">영상</span>' : '');
   }
   const ICON = window.SULGAME.ICON || '/assets/icons.svg';
   const KIND_SHORT = Object.fromEntries(KINDS.map(k => [k.id, k.short]));
   const ALLVID = GAMES.every(g => g.video);
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C5 15.5 3 12 3 8.8 C3 6 5.1 4 7.7 4 C9.5 4 11 4.9 12 6.4 C13 4.9 14.5 4 16.3 4 C18.9 4 21 6 21 8.8 C21 12 19 15.5 12 20.5 Z"/></svg>';
+  const favHTML = g => '<button class="fav" type="button" data-fav="' + g.id + '" aria-pressed="false" aria-label="' + g.name + ' 찜하기">' + HEART + '</button>';
   function cardHTML(g) {
     return '<article class="g k-' + g.kind + '"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="' + ICON + '#i-' + g.id + '"/></svg><i>' + KIND_SHORT[g.kind] + '</i></span><a href="/game/' + g.id + '/"><h3>' + g.name + '</h3><p>' + g.one + '</p></a>'
       + '<div class="gfoot"><span class="gmeta"><b>' + people(g) + '</b><span>' + g.time + '</span><span>' + LEVEL[g.level] + '</span></span>'
-      + (g.nonalc ? '<i class="tag soft">술 없이 가능</i>' : '') + (g.video && !ALLVID ? '<i class="tag vid">영상</i>' : '')
+      + (g.nonalc ? '<i class="tag soft">술 없이 가능</i>' : '') + (g.video && !ALLVID ? '<i class="tag vid">영상</i>' : '') + favHTML(g)
       + '<button class="add" type="button" data-add="' + g.id + '" aria-label="' + g.name + ' 세트에 담기"></button></div></article>';
   }
 
@@ -117,6 +123,44 @@
       d.setAttribute('aria-pressed', on);
       d.textContent = on ? '세트에서 빼기' : '세트에 담기';
     }
+    paintFav();
+  }
+  function paintFav() {
+    document.querySelectorAll('[data-fav]').forEach(b => {
+      const on = state.fav.includes(b.dataset.fav); b.setAttribute('aria-pressed', on);
+      if (b.hasAttribute('data-fav-text')) b.textContent = on ? '찜했어요' : '찜하기';
+    });
+    const row = $('#favrow');
+    if (row) {
+      const list = state.fav.map(id => GAMES.find(g => g.id === id)).filter(Boolean);
+      $('#fav-tiles').innerHTML = list.map((g, n) => '<a class="tile c' + (n % 7 + 1) + '" href="/game/' + g.id + '/"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="' + ICON + '#i-' + g.id + '"/></svg><b>' + g.name + '</b><span>' + people(g) + ' · ' + g.time + '</span></a>').join('');
+      row.hidden = !list.length;
+    }
+  }
+  function toggleFav(id) {
+    const i = state.fav.indexOf(id);
+    if (i >= 0) state.fav.splice(i, 1); else { state.fav.unshift(id); toast('찜했어요. 내 세트에서 모아 볼 수 있어요.'); }
+    save(); paintFav(); if (page === 'set') paintMine();
+  }
+  // 지금 담은 세트를 이름 붙여 저장해 둡니다. 같은 구성은 한 번만 저장합니다.
+  function keepSet(ids, name) {
+    ids = ids.slice(0, 12); if (!ids.length) return;
+    if (state.sets.some(x => x.g.join() === ids.join())) { toast('이미 저장한 세트예요.'); return; }
+    if (state.sets.length >= 12) { toast('세트는 12개까지 저장할 수 있어요. 안 쓰는 세트를 지워 주세요.'); return; }
+    let k = state.sets.length + 1; while (state.sets.some(x => x.n === '세트 ' + k)) k++;
+    state.sets.unshift({ n: name || '세트 ' + k, g: ids }); save();
+    toast('내 세트에 저장했어요. 이름은 내 세트에서 바꿀 수 있어요.'); if (page === 'set') paintMine();
+  }
+  function paintMine() {
+    const box = $('#mine'); if (!box) return;
+    const names = ids => ids.map(id => (GAMES.find(g => g.id === id) || {}).name).filter(Boolean).join(', ');
+    const sets = state.sets.map((x, i) => '<article class="myset"><input type="text" value="' + esc(x.n) + '" maxlength="20" data-setname="' + i + '" aria-label="세트 이름"><p>' + esc(names(x.g)) + '</p>'
+      + '<div class="actions"><a class="btn" href="/play/?g=' + x.g.join(',') + '">진행 모드로 시작</a><a class="btn line" href="/set/?g=' + x.g.join(',') + '">규칙 보기</a><button class="tray-clear" type="button" data-setdel="' + i + '">지우기</button></div></article>').join('');
+    const favs = state.fav.map(id => GAMES.find(g => g.id === id)).filter(Boolean);
+    box.innerHTML = '<h2>저장한 세트</h2>' + (sets || '<p class="lead">아직 없어요. 게임을 담은 뒤 아래 줄의 "저장"을 누르면 여기에 모여요.</p>')
+      + '<h2>찜한 게임</h2>' + (favs.length ? '<ul class="quick">' + favs.map(g => '<li><a href="/game/' + g.id + '/">' + esc(g.name) + '</a></li>').join('') + '</ul>'
+        + '<div class="actions"><a class="btn line" href="/play/?g=' + favs.slice(0, 12).map(g => g.id).join(',') + '">찜한 게임으로 진행 모드</a></div>' : '<p class="lead">게임 카드의 하트를 누르면 여기에 모여요.</p>');
+    box.hidden = false;
   }
   function toggleSet(id) {
     const i = state.set.indexOf(id);
@@ -601,6 +645,9 @@
     $('#set-share').hidden = !pageSet.length;
     $('#set-run').hidden = pageSet.length < 2;
     $('#set-save').hidden = !shared;
+    if ($('#set-play')) $('#set-play').hidden = !pageSet.length;
+    if ($('#set-keep')) $('#set-keep').hidden = !pageSet.length;
+    if (!shared) paintMine();
   }
 
   // 소개 영상: 첫 화면에 처음 들어오면 소리 없이 한 번 뜨고, 상단 버튼으로 다시 볼 수 있습니다.
@@ -643,6 +690,11 @@
     else if (t.id === 'set-share' && pageSet.length) copyText(setLinkText(pageSet), t, '복사했어요. 단톡방에 붙여 넣으세요', $('#page-fallback'), $('#page-text'));
     else if (t.id === 'set-save' && pageSet.length) { state.set = pageSet.map(g => g.id); save(); renderTray(); t.textContent = '내 세트에 담았어요'; }
     else if (t.id === 'set-clear') { state.set = []; save(); renderTray(); }
+    else if (t.dataset.fav) toggleFav(t.dataset.fav);
+    else if (t.id === 'tray-keep') keepSet(state.set);
+    else if (t.id === 'set-keep' && pageSet.length) keepSet(pageSet.map(g => g.id));
+    else if (t.id === 'set-play' && pageSet.length) location.href = '/play/?g=' + pageSet.map(g => g.id).join(',');
+    else if (t.dataset.setdel) { state.sets.splice(+t.dataset.setdel, 1); save(); paintMine(); }
     else if (t.id === 'big') { state.big = !state.big; save(); applyBig(); }
     else if (t.id === 'ani-toggle') toggleAni();
     else if (t.dataset.k) {
@@ -793,14 +845,15 @@
     }
     const tab = e.target.closest('.tabbar [data-tab]'); if (!tab) return;
     const key = tab.dataset.tab;
-    if (key === 'set') {
-      if (state.set.length) location.href = '/set/?g=' + state.set.join(',');
-      else toast('게임 카드의 "담기"를 누르면 내 세트가 만들어져요.');
-      return;
-    }
+    if (key === 'set') { location.href = '/set/'; return; }
     const here = key === 'draw' ? $('#draw') : key === 'games' && page === 'home' ? $('#games') : key === 'home' && page === 'home' ? document.body : null;
     if (here) { e.preventDefault(); here.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
+
+  document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.setname) { const x = state.sets[+t.dataset.setname]; if (x) { x.n = t.value.trim().slice(0, 20) || x.n; save(); toast('이름을 바꿨어요.'); } } });
+  paintFav();
+  window.SUL = { toggleSet: toggleSet, toggleFav: toggleFav, hasSet: id => state.set.includes(id), hasFav: id => state.fav.includes(id), toast: toast, people: people,
+    copy: (text, btn, ok) => { const no = () => toast('복사하지 못했어요. 브라우저의 공유 메뉴를 써 주세요.'); try { navigator.clipboard.writeText(text).then(() => { btn.textContent = ok; }, no); } catch (e) { no(); } } };
 
   // 술자리 도구: 한 명 뽑기, 순서 정하기, 팀 나누기. 이름은 이 기기에만 적어 둡니다.
   if (page === 'tools') {

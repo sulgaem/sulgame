@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="553b03309c">
+<html lang="ko" data-build="5e47aa9329">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,16 +26,16 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.9d7791e5.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.6c9b0384.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=b4cfac93">
-<link rel="stylesheet" href="/assets/app.css?v=44f8b017">
+<link rel="preload" href="/assets/fonts/plex-400-korean.f22e5de8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.6dc05ceb.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=22a1232a">
+<link rel="stylesheet" href="/assets/app.css?v=358a66e2">
 </head>
 <body data-page="game" data-game="staring">
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath><g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
-    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/game/question-cards/">질문 카드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
+    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/shorts/">영상</a><a href="/play/">진행 모드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
     <div class="top-right"><button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
@@ -43,7 +43,7 @@
 <section class="detail" id="detail">
   <div class="wrap">
     <a class="back" href="/#games">← 게임 목록</a>
-    <div class="d-head k-face"><span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-staring"/></svg><i>표정</i></span><div><h1 id="d-name">눈싸움</h1>
+    <div class="d-head k-face"><span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-staring"/></svg><i>표정</i></span><div><h1 id="d-name">눈싸움</h1>
     <p class="lead" id="d-one">먼저 눈을 깜빡이거나 웃으면 져요</p></div></div>
     <div class="meta" id="d-meta"><span>2명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span><span class="vid">영상</span></div>
     <div class="d-body">
@@ -139,6 +139,7 @@
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
+          <button class="btn line" type="button" data-fav="staring" data-fav-text aria-pressed="false">찜하기</button>
           <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
         <div id="copy-fallback" hidden>
@@ -153,7 +154,7 @@
   <div class="wrap">
     <h2>다음 코스 추천</h2>
     <p class="more-lead">이 게임 다음에 이어서 하기 좋은 게임이에요.</p>
-    <div class="grid two"><article class="g k-hand"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-muk-jji-ppa"/></svg><i>손</i></span><a href="/game/muk-jji-ppa/"><h3>묵찌빠</h3><p>가위바위보에서 이어지는 공격과 수비</p></a><div class="gfoot"><span class="gmeta"><b>2명 이상</b><span>3분</span><span>보통</span></span><i class="tag soft">술 없이 가능</i><button class="add" type="button" data-add="muk-jji-ppa" aria-pressed="false" aria-label="묵찌빠 세트에 담기">담기</button></div></article><article class="g k-quiz"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-intro-quiz"/></svg><i>퀴즈</i></span><a href="/game/intro-quiz/"><h3>콧노래 노래 퀴즈</h3><p>콧노래나 읽어 주는 가사만 듣고 노래 제목 맞히기</p></a><div class="gfoot"><span class="gmeta"><b>3명 이상</b><span>10분</span><span>보통</span></span><i class="tag soft">술 없이 가능</i><button class="add" type="button" data-add="intro-quiz" aria-pressed="false" aria-label="콧노래 노래 퀴즈 세트에 담기">담기</button></div></article></div>
+    <div class="grid two"><article class="g k-hand"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-muk-jji-ppa"/></svg><i>손</i></span><a href="/game/muk-jji-ppa/"><h3>묵찌빠</h3><p>가위바위보에서 이어지는 공격과 수비</p></a><div class="gfoot"><span class="gmeta"><b>2명 이상</b><span>3분</span><span>보통</span></span><i class="tag soft">술 없이 가능</i><button class="fav" type="button" data-fav="muk-jji-ppa" aria-pressed="false" aria-label="묵찌빠 찜하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C5 15.5 3 12 3 8.8 C3 6 5.1 4 7.7 4 C9.5 4 11 4.9 12 6.4 C13 4.9 14.5 4 16.3 4 C18.9 4 21 6 21 8.8 C21 12 19 15.5 12 20.5 Z"/></svg></button><button class="add" type="button" data-add="muk-jji-ppa" aria-pressed="false" aria-label="묵찌빠 세트에 담기">담기</button></div></article><article class="g k-quiz"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-intro-quiz"/></svg><i>퀴즈</i></span><a href="/game/intro-quiz/"><h3>콧노래 노래 퀴즈</h3><p>콧노래나 읽어 주는 가사만 듣고 노래 제목 맞히기</p></a><div class="gfoot"><span class="gmeta"><b>3명 이상</b><span>10분</span><span>보통</span></span><i class="tag soft">술 없이 가능</i><button class="fav" type="button" data-fav="intro-quiz" aria-pressed="false" aria-label="콧노래 노래 퀴즈 찜하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C5 15.5 3 12 3 8.8 C3 6 5.1 4 7.7 4 C9.5 4 11 4.9 12 6.4 C13 4.9 14.5 4 16.3 4 C18.9 4 21 6 21 8.8 C21 12 19 15.5 12 20.5 Z"/></svg></button><button class="add" type="button" data-add="intro-quiz" aria-pressed="false" aria-label="콧노래 노래 퀴즈 세트에 담기">담기</button></div></article></div>
   </div>
 </section>
 </main>
@@ -195,8 +196,8 @@
 <nav class="tabbar" aria-label="아래 메뉴">
   <a href="/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z"/></svg><span>홈</span></a>
   <a href="/#games" data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="10.5" height="14.5" rx="2" transform="rotate(-8 8.7 12.2)"/><rect x="10" y="4.5" width="10.5" height="14.5" rx="2" transform="rotate(8 15.2 11.7)"/></svg><span>게임</span></a>
-  <a class="tab-main" href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙 뽑기</span></a>
-  <a href="/tools/" data-tab="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9 V9.1 M12 12 V12.1 M15 15 V15.1"/></svg><span>도구</span></a>
+  <a class="tab-main" href="/shorts/" data-tab="shorts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5 L18 12 L9 17.5 Z"/></svg><span>영상</span></a>
+  <a href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙</span></a>
   <button type="button" id="tab-set" data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 H17 V20 L12 16 L7 20 Z"/></svg><span>내 세트</span></button>
 </nav>
 <div class="tray" id="tray" hidden>
@@ -204,6 +205,7 @@
     <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
     <div class="tray-act">
       <button class="btn" type="button" id="set-link">세트 링크 복사</button>
+      <button class="tray-clear" type="button" id="tray-keep">저장</button>
       <button class="tray-clear" type="button" id="set-copy">규칙 글 복사</button>
       <button class="tray-clear" type="button" id="set-clear">비우기</button>
     </div>
@@ -214,7 +216,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"staring","name":"눈싸움","one":"먼저 눈을 깜빡이거나 웃으면 져요","sit":["couple","friends","campus","family"],"min":2,"max":99,"gen":"both","level":1,"nonalc":true,"time":"3분","cards":["두 사람이 마주 앉아 \"하나, 둘, 셋\"에 서로 눈을 맞춰요.","눈을 깜빡이거나, 눈을 피하거나, 웃으면 져요.","말이나 표정으로 웃겨도 되지만 손으로 건드리면 안 돼요.","30초가 지나도 승부가 안 나면 비겨요. 여럿이면 이긴 사람이 다음 사람과 붙어요."],"variant":"눈이 건조한 사람이 있으면 깜빡임은 봐주고, 먼저 웃는 사람만 지는 웃음 참기로 해요.","ex":["A와 B가 마주 보고 \"하나, 둘, 셋!\"","10초쯤 지나 A가 콧구멍을 벌렁거려요.","B가 웃음을 못 참고 눈을 피해서 져요."],"var":[{"q":"깜빡였는지 아닌지 서로 말이 다르다면?","a":"지켜본 사람이 판정해요. 둘뿐이면 다시 한 판 해요."},{"q":"바람을 불거나 얼굴 앞에서 손을 흔들었다면?","a":"반칙이에요. 한 사람이 걸려요."}],"modes":{"mild":"깜빡임은 봐줘요. 먼저 웃는 사람만 져요.","comic":"서로 가장 웃긴 표정을 짓고 시작해요. 표정이 풀려도 져요.","flirt":"말 없이 10초 동안만 눈을 맞춰요. 먼저 피하는 사람이 져요."},"kind":"face","play":"rhythm","chant":["하나","둘","셋!"],"timer":{"sec":30,"label":"한 판 30초"},"how":[{"tag":"휴대폰 없이","text":"휴대폰은 내려놓고 마주 앉아요. 시간을 재고 싶으면 아래 타이머만 눌러 두세요."},{"tag":"여럿이면","text":"두 사람씩 붙고 나머지가 심판을 봐요. 이긴 사람이 계속 자리를 지키는 방식이 재미있어요."}],"talk":[{"who":"둘이","say":"\"하나, 둘, 셋!\" 눈을 맞춰요."},{"who":"A","say":"아무 말 없이 눈썹만 올렸다 내렸다 해요."},{"who":"B","say":"입술을 깨물고 버텨요."},{"who":"A","say":"\"너 지금 코 벌렁거렸어.\""},{"who":"B","say":"\"푸흡.\" 웃으면서 눈을 피해요."},{"who":"A","say":"\"이겼다! B가 걸렸어.\""}],"pens":{"standard":"진 사람이 한 잔.","mild":"진 사람이 벌칙 카드 한 장.","comic":"진 사람은 이긴 사람이 정한 표정으로 사진 한 장을 찍어요.","flirt":"진 사람이 이긴 사람의 눈을 보고 칭찬 한마디를 해요."},"poll":{"q":"깜빡이면 지나요?","a":"깜빡이면 진다","b":"웃거나 눈을 피할 때만 진다"},"penalties":["이긴 사람이 정한 표정으로 사진 찍기","가장 진지한 표정으로 10초 버티기","다음 판 심판 맡기","웃음 참는 비결 한 가지 말하기","이긴 사람 칭찬 한마디 하기","눈 감고 10까지 천천히 세기"],"chantSay":[["하나, 둘, 셋!",3]],"video":"/video/staring.mp4?v=1","poster":"/video/staring.jpg?v=1","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["muk-jji-ppa","intro-quiz"]};</script>
-<script src="/assets/data.js?v=5fa48a9e"></script>
-<script src="/assets/app.js?v=78f79e43"></script>
+<script src="/assets/data.js?v=ce499e49"></script>
+<script src="/assets/app.js?v=09fc723e"></script>
 </body>
 </html>

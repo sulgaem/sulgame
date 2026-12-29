@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="553b03309c">
+<html lang="ko" data-build="5e47aa9329">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,16 +26,16 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.9d7791e5.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.6c9b0384.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=b4cfac93">
-<link rel="stylesheet" href="/assets/app.css?v=44f8b017">
+<link rel="preload" href="/assets/fonts/plex-400-korean.f22e5de8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.6dc05ceb.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=22a1232a">
+<link rel="stylesheet" href="/assets/app.css?v=358a66e2">
 </head>
 <body data-page="game" data-game="hunminjeongeum">
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath><g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
-    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/game/question-cards/">질문 카드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
+    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/shorts/">영상</a><a href="/play/">진행 모드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
     <div class="top-right"><button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
@@ -43,7 +43,7 @@
 <section class="detail" id="detail">
   <div class="wrap">
     <a class="back" href="/#games">← 게임 목록</a>
-    <div class="d-head k-word"><span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-hunminjeongeum"/></svg><i>단어</i></span><div><h1 id="d-name">훈민정음</h1>
+    <div class="d-head k-word"><span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-hunminjeongeum"/></svg><i>단어</i></span><div><h1 id="d-name">훈민정음</h1>
     <p class="lead" id="d-one">정한 시간 동안 외래어를 쓰면 걸려요</p></div></div>
     <div class="meta" id="d-meta"><span>3명 이상</span><span>30분</span><span>난이도 보통</span><span>누구나</span><span class="vid">영상</span></div>
     <div class="d-body">
@@ -146,6 +146,7 @@
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
+          <button class="btn line" type="button" data-fav="hunminjeongeum" data-fav-text aria-pressed="false">찜하기</button>
           <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
         <div id="copy-fallback" hidden>
@@ -160,7 +161,7 @@
   <div class="wrap">
     <h2>다음 코스 추천</h2>
     <p class="more-lead">이 게임 다음에 이어서 하기 좋은 게임이에요.</p>
-    <div class="grid two"><article class="g k-rhythm"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-frying-pan"/></svg><i>박자</i></span><a href="/game/frying-pan/"><h3>프라이팬 놀이</h3><p>불린 숫자만큼 박자에 맞춰 내 이름 외치기</p></a><div class="gfoot"><span class="gmeta"><b>4~10명</b><span>5분</span><span>어려움</span></span><button class="add" type="button" data-add="frying-pan" aria-pressed="false" aria-label="프라이팬 놀이 세트에 담기">담기</button></div></article><article class="g k-rhythm"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-perfect-pitch"/></svg><i>박자</i></span><a href="/game/perfect-pitch/"><h3>절대음감</h3><p>한 글자씩 옮겨 가며 높게 말하기</p></a><div class="gfoot"><span class="gmeta"><b>3명 이상</b><span>5분</span><span>어려움</span></span><i class="tag soft">술 없이 가능</i><button class="add" type="button" data-add="perfect-pitch" aria-pressed="false" aria-label="절대음감 세트에 담기">담기</button></div></article></div>
+    <div class="grid two"><article class="g k-rhythm"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-frying-pan"/></svg><i>박자</i></span><a href="/game/frying-pan/"><h3>프라이팬 놀이</h3><p>불린 숫자만큼 박자에 맞춰 내 이름 외치기</p></a><div class="gfoot"><span class="gmeta"><b>4~10명</b><span>5분</span><span>어려움</span></span><button class="fav" type="button" data-fav="frying-pan" aria-pressed="false" aria-label="프라이팬 놀이 찜하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C5 15.5 3 12 3 8.8 C3 6 5.1 4 7.7 4 C9.5 4 11 4.9 12 6.4 C13 4.9 14.5 4 16.3 4 C18.9 4 21 6 21 8.8 C21 12 19 15.5 12 20.5 Z"/></svg></button><button class="add" type="button" data-add="frying-pan" aria-pressed="false" aria-label="프라이팬 놀이 세트에 담기">담기</button></div></article><article class="g k-rhythm"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-perfect-pitch"/></svg><i>박자</i></span><a href="/game/perfect-pitch/"><h3>절대음감</h3><p>한 글자씩 옮겨 가며 높게 말하기</p></a><div class="gfoot"><span class="gmeta"><b>3명 이상</b><span>5분</span><span>어려움</span></span><i class="tag soft">술 없이 가능</i><button class="fav" type="button" data-fav="perfect-pitch" aria-pressed="false" aria-label="절대음감 찜하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C5 15.5 3 12 3 8.8 C3 6 5.1 4 7.7 4 C9.5 4 11 4.9 12 6.4 C13 4.9 14.5 4 16.3 4 C18.9 4 21 6 21 8.8 C21 12 19 15.5 12 20.5 Z"/></svg></button><button class="add" type="button" data-add="perfect-pitch" aria-pressed="false" aria-label="절대음감 세트에 담기">담기</button></div></article></div>
   </div>
 </section>
 </main>
@@ -202,8 +203,8 @@
 <nav class="tabbar" aria-label="아래 메뉴">
   <a href="/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z"/></svg><span>홈</span></a>
   <a href="/#games" data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="10.5" height="14.5" rx="2" transform="rotate(-8 8.7 12.2)"/><rect x="10" y="4.5" width="10.5" height="14.5" rx="2" transform="rotate(8 15.2 11.7)"/></svg><span>게임</span></a>
-  <a class="tab-main" href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙 뽑기</span></a>
-  <a href="/tools/" data-tab="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9 V9.1 M12 12 V12.1 M15 15 V15.1"/></svg><span>도구</span></a>
+  <a class="tab-main" href="/shorts/" data-tab="shorts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5 L18 12 L9 17.5 Z"/></svg><span>영상</span></a>
+  <a href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙</span></a>
   <button type="button" id="tab-set" data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 H17 V20 L12 16 L7 20 Z"/></svg><span>내 세트</span></button>
 </nav>
 <div class="tray" id="tray" hidden>
@@ -211,6 +212,7 @@
     <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
     <div class="tray-act">
       <button class="btn" type="button" id="set-link">세트 링크 복사</button>
+      <button class="tray-clear" type="button" id="tray-keep">저장</button>
       <button class="tray-clear" type="button" id="set-copy">규칙 글 복사</button>
       <button class="tray-clear" type="button" id="set-clear">비우기</button>
     </div>
@@ -221,7 +223,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"hunminjeongeum","name":"훈민정음","one":"정한 시간 동안 외래어를 쓰면 걸려요","sit":["friends","work"],"min":3,"max":99,"gen":"both","level":2,"nonalc":false,"time":"30분","cards":["시작 시간과 끝나는 시간을 정해요.","그동안 영어와 외래어를 쓰지 않고 대화해요.","외래어가 튀어나오면 들은 사람이 바로 짚어요.","짚인 사람이 걸려요. 짚다가 외래어를 쓰면 그 사람이 걸려요."],"variant":"\"오케이\", \"파이팅\"처럼 입에 붙은 말이 가장 많이 걸려요.","ex":["\"지금부터 30분, 시작!\"","\"이 안주 진짜 맛있다, 오케이?\" 오케이 때문에 걸려요.","짚던 사람이 \"아웃!\"이라고 외치면 그 사람도 걸려요."],"var":[{"q":"\"버스\", \"커피\"처럼 바꿀 말이 없는 외래어라면?","a":"시작 전에 허용 단어를 정해요. 안 정했다면 걸려요."},{"q":"짚는 말에 외래어가 섞였다면?","a":"짚은 사람이 대신 걸려요."}],"modes":{"mild":"시간을 10분으로 줄여요.","comic":"걸린 외래어를 우리말로 바꿔 말해야 벌칙이 끝나요. 예: \"파이팅\"은 \"힘내자\".","flirt":"외래어 없이 옆 사람을 칭찬해요. 칭찬하다 외래어가 나오면 걸려요."},"kind":"word","tool":{"type":"deck","label":"대화 주제 카드","help":"외래어가 저절로 튀어나오는 주제예요. 한 장 뽑아 그 이야기를 나눠요.","items":["어제 본 영상 이야기","좋아하는 커피 메뉴","요즘 하는 운동","최근에 산 물건","주말에 간 맛집","내 휴대폰 자랑","좋아하는 게임","편의점에서 자주 사는 것","가 보고 싶은 여행지","요즘 보는 드라마","내 컴퓨터 이야기","좋아하는 빵과 후식","오늘 회사나 학교에서 한 일","즐겨 듣는 노래","옷을 살 때 보는 것","좋아하는 운동 경기","자주 쓰는 앱","어제 먹은 저녁"]},"talk":[{"who":"A","say":"\"지금부터 10분, 우리말만 쓰기!\""},{"who":"B","say":"\"좋아. 어제 뭐 했어?\""},{"who":"C","say":"\"집에서 영화 봤지.\""},{"who":"D","say":"\"나는 친구랑 카페 갔어.\""},{"who":"A","say":"\"'카페' 나왔다. D 걸렸어!\""},{"who":"B","say":"\"오케이, 인정.\""},{"who":"C","say":"\"'오케이'도 외래어야. B도 걸렸다!\""}],"pens":{"standard":"외래어를 쓴 사람이 한 잔.","mild":"외래어를 쓴 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 그 외래어를 우리말로 바꿔 세 번 외쳐요.","flirt":"걸린 사람은 옆 사람을 우리말로만 칭찬해요."},"poll":{"q":"\"버스\"처럼 바꿀 우리말이 없는 외래어는?","a":"그래도 걸린다","b":"바꿀 말이 없으면 봐준다"},"penalties":["방금 쓴 외래어를 우리말로 바꿔 말하기","1분 동안 사극 말투로 말하기","외래어 없이 자기소개 하기","다음 판 시간 재기 담당","\"아메리카노\"를 우리말로 설명하기","걸린 단어로 삼행시 짓기"],"info":{"title":"자주 걸리는 말과 바꿔 말하기","help":"입에 붙은 외래어예요. 미리 우리말로 바꿔 두면 덜 걸려요.","rows":[["파이팅","힘내자"],["오케이","좋아, 알겠어"],["땡큐","고마워"],["쏘리","미안해"],["카페","찻집"],["메뉴","차림표"],["테이블","탁자, 상"],["컵","잔"],["게임","놀이"],["룰","규칙"],["팀","편"],["패스","넘기기"],["타임","잠깐"],["스타트","시작"],["원샷","한 번에 비우기"],["엘리베이터","승강기"],["핸드폰","손전화"],["치킨","닭튀김"]]},"timer":{"sec":600,"label":"우리말만 쓰는 시간 10분"},"play":"deck","video":"/video/hunminjeongeum.mp4?v=1","poster":"/video/hunminjeongeum.jpg?v=1","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["frying-pan","perfect-pitch"]};</script>
-<script src="/assets/data.js?v=5fa48a9e"></script>
-<script src="/assets/app.js?v=78f79e43"></script>
+<script src="/assets/data.js?v=ce499e49"></script>
+<script src="/assets/app.js?v=09fc723e"></script>
 </body>
 </html>

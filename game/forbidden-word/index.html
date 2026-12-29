@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="553b03309c">
+<html lang="ko" data-build="5e47aa9329">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,16 +26,16 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.9d7791e5.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.6c9b0384.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=b4cfac93">
-<link rel="stylesheet" href="/assets/app.css?v=44f8b017">
+<link rel="preload" href="/assets/fonts/plex-400-korean.f22e5de8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.6dc05ceb.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=22a1232a">
+<link rel="stylesheet" href="/assets/app.css?v=358a66e2">
 </head>
 <body data-page="game" data-game="forbidden-word">
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath><g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
-    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/game/question-cards/">질문 카드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
+    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/shorts/">영상</a><a href="/play/">진행 모드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
     <div class="top-right"><button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
@@ -43,7 +43,7 @@
 <section class="detail" id="detail">
   <div class="wrap">
     <a class="back" href="/#games">← 게임 목록</a>
-    <div class="d-head k-secret"><span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-forbidden-word"/></svg><i>역할</i></span><div><h1 id="d-name">금지어 게임</h1>
+    <div class="d-head k-secret"><span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-forbidden-word"/></svg><i>역할</i></span><div><h1 id="d-name">금지어 게임</h1>
     <p class="lead" id="d-one">나만 모르는 내 금지어를 말하면 걸려요</p></div></div>
     <div class="meta" id="d-meta"><span>3~12명</span><span>15분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span><span class="vid">영상</span></div>
     <div class="d-body">
@@ -139,6 +139,7 @@
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
+          <button class="btn line" type="button" data-fav="forbidden-word" data-fav-text aria-pressed="false">찜하기</button>
           <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
         <div id="copy-fallback" hidden>
@@ -153,7 +154,7 @@
   <div class="wrap">
     <h2>다음 코스 추천</h2>
     <p class="more-lead">이 게임 다음에 이어서 하기 좋은 게임이에요.</p>
-    <div class="grid two"><article class="g k-rhythm"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-bunny"/></svg><i>박자</i></span><a href="/game/bunny/"><h3>바니바니</h3><p>&quot;바니바니&quot;와 &quot;당근당근&quot;을 박자에 맞춰</p></a><div class="gfoot"><span class="gmeta"><b>4~12명</b><span>5분</span><span>어려움</span></span><button class="add" type="button" data-add="bunny" aria-pressed="false" aria-label="바니바니 세트에 담기">담기</button></div></article><article class="g k-rhythm"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-strawberry"/></svg><i>박자</i></span><a href="/game/strawberry/"><h3>딸기 게임</h3><p>박자 안에 &quot;딸기&quot;를 한 번씩 늘려 외쳐요</p></a><div class="gfoot"><span class="gmeta"><b>4~10명</b><span>5분</span><span>어려움</span></span><button class="add" type="button" data-add="strawberry" aria-pressed="false" aria-label="딸기 게임 세트에 담기">담기</button></div></article></div>
+    <div class="grid two"><article class="g k-rhythm"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-bunny"/></svg><i>박자</i></span><a href="/game/bunny/"><h3>바니바니</h3><p>&quot;바니바니&quot;와 &quot;당근당근&quot;을 박자에 맞춰</p></a><div class="gfoot"><span class="gmeta"><b>4~12명</b><span>5분</span><span>어려움</span></span><button class="fav" type="button" data-fav="bunny" aria-pressed="false" aria-label="바니바니 찜하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C5 15.5 3 12 3 8.8 C3 6 5.1 4 7.7 4 C9.5 4 11 4.9 12 6.4 C13 4.9 14.5 4 16.3 4 C18.9 4 21 6 21 8.8 C21 12 19 15.5 12 20.5 Z"/></svg></button><button class="add" type="button" data-add="bunny" aria-pressed="false" aria-label="바니바니 세트에 담기">담기</button></div></article><article class="g k-rhythm"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=a5afb14b#i-strawberry"/></svg><i>박자</i></span><a href="/game/strawberry/"><h3>딸기 게임</h3><p>박자 안에 &quot;딸기&quot;를 한 번씩 늘려 외쳐요</p></a><div class="gfoot"><span class="gmeta"><b>4~10명</b><span>5분</span><span>어려움</span></span><button class="fav" type="button" data-fav="strawberry" aria-pressed="false" aria-label="딸기 게임 찜하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C5 15.5 3 12 3 8.8 C3 6 5.1 4 7.7 4 C9.5 4 11 4.9 12 6.4 C13 4.9 14.5 4 16.3 4 C18.9 4 21 6 21 8.8 C21 12 19 15.5 12 20.5 Z"/></svg></button><button class="add" type="button" data-add="strawberry" aria-pressed="false" aria-label="딸기 게임 세트에 담기">담기</button></div></article></div>
   </div>
 </section>
 </main>
@@ -195,8 +196,8 @@
 <nav class="tabbar" aria-label="아래 메뉴">
   <a href="/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z"/></svg><span>홈</span></a>
   <a href="/#games" data-tab="games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="10.5" height="14.5" rx="2" transform="rotate(-8 8.7 12.2)"/><rect x="10" y="4.5" width="10.5" height="14.5" rx="2" transform="rotate(8 15.2 11.7)"/></svg><span>게임</span></a>
-  <a class="tab-main" href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙 뽑기</span></a>
-  <a href="/tools/" data-tab="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9 V9.1 M12 12 V12.1 M15 15 V15.1"/></svg><span>도구</span></a>
+  <a class="tab-main" href="/shorts/" data-tab="shorts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5 L18 12 L9 17.5 Z"/></svg><span>영상</span></a>
+  <a href="/#draw" data-tab="draw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M12 8 V13.5 M12 16.8 V17"/></svg><span>벌칙</span></a>
   <button type="button" id="tab-set" data-tab="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 H17 V20 L12 16 L7 20 Z"/></svg><span>내 세트</span></button>
 </nav>
 <div class="tray" id="tray" hidden>
@@ -204,6 +205,7 @@
     <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
     <div class="tray-act">
       <button class="btn" type="button" id="set-link">세트 링크 복사</button>
+      <button class="tray-clear" type="button" id="tray-keep">저장</button>
       <button class="tray-clear" type="button" id="set-copy">규칙 글 복사</button>
       <button class="tray-clear" type="button" id="set-clear">비우기</button>
     </div>
@@ -214,7 +216,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"forbidden-word","name":"금지어 게임","one":"나만 모르는 내 금지어를 말하면 걸려요","sit":["friends","campus","work","couples"],"min":3,"max":12,"gen":"both","level":2,"nonalc":true,"time":"15분","cards":["사람마다 금지어를 하나씩 정해요. 자기 금지어는 본인만 몰라요.","평소처럼 대화하면서 상대가 금지어를 말하도록 유도해요.","자기 금지어를 말한 사람은 그때마다 걸려요.","정한 시간이 끝나면 금지어를 공개하고, 가장 많이 걸린 사람이 벌칙을 받아요."],"variant":"말 대신 \"머리 만지기\", \"팔짱 끼기\" 같은 금지 행동으로 해도 돼요.","ex":["A의 금지어는 \"진짜\", B의 금지어는 \"아니\"예요. 본인들만 몰라요.","C가 A에게 \"어제 그 얘기 사실이야?\" 하고 물어요.","A가 \"진짜야!\"라고 답해서 걸려요."],"var":[{"q":"금지어가 다른 말 속에 들어 있다면?","a":"글자가 그대로 들어가면 걸려요. \"진짜로\"도 \"진짜\"에 걸려요."},{"q":"남의 금지어를 알려 줬다면?","a":"알려 준 사람이 걸려요."}],"modes":{"mild":"걸릴 때마다 벌칙 없이 횟수만 세고, 끝날 때 가장 많이 걸린 한 명만 벌칙 카드를 뽑아요.","comic":"걸린 사람은 그 자리에서 자기 금지어가 무엇일지 한 번 추측해요. 틀리면 한 번 더 걸려요."},"kind":"secret","tool":{"type":"secret","sub":"taboo","label":"금지어 카드","help":"한 명씩 눈을 감고, 그 사람의 금지어를 나머지에게만 보여 줘요.","items":["진짜","아니","근데","그래서","대박","맞아","그냥","완전","약간","솔직히","일단","아마","정말","오늘","어제","우리","이거","저기","좋아","웃겨","있잖아","그러니까","어쨌든","혹시","사실","원래","갑자기","역시","설마","당연하지"]},"talk":[{"who":"모두","say":"금지어 카드를 한 명씩 정해요. A의 금지어는 \"진짜\", B의 금지어는 \"아니\"예요."},{"who":"C","say":"A에게 \"어제 그 얘기 사실이야?\""},{"who":"A","say":"\"진짜야!\""},{"who":"모두","say":"\"걸렸다! A 한 번.\""},{"who":"A","say":"\"내 금지어가 뭐지... 사실? 어제?\""},{"who":"B","say":"\"아니, 그건 말 못 해.\""},{"who":"모두","say":"\"B도 걸렸다!\" B의 금지어가 \"아니\"였거든요."}],"pens":{"standard":"자기 금지어를 말할 때마다 한 모금. 끝날 때 가장 많이 걸린 사람이 한 잔.","mild":"가장 많이 걸린 한 명만 벌칙 카드 한 장.","comic":"걸린 사람은 자기 금지어를 추측해요. 틀리면 한 번 더 걸려요."},"poll":{"q":"언제 끝내나요?","a":"시간을 정해 두고 끝낸다","b":"누군가 세 번 걸리면 끝낸다"},"penalties":["자기 금지어로 삼행시 짓기","금지어를 넣어 문장 세 개 말하기","다음 판 금지어 카드 돌리기","1분 동안 고개로만 대답하기","가장 교묘하게 유도한 사람 칭찬하기","다음 판 시간 재기"],"timer":{"sec":900,"label":"대화 시간 15분"},"play":"secret","video":"/video/forbidden-word.mp4?v=1","poster":"/video/forbidden-word.jpg?v=1","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["bunny","strawberry"]};</script>
-<script src="/assets/data.js?v=5fa48a9e"></script>
-<script src="/assets/app.js?v=78f79e43"></script>
+<script src="/assets/data.js?v=ce499e49"></script>
+<script src="/assets/app.js?v=09fc723e"></script>
 </body>
 </html>

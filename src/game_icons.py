@@ -90,6 +90,7 @@ EXTRA = {
     't-order': ''.join(f'<circle cx="10" cy="{y}" r="6.5" fill="{c}" {S}/><path d="M21 {y} H43" fill="none" stroke="{K}" stroke-width="3.4" stroke-linecap="round"/>' for y, c in ((10, R), (24, G), (38, F))) + T(10, 13.8, 1, 10) + T(10, 27.8, 2, 10, K) + T(10, 41.8, 3, 10),
     't-team': f'<circle cx="11" cy="14" r="6" fill="{R}" {S}/><circle cx="11" cy="34" r="6" fill="{R}" {S}/><circle cx="37" cy="14" r="6" fill="{F}" {S}/><circle cx="37" cy="34" r="6" fill="{F}" {S}/><path d="M24 4 V44" fill="none" stroke="{K}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 5"/>',
     't-draw': f'<rect x="13" y="5" width="26" height="38" rx="5" fill="{G}" {S} transform="rotate(9 26 24)"/><rect x="8" y="5" width="26" height="38" rx="5" fill="{W}" stroke="{R}" stroke-width="3.4"/><path d="M21 14 V26" fill="none" stroke="{R}" stroke-width="4.6" stroke-linecap="round"/><circle cx="21" cy="33" r="2.7" fill="{R}"/>',
+    't-play': f'<rect x="5" y="7" width="38" height="34" rx="8" fill="{F}" {S}/><path d="M19 16 L33 24 L19 32 Z" fill="{G}" {S}/><circle cx="12" cy="13" r="1.8" fill="{W}"/><circle cx="18" cy="13" r="1.8" fill="{W}"/>',
 }
 
 
