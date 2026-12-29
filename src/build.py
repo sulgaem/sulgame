@@ -94,7 +94,6 @@ def head(title, desc, path, image='/og.png', extra=''):
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png">
-<link rel="icon" type="image/svg+xml" href="{ICON}">
 <link rel="alternate" type="application/rss+xml" title="술껨 새 게임" href="/rss.xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1E5A43">
@@ -183,7 +182,7 @@ def footer():
       <a href="/#install">앱처럼 설치</a>
       {contact}
     </nav>
-    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라오며, 그 전까지는 자막 미리보기를 볼 수 있습니다.</p>
+    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라옵니다.</p>
     <p>게임은 온 가족이 함께, 술 벌칙은 성인만. 미성년자나 못 마시는 사람은 술 없이 벌칙으로 즐겨 주세요. 지나친 음주는 건강에 해롭습니다.</p>
     <p>© 술껨</p>
   </div>
@@ -202,9 +201,11 @@ def scripts():
 
 
 def card(g):
-    return (f'<article class="g"><a href="/game/{g["id"]}/"><h3>{e(g["name"])}</h3><p>{e(g["one"])}</p>'
-            f'<div class="meta">{meta_html(g)}</div></a>'
-            f'<button class="add" type="button" data-add="{g["id"]}" aria-pressed="false">세트에 담기</button></article>')
+    # 목록 카드: 제목과 한 줄 설명, 아래에 인원·시간·난이도와 담기 버튼. 카드 어디를 눌러도 게임으로 갑니다.
+    tags = ('<i class="tag soft">술 없이 가능</i>' if g['nonalc'] else '') + ('<i class="tag vid">영상</i>' if g.get('video') else '')
+    return (f'<article class="g"><a href="/game/{g["id"]}/"><h3>{e(g["name"])}</h3><p>{e(g["one"])}</p></a>'
+            f'<div class="gfoot"><span class="gmeta"><b>{people(g)}</b><span>{e(g["time"])}</span><span>{LEVEL[str(g["level"])]}</span></span>{tags}'
+            f'<button class="add" type="button" data-add="{g["id"]}" aria-pressed="false" aria-label="{e(g["name"])} 세트에 담기">담기</button></div></article>')
 
 
 def home():
@@ -453,7 +454,7 @@ def game(g):
     <h1 id="d-name">{e(g['name'])}</h1>
     <p class="lead" id="d-one">{e(g['one'])}</p>
     <div class="meta" id="d-meta">{meta_html(g)}</div>
-    <div class="d-body">
+    <div class="d-body{"" if has_video else " novid"}">
       <div class="vwrap{" has-video" if has_video else ""}">
         <div class="video" id="player">
           <video id="vid"{vid_attr} playsinline controls preload="metadata"></video>
@@ -638,7 +639,7 @@ ABOUT = f'''    <p class="lead">술껨은 술자리 게임 규칙을 20초 영�
     <h2>게임 규칙에 대하여</h2>
     <p>규칙은 널리 알려진 기본 룰을 기준으로 정리했습니다. 지역과 모임마다 다를 수 있어서 게임마다 변형 룰을 함께 적어 둡니다.</p>
     <h2>영상에 대하여</h2>
-    <p>술껨의 게임 영상은 생성형 인공지능으로 만듭니다. 영상에 나오는 인물은 모두 가상의 인물이며, 해당 영상에는 "AI로 만든 영상" 표시가 붙습니다. 영상이 아직 없는 게임은 자막 미리보기로 대신합니다.</p>
+    <p>술껨의 게임 영상은 생성형 인공지능으로 만듭니다. 영상에 나오는 인물은 모두 가상의 인물이며, 해당 영상에는 "AI로 만든 영상" 표시가 붙습니다. 영상이 아직 없는 게임은 규칙 카드와 실전 대화로 설명합니다.</p>
     <h2>문의</h2>
     <p>{CONTACT_LINE}</p>
 '''

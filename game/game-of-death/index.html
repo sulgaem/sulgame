@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="76405a801e">
+<html lang="ko" data-build="6131fd2711">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,6 @@
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23D62A2A'/%3E%3Cpath d='M19 15h26l-4 34H23z' fill='%23FFFDF8' stroke='%23FFFDF8' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='%23D62A2A' stroke='%23D62A2A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="술껨 새 게임" href="/rss.xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1E5A43">
@@ -30,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/plex-400-korean.0acb7ffe.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bhs-korean.dc7a3689.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=2bd17972">
-<link rel="stylesheet" href="/assets/app.css?v=c892a383">
+<link rel="stylesheet" href="/assets/app.css?v=454e5357">
 </head>
 <body data-page="game" data-game="game-of-death">
 <header class="top">
@@ -46,7 +45,7 @@
     <h1 id="d-name">더 게임 오브 데스</h1>
     <p class="lead" id="d-one">손가락이 가리키는 대로 숫자만큼 이동</p>
     <div class="meta" id="d-meta"><span>5명 이상</span><span>3분</span><span>난이도 보통</span><span>또래끼리</span></div>
-    <div class="d-body">
+    <div class="d-body novid">
       <div class="vwrap">
         <div class="video" id="player">
           <video id="vid" hidden playsinline controls preload="metadata"></video>
@@ -144,7 +143,7 @@
   <div class="wrap">
     <h2>다음 코스 추천</h2>
     <p class="more-lead">이 게임 다음에 이어서 하기 좋은 게임이에요.</p>
-    <div class="grid two"><article class="g"><a href="/game/frying-pan/"><h3>프라이팬 놀이</h3><p>불린 숫자만큼 박자에 맞춰 내 이름 외치기</p><div class="meta"><span>4~10명</span><span>5분</span><span>난이도 어려움</span><span>또래끼리</span></div></a><button class="add" type="button" data-add="frying-pan" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/perfect-pitch/"><h3>절대음감</h3><p>한 글자씩 옮겨 가며 높게 말하기</p><div class="meta"><span>3명 이상</span><span>5분</span><span>난이도 어려움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="perfect-pitch" aria-pressed="false">세트에 담기</button></article></div>
+    <div class="grid two"><article class="g"><a href="/game/frying-pan/"><h3>프라이팬 놀이</h3><p>불린 숫자만큼 박자에 맞춰 내 이름 외치기</p></a><div class="gfoot"><span class="gmeta"><b>4~10명</b><span>5분</span><span>어려움</span></span><button class="add" type="button" data-add="frying-pan" aria-pressed="false" aria-label="프라이팬 놀이 세트에 담기">담기</button></div></article><article class="g"><a href="/game/perfect-pitch/"><h3>절대음감</h3><p>한 글자씩 옮겨 가며 높게 말하기</p></a><div class="gfoot"><span class="gmeta"><b>3명 이상</b><span>5분</span><span>어려움</span></span><i class="tag soft">술 없이 가능</i><button class="add" type="button" data-add="perfect-pitch" aria-pressed="false" aria-label="절대음감 세트에 담기">담기</button></div></article></div>
   </div>
 </section>
 </main>
@@ -172,7 +171,7 @@
       <a href="/#install">앱처럼 설치</a>
       
     </nav>
-    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라오며, 그 전까지는 자막 미리보기를 볼 수 있습니다.</p>
+    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라옵니다.</p>
     <p>게임은 온 가족이 함께, 술 벌칙은 성인만. 미성년자나 못 마시는 사람은 술 없이 벌칙으로 즐겨 주세요. 지나친 음주는 건강에 해롭습니다.</p>
     <p>© 술껨</p>
   </div>
@@ -198,6 +197,6 @@
 </div>
 <script>window.SULGAME_GAME={"id":"game-of-death","name":"더 게임 오브 데스","one":"손가락이 가리키는 대로 숫자만큼 이동","sit":["campus","friends"],"min":5,"max":99,"gen":"peer","level":2,"nonalc":false,"time":"3분","cards":["구호가 끝나는 순간 모두가 동시에 한 사람을 가리켜요.","술래가 숫자 하나를 외쳐요.","술래부터 손가락이 가리키는 사람을 따라 그 숫자만큼 넘어가요.","마지막에 지목된 사람이 걸려요."],"variant":"서로를 가리킨 두 사람 사이만 오가다 끝나도 그대로 인정해요.","ex":["모두 동시에 한 사람을 가리켜요.","술래: \"5!\"","술래부터 손가락을 따라 다섯 번 넘어가서 도착한 사람이 걸려요."],"var":[{"q":"아무도 가리키지 않은 사람이 있다면?","a":"상관없어요. 손가락을 따라 이동만 해요."},{"q":"가리키는 타이밍이 늦었다면?","a":"늦게 가리킨 사람이 걸리고 다시 시작해요."}],"modes":{"mild":"숫자를 5 이하로만 외쳐요.","comic":"걸린 사람은 다음 판에서 두 손으로 두 사람을 가리켜요. 술래가 갈 방향을 골라요.","flirt":"서로를 가리킨 두 사람은 짠 하고 같이 마셔요."},"chant":["신난다","재미난다","더 게임","오브 데스"],"kind":"rhythm","talk":[{"who":"모두","say":"\"신난다 재미난다 더 게임 오브 데스!\" 구호가 끝나는 순간 한 명씩 가리켜요."},{"who":"모두","say":"A는 C를, B는 D를, C는 B를, D는 B를 가리켰어요."},{"who":"A","say":"\"4!\""},{"who":"모두","say":"A부터 손가락을 따라가요. \"하나\" C, \"둘\" B, \"셋\" D, \"넷\" B."},{"who":"B","say":"\"아, 나네.\""}],"pens":{"standard":"마지막에 지목된 사람이 한 잔.","mild":"마지막에 지목된 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 다음 판에서 두 손으로 두 사람을 가리켜요.","flirt":"걸린 사람은 자기를 가리킨 사람과 같이 건배해요."},"poll":{"q":"술래가 부를 수 있는 숫자는?","a":"인원수의 두 배까지","b":"제한 없음"},"penalties":["다음 판 술래 맡기","다음 판은 눈 감고 가리키기","걸린 숫자만큼 박수 치기","다음 판 구호 혼자 외치기","양손으로 두 사람 가리키기","자기를 가리킨 사람 칭찬 한 가지"],"next":["frying-pan","perfect-pitch"]};</script>
 <script src="/assets/data.js?v=44d785bb"></script>
-<script src="/assets/app.js?v=da88ce0a"></script>
+<script src="/assets/app.js?v=1b07c25d"></script>
 </body>
 </html>

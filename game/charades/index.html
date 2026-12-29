@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="76405a801e">
+<html lang="ko" data-build="6131fd2711">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,6 @@
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23D62A2A'/%3E%3Cpath d='M19 15h26l-4 34H23z' fill='%23FFFDF8' stroke='%23FFFDF8' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='%23D62A2A' stroke='%23D62A2A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="술껨 새 게임" href="/rss.xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1E5A43">
@@ -30,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/plex-400-korean.0acb7ffe.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bhs-korean.dc7a3689.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=2bd17972">
-<link rel="stylesheet" href="/assets/app.css?v=c892a383">
+<link rel="stylesheet" href="/assets/app.css?v=454e5357">
 </head>
 <body data-page="game" data-game="charades">
 <header class="top">
@@ -46,7 +45,7 @@
     <h1 id="d-name">몸으로 말해요</h1>
     <p class="lead" id="d-one">말 없이 몸으로만 제시어 설명하기</p>
     <div class="meta" id="d-meta"><span>4~20명</span><span>10분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div>
-    <div class="d-body">
+    <div class="d-body novid">
       <div class="vwrap">
         <div class="video" id="player">
           <video id="vid" hidden playsinline controls preload="metadata"></video>
@@ -151,7 +150,7 @@
   <div class="wrap">
     <h2>다음 코스 추천</h2>
     <p class="more-lead">이 게임 다음에 이어서 하기 좋은 게임이에요.</p>
-    <div class="grid two"><article class="g"><a href="/game/four-letters/"><h3>네 글자 이어말하기</h3><p>앞 두 글자를 듣고 뒤 두 글자 잇기</p><div class="meta"><span>2명 이상</span><span>5분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="four-letters" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/forbidden-word/"><h3>금지어 게임</h3><p>나만 모르는 내 금지어를 말하면 걸려요</p><div class="meta"><span>3~12명</span><span>15분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="forbidden-word" aria-pressed="false">세트에 담기</button></article></div>
+    <div class="grid two"><article class="g"><a href="/game/four-letters/"><h3>네 글자 이어말하기</h3><p>앞 두 글자를 듣고 뒤 두 글자 잇기</p></a><div class="gfoot"><span class="gmeta"><b>2명 이상</b><span>5분</span><span>보통</span></span><i class="tag soft">술 없이 가능</i><button class="add" type="button" data-add="four-letters" aria-pressed="false" aria-label="네 글자 이어말하기 세트에 담기">담기</button></div></article><article class="g"><a href="/game/forbidden-word/"><h3>금지어 게임</h3><p>나만 모르는 내 금지어를 말하면 걸려요</p></a><div class="gfoot"><span class="gmeta"><b>3~12명</b><span>15분</span><span>보통</span></span><i class="tag soft">술 없이 가능</i><button class="add" type="button" data-add="forbidden-word" aria-pressed="false" aria-label="금지어 게임 세트에 담기">담기</button></div></article></div>
   </div>
 </section>
 </main>
@@ -179,7 +178,7 @@
       <a href="/#install">앱처럼 설치</a>
       
     </nav>
-    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라오며, 그 전까지는 자막 미리보기를 볼 수 있습니다.</p>
+    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라옵니다.</p>
     <p>게임은 온 가족이 함께, 술 벌칙은 성인만. 미성년자나 못 마시는 사람은 술 없이 벌칙으로 즐겨 주세요. 지나친 음주는 건강에 해롭습니다.</p>
     <p>© 술껨</p>
   </div>
@@ -205,6 +204,6 @@
 </div>
 <script>window.SULGAME_GAME={"id":"charades","name":"몸으로 말해요","one":"말 없이 몸으로만 제시어 설명하기","sit":["family","friends","work","reunion","couples"],"min":4,"max":20,"gen":"both","level":1,"nonalc":true,"time":"10분","cards":["두 팀으로 나눠요. 한 명이 앞에 나와 제시어를 혼자 확인해요.","말과 소리 없이 몸짓으로만 제시어를 설명해요.","같은 팀이 맞히면 다음 제시어로 넘어가요. 어려우면 \"통과\"할 수 있어요.","1분 동안 더 많이 맞힌 팀이 이기고, 진 팀이 벌칙을 받아요."],"variant":"팀을 나누기 어려우면 한 명씩 나와 모두가 맞히고, 가장 오래 걸린 사람이 걸리는 것으로 해요.","ex":["A가 제시어 \"수영\"을 보고 팔을 휘저어요.","같은 팀이 \"수영!\" 하고 맞혀서 다음 제시어로 넘어가요.","다음 제시어에서 A가 무심코 \"아니!\"라고 말해서 그 문제는 무효가 돼요."],"var":[{"q":"설명하다가 말이나 소리를 냈다면?","a":"그 제시어는 무효예요. 다음 제시어로 넘어가요."},{"q":"물건이나 글자를 가리켰다면?","a":"반칙이에요. 그 제시어는 무효예요."}],"modes":{"mild":"동물과 운동처럼 쉬운 제시어만 써요. 통과는 무제한이에요.","comic":"제시어가 상황극이에요. 과장할수록 잘 맞혀요."},"kind":"deck","tool":{"type":"deck","label":"제시어 카드","help":"설명하는 사람만 화면을 봐요. 맞히면 \"다음 카드\", 어려우면 넘겨요.","items":["수영","줄넘기","양치질","낚시","운전","요리사","사진 찍기","볼링","라면 먹기","지하철 손잡이 잡기","엘리베이터 기다리기","우산 쓰기","피아노 치기","코끼리","펭귄","캥거루","축구 골키퍼","택배 받기","셀카 찍기","눈사람 만들기"],"byMode":{"mild":["토끼","코끼리","원숭이","펭귄","고양이","수영","축구","줄넘기","야구","자전거 타기","세수하기","밥 먹기","잠자기","윷놀이","절하기"],"comic":["지하철에서 졸다가 내릴 역을 지나친 사람","뜨거운 고구마를 먹는 사람","모기와 싸우는 사람","와이파이가 끊겨서 화난 사람","매운 떡볶이를 먹고 물을 찾는 사람","알람을 끄고 다시 자는 사람","다리에 쥐가 난 사람","택배 상자를 못 열어 애쓰는 사람","미끄러운 빙판길을 걷는 사람","엘리베이터 문에 낀 사람","무서운 영화를 보는 사람","젖은 양말을 밟은 사람","졸다가 책상에 머리를 박은 사람","너무 신 레몬을 먹은 사람","강아지에게 끌려가는 사람","버스를 놓쳐서 뛰는 사람"]}},"talk":[{"who":"진행자","say":"\"A팀부터, 1분 시작!\""},{"who":"A","say":"제시어 \"수영\"을 보고 팔을 크게 휘저어요."},{"who":"B","say":"\"수영!\""},{"who":"A","say":"다음 제시어 \"낚시\". 줄을 던지는 시늉을 해요."},{"who":"B","say":"\"줄넘기? 채찍?\""},{"who":"A","say":"답답해서 \"아니, 낚시!\""},{"who":"모두","say":"\"말했다! 그 문제는 무효.\""}],"pens":{"standard":"진 팀이 한 잔씩.","mild":"진 팀이 벌칙 카드 한 장.","comic":"진 팀은 이긴 팀이 고른 제시어를 다 같이 몸으로 표현해요."},"poll":{"q":"소리를 내도 되나요?","a":"말도 소리도 안 된다","b":"\"멍멍\" 같은 소리는 된다"},"penalties":["이긴 팀이 고른 제시어를 몸으로 표현하기","다음 판 시간 재기","방금 못 맞힌 제시어 다시 설명하기","가장 잘한 사람에게 박수 열 번","다음 판 첫 설명 맡기","동물 하나를 10초 동안 흉내 내기"],"timer":{"sec":60,"label":"설명 시간 1분"},"how":[{"tag":"휴대폰 하나","text":"설명하는 사람만 화면을 봐요. 타이머를 누르고 시작하고, 맞히면 다음 카드로 넘겨요."},{"tag":"팀 대항","text":"커플 모임이나 가족은 두 팀으로 나눠요. 한 팀이 끝나면 휴대폰을 상대 팀에 넘겨요."}],"next":["four-letters","forbidden-word"]};</script>
 <script src="/assets/data.js?v=44d785bb"></script>
-<script src="/assets/app.js?v=da88ce0a"></script>
+<script src="/assets/app.js?v=1b07c25d"></script>
 </body>
 </html>

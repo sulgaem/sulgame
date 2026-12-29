@@ -61,7 +61,10 @@
     return '<span>' + people(g) + '</span><span>' + g.time + '</span><span>난이도 ' + LEVEL[g.level] + '</span><span>' + GEN[g.gen] + '</span>' + (g.nonalc ? '<span class="soft">술 없이도 가능</span>' : '') + (g.video ? '<span class="vid">영상</span>' : '');
   }
   function cardHTML(g) {
-    return '<article class="g"><a href="/game/' + g.id + '/"><h3>' + g.name + '</h3><p>' + g.one + '</p><div class="meta">' + metaHTML(g) + '</div></a><button class="add" type="button" data-add="' + g.id + '"></button></article>';
+    return '<article class="g"><a href="/game/' + g.id + '/"><h3>' + g.name + '</h3><p>' + g.one + '</p></a>'
+      + '<div class="gfoot"><span class="gmeta"><b>' + people(g) + '</b><span>' + g.time + '</span><span>' + LEVEL[g.level] + '</span></span>'
+      + (g.nonalc ? '<i class="tag soft">술 없이 가능</i>' : '') + (g.video ? '<i class="tag vid">영상</i>' : '')
+      + '<button class="add" type="button" data-add="' + g.id + '" aria-label="' + g.name + ' 세트에 담기"></button></div></article>';
   }
 
   function renderList() {
@@ -98,7 +101,7 @@
     document.querySelectorAll('[data-add]').forEach(b => {
       const on = state.set.includes(b.dataset.add);
       b.setAttribute('aria-pressed', on);
-      b.textContent = on ? '담았어요' : '세트에 담기';
+      b.textContent = on ? '담았어요' : '담기';
     });
     const d = $('#d-add');
     if (d && current) {

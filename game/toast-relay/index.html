@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="76405a801e">
+<html lang="ko" data-build="6131fd2711">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,6 @@
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23D62A2A'/%3E%3Cpath d='M19 15h26l-4 34H23z' fill='%23FFFDF8' stroke='%23FFFDF8' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='%23D62A2A' stroke='%23D62A2A' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="술껨 새 게임" href="/rss.xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1E5A43">
@@ -30,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/plex-400-korean.0acb7ffe.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bhs-korean.dc7a3689.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=2bd17972">
-<link rel="stylesheet" href="/assets/app.css?v=c892a383">
+<link rel="stylesheet" href="/assets/app.css?v=454e5357">
 </head>
 <body data-page="game" data-game="toast-relay">
 <header class="top">
@@ -46,7 +45,7 @@
     <h1 id="d-name">건배사 릴레이</h1>
     <p class="lead" id="d-one">제시어 삼행시로 건배사를 이어 가요</p>
     <div class="meta" id="d-meta"><span>3명 이상</span><span>10분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div>
-    <div class="d-body">
+    <div class="d-body novid">
       <div class="vwrap">
         <div class="video" id="player">
           <video id="vid" hidden playsinline controls preload="metadata"></video>
@@ -152,7 +151,7 @@
   <div class="wrap">
     <h2>다음 코스 추천</h2>
     <p class="more-lead">이 게임 다음에 이어서 하기 좋은 게임이에요.</p>
-    <div class="grid two"><article class="g"><a href="/game/perfect-pitch/"><h3>절대음감</h3><p>한 글자씩 옮겨 가며 높게 말하기</p><div class="meta"><span>3명 이상</span><span>5분</span><span>난이도 어려움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="perfect-pitch" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/subway/"><h3>지하철 게임</h3><p>호선 하나 정하고 역 이름 이어 말하기</p><div class="meta"><span>3명 이상</span><span>5분</span><span>난이도 보통</span><span>누구나</span></div></a><button class="add" type="button" data-add="subway" aria-pressed="false">세트에 담기</button></article></div>
+    <div class="grid two"><article class="g"><a href="/game/perfect-pitch/"><h3>절대음감</h3><p>한 글자씩 옮겨 가며 높게 말하기</p></a><div class="gfoot"><span class="gmeta"><b>3명 이상</b><span>5분</span><span>어려움</span></span><i class="tag soft">술 없이 가능</i><button class="add" type="button" data-add="perfect-pitch" aria-pressed="false" aria-label="절대음감 세트에 담기">담기</button></div></article><article class="g"><a href="/game/subway/"><h3>지하철 게임</h3><p>호선 하나 정하고 역 이름 이어 말하기</p></a><div class="gfoot"><span class="gmeta"><b>3명 이상</b><span>5분</span><span>보통</span></span><button class="add" type="button" data-add="subway" aria-pressed="false" aria-label="지하철 게임 세트에 담기">담기</button></div></article></div>
   </div>
 </section>
 </main>
@@ -180,7 +179,7 @@
       <a href="/#install">앱처럼 설치</a>
       
     </nav>
-    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라오며, 그 전까지는 자막 미리보기를 볼 수 있습니다.</p>
+    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라옵니다.</p>
     <p>게임은 온 가족이 함께, 술 벌칙은 성인만. 미성년자나 못 마시는 사람은 술 없이 벌칙으로 즐겨 주세요. 지나친 음주는 건강에 해롭습니다.</p>
     <p>© 술껨</p>
   </div>
@@ -206,6 +205,6 @@
 </div>
 <script>window.SULGAME_GAME={"id":"toast-relay","name":"건배사 릴레이","one":"제시어 삼행시로 건배사를 이어 가요","sit":["family","work","reunion"],"min":3,"max":99,"gen":"both","level":2,"nonalc":true,"time":"10분","cards":["첫 사람이 \"새해복\"처럼 세 글자 제시어를 정해요.","옆 사람이 그 제시어로 삼행시 건배사를 지어요.","모두가 잔을 들고 건배하면 통과, 5초 넘게 막히면 걸려요.","통과한 사람이 다음 제시어를 정해요."],"variant":"회식에서는 팀 이름이나 올해 목표를 제시어로 써 보세요.","ex":["제시어는 \"새해복\".","\"새해에는, 해마다, 복 받으세요!\" 모두 건배.","다음 사람이 5초 넘게 막혀서 걸려요."],"var":[{"q":"삼행시가 말이 안 된다면?","a":"절반 넘는 사람이 잔을 들면 통과예요."},{"q":"5초는 누가 세나요?","a":"제시어를 낸 사람이 손가락으로 세요."}],"modes":{"mild":"잔에 음료를 채워도 돼요. 제시어는 가족 이름이나 새해 소망으로 해요.","comic":"건배사를 사극 말투나 아나운서 말투로 해야 해요.","flirt":"옆 사람 이름을 제시어로 칭찬 삼행시를 지어요."},"kind":"deck","tool":{"type":"quiz","label":"건배사 족보 카드","help":"제시어를 뽑아 삼행시로 건배사를 지어요. 막히면 널리 쓰는 풀이를 펼쳐 봐요.","words":{"show":"족보 보기","hide":"족보 가리기","shut":"막히면 족보를 펼쳐 보세요"},"items":[{"tag":"회식","q":"청바지","a":"청춘은 바로 지금"},{"tag":"회식","q":"소화제","a":"소통과 화합이 제일"},{"tag":"회식","q":"통통통","a":"의사소통, 운수대통, 만사형통"},{"tag":"회식","q":"아우성","a":"아름다운 우리의 성공을 위하여"},{"tag":"회식","q":"개나리","a":"계급장 떼고 나이 잊고 릴랙스"},{"tag":"회식","q":"마돈나","a":"마시고 돈 내고 나가자"},{"tag":"동창회","q":"변사또","a":"변함없는 사랑으로 또 만나자"},{"tag":"동창회","q":"빠삐용","a":"빠지지 말고 삐지지 말고 용서하며 살자"},{"tag":"동창회","q":"오바마","a":"오래오래 바라는 대로 마음먹은 대로"},{"tag":"동창회","q":"해당화","a":"해가 갈수록 당당하고 화려하게"},{"tag":"동창회","q":"재건축","a":"재미있고 건강하게 축복받으며 살자"},{"tag":"가족","q":"구구팔팔","a":"아흔아홉까지 팔팔하게"},{"tag":"가족","q":"나가자","a":"나라와 가정과 자신을 위하여"},{"tag":"가족","q":"당신멋져","a":"당당하게, 신나게, 멋지게, 져 주며 살자"},{"tag":"가족","q":"사이다","a":"사랑을 이 잔에 담아 다 함께"},{"tag":"친구","q":"진달래","a":"진하고 달콤한 내일을 위하여"},{"tag":"친구","q":"너나잘해","a":"너와 나의 잘나가는 새해를 위해"},{"tag":"친구","q":"우아미","a":"우아하고 아름다운 미래를 위하여"}]},"talk":[{"who":"A","say":"\"제시어는 청바지!\""},{"who":"B","say":"\"청! 청춘은, 바! 바로, 지! 지금부터!\""},{"who":"모두","say":"잔을 들고 \"청바지!\""},{"who":"B","say":"\"다음 제시어는 변사또.\""},{"who":"C","say":"\"변! 변함없이... 사! 사... 어...\""},{"who":"B","say":"제시어를 낸 사람이라 손가락을 접으며 세요. \"다섯, 넷, 셋, 둘, 하나.\""},{"who":"모두","say":"\"C 걸렸다!\""}],"pens":{"standard":"5초 넘게 막힌 사람이 한 잔.","mild":"막힌 사람이 벌칙 카드 한 장. 잔에는 음료를 채워도 돼요.","comic":"막힌 사람은 사극 말투로 건배사를 다시 해요.","flirt":"막힌 사람은 옆 사람 이름으로 칭찬 삼행시를 지어요."},"poll":{"q":"건배사는 어떤 형식으로 하나요?","a":"제시어 삼행시만","b":"한 줄 자유 형식도 된다"},"penalties":["사극 말투로 건배사 다시 하기","족보 카드의 건배사 하나 외워서 하기","다음 제시어 정하기","옆 사람 이름으로 삼행시","모두의 잔에 음료 채워 주기","가장 큰 목소리로 \"위하여\" 외치기"],"timer":{"sec":5,"label":"건배사 생각할 시간 5초"},"next":["perfect-pitch","subway"]};</script>
 <script src="/assets/data.js?v=44d785bb"></script>
-<script src="/assets/app.js?v=da88ce0a"></script>
+<script src="/assets/app.js?v=1b07c25d"></script>
 </body>
 </html>

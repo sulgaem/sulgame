@@ -307,19 +307,22 @@ a.today-card:hover{border-color:var(--red)}
 @media (max-width:720px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}}
 @media (prefers-reduced-motion:reduce){.beats span{transition:none}}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* 정돈: 목록 카드는 낮고 한눈에, 담기 버튼은 오른쪽 위 */
-.g{position:relative;display:block;padding:13px 16px 13px}
-.g a{gap:5px}
-.g h3{font-size:22px;padding-right:96px}
-.g p{font-size:14.5px}
-.g .add{position:absolute;top:11px;right:12px;padding:5px 10px;font-size:12.5px}
-.g .meta{gap:2px 0;font-size:13px;color:var(--muted);margin-top:2px}
-.g .meta span{background:none;padding:0;border-radius:0}
-.g .meta span:not(:last-child)::after{content:"·";margin:0 6px;color:var(--muted);font-weight:400}
-.g .meta .soft{box-shadow:none!important;color:var(--felt);font-weight:600}
-.g .meta .vid{background:none;color:var(--red-text);font-weight:700}
-:root[data-theme="dark"] .g .meta .soft{color:var(--on-felt)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g .meta .soft{color:var(--on-felt)}}
+/* 목록 카드: 흰 바탕에 조용하게. 빨간 테는 규칙 카드와 뽑은 카드에만 씁니다. */
+.g{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 16px 12px;border:1px solid var(--line);border-radius:14px;transition:border-color .12s}
+.g:hover{transform:none;box-shadow:none;border-color:var(--ink)}
+.g a{display:flex;flex-direction:column;gap:6px;flex:1;text-decoration:none}
+.g a::after{content:"";position:absolute;inset:0;border-radius:14px}
+.g h3{font-size:22px}
+.g p{font-size:14.5px;color:var(--muted);flex:1}
+.gfoot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:32px}
+.gmeta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;font-weight:500;color:var(--muted);min-width:0}
+.gmeta b{font-weight:700;color:var(--ink)}
+.tag{font-style:normal;font-size:12px;font-weight:700;line-height:1.5;border-radius:6px;padding:0 6px;white-space:nowrap}
+.tag.soft{color:var(--felt);box-shadow:inset 0 0 0 1.5px var(--felt)}
+.tag.vid{color:var(--red-text);box-shadow:inset 0 0 0 1.5px var(--red-text)}
+:root[data-theme="dark"] .tag.soft{color:var(--on-felt);box-shadow:inset 0 0 0 1.5px var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag.soft{color:var(--on-felt);box-shadow:inset 0 0 0 1.5px var(--muted)}}
+.g .add{position:relative;z-index:1;margin-left:auto;align-self:center;padding:5px 12px;font-size:13px;border-radius:999px}
 /* 첫 화면 조건 접기 */
 .fbox{margin-bottom:14px}
 .fbox summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
@@ -344,4 +347,35 @@ details.board summary::after{content:"펼치기";margin-left:auto;font-size:13px
 details.board[open] summary::after{content:"접기"}
 details.board[open] summary{margin-bottom:6px}
 @media (max-width:720px){.hero{padding-bottom:34px}.fan{height:196px;--s:80px}.fan .hw{width:110px;min-height:150px;margin-left:-55px;top:16px;padding:10px}.fan b{font-size:32px}.fan span{font-size:12.5px}}
+/* 영상이 없는 게임은 한 단으로, 규칙부터 바로 */
+.d-body.novid{grid-template-columns:minmax(0,1fr);max-width:760px;gap:18px}
+.d-body.novid .video{display:none}
+@media (min-width:900px){.vwrap.has-video{position:sticky;top:calc(var(--bar-h,0px) + 16px)}}
+/* 상자 안 제목은 또렷하게 */
+.side h3{font:700 15px/1.4 var(--body);color:var(--ink);margin-bottom:8px}
+.side .beat-help{margin-bottom:2px}
+/* 넓은 화면에서는 조건을 늘 펼쳐 두고 접기 줄을 숨깁니다 */
+@media (min-width:720px){.fbox summary{display:none}.fbox .filters{margin:0}}
+/* 첫 화면 오늘의 한 판: 휴대폰에서는 한 상자에 두 줄로 */
+@media (max-width:719px){.today-grid{gap:0;background:var(--surface);border:1.5px solid var(--line);border-radius:14px}.today-card{border:0;border-radius:0;background:none;padding:14px 16px}.today-card+.today-card{border-top:1px solid var(--line)}.today-card b{font-size:22px}.today-card #today-q{font-size:17px}}
+/* 아래쪽 전체 목록은 조용한 글 링크로 */
+.allgames ul{gap:4px 18px}
+.allgames a{background:none;border:0;border-radius:0;padding:4px 0;font-weight:500;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.allgames a:hover{text-decoration-color:var(--red)}
+/* 넓은 화면: 목록은 세 줄 맞춤, 영상 없는 게임은 왼쪽에 규칙, 오른쪽에 놀이 도구 */
+.grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.novid .shots{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.novid .shots h2{margin:0}
+@media (min-width:1000px){
+  .d-body.novid{max-width:none}
+  .novid .side{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:28px;align-items:start}
+  .novid .jump{grid-column:1/-1}
+  .novid #sec-learn{grid-column:1}
+  .novid #sec-play{grid-column:2;grid-row:2/span 3}
+  .novid #sec-judge{grid-column:1}
+  .novid .actions,.novid #copy-fallback{grid-column:1}
+  .novid .rules{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;padding-bottom:0}
+  .novid .rules .hw{min-height:170px}
+  .novid #sec-play .sec-h{margin-top:0}
+}
 
