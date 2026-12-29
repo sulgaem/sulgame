@@ -912,7 +912,32 @@
 
   document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.setname) { const x = state.sets[+t.dataset.setname]; if (x) { x.n = t.value.trim().slice(0, 20) || x.n; save(); toast('이름을 바꿨어요.'); } } });
   paintFav(); paintKeep();
-  window.SUL = { toggleSet: toggleSet, toggleFav: toggleFav, hasSet: id => state.set.includes(id), hasFav: id => state.fav.includes(id), toast: toast, people: people, track: track,
+  // 게임 도장: 해 본 게임을 이 휴대폰에만 적어 둡니다
+  const stamps = () => { try { const m = JSON.parse(localStorage.getItem('sulgame-stamps') || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } };
+  function stamp(id, on) {
+    const m = stamps(); if (on === undefined) on = !m[id];
+    if (on) m[id] = m[id] || Date.now(); else delete m[id];
+    try { localStorage.setItem('sulgame-stamps', JSON.stringify(m)); } catch (e) { /* 저장하지 못해도 화면은 그대로 */ }
+    paintStamps(); return on;
+  }
+  function paintStamps() {
+    const m = stamps(), n = GAMES.filter(g => m[g.id]).length;
+    document.querySelectorAll('[data-stamp]').forEach(b => { const on = !!m[b.dataset.stamp]; b.setAttribute('aria-pressed', on); b.textContent = on ? '도장 찍었어요' : '해 봤어요, 도장 찍기'; });
+    document.querySelectorAll('[data-stamp-id]').forEach(a => { const on = !!m[a.dataset.stampId]; a.classList.toggle('on', on); a.setAttribute('aria-label', a.textContent.trim() + (on ? ', 해 봤어요' : ', 아직 안 해 봤어요')); });
+    document.querySelectorAll('[data-stamp-count]').forEach(el => { el.textContent = n; });
+    document.querySelectorAll('[data-stamp-kind]').forEach(el => { const all = GAMES.filter(g => g.kind === el.dataset.stampKind), k = all.filter(g => m[g.id]).length; el.querySelector('span').textContent = k + ' / ' + all.length; el.classList.toggle('full', k === all.length); });
+    const tile = document.querySelector('a.tile[href="/stamps/"] span'); if (tile && n) tile.textContent = GAMES.length + '개 중 ' + n + '개';
+    const word = $('#stamp-word'); if (word) word.textContent = n === 0 ? '첫 도장을 찍어 볼까요?' : n === GAMES.length ? '전부 모았어요. 술자리 고수!' : n >= 30 ? '고수가 다 됐어요.' : n >= 10 ? '절반이 보여요.' : '좋은 출발이에요.';
+    const link = document.querySelector('.stamp-link span'); if (link) link.hidden = !n;
+  }
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-stamp]');
+    if (b) { const on = stamp(b.dataset.stamp); toast(on ? '도장을 찍었어요.' : '도장을 지웠어요.'); if (on) track('stamp_add', { game: b.dataset.stamp }); return; }
+    if (ev.target.closest('#stamp-reset')) { if (!Object.keys(stamps()).length) { toast('지울 도장이 없어요.'); return; } if (window.confirm('찍어 둔 도장을 모두 지울까요? 되돌릴 수 없어요.')) { try { localStorage.removeItem('sulgame-stamps'); } catch (e) { /* 무시 */ } paintStamps(); toast('도장을 모두 지웠어요.'); } }
+  });
+  paintStamps();
+
+  window.SUL = { stamp: stamp, stamps: stamps, toggleSet: toggleSet, toggleFav: toggleFav, hasSet: id => state.set.includes(id), hasFav: id => state.fav.includes(id), toast: toast, people: people, track: track,
     copy: (text, btn, ok) => { const no = () => toast('복사하지 못했어요. 브라우저의 공유 메뉴를 써 주세요.'); try { navigator.clipboard.writeText(text).then(() => { btn.textContent = ok; }, no); } catch (e) { no(); } } };
 
   // 술자리 도구: 한 명 뽑기, 순서 정하기, 팀 나누기. 이름은 이 기기에만 적어 둡니다.

@@ -272,8 +272,8 @@ def home():
                         for n, x in enumerate(SITS))
     video_tiles = ''.join(f'<a class="tile vid" href="/game/{g["id"]}/"><img src="/video/{g["id"]}-thumb.webp" width="300" height="400" loading="lazy" alt=""><em>20초</em><b>{e(g["name"])}</b></a>' for g in (next(x for x in GAMES if x['id'] == i) for i in FEATURED_VIDEO) if g.get('video'))
     tool_tiles = ''.join(f'<a class="tile c{c}" href="{h}">{use(sym)}<b>{t}</b><span>{d}</span></a>' for c, h, sym, t, d in (
-        (6, '/play/', 't-play', '진행 모드', '코스 짜서 한 판씩'), (1, '/tools/#bomb', 't-bomb', '폭탄 돌리기', '터지면 걸려요'), (3, '/tools/#finger', 't-finger', '손가락 뽑기', '화면에 올리면 뽑아요'), (4, '/tools/#wheel', 't-wheel', '룰렛', '돌려서 정하기'), (5, '/tools/#ladder', 't-ladder', '사다리 타기', '내려가 봐야 알아요'), (7, '/tools/#dice', 't-dice', '주사위·동전', '굴리고 던지기'), (2, '/tools/#pick', 't-pick', '한 명 뽑기', '술래 정하기'), (3, '/tools/#order', 't-order', '순서 정하기', '시작 순서'), (4, '/tools/#team', 't-team', '팀 나누기', '두 팀~네 팀'),
-        (1, '/game/question-cards/', 'i-question-cards', '질문 카드', '넘겨 가며 한 장씩'), (5, '#draw', 't-draw', '벌칙 뽑기', '카드 180장')))
+        (6, '/play/', 't-play', '진행 모드', '코스 짜서 한 판씩'), (2, '/play/?lucky=1', 't-lucky', '복불복 한 판', '게임·술래·벌칙 한 번에'), (1, '/tools/#bomb', 't-bomb', '폭탄 돌리기', '터지면 걸려요'), (3, '/tools/#finger', 't-finger', '손가락 뽑기', '화면에 올리면 뽑아요'), (4, '/tools/#wheel', 't-wheel', '룰렛', '돌려서 정하기'), (5, '/tools/#ladder', 't-ladder', '사다리 타기', '내려가 봐야 알아요'), (7, '/tools/#dice', 't-dice', '주사위·동전', '굴리고 던지기'), (2, '/tools/#pick', 't-pick', '한 명 뽑기', '술래 정하기'), (3, '/tools/#order', 't-order', '순서 정하기', '시작 순서'), (4, '/tools/#team', 't-team', '팀 나누기', '두 팀~네 팀'),
+        (1, '/game/question-cards/', 'i-question-cards', '질문 카드', '넘겨 가며 한 장씩'), (5, '#draw', 't-draw', '벌칙 뽑기', '카드 180장'), (6, '/stamps/', 't-stamp', '게임 도장판', '해 본 게임 모으기')))
     kind_groups = ''.join(
         f'<div class="kgroup k-{k}"><h4><i></i>{KIND[k]}<span>{sum(1 for g in GAMES if g["kind"] == k)}</span></h4><ul>'
         + ''.join(f'<li><a href="/game/{g["id"]}/">{e(g["name"])}</a></li>' for g in GAMES if g['kind'] == k) + '</ul></div>'
@@ -620,6 +620,7 @@ def game(g):
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
           <button class="btn line" type="button" data-fav="{g['id']}" data-fav-text aria-pressed="false">찜하기</button>
+          <button class="btn line" type="button" data-stamp="{g['id']}" aria-pressed="false">해 봤어요, 도장 찍기</button>
           <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
         <div id="copy-fallback" hidden>
@@ -775,7 +776,7 @@ PRIVACY = f'''    <p class="lead">시행일 {TODAY}</p>
     <h2>수집하는 개인정보</h2>
     <p>술껨은 회원 가입이 없으며, 이름, 연락처 같은 개인정보를 직접 수집하지 않습니다.</p>
     <h2>이용자 기기에 저장되는 정보</h2>
-    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 찜한 게임, 저장한 세트, 미리 받아 둔 영상, 진행 모드의 진행 상황, 고른 질문 묶음, 술자리 도구에 적은 이름은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 찜한 게임, 해 본 게임 도장, 저장한 세트, 미리 받아 둔 영상, 진행 모드의 진행 상황, 고른 질문 묶음, 술자리 도구에 적은 이름은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
     <h2>외부 서비스가 처리하는 정보</h2>
     <ul>
       <li>사이트는 GitHub Pages에서 제공됩니다. 접속 과정에서 GitHub이 보안과 운영을 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다.</li>
@@ -881,6 +882,29 @@ def shorts_page():
 '''
 
 
+def stamps_page():
+    use = lambda sym: f'<svg viewBox="0 0 48 48" aria-hidden="true"><use href="{ICON_URL}#{sym}"/></svg>'
+    groups = ''.join(
+        f'<section class="stamp-kind k-{k}"><h2 data-stamp-kind="{k}"><i></i>{KIND[k]} <span>0 / {sum(1 for g in GAMES if g["kind"] == k)}</span><em>다 모았어요</em></h2><div class="stamp-grid">'
+        + ''.join(f'<a class="stamp" href="/game/{g["id"]}/" data-stamp-id="{g["id"]}">{use("i-" + g["id"])}<b>{e(g["name"])}</b></a>' for g in GAMES if g['kind'] == k)
+        + '</div></section>' for k in KIND)
+    return head('게임 도장판: 해 본 술게임 모으기 · 술껨', f'술껨의 게임 {len(GAMES)}개 중 해 본 게임에 도장을 찍어 모아요. 진행 모드로 한 게임은 자동으로 찍혀요.', '/stamps/') + f'''<body data-page="stamps">
+{HEADER}<main>
+<article class="wrap stamps">
+  <a class="back" href="/">← 술껨 첫 화면</a>
+  <h1>게임 도장판</h1>
+  <p class="lead">해 본 게임에 도장을 찍어 모아요. 진행 모드로 한 게임은 자동으로 찍히고, 게임 페이지에서 직접 찍을 수도 있어요.</p>
+  <p class="stamp-total"><b data-stamp-count>0</b><span>/ {len(GAMES)}</span><em id="stamp-word">첫 도장을 찍어 볼까요?</em></p>
+  {groups}
+  <p class="beat-help">도장은 이 휴대폰에만 저장돼요. 브라우저 기록을 지우면 같이 지워져요.</p>
+  <div class="actions"><a class="btn" href="/play/">진행 모드로 도장 찍기</a><button class="btn line" type="button" id="stamp-reset">도장 모두 지우기</button></div>
+</article>
+</main>
+{footer()}{TRAY}{scripts()}</body>
+</html>
+'''
+
+
 def play_page():
     return head('술자리 진행 모드: 코스 짜서 한 판씩 · 술껨', '인원과 자리만 고르면 게임 코스를 짜 드려요. 큰 글씨로 규칙을 보고, 걸린 사람과 벌칙까지 한 화면에서 진행해요.', '/play/') + f'''<body data-page="play">
 {HEADER}<main>
@@ -919,6 +943,7 @@ def set_page():
     </div>
     <div class="setlist" id="set-list"></div>
     <div class="mine" id="mine" hidden></div>
+    <p class="stamp-link"><a href="/stamps/">게임 도장판 보기</a> <span>지금까지 <b data-stamp-count>0</b>개 해 봤어요</span></p>
     <div class="setboard"><div class="note board" id="board">
           <h3>걸린 횟수판</h3>
           <p class="beat-help" id="board-lead">걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.</p>
@@ -957,6 +982,7 @@ def main():
     write('tools/index.html', tools_page())
     write('shorts/index.html', shorts_page())
     write('play/index.html', play_page())
+    write('stamps/index.html', stamps_page())
     for sit in SITS:
         write(f'for/{sit["id"]}/index.html', sit_page(sit))
     # 앱처럼 설치하기: 안내 파일과, 한 번 받은 페이지를 인터넷 없이도 여는 서비스 워커를 씁니다.
@@ -966,13 +992,13 @@ def main():
                           {'src': '/icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}
     write('build.txt', BUILD + '\n')
     write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
-    pages = ['/', '/set/', '/tools/', '/shorts/', '/play/', '/about/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
+    pages = ['/', '/set/', '/tools/', '/shorts/', '/play/', '/stamps/', '/about/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
     assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js', 'shorts.js', 'play.js', 'mini.js')]
     assets += sorted('/assets/fonts/' + f.name for f in (ROOT / 'assets' / 'fonts').glob('*.woff2')) + ['/icons/icon-192.png', '/assets/hero-mascots.webp', ICON_URL, f'/assets/hero.js?v={stamp("assets/hero.js")}']
     version = hashlib.sha1(''.join(assets + [stamp('index.html')] + [stamp(f'game/{g["id"]}/index.html') for g in GAMES]).encode()).hexdigest()[:10]
     sw = (ROOT / 'src' / 'sw.js').read_text(encoding='utf-8')
     write('sw.js', sw.replace('__VERSION__', version).replace('__PAGES__', json.dumps(pages)).replace('__ASSETS__', json.dumps(assets)))
-    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/tools/', '/shorts/', '/play/', '/about/', '/terms/', '/privacy/']
+    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/tools/', '/shorts/', '/play/', '/stamps/', '/about/', '/terms/', '/privacy/']
     urls = ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in paths)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
