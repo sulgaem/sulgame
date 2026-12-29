@@ -25,13 +25,13 @@
 <link rel="preload" href="/assets/fonts/plex-400-korean.1bb93330.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bhs-korean.4e642008.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=14444d2d">
-<link rel="stylesheet" href="/assets/app.css?v=5a6ca40f">
+<link rel="stylesheet" href="/assets/app.css?v=dd36d695">
 </head>
 <body data-page="game" data-game="cap-flick">
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath><g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
-    <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
+    <div class="top-right"><button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
 <main>
@@ -155,6 +155,11 @@
     <p>© 술껨</p>
   </div>
 </footer>
+<dialog class="guide" id="install-dialog" aria-labelledby="install-title">
+  <h2 id="install-title">술껨을 홈 화면에 추가하기</h2>
+  <ol id="install-steps"></ol>
+  <button class="btn" type="button" id="install-close">닫기</button>
+</dialog>
 <div class="tray" id="tray" hidden>
   <div class="wrap">
     <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
@@ -171,6 +176,6 @@
 </div>
 <script>window.SULGAME_GAME={"id":"cap-flick","name":"병뚜껑 치기","one":"뚜껑 꼬리를 끊은 사람의 양옆이 걸려요","sit":["friends","work","campus","reunion"],"min":3,"max":99,"gen":"both","level":1,"nonalc":false,"time":"3분","cards":["소주 병뚜껑에 달린 꼬리를 단단하게 꼬아서 세워요.","한 사람씩 돌아가며 손가락으로 꼬리를 한 번씩 튕겨요.","꼬리를 끊어 날린 사람은 통과예요.","끊은 사람의 양옆 두 사람이 걸려요."],"variant":"끊은 사람의 바로 앞 차례만 걸리는 룰도 있어요. 시작 전에 정하세요.","ex":["뚜껑을 돌려 가며 한 번씩 튕겨요.","세 바퀴째에 꼬리가 달랑달랑해져요.","한 사람이 톡 쳐서 끊자 양옆 두 사람이 걸려요."],"var":[{"q":"꼬리가 꺾였지만 뚜껑에 붙어 있다면?","a":"떨어져 날아가야 끊어진 거예요. 계속 진행해요."},{"q":"손가락으로 튕기지 않고 손톱으로 긁었다면?","a":"반칙이에요. 긁은 사람이 걸려요."}],"modes":{"mild":"걸린 사람은 음료를 마시거나 벌칙 카드를 뽑아요.","comic":"튕기기 전에 기합을 넣어야 해요. 기합이 없으면 무효예요.","flirt":"끊은 사람이 양옆 중 한 명을 골라 같이 건배해요."},"kind":"rhythm","talk":[{"who":"A","say":"뚜껑 꼬리를 꼬아 세우고 \"나부터.\" 톡."},{"who":"B","say":"톡. \"안 끊어지네.\""},{"who":"C","say":"톡. 꼬리가 날아가요. \"끊었다!\""},{"who":"모두","say":"\"C 양옆, B랑 D 걸렸다!\""},{"who":"D","say":"\"나는 쳐 보지도 못했는데...\""}],"pens":{"standard":"끊은 사람의 양옆 두 사람이 한 잔.","mild":"끊은 사람의 양옆 두 사람이 벌칙 카드 한 장씩.","comic":"걸린 두 사람은 날아간 꼬리를 찾아와야 해요.","flirt":"걸린 두 사람은 서로 눈을 맞추고 건배해요."},"poll":{"q":"헛손질도 한 번으로 치나요?","a":"친다, 다음 사람 차례","b":"뚜껑에 닿을 때까지 다시"},"penalties":["날아간 꼬리 찾아오기","다음 판 꼬리 꼬기 담당","새끼손가락으로만 튕기기","눈 감고 한 번 튕기기","끊은 사람에게 박수 다섯 번","다음 판 첫 순서 맡기"],"info":{"title":"꼬리 꼬는 요령","help":"꼬리를 단단히 꼬아야 한 번에 안 끊어지고 오래 가요.","rows":[["꼬기","꼬리를 한 방향으로 끝까지 돌려 단단하게"],["세우기","뚜껑을 엎어 놓고 꼬리가 위로 서게"],["튕기기","손가락 끝으로 꼬리 끝부분을 한 번만"]]},"next":["market","fish-tree-bird"]};</script>
 <script src="/assets/data.js?v=54275e19"></script>
-<script src="/assets/app.js?v=f8bdf8cb"></script>
+<script src="/assets/app.js?v=3ca07cef"></script>
 </body>
 </html>

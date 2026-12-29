@@ -24,13 +24,13 @@
 <link rel="preload" href="/assets/fonts/plex-400-korean.1bb93330.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bhs-korean.4e642008.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=14444d2d">
-<link rel="stylesheet" href="/assets/app.css?v=5a6ca40f">
+<link rel="stylesheet" href="/assets/app.css?v=dd36d695">
 </head>
 <body data-page="doc">
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><clipPath id="logo-glass"><path d="M18 18 L132 18 L113 162 L37 162 Z"/></clipPath><g clip-path="url(#logo-glass)"><rect class="pour" x="0" y="0" width="150" height="180" fill="#F2B826"/></g><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
-    <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
+    <div class="top-right"><button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
 <main>
@@ -72,6 +72,11 @@
     <p>© 술껨</p>
   </div>
 </footer>
+<dialog class="guide" id="install-dialog" aria-labelledby="install-title">
+  <h2 id="install-title">술껨을 홈 화면에 추가하기</h2>
+  <ol id="install-steps"></ol>
+  <button class="btn" type="button" id="install-close">닫기</button>
+</dialog>
 <div class="tray" id="tray" hidden>
   <div class="wrap">
     <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
@@ -87,6 +92,6 @@
   </div>
 </div>
 <script src="/assets/data.js?v=54275e19"></script>
-<script src="/assets/app.js?v=f8bdf8cb"></script>
+<script src="/assets/app.js?v=3ca07cef"></script>
 </body>
 </html>

@@ -259,3 +259,10 @@ dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 .coursebar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;font-size:15px}
 .coursebar a{color:inherit}
 .coursebar a.go{margin-left:auto;font-weight:700;text-decoration:none;background:var(--gold);color:var(--on-gold);padding:7px 12px;border-radius:999px}
+dialog.guide{border:0;border-radius:16px;padding:22px 20px;max-width:min(92vw,420px);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35)}
+dialog.guide::backdrop{background:rgb(0 0 0/.55)}
+dialog.guide h2{font-size:22px;margin-bottom:12px}
+dialog.guide ol{margin:0 0 16px;padding-left:1.3em;display:grid;gap:8px}
+.install.ready .btn{animation:nudge 1s ease-in-out 3}
+@keyframes nudge{50%{transform:scale(1.08)}}
+@media (max-width:420px){.top-right .bigbtn{padding:4px 8px;font-size:12.5px}}

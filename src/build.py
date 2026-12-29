@@ -115,7 +115,7 @@ INTRO_HTML = (f'''<dialog class="intro" id="intro" aria-label="술껨 소개 영
 HEADER = f'''<header class="top">
   <div class="wrap">
     <a class="logo" href="/">{LOGO_MARK}술껨</a>
-    <div class="top-right">{INTRO_BUTTON}<button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
+    <div class="top-right">{INTRO_BUTTON}<button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
 '''
@@ -158,7 +158,7 @@ INSTALL = '''<section class="install" id="install">
   <div class="wrap">
     <h2>앱처럼 설치해서 쓰기</h2>
     <p>홈 화면에 술껨 아이콘을 추가하면 앱처럼 바로 열려요. 한 번 본 게임은 인터넷이 약한 곳에서도 열립니다. 설치는 무료이고 따로 가입하지 않아요.</p>
-    <button class="btn" type="button" id="install-btn" hidden>홈 화면에 설치</button>
+    <button class="btn" type="button" id="install-btn" data-install="1">앱으로 설치</button>
     <p class="install-help" id="install-help"></p>
   </div>
 </section>
@@ -181,6 +181,11 @@ def footer():
     <p>© 술껨</p>
   </div>
 </footer>
+<dialog class="guide" id="install-dialog" aria-labelledby="install-title">
+  <h2 id="install-title">술껨을 홈 화면에 추가하기</h2>
+  <ol id="install-steps"></ol>
+  <button class="btn" type="button" id="install-close">닫기</button>
+</dialog>
 '''
 
 

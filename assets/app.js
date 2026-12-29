@@ -642,19 +642,50 @@
 
   // 앱처럼 설치하기: 서비스 워커를 등록하고, 설치할 수 있는 브라우저에서는 설치 버튼을 보여 줍니다.
   if ('serviceWorker' in navigator) window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
-  const installBox = $('#install');
-  if (installBox) {
-    const ua = navigator.userAgent, help = $('#install-help'), btn = $('#install-btn');
-    const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-    const inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
-    if (standalone) installBox.hidden = true;
-    else if (inApp) help.textContent = '지금은 앱 안의 브라우저라 설치할 수 없어요. 오른쪽 위 메뉴에서 "다른 브라우저로 열기"를 눌러 크롬, 삼성 인터넷, 사파리로 연 다음 설치해 주세요.';
-    else if (/iPhone|iPad|iPod/.test(ua)) help.textContent = '아이폰은 사파리 아래쪽 공유 버튼을 누른 뒤 "홈 화면에 추가"를 고르면 돼요.';
-    else if (/Android/.test(ua)) help.textContent = '설치 버튼이 안 보이면 브라우저 메뉴에서 "홈 화면에 추가"나 "앱 설치"를 눌러요.';
-    else help.textContent = '컴퓨터에서는 주소창 오른쪽의 설치 아이콘을 누르면 돼요. 휴대폰에서 열면 홈 화면에 추가할 수 있어요.';
-    let deferred = null;
-    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.hidden = false; });
-    btn.addEventListener('click', () => { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(() => { deferred = null; btn.hidden = true; }); });
-    window.addEventListener('appinstalled', () => { installBox.hidden = true; });
+  // 앱 설치 버튼: 설치 창을 띄울 수 있는 브라우저에서는 한 번 눌러 바로 설치합니다.
+  // 앱 안의 브라우저(네이버, 카카오톡 등)에서는 크롬으로 넘겨 주고, 아이폰처럼 설치 창이 없는 곳에서는 방법을 보여 줍니다.
+  const UA = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(UA), isAndroid = /Android/.test(UA);
+  const inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(UA);
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const installBox = $('#install'), installTop = $('#install-open'), guide = $('#install-dialog');
+  let deferred = null;
+  function installHelp() {
+    const help = $('#install-help'); if (!help) return;
+    help.textContent = deferred ? '버튼을 한 번 누르면 바로 설치돼요.'
+      : isAndroid && inApp ? '버튼을 누르면 크롬으로 넘어가요. 거기서 한 번 더 누르면 설치돼요.'
+      : isIOS ? '아이폰은 애플 정책상 두 단계가 필요해요. 버튼을 누르면 방법을 보여 드려요.'
+      : isAndroid ? '버튼을 누르면 설치 방법을 보여 드려요.'
+      : '컴퓨터에서는 주소창 오른쪽의 설치 아이콘으로 설치해요. 버튼을 누르면 방법을 보여 드려요.';
+  }
+  function installFlow() {
+    if (deferred) { const d = deferred; deferred = null; d.prompt(); d.userChoice.then(installHelp, installHelp); return; }
+    if (isAndroid && inApp) {
+      location.href = 'intent://' + location.host + '/?install=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.origin + '/') + ';end';
+      return;
+    }
+    const steps = isIOS
+      ? (inApp ? ['화면 아래나 위의 메뉴(점 세 개 또는 공유 모양)에서 "Safari로 열기"를 눌러요.'] : []).concat(['사파리 아래쪽 가운데의 공유 버튼(네모에서 화살표가 올라가는 모양)을 눌러요.', '목록을 내려 "홈 화면에 추가"를 눌러요.', '오른쪽 위 "추가"를 누르면 홈 화면에 술껨 아이콘이 생겨요.'])
+      : isAndroid ? ['브라우저의 메뉴(점 세 개 또는 줄 세 개)를 눌러요.', '"홈 화면에 추가" 또는 "앱 설치"를 눌러요.', '"설치"를 누르면 홈 화면에 술껨 아이콘이 생겨요.']
+      : ['주소창 오른쪽 끝의 설치 아이콘(모니터에 화살표 모양)을 눌러요.', '아이콘이 없으면 브라우저 메뉴에서 "술껨 설치"나 "앱으로 설치"를 찾아요.', '휴대폰에서는 sulgame.com을 열고 "앱 설치"를 누르면 돼요.'];
+    $('#install-steps').innerHTML = steps.map(x => '<li>' + x + '</li>').join('');
+    try { guide.showModal(); } catch (e) { guide.setAttribute('open', ''); }
+  }
+  if (standalone) { if (installBox) installBox.hidden = true; }
+  else {
+    if (installTop) installTop.hidden = false;
+    installHelp();
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; installHelp(); });
+    window.addEventListener('appinstalled', () => { if (installBox) installBox.hidden = true; if (installTop) installTop.hidden = true; });
+    document.addEventListener('click', e => {
+      const t = e.target.closest('button');
+      if (!t) return;
+      if (t.dataset.install) installFlow();
+      else if (t.id === 'install-close') guide.close();
+    });
+    // 앱 안의 브라우저에서 크롬으로 넘어온 경우: 설치 칸으로 내려가 버튼을 눈에 띄게 합니다.
+    if (installBox && new URLSearchParams(location.search).get('install') === '1') {
+      installBox.classList.add('ready');
+      setTimeout(() => installBox.scrollIntoView({ block: 'center' }), 300);
+    }
   }
 })();
