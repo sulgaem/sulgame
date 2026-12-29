@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=b1ab413d">
+<link rel="stylesheet" href="/assets/app.css?v=7aa9ded2">
 </head>
 <body data-page="game" data-game="hunminjeongeum">
 <header class="top">
@@ -65,6 +65,13 @@
             </div>
           </div>
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>시작 시간과 끝나는 시간을 정해요.</span></div><div class="hw"><b>2</b><span>그동안 영어와 외래어를 쓰지 않고 대화해요.</span></div><div class="hw"><b>3</b><span>외래어가 튀어나오면 들은 사람이 바로 짚어요.</span></div><div class="hw"><b>4</b><span>짚인 사람이 걸려요. 짚다가 외래어를 쓰면 그 사람이 걸려요.</span></div></div>
+        </div>
+        <div class="note tool" id="tool">
+          <h3>바로 쓰는 카드 · 대화 주제 카드</h3>
+          <p class="beat-help">외래어가 저절로 튀어나오는 주제예요. 한 장 뽑아 그 이야기를 나눠요.</p>
+          <p class="tool-card" id="tool-card" aria-live="polite"></p>
+          <div class="tool-nav"><button class="tbtn" type="button" data-tool="prev">이전</button><span id="tool-count"></span><button class="tbtn main" type="button" data-tool="next">다음 카드</button></div>
+          <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>
         </div>
         <div class="note">
           <h3>예시 한 판</h3>
@@ -144,7 +151,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=e1d94210"></script>
-<script src="/assets/app.js?v=56ebe0d0"></script>
+<script src="/assets/data.js?v=6afb1bb3"></script>
+<script src="/assets/app.js?v=74cf5126"></script>
 </body>
 </html>

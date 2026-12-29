@@ -264,6 +264,25 @@ def game(g):
           <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
         </div>
 '''
+    tool_html = ''
+    t = g.get('tool')
+    if t:
+        nav = ('<div class="tool-nav"><button class="tbtn" type="button" data-tool="prev">이전</button>'
+               '<span id="tool-count"></span><button class="tbtn main" type="button" data-tool="next">다음 카드</button></div>\n'
+               '          <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>')
+        if t['type'] == 'deck':
+            inner = '<p class="tool-card" id="tool-card" aria-live="polite"></p>\n          ' + nav
+        elif t['type'] == 'quiz':
+            inner = ('<div class="tool-card quiz" aria-live="polite"><small id="tool-tag"></small><b id="tool-q"></b><span id="tool-a" class="shut"></span></div>\n'
+                     '          <button class="tbtn wide main" type="button" data-tool="reveal" id="tool-reveal">정답 보기</button>\n          ' + nav.replace('tbtn main', 'tbtn'))
+        else:
+            inner = '<div id="tool-body" aria-live="polite"></div>'
+        tool_html = f'''        <div class="note tool" id="tool">
+          <h3>바로 쓰는 카드 · {e(t["label"])}</h3>
+          <p class="beat-help">{e(t["help"])}</p>
+          {inner}
+        </div>
+'''
     modes = g.get('modes', {})
     mode_btns = ''.join(
         f'<button class="chip" type="button" data-mode="{m}" aria-pressed="{"true" if m == "standard" else "false"}">{MODE_LABELS[m]}</button>'
@@ -322,7 +341,7 @@ def game(g):
           </div>
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기">{rules}</div>
         </div>
-{chant_html}        <div class="note">
+{tool_html}{chant_html}        <div class="note">
           {example_html}
         </div>
         <div class="note modebox">

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=b1ab413d">
+<link rel="stylesheet" href="/assets/app.css?v=7aa9ded2">
 </head>
 <body data-page="game" data-game="telepathy">
 <header class="top">
@@ -65,6 +65,13 @@
             </div>
           </div>
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>두 사람이 짝이 되어 마주 봐요.</span></div><div class="hw"><b>2</b><span>진행자가 &quot;명절 음식 하면?&quot; 같은 질문을 던져요.</span></div><div class="hw"><b>3</b><span>하나, 둘, 셋에 동시에 답을 외쳐요.</span></div><div class="hw"><b>4</b><span>답이 다르면 둘 다 걸리고, 같으면 다음 짝에게 넘어가요.</span></div></div>
+        </div>
+        <div class="note tool" id="tool">
+          <h3>바로 쓰는 카드 · 질문 카드</h3>
+          <p class="beat-help">진행자가 한 장 읽고, 하나 둘 셋에 두 사람이 동시에 답해요. 맛을 바꾸면 질문 묶음도 바뀌어요.</p>
+          <p class="tool-card" id="tool-card" aria-live="polite"></p>
+          <div class="tool-nav"><button class="tbtn" type="button" data-tool="prev">이전</button><span id="tool-count"></span><button class="tbtn main" type="button" data-tool="next">다음 카드</button></div>
+          <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>
         </div>
         <div class="note">
           <h3>예시 한 판</h3>
@@ -144,7 +151,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=e1d94210"></script>
-<script src="/assets/app.js?v=56ebe0d0"></script>
+<script src="/assets/data.js?v=6afb1bb3"></script>
+<script src="/assets/app.js?v=74cf5126"></script>
 </body>
 </html>

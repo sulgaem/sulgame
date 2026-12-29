@@ -156,13 +156,91 @@
     $('#poll-note').textContent = v ? '우리 모임 룰: ' + current.poll[v] : '시작 전에 하나로 정해 두면 다툴 일이 없어요.';
     if (saveIt) { try { localStorage.setItem('sulgame-rule-' + current.id, v); } catch (e) { /* 무시 */ } }
   }
+  // 바로 쓰는 카드: 넘기는 카드(deck), 정답 가리기(quiz), 역할 확인(secret)
+  let order = [], ti = 0, shown = false, lastWord = '';
+  const sec = { phase: 'setup', n: 5, i: 0, max: 50 };
+  const rand = n => Math.floor(Math.random() * n);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function toolItems() { const t = current.tool; return (t.byMode && t.byMode[curMode]) || t.items; }
+  function resetTool(mix) {
+    const t = current && current.tool; if (!t) return;
+    if (t.type === 'secret') { paintSecret(false); return; }
+    order = toolItems().map((_, i) => i);
+    if (mix) for (let i = order.length - 1; i > 0; i--) { const j = rand(i + 1); const x = order[i]; order[i] = order[j]; order[j] = x; }
+    ti = 0; shown = false; paintTool();
+  }
+  function paintTool() {
+    const t = current.tool, items = toolItems(), it = items[order[ti]];
+    $('#tool-count').textContent = (ti + 1) + ' / ' + items.length;
+    if (t.type === 'deck') { $('#tool-card').textContent = it; return; }
+    $('#tool-tag').textContent = it.tag; $('#tool-q').textContent = it.q;
+    const a = $('#tool-a'); a.textContent = shown ? it.a : '정답은 가려져 있어요'; a.classList.toggle('shut', !shown);
+    $('#tool-reveal').textContent = shown ? '정답 가리기' : '정답 보기';
+  }
+  function paintSecret(guard) {
+    const t = current.tool, liar = t.sub === 'liar';
+    const btn = (a, label, cls) => '<button class="tbtn wide' + (cls ? ' ' + cls : '') + '" type="button" data-tool="' + a + '">' + label + '</button>';
+    const role = (small, big, text, cls) => '<div class="tool-card role' + (cls ? ' ' + cls : '') + '"><small>' + esc(small) + '</small><b>' + esc(big) + '</b><span>' + esc(text) + '</span></div>';
+    let h = '';
+    if (sec.phase === 'setup') {
+      h = liar
+        ? '<p class="tool-q">몇 명이 하나요?</p><div class="tool-nav"><button class="tbtn" type="button" data-tool="minus" aria-label="한 명 줄이기">−</button><b class="tool-n">' + sec.n + '명</b><button class="tbtn" type="button" data-tool="plus" aria-label="한 명 늘리기">+</button></div>' + btn('deal', '역할 나눠 주기', 'main')
+        : '<p class="tool-q">숫자 범위를 골라요.</p><div class="tool-nav">' + [50, 100].map(m => '<button class="tbtn" type="button" data-tool="r' + m + '" aria-pressed="' + (sec.max === m) + '">1부터 ' + m + '</button>').join('') + '</div>' + btn('deal', '숫자 뽑기', 'main');
+    } else if (sec.phase === 'pass') {
+      h = liar
+        ? '<p class="tool-q"><b>' + (sec.i + 1) + '번째 사람</b> 차례예요.</p><p class="beat-help">' + (sec.i ? '화면을 가렸어요. 다음 사람에게 넘겨 주세요. ' : '') + '휴대폰을 받아 혼자만 보이게 한 뒤 눌러요.</p>' + btn('peek', '내 역할 보기', 'main')
+        : '<p class="tool-q">숫자를 뽑았어요.</p><p class="beat-help">진행자만 보세요. 다른 사람은 화면을 보지 않아요.</p>' + btn('peek', '숫자 보기', 'main') + btn('again', '새 숫자 뽑기');
+    } else if (sec.phase === 'show') {
+      h = liar
+        ? (sec.i === sec.liar ? role('주제 · ' + sec.cat, '당신은 라이어', '제시어를 몰라요. 들키지 않게 설명하세요.', 'liar') : role('주제 · ' + sec.cat, sec.word, '라이어가 눈치채지 못하게 설명하세요.')) + btn('hide', '확인했어요, 화면 가리기', 'main')
+        : role('1부터 ' + sec.max + ' 사이', String(sec.num), '정답이 더 크면 "업", 더 작으면 "다운"', 'num') + btn('hide', '화면 가리기', 'main');
+    } else if (sec.phase === 'done') {
+      h = '<p class="tool-q">모두 확인했어요.</p><p class="beat-help">첫 사람부터 한 마디씩 설명하고, 라이어라고 생각하는 사람에게 투표해요.</p>' + btn('answer', '투표 끝! 정답 공개', 'main') + btn('again', '새 판 시작');
+    } else {
+      h = role('주제 · ' + sec.cat, sec.word, '라이어는 ' + (sec.liar + 1) + '번째로 확인한 사람이에요.') + btn('again', '새 판 시작', 'main');
+    }
+    const box = $('#tool-body'); box.innerHTML = h;
+    // 화면을 가린 직후 같은 자리를 연달아 눌러 다음 사람 역할이 열리는 일을 막습니다.
+    if (guard) { const b = box.querySelector('[data-tool="peek"]'); if (b) { b.disabled = true; setTimeout(() => { b.disabled = false; }, 900); } }
+  }
+  function secretAct(a) {
+    const t = current.tool; let guard = false;
+    if (a === 'minus') sec.n = Math.max(3, sec.n - 1);
+    else if (a === 'plus') sec.n = Math.min(12, sec.n + 1);
+    else if (a === 'r50') sec.max = 50;
+    else if (a === 'r100') sec.max = 100;
+    else if (a === 'deal') {
+      if (t.sub === 'liar') {
+        do { const c = t.words[rand(t.words.length)]; sec.cat = c.cat; sec.word = c.items[rand(c.items.length)]; } while (sec.word === lastWord);
+        lastWord = sec.word; sec.liar = rand(sec.n);
+      } else sec.num = 1 + rand(sec.max);
+      sec.i = 0; sec.phase = 'pass';
+    }
+    else if (a === 'peek') sec.phase = 'show';
+    else if (a === 'hide') { guard = true; if (t.sub === 'liar') { sec.i++; sec.phase = sec.i >= sec.n ? 'done' : 'pass'; } else sec.phase = 'pass'; }
+    else if (a === 'answer') sec.phase = 'answer';
+    else if (a === 'again') sec.phase = 'setup';
+    paintSecret(guard);
+  }
+  function toolAct(a) {
+    const t = current && current.tool; if (!t) return;
+    if (t.type === 'secret') { secretAct(a); return; }
+    const n = toolItems().length;
+    if (a === 'shuffle') { resetTool(true); return; }
+    if (a === 'next') { ti = (ti + 1) % n; shown = false; }
+    else if (a === 'prev') { ti = (ti - 1 + n) % n; shown = false; }
+    else if (a === 'reveal') shown = !shown;
+    paintTool();
+  }
   function setMode(m, picked) {
     if (!current) return;
     if (m !== 'standard' && !(current.modes && current.modes[m])) m = 'standard';
     document.querySelectorAll('#modes .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.mode === m));
     $('#mode-text').textContent = m === 'standard' ? current.variant : current.modes[m];
     $('#d-penalty').textContent = (current.pens && current.pens[m]) || MODES[m].pen;
+    const modeChanged = curMode !== m;
     curMode = m; lastPen = -1; $('#pen-card').hidden = true;
+    if (current.tool && current.tool.type === 'deck' && (modeChanged || !order.length)) resetTool(false);
     state.deck = MODES[m].deck; state.drawn = 0;
     if (picked) { state.mode = m; save(); renderDraw(true); }
   }
@@ -199,6 +277,7 @@
     }
     else paintFrame();
     setMode(state.mode || (current.sit[0] === 'family' ? 'mild' : 'standard'), false);
+    if (current.tool && !order.length) resetTool(false);
     if (current.poll) { let v = ''; try { v = localStorage.getItem('sulgame-rule-' + current.id) || ''; } catch (e) { /* 무시 */ } if (v === 'a' || v === 'b') setPoll(v, false); }
     $('#rules').addEventListener('keydown', e => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.currentTarget.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 222, behavior: 'smooth' }); }
@@ -249,6 +328,7 @@
     else if (t.dataset.mode) setMode(t.dataset.mode, true);
     else if (t.dataset.poll) setPoll(t.getAttribute('aria-pressed') === 'true' ? '' : t.dataset.poll, true);
     else if (t.id === 'pen-draw' && current) drawPenalty();
+    else if (t.dataset.tool) toolAct(t.dataset.tool);
     else if (t.dataset.add) toggleSet(t.dataset.add);
     else if (t.id === 'd-add' && current) toggleSet(current.id);
     else if (t.id === 'set-link') copyText(setLinkText(setItems()), t, '복사했어요', $('#set-fallback'), $('#set-text'));

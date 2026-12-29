@@ -197,3 +197,20 @@ dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 .pen-card{margin-top:10px;background:var(--card);color:var(--card-ink);border:5px solid var(--red);border-radius:12px;padding:14px 16px;font-weight:700;font-size:18px}
 .pen-card.flip{animation:penflip .3s ease-out}
 @keyframes penflip{from{transform:rotateX(80deg);opacity:.2}}
+.tool-card{background:var(--card);color:var(--card-ink);border:5px solid var(--red);border-radius:14px;padding:22px 16px;margin:12px 0 10px;min-height:132px;display:grid;place-items:center;align-content:center;gap:8px;text-align:center;font-weight:700;font-size:22px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.tool-card small{font-size:13px;font-weight:700;color:var(--red)}
+.tool-card b{font-size:26px;line-height:1.25}
+.tool-card span{font-size:16px;font-weight:500;line-height:1.5}
+.tool-card span.shut{opacity:.5}
+.tool-card.num b{font-size:60px;font-family:var(--display)}
+.tool-card.liar{background:var(--red);color:#fff}
+.tool-card.liar small{color:#fff}
+.tool-nav{display:flex;align-items:center;gap:10px;margin-top:8px}
+.tool-nav .tbtn{flex:1}
+#tool-count,.tool-n{min-width:68px;text-align:center;font-weight:700}
+.tbtn{min-height:52px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:16px}
+.tbtn.main{background:var(--gold);color:var(--on-gold);border-color:transparent}
+.tbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tbtn:disabled{opacity:.45}
+.tbtn.wide{display:block;width:100%;margin-top:8px}
+.tool-q{font-weight:600;font-size:17px;margin-top:10px}
