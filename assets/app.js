@@ -67,10 +67,11 @@
   }
   const ICON = window.SULGAME.ICON || '/assets/icons.svg';
   const KIND_SHORT = Object.fromEntries(KINDS.map(k => [k.id, k.short]));
+  const ALLVID = GAMES.every(g => g.video);
   function cardHTML(g) {
     return '<article class="g k-' + g.kind + '"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="' + ICON + '#i-' + g.id + '"/></svg><i>' + KIND_SHORT[g.kind] + '</i></span><a href="/game/' + g.id + '/"><h3>' + g.name + '</h3><p>' + g.one + '</p></a>'
       + '<div class="gfoot"><span class="gmeta"><b>' + people(g) + '</b><span>' + g.time + '</span><span>' + LEVEL[g.level] + '</span></span>'
-      + (g.nonalc ? '<i class="tag soft">술 없이 가능</i>' : '') + (g.video ? '<i class="tag vid">영상</i>' : '')
+      + (g.nonalc ? '<i class="tag soft">술 없이 가능</i>' : '') + (g.video && !ALLVID ? '<i class="tag vid">영상</i>' : '')
       + '<button class="add" type="button" data-add="' + g.id + '" aria-label="' + g.name + ' 세트에 담기"></button></div></article>';
   }
 
@@ -689,7 +690,7 @@
 
   // 시작 구호 듣기: 휴대폰의 읽어 주기 음성으로 한 칸씩 읽고, 읽는 칸에 불을 켭니다.
   // 음성이 없는 브라우저에서는 박자 소리와 불빛만 보여 줍니다.
-  let chantOn = false, chantTimer = 0, chantMode = '', actx = null;
+  let chantOn = false, chantTimer = 0, chantSweep = 0, chantMode = '', actx = null;
   function tickSound(strong) {
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
@@ -699,7 +700,7 @@
     } catch (e) { /* 소리를 못 내는 환경에서는 불빛만 */ }
   }
   function chantStop() {
-    chantOn = false; chantMode = ''; clearTimeout(chantTimer);
+    chantOn = false; chantMode = ''; clearTimeout(chantTimer); clearInterval(chantSweep);
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { /* 무시 */ }
     document.querySelectorAll('#beats span').forEach(c => c.classList.remove('on'));
     const b = $('#chant-play'); if (b) { b.textContent = '구호 듣기'; b.setAttribute('aria-pressed', 'false'); }
@@ -722,11 +723,22 @@
     if (voices.length && !ko) { beatOnly('이 기기에는 한국어 음성이 없어 박자만 들려 드려요.'); return; }
     chantMode = 'voice'; let started = false;
     try { synth.cancel(); } catch (e) { /* 무시 */ }
-    cells.forEach((c, i) => {
-      const u = new SpeechSynthesisUtterance(c.dataset.say || c.textContent);
-      u.lang = 'ko-KR'; u.rate = 1.15; u.pitch = 1.1; if (ko) u.voice = ko;
-      u.onstart = () => { if (!chantOn || chantMode !== 'voice') return; started = true; mark(i); tickSound(i === 0); };
-      if (i === cells.length - 1) u.onend = () => { if (chantOn && chantMode === 'voice') chantStop(); };
+    // 박자마다 끊지 않고, 사람들이 한 호흡에 외치는 덩어리째로 읽습니다. 마지막 덩어리는 조금 더 높게 외칩니다.
+    let phrases = []; try { phrases = JSON.parse($('#beats').dataset.phrases || '[]'); } catch (e) { phrases = []; }
+    if (!phrases.length) phrases = cells.map(c => [c.dataset.say || c.textContent, 1]);
+    let base = 0;
+    phrases.forEach(([text, n], pi) => {
+      const first = base; base += n;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR'; u.rate = 1.08; u.pitch = pi === phrases.length - 1 ? 1.35 : 1.2; if (ko) u.voice = ko;
+      u.onstart = () => {
+        if (!chantOn || chantMode !== 'voice') return;
+        started = true; mark(first); clearInterval(chantSweep);
+        // 말하는 길이를 어림해 그 덩어리의 칸을 차례로 밝힙니다.
+        const per = Math.max(240, text.replace(/[^가-힣]/g, '').length * 190 / u.rate / n); let k = 1;
+        if (n > 1) chantSweep = setInterval(() => { if (!chantOn || k >= n) { clearInterval(chantSweep); return; } mark(first + k++); }, per);
+      };
+      u.onend = () => { clearInterval(chantSweep); if (pi === phrases.length - 1 && chantOn && chantMode === 'voice') chantStop(); };
       synth.speak(u);
     });
     // 음성이 끝내 시작되지 않으면 박자만 들려줍니다.

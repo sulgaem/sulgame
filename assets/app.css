@@ -524,3 +524,6 @@ details.board[open] summary{margin-bottom:6px}
 
 /* 종류 여덟 가지: 묶음 목록은 넓은 화면에서 두 줄로 */
 @media (min-width:900px){.kindlist{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.kindlist>h3,.kindlist>p{grid-column:1/-1}}
+
+/* 줄 머리의 '모두 보기'는 누르기 쉽게 */
+.row-h a{padding:10px 0 10px 14px;margin:-10px 0}

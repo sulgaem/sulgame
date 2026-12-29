@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="0efa9868df">
+<html lang="ko" data-build="f7dda090d4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.d5ef4820.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.51b7c82e.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=f35fceff">
-<link rel="stylesheet" href="/assets/app.css?v=dcde69c8">
+<link rel="preload" href="/assets/fonts/plex-400-korean.f457a29a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.f35df5db.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=01b36c64">
+<link rel="stylesheet" href="/assets/app.css?v=52b945a4">
 </head>
 <body data-page="game" data-game="up-down">
 <header class="top">
@@ -45,13 +45,13 @@
     <a class="back" href="/#games">← 게임 목록</a>
     <div class="d-head k-number"><span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-up-down"/></svg><i>눈치</i></span><div><h1 id="d-name">업다운</h1>
     <p class="lead" id="d-one">병뚜껑 속 숫자를 부르면 걸려요</p></div></div>
-    <div class="meta" id="d-meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span></div>
-    <div class="d-body novid">
-      <div class="vwrap">
+    <div class="meta" id="d-meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="vid">영상</span></div>
+    <div class="d-body">
+      <div class="vwrap has-video">
         <div class="video" id="player">
-          <video id="vid" hidden playsinline controls preload="metadata"></video>
-          <span class="ai-badge" id="ai-badge" hidden>AI로 만든 영상</span>
-          <div class="ani" id="ani">
+          <video id="vid" src="/video/up-down.mp4?v=1" poster="/video/up-down.jpg?v=1" playsinline controls preload="metadata"></video>
+          <span class="ai-badge" id="ai-badge">AI로 만든 영상</span>
+          <div class="ani" id="ani" hidden>
             <small>자막 미리보기 · 영상 준비 중</small>
             <div class="ani-mid" aria-live="polite"><b id="ani-step">3명 이상 · 3분</b><strong id="ani-text">업다운</strong></div>
             <div>
@@ -59,6 +59,10 @@
               <button type="button" class="ani-btn" id="ani-toggle">20초 미리보기 재생</button>
             </div>
           </div>
+        </div>
+        <div class="cuts" id="cuts">
+          <h2>컷 바로 가기</h2>
+          <div class="cutlist"><button class="chip" type="button" data-cut="0"><b>0:00</b> 시작</button><button class="chip" type="button" data-cut="3"><b>0:03</b> 첫째 규칙</button><button class="chip" type="button" data-cut="6"><b>0:06</b> 둘째 규칙</button><button class="chip" type="button" data-cut="9"><b>0:09</b> 셋째 규칙</button><button class="chip" type="button" data-cut="13"><b>0:13</b> 걸리는 순간</button><button class="chip" type="button" data-cut="17"><b>0:17</b> 벌칙</button></div>
         </div>
         <div class="shots">
           <h2>이런 자리에 좋아요</h2>
@@ -78,7 +82,7 @@
               <button type="button" id="next" aria-label="다음 카드">→</button>
             </div>
           </div>
-          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>진행자가 소주 병뚜껑 안쪽에 적힌 숫자를 혼자 확인해요.</span></div><div class="hw"><b>2</b><span>한 사람씩 돌아가며 1에서 50 사이 숫자를 불러요.</span></div><div class="hw"><b>3</b><span>진행자는 정답이 더 크면 &quot;업&quot;, 더 작으면 &quot;다운&quot;이라고 알려 줘요.</span></div><div class="hw"><b>4</b><span>범위가 좁혀지다 정답을 부른 사람이 걸려요.</span></div></div>
+          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>진행자가 소주 병뚜껑 안쪽에 적힌 숫자를 혼자 확인해요.</span><button class="cutbtn" type="button" data-cut="3" data-scroll="1">영상에서 보기 · 0:03</button></div><div class="hw"><b>2</b><span>한 사람씩 돌아가며 1에서 50 사이 숫자를 불러요.</span><button class="cutbtn" type="button" data-cut="6" data-scroll="1">영상에서 보기 · 0:06</button></div><div class="hw"><b>3</b><span>진행자는 정답이 더 크면 &quot;업&quot;, 더 작으면 &quot;다운&quot;이라고 알려 줘요.</span><button class="cutbtn" type="button" data-cut="9" data-scroll="1">영상에서 보기 · 0:09</button></div><div class="hw"><b>4</b><span>범위가 좁혀지다 정답을 부른 사람이 걸려요.</span><button class="cutbtn" type="button" data-cut="13" data-scroll="1">영상에서 보기 · 0:13</button></div></div>
         </div>
         <div class="note how">
           <h3>이렇게 진행해요</h3>
@@ -178,7 +182,7 @@
         <a href="/#install">앱처럼 설치</a>
       
     </nav>
-    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라옵니다.</p>
+    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다.</p>
     <p>게임은 온 가족이 함께, 술 벌칙은 성인만. 미성년자나 못 마시는 사람은 술 없이 벌칙으로 즐겨 주세요. 지나친 음주는 건강에 해롭습니다.</p>
     <p>© 술껨</p>
   </div>
@@ -209,8 +213,8 @@
     </div>
   </div>
 </div>
-<script>window.SULGAME_GAME={"id":"up-down","name":"업다운","one":"병뚜껑 속 숫자를 부르면 걸려요","sit":["friends","work","campus","reunion"],"min":3,"max":99,"gen":"both","level":1,"nonalc":false,"time":"3분","cards":["진행자가 소주 병뚜껑 안쪽에 적힌 숫자를 혼자 확인해요.","한 사람씩 돌아가며 1에서 50 사이 숫자를 불러요.","진행자는 정답이 더 크면 \"업\", 더 작으면 \"다운\"이라고 알려 줘요.","범위가 좁혀지다 정답을 부른 사람이 걸려요."],"variant":"병뚜껑에 숫자가 없으면 진행자가 숫자를 정해 휴대폰 메모에 적어 두면 돼요.","ex":["정답은 23. 첫 사람이 \"30\"을 부르자 진행자가 \"다운\".","다음 사람이 \"15\"를 부르자 \"업\". 이제 16에서 29 사이예요.","범위가 좁혀져 23만 남고, 차례인 사람이 걸려요."],"var":[{"q":"진행자가 업과 다운을 잘못 알려 줬다면?","a":"진행자가 걸려요."},{"q":"숫자를 부르고 나서 바꿨다면?","a":"처음 부른 숫자만 인정해요."}],"modes":{"mild":"범위를 1에서 30으로 줄여요.","comic":"정답에서 1 차이로 비껴간 사람도 같이 걸려요.","flirt":"정답을 부른 사람이 같이 마실 사람을 한 명 지목해요."},"kind":"number","tool":{"type":"secret","sub":"updown","label":"숫자 카드","help":"병뚜껑이 없을 때 써요. 진행자만 숫자를 확인해요."},"talk":[{"who":"진행자","say":"숫자를 혼자 확인해요. \"1부터 50 사이야. 시작!\""},{"who":"A","say":"\"40!\""},{"who":"진행자","say":"\"다운.\""},{"who":"B","say":"\"10!\""},{"who":"진행자","say":"\"업.\""},{"who":"C","say":"\"27!\""},{"who":"진행자","say":"\"정답! C 걸렸다.\""}],"pens":{"standard":"정답을 부른 사람이 한 잔.","mild":"정답을 부른 사람이 벌칙 카드 한 장.","comic":"정답을 부른 사람은 숫자만큼 박수를 쳐요.","flirt":"정답을 부른 사람은 진행자와 건배해요."},"poll":{"q":"이미 좁혀진 범위 밖의 숫자를 불렀다면?","a":"그냥 차례만 넘어간다","b":"부른 사람이 걸린다"},"penalties":["부른 숫자만큼 박수 치기","다음 판 진행자 맡기","좋아하는 숫자와 이유 말하기","1부터 10까지 거꾸로 세기","다음 판 첫 숫자 부르기","다음 판 범위 정하기 (1부터 50, 1부터 100)"],"info":{"title":"빨리 좁히는 요령","help":"정답을 부르면 걸리는 게임이라, 범위가 좁아질수록 조심해야 해요.","rows":[["처음","가운데 숫자(25)는 피하고 끝 쪽 숫자로 시작해요"],["남은 숫자가 3개","가운데를 부르면 다음 사람이 걸릴 확률이 높아져요"],["남은 숫자가 2개","둘 중 하나가 정답이에요. 운에 맡겨요"]]},"play":"secret","next":["market","fish-tree-bird"]};</script>
-<script src="/assets/data.js?v=e6a65bff"></script>
-<script src="/assets/app.js?v=4dfb0040"></script>
+<script>window.SULGAME_GAME={"id":"up-down","name":"업다운","one":"병뚜껑 속 숫자를 부르면 걸려요","sit":["friends","work","campus","reunion"],"min":3,"max":99,"gen":"both","level":1,"nonalc":false,"time":"3분","cards":["진행자가 소주 병뚜껑 안쪽에 적힌 숫자를 혼자 확인해요.","한 사람씩 돌아가며 1에서 50 사이 숫자를 불러요.","진행자는 정답이 더 크면 \"업\", 더 작으면 \"다운\"이라고 알려 줘요.","범위가 좁혀지다 정답을 부른 사람이 걸려요."],"variant":"병뚜껑에 숫자가 없으면 진행자가 숫자를 정해 휴대폰 메모에 적어 두면 돼요.","ex":["정답은 23. 첫 사람이 \"30\"을 부르자 진행자가 \"다운\".","다음 사람이 \"15\"를 부르자 \"업\". 이제 16에서 29 사이예요.","범위가 좁혀져 23만 남고, 차례인 사람이 걸려요."],"var":[{"q":"진행자가 업과 다운을 잘못 알려 줬다면?","a":"진행자가 걸려요."},{"q":"숫자를 부르고 나서 바꿨다면?","a":"처음 부른 숫자만 인정해요."}],"modes":{"mild":"범위를 1에서 30으로 줄여요.","comic":"정답에서 1 차이로 비껴간 사람도 같이 걸려요.","flirt":"정답을 부른 사람이 같이 마실 사람을 한 명 지목해요."},"kind":"number","tool":{"type":"secret","sub":"updown","label":"숫자 카드","help":"병뚜껑이 없을 때 써요. 진행자만 숫자를 확인해요."},"talk":[{"who":"진행자","say":"숫자를 혼자 확인해요. \"1부터 50 사이야. 시작!\""},{"who":"A","say":"\"40!\""},{"who":"진행자","say":"\"다운.\""},{"who":"B","say":"\"10!\""},{"who":"진행자","say":"\"업.\""},{"who":"C","say":"\"27!\""},{"who":"진행자","say":"\"정답! C 걸렸다.\""}],"pens":{"standard":"정답을 부른 사람이 한 잔.","mild":"정답을 부른 사람이 벌칙 카드 한 장.","comic":"정답을 부른 사람은 숫자만큼 박수를 쳐요.","flirt":"정답을 부른 사람은 진행자와 건배해요."},"poll":{"q":"이미 좁혀진 범위 밖의 숫자를 불렀다면?","a":"그냥 차례만 넘어간다","b":"부른 사람이 걸린다"},"penalties":["부른 숫자만큼 박수 치기","다음 판 진행자 맡기","좋아하는 숫자와 이유 말하기","1부터 10까지 거꾸로 세기","다음 판 첫 숫자 부르기","다음 판 범위 정하기 (1부터 50, 1부터 100)"],"info":{"title":"빨리 좁히는 요령","help":"정답을 부르면 걸리는 게임이라, 범위가 좁아질수록 조심해야 해요.","rows":[["처음","가운데 숫자(25)는 피하고 끝 쪽 숫자로 시작해요"],["남은 숫자가 3개","가운데를 부르면 다음 사람이 걸릴 확률이 높아져요"],["남은 숫자가 2개","둘 중 하나가 정답이에요. 운에 맡겨요"]]},"play":"secret","video":"/video/up-down.mp4?v=1","poster":"/video/up-down.jpg?v=1","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["market","fish-tree-bird"]};</script>
+<script src="/assets/data.js?v=5fa48a9e"></script>
+<script src="/assets/app.js?v=78f79e43"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="0efa9868df">
+<html lang="ko" data-build="f7dda090d4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.d5ef4820.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.51b7c82e.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=f35fceff">
-<link rel="stylesheet" href="/assets/app.css?v=dcde69c8">
+<link rel="preload" href="/assets/fonts/plex-400-korean.f457a29a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.f35df5db.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=01b36c64">
+<link rel="stylesheet" href="/assets/app.css?v=52b945a4">
 </head>
 <body data-page="game" data-game="twenty-questions">
 <header class="top">
@@ -45,13 +45,13 @@
     <a class="back" href="/#games">← 게임 목록</a>
     <div class="d-head k-quiz"><span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="/assets/icons.svg?v=f2226ac5#i-twenty-questions"/></svg><i>퀴즈</i></span><div><h1 id="d-name">스무고개</h1>
     <p class="lead" id="d-one">&quot;네&quot;, &quot;아니요&quot;만 듣고 스무 번 안에 맞혀요</p></div></div>
-    <div class="meta" id="d-meta"><span>2~8명</span><span>10분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div>
-    <div class="d-body novid">
-      <div class="vwrap">
+    <div class="meta" id="d-meta"><span>2~8명</span><span>10분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span><span class="vid">영상</span></div>
+    <div class="d-body">
+      <div class="vwrap has-video">
         <div class="video" id="player">
-          <video id="vid" hidden playsinline controls preload="metadata"></video>
-          <span class="ai-badge" id="ai-badge" hidden>AI로 만든 영상</span>
-          <div class="ani" id="ani">
+          <video id="vid" src="/video/twenty-questions.mp4?v=1" poster="/video/twenty-questions.jpg?v=1" playsinline controls preload="metadata"></video>
+          <span class="ai-badge" id="ai-badge">AI로 만든 영상</span>
+          <div class="ani" id="ani" hidden>
             <small>자막 미리보기 · 영상 준비 중</small>
             <div class="ani-mid" aria-live="polite"><b id="ani-step">2~8명 · 10분</b><strong id="ani-text">스무고개</strong></div>
             <div>
@@ -59,6 +59,10 @@
               <button type="button" class="ani-btn" id="ani-toggle">20초 미리보기 재생</button>
             </div>
           </div>
+        </div>
+        <div class="cuts" id="cuts">
+          <h2>컷 바로 가기</h2>
+          <div class="cutlist"><button class="chip" type="button" data-cut="0"><b>0:00</b> 시작</button><button class="chip" type="button" data-cut="3"><b>0:03</b> 첫째 규칙</button><button class="chip" type="button" data-cut="6"><b>0:06</b> 둘째 규칙</button><button class="chip" type="button" data-cut="9"><b>0:09</b> 셋째 규칙</button><button class="chip" type="button" data-cut="13"><b>0:13</b> 걸리는 순간</button><button class="chip" type="button" data-cut="17"><b>0:17</b> 벌칙</button></div>
         </div>
         <div class="shots">
           <h2>이런 자리에 좋아요</h2>
@@ -78,7 +82,7 @@
               <button type="button" id="next" aria-label="다음 카드">→</button>
             </div>
           </div>
-          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>한 사람이 답을 하나 정하고, 동물, 음식, 물건 같은 주제만 알려 줘요.</span></div><div class="hw"><b>2</b><span>나머지가 &quot;네&quot;, &quot;아니요&quot;로 답할 수 있는 질문을 돌아가며 해요.</span></div><div class="hw"><b>3</b><span>질문은 모두 합쳐 스무 번까지예요. 정답을 말해 보는 것도 한 번으로 세요.</span></div><div class="hw"><b>4</b><span>스무 번 안에 맞히면 답을 정한 사람이, 못 맞히면 질문한 쪽이 걸려요.</span></div></div>
+          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>한 사람이 답을 하나 정하고, 동물, 음식, 물건 같은 주제만 알려 줘요.</span><button class="cutbtn" type="button" data-cut="3" data-scroll="1">영상에서 보기 · 0:03</button></div><div class="hw"><b>2</b><span>나머지가 &quot;네&quot;, &quot;아니요&quot;로 답할 수 있는 질문을 돌아가며 해요.</span><button class="cutbtn" type="button" data-cut="6" data-scroll="1">영상에서 보기 · 0:06</button></div><div class="hw"><b>3</b><span>질문은 모두 합쳐 스무 번까지예요. 정답을 말해 보는 것도 한 번으로 세요.</span><button class="cutbtn" type="button" data-cut="9" data-scroll="1">영상에서 보기 · 0:09</button></div><div class="hw"><b>4</b><span>스무 번 안에 맞히면 답을 정한 사람이, 못 맞히면 질문한 쪽이 걸려요.</span><button class="cutbtn" type="button" data-cut="13" data-scroll="1">영상에서 보기 · 0:13</button></div></div>
         </div>
         <div class="note how">
           <h3>이렇게 진행해요</h3>
@@ -175,7 +179,7 @@
         <a href="/#install">앱처럼 설치</a>
       
     </nav>
-    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라옵니다.</p>
+    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다.</p>
     <p>게임은 온 가족이 함께, 술 벌칙은 성인만. 미성년자나 못 마시는 사람은 술 없이 벌칙으로 즐겨 주세요. 지나친 음주는 건강에 해롭습니다.</p>
     <p>© 술껨</p>
   </div>
@@ -206,8 +210,8 @@
     </div>
   </div>
 </div>
-<script>window.SULGAME_GAME={"id":"twenty-questions","name":"스무고개","one":"\"네\", \"아니요\"만 듣고 스무 번 안에 맞혀요","sit":["couple","family","friends","campus"],"min":2,"max":8,"gen":"both","level":1,"nonalc":true,"time":"10분","cards":["한 사람이 답을 하나 정하고, 동물, 음식, 물건 같은 주제만 알려 줘요.","나머지가 \"네\", \"아니요\"로 답할 수 있는 질문을 돌아가며 해요.","질문은 모두 합쳐 스무 번까지예요. 정답을 말해 보는 것도 한 번으로 세요.","스무 번 안에 맞히면 답을 정한 사람이, 못 맞히면 질문한 쪽이 걸려요."],"variant":"빨리 끝내고 싶으면 열 고개로 줄여요.","ex":["A가 답을 정하고 \"주제는 동물\"이라고 해요.","B가 \"다리가 네 개야?\" A는 \"아니요\". \"물에 살아?\" \"네\".","일곱 번째에 B가 \"펭귄!\" 정답이라 A가 걸려요."],"var":[{"q":"\"네\", \"아니요\"로 답하기 애매한 질문이라면?","a":"\"애매해요\"라고 답하고 질문 한 번으로 세요."},{"q":"답을 정한 사람이 잘못 대답했다면?","a":"알게 된 순간 바로잡아요. 그 판은 답을 정한 사람이 걸려요."}],"modes":{"mild":"힌트를 한 번 줄 수 있어요. 첫 글자나 글자 수를 알려 줘요.","comic":"대답을 \"네\", \"아니요\" 대신 고개와 표정으로만 해요.","flirt":"답을 둘만 아는 것으로 정해요. 예: 같이 간 곳, 같이 먹은 음식."},"kind":"quiz","play":"quiz","tool":{"type":"deck","label":"제시어 카드","help":"답을 정하는 사람만 화면을 봐요. 한 장 넘겨 그 낱말을 답으로 정하고, 주제만 알려 줘요.","items":["동물 · 펭귄","동물 · 기린","동물 · 고슴도치","동물 · 문어","동물 · 캥거루","동물 · 다람쥐","음식 · 김밥","음식 · 호떡","음식 · 냉면","음식 · 붕어빵","음식 · 팥빙수","음식 · 떡국","물건 · 우산","물건 · 리모컨","물건 · 손톱깎이","물건 · 선풍기","물건 · 자전거","물건 · 베개","장소 · 찜질방","장소 · 편의점","장소 · 놀이공원","장소 · 도서관","장소 · 노래방","장소 · 캠핑장","직업 · 소방관","직업 · 미용사","직업 · 택배 기사","직업 · 요리사","운동 · 줄넘기","운동 · 볼링","과일 · 수박","과일 · 귤","탈것 · 지하철","탈것 · 케이블카","날씨 · 무지개","날씨 · 첫눈"]},"how":[{"tag":"답 정하는 사람만","text":"답을 정하는 사람만 휴대폰을 봐요. 제시어를 한 장 뽑고 화면을 엎어 둬요."},{"tag":"질문 세기","text":"질문 수는 손가락으로 세거나, 아래 횟수판에 '질문'이라고 적고 한 번씩 눌러요."}],"talk":[{"who":"A","say":"카드를 혼자 보고 엎어요. \"주제는 음식!\""},{"who":"B","say":"\"매워요?\""},{"who":"A","say":"\"아니요.\""},{"who":"B","say":"\"겨울에 먹어요?\""},{"who":"A","say":"\"네.\""},{"who":"B","say":"\"길에서 팔아요?\" \"네.\" \"그럼... 붕어빵!\""},{"who":"A","say":"\"정답! 여섯 번 만에 맞혔네. 내가 걸렸어.\""}],"pens":{"standard":"스무 번 안에 맞히면 답을 정한 사람이 한 잔, 못 맞히면 질문한 쪽이 한 잔.","mild":"진 쪽이 벌칙 카드 한 장.","comic":"진 쪽은 답을 몸으로 표현해요.","flirt":"진 쪽이 이긴 쪽에 칭찬 한마디를 해요."},"poll":{"q":"정답을 말해 보는 것도 질문 수에 넣나요?","a":"한 번으로 센다","b":"세지 않는다"},"penalties":["답을 몸으로 표현하기","다음 판 답 정하기 맡기","방금 답으로 삼행시 짓기","다음 판은 질문을 다섯 번만 하기","가장 엉뚱했던 질문 다시 말하기","이긴 쪽 칭찬 한마디 하기"],"next":["intro-quiz","yut-mission"]};</script>
-<script src="/assets/data.js?v=e6a65bff"></script>
-<script src="/assets/app.js?v=4dfb0040"></script>
+<script>window.SULGAME_GAME={"id":"twenty-questions","name":"스무고개","one":"\"네\", \"아니요\"만 듣고 스무 번 안에 맞혀요","sit":["couple","family","friends","campus"],"min":2,"max":8,"gen":"both","level":1,"nonalc":true,"time":"10분","cards":["한 사람이 답을 하나 정하고, 동물, 음식, 물건 같은 주제만 알려 줘요.","나머지가 \"네\", \"아니요\"로 답할 수 있는 질문을 돌아가며 해요.","질문은 모두 합쳐 스무 번까지예요. 정답을 말해 보는 것도 한 번으로 세요.","스무 번 안에 맞히면 답을 정한 사람이, 못 맞히면 질문한 쪽이 걸려요."],"variant":"빨리 끝내고 싶으면 열 고개로 줄여요.","ex":["A가 답을 정하고 \"주제는 동물\"이라고 해요.","B가 \"다리가 네 개야?\" A는 \"아니요\". \"물에 살아?\" \"네\".","일곱 번째에 B가 \"펭귄!\" 정답이라 A가 걸려요."],"var":[{"q":"\"네\", \"아니요\"로 답하기 애매한 질문이라면?","a":"\"애매해요\"라고 답하고 질문 한 번으로 세요."},{"q":"답을 정한 사람이 잘못 대답했다면?","a":"알게 된 순간 바로잡아요. 그 판은 답을 정한 사람이 걸려요."}],"modes":{"mild":"힌트를 한 번 줄 수 있어요. 첫 글자나 글자 수를 알려 줘요.","comic":"대답을 \"네\", \"아니요\" 대신 고개와 표정으로만 해요.","flirt":"답을 둘만 아는 것으로 정해요. 예: 같이 간 곳, 같이 먹은 음식."},"kind":"quiz","play":"quiz","tool":{"type":"deck","label":"제시어 카드","help":"답을 정하는 사람만 화면을 봐요. 한 장 넘겨 그 낱말을 답으로 정하고, 주제만 알려 줘요.","items":["동물 · 펭귄","동물 · 기린","동물 · 고슴도치","동물 · 문어","동물 · 캥거루","동물 · 다람쥐","음식 · 김밥","음식 · 호떡","음식 · 냉면","음식 · 붕어빵","음식 · 팥빙수","음식 · 떡국","물건 · 우산","물건 · 리모컨","물건 · 손톱깎이","물건 · 선풍기","물건 · 자전거","물건 · 베개","장소 · 찜질방","장소 · 편의점","장소 · 놀이공원","장소 · 도서관","장소 · 노래방","장소 · 캠핑장","직업 · 소방관","직업 · 미용사","직업 · 택배 기사","직업 · 요리사","운동 · 줄넘기","운동 · 볼링","과일 · 수박","과일 · 귤","탈것 · 지하철","탈것 · 케이블카","날씨 · 무지개","날씨 · 첫눈"]},"how":[{"tag":"답 정하는 사람만","text":"답을 정하는 사람만 휴대폰을 봐요. 제시어를 한 장 뽑고 화면을 엎어 둬요."},{"tag":"질문 세기","text":"질문 수는 손가락으로 세거나, 아래 횟수판에 '질문'이라고 적고 한 번씩 눌러요."}],"talk":[{"who":"A","say":"카드를 혼자 보고 엎어요. \"주제는 음식!\""},{"who":"B","say":"\"매워요?\""},{"who":"A","say":"\"아니요.\""},{"who":"B","say":"\"겨울에 먹어요?\""},{"who":"A","say":"\"네.\""},{"who":"B","say":"\"길에서 팔아요?\" \"네.\" \"그럼... 붕어빵!\""},{"who":"A","say":"\"정답! 여섯 번 만에 맞혔네. 내가 걸렸어.\""}],"pens":{"standard":"스무 번 안에 맞히면 답을 정한 사람이 한 잔, 못 맞히면 질문한 쪽이 한 잔.","mild":"진 쪽이 벌칙 카드 한 장.","comic":"진 쪽은 답을 몸으로 표현해요.","flirt":"진 쪽이 이긴 쪽에 칭찬 한마디를 해요."},"poll":{"q":"정답을 말해 보는 것도 질문 수에 넣나요?","a":"한 번으로 센다","b":"세지 않는다"},"penalties":["답을 몸으로 표현하기","다음 판 답 정하기 맡기","방금 답으로 삼행시 짓기","다음 판은 질문을 다섯 번만 하기","가장 엉뚱했던 질문 다시 말하기","이긴 쪽 칭찬 한마디 하기"],"video":"/video/twenty-questions.mp4?v=1","poster":"/video/twenty-questions.jpg?v=1","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["intro-quiz","yut-mission"]};</script>
+<script src="/assets/data.js?v=5fa48a9e"></script>
+<script src="/assets/app.js?v=78f79e43"></script>
 </body>
 </html>

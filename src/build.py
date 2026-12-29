@@ -199,7 +199,7 @@ def footer():
         <a href="/#install">앱처럼 설치</a>
       {contact}
     </nav>
-    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라옵니다.</p>
+    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다.{'' if ALL_VIDEO else ' 게임 영상은 순서대로 올라옵니다.'}</p>
     <p>게임은 온 가족이 함께, 술 벌칙은 성인만. 미성년자나 못 마시는 사람은 술 없이 벌칙으로 즐겨 주세요. 지나친 음주는 건강에 해롭습니다.</p>
     <p>© 술껨</p>
   </div>
@@ -218,6 +218,8 @@ def scripts():
 
 
 KINDS = D['KINDS']
+ALL_VIDEO = all(g.get('video') for g in GAMES)
+FEATURED_VIDEO = ('nunchi', 'three-six-nine', 'bunny', 'baskin-31', 'zero-zero-seven', 'liar', 'tofu', 'cham-cham-cham', 'strawberry', 'king')
 KIND = {k['id']: k['name'] for k in KINDS}
 KIND_SHORT = {k['id']: k['short'] for k in KINDS}
 KIND_CHIPS = '\n'.join(f'        <button class="chip" type="button" data-k="kind" data-v="{k["id"]}" aria-pressed="false">{k["name"]}</button>' for k in KINDS)
@@ -232,7 +234,7 @@ def pae(g, extra=''):
 
 def card(g):
     # 목록 카드: 제목과 한 줄 설명, 아래에 인원·시간·난이도와 담기 버튼. 카드 어디를 눌러도 게임으로 갑니다.
-    tags = ('<i class="tag soft">술 없이 가능</i>' if g['nonalc'] else '') + ('<i class="tag vid">영상</i>' if g.get('video') else '')
+    tags = ('<i class="tag soft">술 없이 가능</i>' if g['nonalc'] else '') + ('<i class="tag vid">영상</i>' if g.get('video') and not ALL_VIDEO else '')
     return (f'<article class="g k-{g["kind"]}">{pae(g)}<a href="/game/{g["id"]}/"><h3>{e(g["name"])}</h3><p>{e(g["one"])}</p></a>'
             f'<div class="gfoot"><span class="gmeta"><b>{people(g)}</b><span>{e(g["time"])}</span><span>{LEVEL[str(g["level"])]}</span></span>{tags}'
             f'<button class="add" type="button" data-add="{g["id"]}" aria-pressed="false" aria-label="{e(g["name"])} 세트에 담기">담기</button></div></article>')
@@ -248,7 +250,7 @@ def home():
                   for n, g in enumerate(next(x for x in GAMES if x['id'] == i) for i in ('know-me', 'who-more', 'five-seconds', 'cham-cham-cham', 'muk-jji-ppa', 'staring', 'twenty-questions', 'question-cards', 'what-if')))
     sit_tiles = ''.join(f'<a class="tile c{n + 1}" href="/for/{x["id"]}/" data-sitgo="{x["id"]}" title="{e(SIT_PAGES[x["id"]][0])}">{use("s-" + x["id"])}<b>{e(x["name"])}</b><span>게임 {sum(1 for g in GAMES if x["id"] in g["sit"])}개</span></a>'
                         for n, x in enumerate(SITS))
-    video_tiles = ''.join(f'<a class="tile vid" href="/game/{g["id"]}/"><img src="/video/{g["id"]}-thumb.webp" width="300" height="400" loading="lazy" alt=""><em>20초</em><b>{e(g["name"])}</b></a>' for g in GAMES if g.get('video'))
+    video_tiles = ''.join(f'<a class="tile vid" href="/game/{g["id"]}/"><img src="/video/{g["id"]}-thumb.webp" width="300" height="400" loading="lazy" alt=""><em>20초</em><b>{e(g["name"])}</b></a>' for g in (next(x for x in GAMES if x['id'] == i) for i in FEATURED_VIDEO) if g.get('video'))
     tool_tiles = ''.join(f'<a class="tile c{c}" href="{h}">{use(sym)}<b>{t}</b><span>{d}</span></a>' for c, h, sym, t, d in (
         (2, '/tools/#pick', 't-pick', '한 명 뽑기', '술래 정하기'), (3, '/tools/#order', 't-order', '순서 정하기', '시작 순서'), (4, '/tools/#team', 't-team', '팀 나누기', '두 팀~네 팀'),
         (1, '/game/question-cards/', 'i-question-cards', '질문 카드', '넘겨 가며 한 장씩'), (5, '#draw', 't-draw', '벌칙 뽑기', '카드 180장')))
@@ -323,7 +325,7 @@ def home():
       <div class="tiles">{duo}</div>
     </div>
     <div class="row">
-      <div class="row-h"><h2>영상으로 배우는 게임</h2></div>
+      <div class="row-h"><h2>영상으로 배우는 게임</h2><a href="#games">{sum(1 for g in GAMES if g.get("video"))}편 모두 보기</a></div>
       <div class="tiles vids">{video_tiles}</div>
     </div>
     <div class="row">
@@ -494,9 +496,9 @@ def game(g):
         beats = ''.join(f'<span data-say="{e(SAY.get(b, b.replace("~", "").replace("○○", "뭐뭐")))}">{e(b)}</span>' for b in g['chant'])
         chant_html = f'''        <div class="note">
           <h3>시작 구호</h3>
-          <div class="beats" id="beats">{beats}</div>
+          <div class="beats" id="beats" data-phrases="{e(json.dumps(g.get('chantSay') or [], ensure_ascii=False))}">{beats}</div>
           <button class="tbtn" type="button" id="chant-play" aria-pressed="false">구호 듣기</button>
-          <p class="beat-help" id="chant-help">칸 하나가 한 박자예요. 박수에 맞춰 다 같이 외쳐요. 구호 듣기는 휴대폰의 읽어 주기 음성으로 들려줘요.</p>
+          <p class="beat-help" id="chant-help">다 같이 한 호흡에 외쳐요. 구호 듣기는 실제로 외치는 흐름대로 이어서 들려줘요. 목소리는 휴대폰의 읽어 주기 음성이라 기기마다 조금 달라요.</p>
         </div>
 '''
     sit_links = ' · '.join(f'<a href="/for/{s["id"]}/">{s["name"]}</a>' for s in SITS if s['id'] in g['sit'])
@@ -697,7 +699,7 @@ ABOUT = f'''    <p class="lead">술껨은 술자리 게임 규칙을 20초 영�
     <h2>게임 규칙에 대하여</h2>
     <p>규칙은 널리 알려진 기본 룰을 기준으로 정리했습니다. 지역과 모임마다 다를 수 있어서 게임마다 변형 룰을 함께 적어 둡니다.</p>
     <h2>영상에 대하여</h2>
-    <p>술껨의 게임 영상은 생성형 인공지능으로 만듭니다. 영상에 나오는 인물은 모두 가상의 인물이며, 해당 영상에는 "AI로 만든 영상" 표시가 붙습니다. 영상이 아직 없는 게임은 규칙 카드와 실전 대화로 설명합니다.</p>
+    <p>술껨의 게임 영상은 생성형 인공지능으로 만듭니다. 영상에 나오는 인물은 모두 가상의 인물이며, 해당 영상에는 "AI로 만든 영상" 표시가 붙습니다.{'' if ALL_VIDEO else ' 영상이 아직 없는 게임은 규칙 카드와 실전 대화로 설명합니다.'}</p>
     <h2>문의</h2>
     <p>{CONTACT_LINE}</p>
 '''
