@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=7aa9ded2">
+<link rel="stylesheet" href="/assets/app.css?v=21f9e7f3">
 </head>
 <body data-page="game" data-game="up-down">
 <header class="top">
@@ -72,20 +72,26 @@
           <div id="tool-body" aria-live="polite"></div>
         </div>
         <div class="note">
-          <h3>예시 한 판</h3>
-          <ol id="d-ex"><li>정답은 23. 첫 사람이 &quot;30&quot;을 부르자 진행자가 &quot;다운&quot;.</li><li>다음 사람이 &quot;15&quot;를 부르자 &quot;업&quot;. 이제 16에서 29 사이예요.</li><li>범위가 좁혀져 23만 남고, 차례인 사람이 걸려요.</li></ol>
+          <h3>실전 대화</h3>
+          <div class="talk"><p><b>진행자</b><span>숫자를 혼자 확인해요. &quot;1부터 50 사이야. 시작!&quot;</span></p><p><b>A</b><span>&quot;40!&quot;</span></p><p><b>진행자</b><span>&quot;다운.&quot;</span></p><p><b>B</b><span>&quot;10!&quot;</span></p><p><b>진행자</b><span>&quot;업.&quot;</span></p><p><b>C</b><span>&quot;27!&quot;</span></p><p><b>진행자</b><span>&quot;정답! C 걸렸다.&quot;</span></p></div>
         </div>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
           <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
           <p id="mode-text">병뚜껑에 숫자가 없으면 진행자가 숫자를 정해 휴대폰 메모에 적어 두면 돼요.</p>
-          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <p class="pen" id="d-penalty">정답을 부른 사람이 한 잔.</p>
           <button class="btn" type="button" id="pen-draw">걸렸다! 벌칙 뽑기</button>
           <p class="pen-card" id="pen-card" hidden></p>
         </div>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>진행자가 업과 다운을 잘못 알려 줬다면?</dt><dd>진행자가 걸려요.</dd><dt>이미 좁혀진 범위 밖의 숫자를 불렀다면?</dt><dd>부른 사람이 걸리고 차례를 넘겨요.</dd></dl>
+        </div>
+        <div class="note">
+          <h3>우리 모임 국룰 정하기</h3>
+          <p class="poll-q">이미 좁혀진 범위 밖의 숫자를 불렀다면?</p>
+          <div class="poll" id="poll"><button class="chip" type="button" data-poll="a" aria-pressed="false">그냥 차례만 넘어간다</button><button class="chip" type="button" data-poll="b" aria-pressed="false">부른 사람이 걸린다</button></div>
+          <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
         </div>
 
         <div class="actions">
@@ -104,7 +110,7 @@
 <section class="more">
   <div class="wrap">
     <h2>같은 자리에서 하기 좋은 게임</h2>
-    <div class="grid"><article class="g"><a href="/game/nunchi/"><h3>눈치게임</h3><p>숫자만 셀 줄 알면 되는 국민 게임</p><div class="meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span><span class="vid">영상</span></div></a><button class="add" type="button" data-add="nunchi" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/three-six-nine/"><h3>3·6·9</h3><p>3, 6, 9가 나오면 말 대신 박수</p><div class="meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="three-six-nine" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/generation-quiz/"><h3>세대 공감 퀴즈</h3><p>요즘 말 대 옛날 말, 서로의 세대를 맞혀요</p><div class="meta"><span>4명 이상</span><span>10분</span><span>난이도 쉬움</span><span>세대 혼합</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="generation-quiz" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/intro-quiz/"><h3>전주 1초 퀴즈</h3><p>노래 앞부분 1초만 듣고 제목 맞히기</p><div class="meta"><span>3명 이상</span><span>10분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="intro-quiz" aria-pressed="false">세트에 담기</button></article></div>
+    <div class="grid"><article class="g"><a href="/game/nunchi/"><h3>눈치게임</h3><p>숫자만 셀 줄 알면 되는 국민 게임</p><div class="meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span><span class="vid">영상</span></div></a><button class="add" type="button" data-add="nunchi" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/three-six-nine/"><h3>3·6·9</h3><p>3, 6, 9가 나오면 말 대신 박수</p><div class="meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="three-six-nine" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/generation-quiz/"><h3>세대 공감 퀴즈</h3><p>요즘 말 대 옛날 말, 서로의 세대를 맞혀요</p><div class="meta"><span>4명 이상</span><span>10분</span><span>난이도 쉬움</span><span>세대 혼합</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="generation-quiz" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/intro-quiz/"><h3>전주 허밍·가사 낭독 퀴즈</h3><p>허밍과 낭독만 듣고 노래 제목 맞히기</p><div class="meta"><span>3명 이상</span><span>10분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="intro-quiz" aria-pressed="false">세트에 담기</button></article></div>
   </div>
 </section>
 </main>
@@ -149,7 +155,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=fdb7b3bf"></script>
-<script src="/assets/app.js?v=aca54692"></script>
+<script src="/assets/data.js?v=b6d8dab4"></script>
+<script src="/assets/app.js?v=c35b0c2d"></script>
 </body>
 </html>

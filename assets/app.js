@@ -178,7 +178,53 @@
     const a = $('#tool-a'); a.textContent = shown ? it.a : w.shut; a.classList.toggle('shut', !shown);
     $('#tool-reveal').textContent = shown ? w.hide : w.show;
   }
+  const tbtn = (a, label, cls) => '<button class="tbtn wide' + (cls ? ' ' + cls : '') + '" type="button" data-tool="' + a + '">' + label + '</button>';
+  const roleCard = (small, big, text, cls) => '<div class="tool-card role' + (cls ? ' ' + cls : '') + '"><small>' + esc(small) + '</small><b>' + esc(big) + '</b><span>' + esc(text) + '</span></div>';
+  const mixed = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+  // 왕게임(왕과 번호 나눠 주기)과 금지어 게임(본인만 모르는 금지어 정하기)
+  function paintParty(guard) {
+    const t = current.tool, king = t.sub === 'king'; let h = '';
+    if (sec.phase === 'setup') {
+      h = '<p class="tool-q">몇 명이 하나요?</p><div class="tool-nav"><button class="tbtn" type="button" data-tool="minus" aria-label="한 명 줄이기">−</button><b class="tool-n">' + sec.n + '명</b><button class="tbtn" type="button" data-tool="plus" aria-label="한 명 늘리기">+</button></div>' + tbtn('deal', king ? '역할 나눠 주기' : '금지어 정하기', 'main');
+    } else if (sec.phase === 'pass') {
+      h = king
+        ? '<p class="tool-q"><b>' + (sec.i + 1) + '번째 사람</b> 차례예요.</p><p class="beat-help">' + (sec.i ? '화면을 가렸어요. 다음 사람에게 넘겨 주세요. ' : '') + '휴대폰을 받아 혼자만 보이게 한 뒤 눌러요.</p>' + tbtn('peek', '내 역할 보기', 'main')
+        : '<p class="tool-q"><b>' + (sec.i + 1) + '번째 사람</b>은 눈을 감아요.</p><p class="beat-help">옆 사람이 휴대폰을 들고 눌러서 나머지 사람에게만 보여 줘요.</p>' + tbtn('peek', '금지어 보여 주기', 'main');
+    } else if (sec.phase === 'show') {
+      h = king
+        ? (sec.i === sec.king ? roleCard('당신의 역할', '왕', '모두 확인한 뒤 손을 들고 명령을 내려요.', 'liar') : roleCard('당신의 번호', sec.nums[sec.i] + '번', '왕이 부를 때까지 번호를 숨겨요.')) + tbtn('hide', '확인했어요, 화면 가리기', 'main')
+        : roleCard((sec.i + 1) + '번째 사람의 금지어', sec.words[sec.i], '본인에게는 비밀이에요.') + tbtn('hide', '다 봤어요, 화면 가리기', 'main');
+    } else if (sec.phase === 'done') {
+      h = king
+        ? '<p class="tool-q">모두 확인했어요. 왕은 손을 들어 주세요.</p><p class="beat-help">왕이 번호를 불러 명령해요. 명령이 안 떠오르면 카드를 뽑아요. 곤란한 명령은 누구든 거절할 수 있어요.</p>' + (sec.cmd ? '<p class="tool-card">' + esc(sec.cmd) + '</p>' : '') + tbtn('cmd', '명령 카드 뽑기', 'main') + tbtn('again', '새 판 시작')
+        : '<p class="tool-q">금지어가 모두 정해졌어요.</p><p class="beat-help">이제 자유롭게 대화해요. 자기 금지어를 말한 사람이 걸려요.</p>' + tbtn('answer', '끝! 금지어 공개', 'main') + tbtn('again', '새 판 시작');
+    } else {
+      h = '<div class="tool-card role list"><small>오늘의 금지어</small>' + sec.words.map((w, i) => '<span>' + (i + 1) + '번째 사람 · <b>' + esc(w) + '</b></span>').join('') + '</div>' + tbtn('again', '새 판 시작', 'main');
+    }
+    const box = $('#tool-body'); box.innerHTML = h;
+    if (guard) { const b = box.querySelector('[data-tool="peek"]'); if (b) { b.disabled = true; setTimeout(() => { b.disabled = false; }, 900); } }
+  }
+  function partyAct(a) {
+    const t = current.tool, king = t.sub === 'king'; let guard = false;
+    if (a === 'minus') sec.n = Math.max(3, sec.n - 1);
+    else if (a === 'plus') sec.n = Math.min(12, sec.n + 1);
+    else if (a === 'deal') {
+      if (king) {
+        sec.king = rand(sec.n); sec.cmd = '';
+        const nums = mixed(Array.from({ length: sec.n - 1 }, (_, i) => i + 1)); let k = 0;
+        sec.nums = Array.from({ length: sec.n }, (_, i) => (i === sec.king ? 0 : nums[k++]));
+      } else sec.words = mixed(t.items).slice(0, sec.n);
+      sec.i = 0; sec.phase = 'pass';
+    }
+    else if (a === 'peek') sec.phase = 'show';
+    else if (a === 'hide') { guard = true; sec.i++; sec.phase = sec.i >= sec.n ? 'done' : 'pass'; }
+    else if (a === 'cmd') { const two = mixed(Array.from({ length: sec.n - 1 }, (_, i) => i + 1)); let c = sec.cmd; while (c === sec.cmd) c = t.items[rand(t.items.length)].replace('{a}', two[0]).replace('{b}', two[1]); sec.cmd = c; }
+    else if (a === 'answer') sec.phase = 'answer';
+    else if (a === 'again') sec.phase = 'setup';
+    paintParty(guard);
+  }
   function paintSecret(guard) {
+    if (current.tool.sub === 'king' || current.tool.sub === 'taboo') { paintParty(guard); return; }
     const t = current.tool, liar = t.sub === 'liar';
     const btn = (a, label, cls) => '<button class="tbtn wide' + (cls ? ' ' + cls : '') + '" type="button" data-tool="' + a + '">' + label + '</button>';
     const role = (small, big, text, cls) => '<div class="tool-card role' + (cls ? ' ' + cls : '') + '"><small>' + esc(small) + '</small><b>' + esc(big) + '</b><span>' + esc(text) + '</span></div>';
@@ -206,6 +252,7 @@
   }
   function secretAct(a) {
     const t = current.tool; let guard = false;
+    if (t.sub === 'king' || t.sub === 'taboo') { partyAct(a); return; }
     if (a === 'minus') sec.n = Math.max(3, sec.n - 1);
     else if (a === 'plus') sec.n = Math.min(12, sec.n + 1);
     else if (a === 'r50') sec.max = 50;

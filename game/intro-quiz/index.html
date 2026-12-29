@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>전주 1초 퀴즈 하는 법 · 술껨</title>
-<meta name="description" content="노래 앞부분 1초만 듣고 제목 맞히기. 3명 이상, 10분. 규칙 카드 네 장과 예시 한 판으로 20초 만에 배워요.">
+<title>전주 허밍·가사 낭독 퀴즈 하는 법 · 술껨</title>
+<meta name="description" content="허밍과 낭독만 듣고 노래 제목 맞히기. 3명 이상, 10분. 규칙 카드 네 장과 예시 한 판으로 20초 만에 배워요.">
 <link rel="canonical" href="https://sulgame.com/game/intro-quiz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="술껨">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="전주 1초 퀴즈 하는 법 · 술껨">
-<meta property="og:description" content="노래 앞부분 1초만 듣고 제목 맞히기. 3명 이상, 10분. 규칙 카드 네 장과 예시 한 판으로 20초 만에 배워요.">
+<meta property="og:title" content="전주 허밍·가사 낭독 퀴즈 하는 법 · 술껨">
+<meta property="og:description" content="허밍과 낭독만 듣고 노래 제목 맞히기. 3명 이상, 10분. 규칙 카드 네 장과 예시 한 판으로 20초 만에 배워요.">
 <meta property="og:url" content="https://sulgame.com/game/intro-quiz/">
 <meta property="og:image" content="https://sulgame.com/og/intro-quiz.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=7aa9ded2">
+<link rel="stylesheet" href="/assets/app.css?v=21f9e7f3">
 </head>
 <body data-page="game" data-game="intro-quiz">
 <header class="top">
@@ -33,8 +33,8 @@
 <section class="detail" id="detail">
   <div class="wrap">
     <a class="back" href="/#games">← 게임 목록</a>
-    <h1 id="d-name">전주 1초 퀴즈</h1>
-    <p class="lead" id="d-one">노래 앞부분 1초만 듣고 제목 맞히기</p>
+    <h1 id="d-name">전주 허밍·가사 낭독 퀴즈</h1>
+    <p class="lead" id="d-one">허밍과 낭독만 듣고 노래 제목 맞히기</p>
     <div class="meta" id="d-meta"><span>3명 이상</span><span>10분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div>
     <div class="d-body">
       <div class="vwrap">
@@ -43,7 +43,7 @@
           <span class="ai-badge" id="ai-badge" hidden>AI로 만든 영상</span>
           <div class="ani" id="ani">
             <small>자막 미리보기 · 영상 준비 중</small>
-            <div class="ani-mid" aria-live="polite"><b id="ani-step">3명 이상 · 10분</b><strong id="ani-text">전주 1초 퀴즈</strong></div>
+            <div class="ani-mid" aria-live="polite"><b id="ani-step">3명 이상 · 10분</b><strong id="ani-text">전주 허밍·가사 낭독 퀴즈</strong></div>
             <div>
               <div class="bar" aria-hidden="true"><i id="ani-bar"></i></div>
               <button type="button" class="ani-btn" id="ani-toggle">20초 미리보기 재생</button>
@@ -58,29 +58,42 @@
       <div class="side">
         <div>
           <div class="rules-head">
-            <h2>전주 1초 퀴즈 규칙</h2>
+            <h2>전주 허밍·가사 낭독 퀴즈 규칙</h2>
             <div class="nav">
               <button type="button" id="prev" aria-label="이전 카드">←</button>
               <button type="button" id="next" aria-label="다음 카드">→</button>
             </div>
           </div>
-          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>진행자가 휴대폰으로 노래를 딱 1초만 틀어요.</span></div><div class="hw"><b>2</b><span>가장 먼저 손을 든 사람이 제목을 말해요.</span></div><div class="hw"><b>3</b><span>틀리면 그 문제에서 빠지고, 아무도 못 맞히면 1초 더 들려줘요.</span></div><div class="hw"><b>4</b><span>세대별 히트곡을 번갈아 내고, 가장 적게 맞힌 사람이 걸려요.</span></div></div>
+          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>출제자가 노래를 하나 정해 전주를 허밍하거나, 가사 한 줄을 국어책 읽듯 낭독해요.</span></div><div class="hw"><b>2</b><span>가장 먼저 손을 든 사람이 제목을 말해요.</span></div><div class="hw"><b>3</b><span>틀리면 그 문제에서 빠지고, 아무도 못 맞히면 한 줄 더 들려줘요.</span></div><div class="hw"><b>4</b><span>돌아가며 출제하고, 가장 적게 맞힌 사람이 걸려요.</span></div></div>
+        </div>
+        <div class="note tool" id="tool">
+          <h3>바로 쓰는 카드 · 출제 미션 카드</h3>
+          <p class="beat-help">출제자가 한 장 뽑아 그 조건에 맞는 노래를 골라요. 음원은 틀지 않아요.</p>
+          <p class="tool-card" id="tool-card" aria-live="polite"></p>
+          <div class="tool-nav"><button class="tbtn" type="button" data-tool="prev">이전</button><span id="tool-count"></span><button class="tbtn main" type="button" data-tool="next">다음 카드</button></div>
+          <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>
         </div>
         <div class="note">
-          <h3>예시 한 판</h3>
-          <ol id="d-ex"><li>진행자가 노래를 1초 틀어요.</li><li>아빠가 손을 들고 제목을 말했지만 오답.</li><li>1초 더 듣고 조카가 정답. 조카 1점.</li></ol>
+          <h3>실전 대화</h3>
+          <div class="talk"><p><b>출제자</b><span>미션 카드를 뽑아요. &quot;2000년대 발라드, 전주 허밍.&quot; 흠흠 하고 전주를 허밍해요.</span></p><p><b>A</b><span>손을 들고 제목을 말해요.</span></p><p><b>출제자</b><span>&quot;땡! A는 이번 문제에서 빠져.&quot;</span></p><p><b>출제자</b><span>가사 첫 줄을 국어책 읽듯 또박또박 낭독해요.</span></p><p><b>B</b><span>손을 들고 제목을 말해요.</span></p><p><b>출제자</b><span>&quot;정답! 다음 출제는 B.&quot;</span></p></div>
         </div>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
           <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
           <p id="mode-text">제목 대신 다음 소절을 이어 부르면 정답으로 쳐 주는 노래방판도 있어요.</p>
-          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <p class="pen" id="d-penalty">가장 적게 맞힌 사람이 한 잔.</p>
           <button class="btn" type="button" id="pen-draw">걸렸다! 벌칙 뽑기</button>
           <p class="pen-card" id="pen-card" hidden></p>
         </div>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>제목은 맞혔는데 가수를 틀렸다면?</dt><dd>제목만 맞으면 정답이에요. 가수까지 맞히면 보너스 1점을 줘도 돼요.</dd><dt>두 사람이 동시에 손을 들었다면?</dt><dd>가위바위보로 답할 사람을 정해요.</dd></dl>
+        </div>
+        <div class="note">
+          <h3>우리 모임 국룰 정하기</h3>
+          <p class="poll-q">제목을 조금 틀리게 말했다면?</p>
+          <div class="poll" id="poll"><button class="chip" type="button" data-poll="a" aria-pressed="false">누구나 알아들으면 정답</button><button class="chip" type="button" data-poll="b" aria-pressed="false">제목이 정확해야 정답</button></div>
+          <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
         </div>
 
         <div class="actions">
@@ -144,7 +157,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=fdb7b3bf"></script>
-<script src="/assets/app.js?v=aca54692"></script>
+<script src="/assets/data.js?v=b6d8dab4"></script>
+<script src="/assets/app.js?v=c35b0c2d"></script>
 </body>
 </html>

@@ -214,3 +214,6 @@ dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 .tbtn:disabled{opacity:.45}
 .tbtn.wide{display:block;width:100%;margin-top:8px}
 .tool-q{font-weight:600;font-size:17px;margin-top:10px}
+.tool-card.list{place-items:stretch;text-align:left}
+.tool-card.list small{text-align:center}
+.tool-card.list span b{font-size:18px}

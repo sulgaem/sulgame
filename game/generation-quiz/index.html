@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=7aa9ded2">
+<link rel="stylesheet" href="/assets/app.css?v=21f9e7f3">
 </head>
 <body data-page="game" data-game="generation-quiz">
 <header class="top">
@@ -75,20 +75,26 @@
           <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>
         </div>
         <div class="note">
-          <h3>예시 한 판</h3>
-          <ol id="d-ex"><li>젊은 팀: &quot;갓생이 무슨 뜻일까요?&quot;</li><li>어른 팀이 못 맞히면 뜻을 알려 주고 점수는 없어요.</li><li>어른 팀: &quot;따봉은 언제 쓰는 말일까요?&quot;</li></ol>
+          <h3>실전 대화</h3>
+          <div class="talk"><p><b>젊은 팀</b><span>&quot;문제! 갑분싸의 뜻은?&quot;</span></p><p><b>어른 팀</b><span>&quot;갑자기... 분식집에서 싸움?&quot;</span></p><p><b>젊은 팀</b><span>&quot;땡! 갑자기 분위기가 싸해진다는 뜻이에요.&quot;</span></p><p><b>어른 팀</b><span>&quot;그럼 우리 차례. 삐삐로 8282를 받으면 무슨 뜻이게?&quot;</span></p><p><b>젊은 팀</b><span>&quot;빨리빨리!&quot;</span></p><p><b>모두</b><span>&quot;정답! 1대 1.&quot;</span></p></div>
         </div>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
           <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button></div>
           <p id="mode-text">말 대신 그 시절 물건이나 유행한 놀이를 문제로 내도 좋아요.</p>
-          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <p class="pen" id="d-penalty">다섯 문제 뒤 진 팀이 한 잔씩.</p>
           <button class="btn" type="button" id="pen-draw">걸렸다! 벌칙 뽑기</button>
           <p class="pen-card" id="pen-card" hidden></p>
         </div>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>뜻은 대충 맞는데 정확하지 않다면?</dt><dd>출제 팀이 &quot;절반 인정&quot;을 외치면 0.5점이에요. 인정 여부는 출제 팀이 정해요.</dd><dt>문제로 낸 말을 출제 팀도 설명하지 못한다면?</dt><dd>그 문제는 무효이고 출제 팀이 1점을 잃어요.</dd></dl>
+        </div>
+        <div class="note">
+          <h3>우리 모임 국룰 정하기</h3>
+          <p class="poll-q">뜻을 비슷하게 맞혔다면?</p>
+          <div class="poll" id="poll"><button class="chip" type="button" data-poll="a" aria-pressed="false">핵심 뜻이 맞으면 정답</button><button class="chip" type="button" data-poll="b" aria-pressed="false">풀어 쓴 말까지 맞아야 정답</button></div>
+          <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
         </div>
 
         <div class="actions">
@@ -107,7 +113,7 @@
 <section class="more">
   <div class="wrap">
     <h2>같은 자리에서 하기 좋은 게임</h2>
-    <div class="grid"><article class="g"><a href="/game/nunchi/"><h3>눈치게임</h3><p>숫자만 셀 줄 알면 되는 국민 게임</p><div class="meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span><span class="vid">영상</span></div></a><button class="add" type="button" data-add="nunchi" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/three-six-nine/"><h3>3·6·9</h3><p>3, 6, 9가 나오면 말 대신 박수</p><div class="meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="three-six-nine" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/intro-quiz/"><h3>전주 1초 퀴즈</h3><p>노래 앞부분 1초만 듣고 제목 맞히기</p><div class="meta"><span>3명 이상</span><span>10분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="intro-quiz" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/yut-mission/"><h3>윷놀이 미션판</h3><p>윷판 모서리에 미션을 심어 둔 명절판</p><div class="meta"><span>4~12명</span><span>20분</span><span>난이도 보통</span><span>세대 혼합</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="yut-mission" aria-pressed="false">세트에 담기</button></article></div>
+    <div class="grid"><article class="g"><a href="/game/nunchi/"><h3>눈치게임</h3><p>숫자만 셀 줄 알면 되는 국민 게임</p><div class="meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span><span class="vid">영상</span></div></a><button class="add" type="button" data-add="nunchi" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/three-six-nine/"><h3>3·6·9</h3><p>3, 6, 9가 나오면 말 대신 박수</p><div class="meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="three-six-nine" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/intro-quiz/"><h3>전주 허밍·가사 낭독 퀴즈</h3><p>허밍과 낭독만 듣고 노래 제목 맞히기</p><div class="meta"><span>3명 이상</span><span>10분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="intro-quiz" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/yut-mission/"><h3>윷놀이 미션판</h3><p>윷판 모서리에 미션을 심어 둔 명절판</p><div class="meta"><span>4~12명</span><span>20분</span><span>난이도 보통</span><span>세대 혼합</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="yut-mission" aria-pressed="false">세트에 담기</button></article></div>
   </div>
 </section>
 </main>
@@ -152,7 +158,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=fdb7b3bf"></script>
-<script src="/assets/app.js?v=aca54692"></script>
+<script src="/assets/data.js?v=b6d8dab4"></script>
+<script src="/assets/app.js?v=c35b0c2d"></script>
 </body>
 </html>
