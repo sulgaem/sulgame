@@ -8,7 +8,7 @@
   // 목록에는 가벼운 정보만 있고, 지금 보는 게임의 상세 내용은 페이지에 함께 실려 옵니다.
   const listed = GAMES.find(g => g.id === document.body.dataset.game) || null;
   const current = listed ? Object.assign({}, listed, window.SULGAME_GAME || {}) : null;
-  const state = { sit: 'family', size: 'all', gen: 'all', nonalc: false, q: '', deck: 'soft', drawn: 0, set: [], big: false, mode: '' };
+  const state = { sit: 'family', size: 'all', gen: 'all', kind: 'all', nonalc: false, q: '', deck: 'soft', drawn: 0, set: [], big: false, mode: '' };
 
   // 예전 시안의 #game-이름 주소로 들어온 경우 새 주소로 보냅니다.
   const old = location.hash.match(/^#game-([a-z0-9-]+)$/);
@@ -21,9 +21,10 @@
     state.mode = localStorage.getItem('sulgame-mode') || '';
     const f = JSON.parse(sessionStorage.getItem('sulgame-filters') || 'null');
     if (f && typeof f === 'object') {
-      for (const k of ['sit', 'size', 'gen', 'q']) if (typeof f[k] === 'string') state[k] = f[k];
+      for (const k of ['sit', 'size', 'gen', 'kind', 'q']) if (typeof f[k] === 'string') state[k] = f[k];
       if (typeof f.nonalc === 'boolean') state.nonalc = f.nonalc;
       if (!SITS.some(x => x.id === state.sit)) state.sit = 'family';
+      if (!['all', 'rhythm', 'deck', 'quiz', 'secret'].includes(state.kind)) state.kind = 'all';
     }
   } catch (e) { /* 저장소를 못 쓰는 환경에서는 기본값으로 동작 */ }
 
@@ -32,7 +33,7 @@
       localStorage.setItem('sulkkem-set', JSON.stringify(state.set));
       localStorage.setItem('sulkkem-big', state.big ? '1' : '0');
       if (state.mode) localStorage.setItem('sulgame-mode', state.mode);
-      sessionStorage.setItem('sulgame-filters', JSON.stringify({ sit: state.sit, size: state.size, gen: state.gen, nonalc: state.nonalc, q: state.q }));
+      sessionStorage.setItem('sulgame-filters', JSON.stringify({ sit: state.sit, size: state.size, gen: state.gen, kind: state.kind, nonalc: state.nonalc, q: state.q }));
     } catch (e) { /* 무시 */ }
   }
 
@@ -48,6 +49,7 @@
     if (state.size === 'm' && !(g.min <= 8 && g.max >= 5)) return false;
     if (state.size === 'l' && g.max < 9) return false;
     if (state.gen !== 'all' && g.gen !== 'both' && g.gen !== state.gen) return false;
+    if (state.kind !== 'all' && g.kind !== state.kind) return false;
     if (state.nonalc && !g.nonalc) return false;
     return true;
   }
@@ -602,7 +604,7 @@
       if (t.dataset.k === 'nonalc') state.nonalc = !state.nonalc; else state[t.dataset.k] = t.dataset.v;
       save(); renderList();
     }
-    else if (t.id === 'reset') { state.size = 'all'; state.gen = 'all'; state.nonalc = false; state.q = ''; $('#q').value = ''; save(); renderList(); }
+    else if (t.id === 'reset') { state.size = 'all'; state.gen = 'all'; state.kind = 'all'; state.nonalc = false; state.q = ''; $('#q').value = ''; save(); renderList(); }
     else if (t.dataset.cut) seekCut(+t.dataset.cut, !!t.dataset.scroll);
     else if (t.dataset.timer && current && current.timer) timerAct(t.dataset.timer);
     else if (t.dataset.board) boardAct(t.dataset.board);
@@ -640,6 +642,35 @@
   renderDraw(false);
   renderTray();
   paintBoard();
+
+  // 새 버전 확인: 기기에 남은 옛 화면을 보고 있으면 새 내용으로 바꿉니다.
+  // 아직 아무것도 누르지 않았으면 바로 새로 받고, 쓰는 중이면 알림 줄만 보여 줍니다.
+  const BUILD = document.documentElement.dataset.build || '';
+  let touched = false, lastCheck = 0;
+  ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { touched = true; }, { capture: true, passive: true }));
+  function freshBar(v) {
+    if ($('#fresh')) return;
+    const bar = document.createElement('div'); bar.id = 'fresh'; bar.className = 'fresh'; bar.setAttribute('role', 'status');
+    bar.innerHTML = '<span>새 내용이 올라왔어요.</span><button type="button">새로 고침</button>';
+    bar.querySelector('button').addEventListener('click', () => { try { sessionStorage.setItem('sulgame-build-tried', v); } catch (e) { /* 무시 */ } location.reload(); });
+    document.body.appendChild(bar);
+  }
+  function checkBuild() {
+    if (!BUILD || navigator.onLine === false || Date.now() - lastCheck < 60000) return;
+    lastCheck = Date.now();
+    fetch('/build.txt?t=' + lastCheck, { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => {
+      v = v.trim(); if (!/^[0-9a-f]{10}$/.test(v) || v === BUILD) return;
+      let tried = null, canStore = true;
+      try { tried = sessionStorage.getItem('sulgame-build-tried'); } catch (e) { canStore = false; }
+      if (tried === v) return;                       // 이미 한 번 새로 받았는데도 같으면 되풀이하지 않습니다.
+      if (touched || !canStore) { freshBar(v); return; }
+      try { sessionStorage.setItem('sulgame-build-tried', v); } catch (e) { freshBar(v); return; }
+      location.reload();
+    }).catch(() => {});
+  }
+  checkBuild();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkBuild(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) checkBuild(); });
 
   // 앱처럼 설치하기: 서비스 워커를 등록하고, 설치할 수 있는 브라우저에서는 설치 버튼을 보여 줍니다.
   if ('serviceWorker' in navigator) window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });

@@ -6,7 +6,7 @@ const ASSETS = __ASSETS__;
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>
-    Promise.all(ASSETS.concat(PAGES).map(url => cache.add(url).catch(() => null)))
+    Promise.all(ASSETS.concat(PAGES).map(url => cache.add(new Request(url, { cache: 'reload' })).catch(() => null)))
   ).then(() => self.skipWaiting()));
 });
 
@@ -19,10 +19,13 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.startsWith('/video/') || req.headers.has('range') || url.pathname === '/sw.js') return;
+  if (url.pathname.startsWith('/video/') || req.headers.has('range') || url.pathname === '/sw.js' || url.pathname === '/build.txt') return;
   if (req.mode === 'navigate') {
     // 페이지: 새 내용 먼저. 실패하면 저장분(주소 뒤의 ?값은 무시), 그것도 없으면 첫 화면.
-    event.respondWith(fetch(req).then(res => {
+    // 브라우저에 남은 옛 사본을 쓰지 않도록 서버에 새 내용이 있는지 매번 확인합니다.
+    let fresh = req;
+    try { fresh = new Request(req, { cache: 'no-cache' }); } catch (e) { fresh = req; }
+    event.respondWith(fetch(fresh).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(url.pathname, copy)); }
       return res;
     }).catch(() => caches.match(url.pathname, { ignoreSearch: true }).then(hit => hit || caches.match('/'))));

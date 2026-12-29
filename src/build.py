@@ -13,6 +13,8 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / 'src/games.json').read_text(encoding='utf-8'))
+# 빌드 번호: 내용이 바뀌면 달라집니다. 기기에 남은 옛 화면을 알아채는 데 씁니다.
+BUILD = hashlib.sha1(b''.join((ROOT / f).read_bytes() for f in ('src/games.json', 'src/build.py', 'src/sw.js', 'assets/app.js', 'assets/app.css'))).hexdigest()[:10]
 SITS, LEVEL, GEN, GAMES, DECKS = D['SITS'], D['LEVEL'], D['GEN'], D['GAMES'], D['DECKS']
 SITE = 'https://sulgame.com'
 TODAY = datetime.date.today().isoformat()
@@ -71,7 +73,7 @@ def stamp(rel):
 def head(title, desc, path, image='/og.png', extra=''):
     url = SITE + path
     return f'''<!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-build="{BUILD}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -262,6 +264,13 @@ def home():
         <button class="chip" type="button" data-k="gen" data-v="all" aria-pressed="true">전체</button>
         <button class="chip" type="button" data-k="gen" data-v="peer" aria-pressed="false">또래끼리</button>
         <button class="chip" type="button" data-k="gen" data-v="mixed" aria-pressed="false">세대 혼합</button>
+      </div>
+      <div class="fgroup"><span>종류</span>
+        <button class="chip" type="button" data-k="kind" data-v="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-k="kind" data-v="rhythm" aria-pressed="false">박자·구호</button>
+        <button class="chip" type="button" data-k="kind" data-v="deck" aria-pressed="false">주제 카드</button>
+        <button class="chip" type="button" data-k="kind" data-v="quiz" aria-pressed="false">퀴즈</button>
+        <button class="chip" type="button" data-k="kind" data-v="secret" aria-pressed="false">역할·비밀</button>
       </div>
       <div class="fgroup">
         <button class="chip" type="button" data-k="nonalc" data-v="toggle" aria-pressed="false">술 없이도 가능</button>
@@ -686,6 +695,7 @@ def main():
                 'lang': 'ko', 'start_url': '/', 'scope': '/', 'display': 'standalone', 'background_color': '#1E5A43', 'theme_color': '#1E5A43',
                 'icons': [{'src': '/icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
                           {'src': '/icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}
+    write('build.txt', BUILD + '\n')
     write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     pages = ['/', '/set/', '/about/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
     assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js')]
