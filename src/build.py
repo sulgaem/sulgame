@@ -88,7 +88,12 @@ def head(title, desc, path, image='/og.png', extra=''):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-{extra}<link rel="icon" href="{ICON}">
+{extra}<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png">
+<link rel="icon" type="image/svg+xml" href="{ICON}">
+<link rel="alternate" type="application/rss+xml" title="술껨 새 게임" href="/rss.xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -206,8 +211,14 @@ def home():
         verify += f'<meta name="naver-site-verification" content="{NAVER_VERIFY}">\n'
     if GOOGLE_VERIFY:
         verify += f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n'
+    # 검색엔진에 사이트 이름과 로고를 알려 줍니다.
+    site_ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebSite', '@id': SITE + '/#site', 'name': '술껨', 'alternateName': ['술껨 술게임', 'sulgame'], 'url': SITE + '/', 'inLanguage': 'ko',
+         'description': '술게임 규칙을 20초 만에 보고, 벌칙 카드와 역할 카드까지 한곳에서 쓰는 서비스'},
+        {'@type': 'Organization', '@id': SITE + '/#org', 'name': '술껨', 'url': SITE + '/', 'logo': SITE + '/icons/icon-512.png'}]}
+    verify += '<script type="application/ld+json">' + json.dumps(site_ld, ensure_ascii=False, separators=(',', ':')) + '</script>\n'
     tabs = ''.join(
-        f'<button class="tab" type="button" data-sit="{s["id"]}" aria-pressed="{"true" if s["id"] == "family" else "false"}">'
+        f'<button class="tab" type="button" data-sit=""{s["id"]}" aria-pressed="{"true" if s["id"] == "family" else "false"}">'
         f'{s["name"]}{"<small>" + s["note"] + "</small>" if s.get("note") else ""}</button>' for s in SITS)
     family = [g for g in GAMES if 'family' in g['sit']]
     grid = ''.join(card(g) for g in family)
@@ -687,6 +698,12 @@ def main():
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
     write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    # 네이버 서치어드바이저 등에 낼 수 있는 RSS: 게임 페이지 목록
+    stamp_date = datetime.datetime.strptime(TODAY, '%Y-%m-%d').strftime('%a, %d %b %Y 00:00:00 +0900')
+    items = ''.join(f'<item><title>{e(g["name"])} 하는 법, 규칙 정리</title><link>{SITE}/game/{g["id"]}/</link><guid>{SITE}/game/{g["id"]}/</guid>'
+                    f'<description>{e(g["one"])}. {e(" ".join(g["cards"]))}</description><pubDate>{stamp_date}</pubDate></item>\n' for g in GAMES)
+    write('rss.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>술껨</title><link>{SITE}/</link>'
+                     f'<description>술게임 규칙을 20초 만에. 규칙 카드, 벌칙 카드, 역할 카드를 한곳에서.</description><language>ko</language>\n{items}</channel></rss>\n')
     print('pages:', len(paths) + 1)
 
 
