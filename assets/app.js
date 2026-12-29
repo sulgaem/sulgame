@@ -59,9 +59,31 @@
     if (state.nonalc && !g.nonalc) return false;
     return true;
   }
+  // 찾기: 이름과 한 줄 설명, 규칙 글, 초성(ㅂㄴ), 그리고 "2명", "5분", "술 없이", "쉬운", 자리·종류 이름 같은 조건을 함께 알아듣습니다.
+  const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const cho = t => Array.from(t).map(ch => { const c = ch.charCodeAt(0) - 0xAC00; return c >= 0 && c <= 11171 ? CHO[Math.floor(c / 588)] : ch; }).join('');
+  const WORDS = {};
+  KINDS.forEach(k => k.name.split('·').concat(k.short).forEach(w => { if (w.length >= 2) WORDS[w] = g => g.kind === k.id; }));
+  Object.entries({ 가족: 'family', 명절: 'family', 대학: 'campus', mt: 'campus', 엠티: 'campus', 친구: 'friends', 연인: 'couple', 커플: 'couples', 회식: 'work', 동창회: 'reunion', 동창: 'reunion', 계모임: 'reunion' }).forEach(([w, id]) => { WORDS[w] = g => g.sit.includes(id); });
+  function search(raw) {
+    let t = ' ' + raw.toLowerCase() + ' '; const conds = [];
+    const take = (re, fn) => { t = t.replace(re, (...m) => { conds.push(fn(m)); return ' '; }); };
+    take(/(\d+)\s*(?:명|인)(?:이서)?/g, m => { const n = +m[1]; return g => g.min <= n && g.max >= n; });
+    take(/둘이서?/g, () => g => g.min <= 2);
+    take(/(\d+)\s*분/g, m => g => (parseInt(g.time, 10) || 99) <= +m[1]);
+    take(/술\s*없이|논알콜|무알콜|안\s*마시는?/g, () => g => g.nonalc);
+    take(/쉬운|쉬움|간단한?/g, () => g => g.level === 1);
+    const words = t.split(/\s+/).filter(Boolean), names = [];
+    words.forEach(w => {
+      const jamo = /^[ㄱ-ㅎ]+$/.test(w), text = g => norm(g.name + g.one + g.cards.join('')).includes(norm(w)) || (jamo && cho(norm(g.name)).includes(w));
+      names.push(g => norm(g.name).includes(norm(w)) || (jamo && cho(norm(g.name)).includes(w)));
+      conds.push(WORDS[w] ? g => WORDS[w](g) || text(g) : text);
+    });
+    const hit = GAMES.filter(g => conds.every(c => c(g))), first = g => names.length && names.every(n => n(g));
+    return hit.filter(first).concat(hit.filter(g => !first(g)));
+  }
   function found() {
-    const q = norm(state.q);
-    if (q) return GAMES.filter(g => norm(g.name).includes(q) || norm(g.one).includes(q));
+    if (state.q.trim()) return search(state.q);
     // 고른 자리를 첫 번째로 꼽은 게임이 먼저 나옵니다.
     const hit = GAMES.filter(match);
     return hit.filter(g => g.sit[0] === state.sit).concat(hit.filter(g => g.sit[0] !== state.sit));
@@ -98,7 +120,7 @@
     const q = state.q.trim();
     $('#count').textContent = q ? '모든 자리에서 찾은 게임 ' + list.length + '개' : sit.name + ' 게임 ' + list.length + '개';
     $('#grid').innerHTML = list.length ? list.map(cardHTML).join('')
-      : '<div class="empty">' + (q ? '그 이름의 게임은 아직 없어요.' : '조건에 맞는 게임이 아직 없어요.') + '<button type="button" id="reset">' + (q ? '검색 지우기' : '필터 모두 풀기') + '</button></div>';
+      : '<div class="empty">' + (q ? '찾는 게임이 아직 없어요. 초성(ㅂㄴ)이나 "2명", "술 없이" 같은 조건으로도 찾을 수 있어요.' : '조건에 맞는 게임이 아직 없어요.') + '<button type="button" id="reset">' + (q ? '검색 지우기' : '필터 모두 풀기') + '</button></div>';
     renderTray();
   }
 
@@ -691,6 +713,8 @@
     else if (t.id === 'set-save' && pageSet.length) { state.set = pageSet.map(g => g.id); save(); renderTray(); t.textContent = '내 세트에 담았어요'; }
     else if (t.id === 'set-clear') { state.set = []; save(); renderTray(); }
     else if (t.dataset.fav) toggleFav(t.dataset.fav);
+    else if (t.dataset.vkeep) { const g = GAMES.find(x => x.id === t.dataset.vkeep); t.textContent = '저장하는 중…'; keepVideo(g, true).then(on => { toast(on ? '영상을 받아 뒀어요. 인터넷이 없어도 이 게임 영상이 나와요.' : '받아 둔 영상을 지웠어요.'); paintKeep(); const v = $('#vid'); if (v && v.paused) { try { v.load(); } catch (e) { /* 무시 */ } } }, () => { toast('저장하지 못했어요. 인터넷 연결을 확인해 주세요.'); paintKeep(); }); }
+    else if (t.id === 'set-vkeep' && pageSet.length) { t.textContent = '받는 중…'; Promise.all(pageSet.filter(g => g.video).map(g => keepVideo(g, false).catch(() => null))).then(() => { toast('세트의 영상을 받아 뒀어요.'); paintKeep(); }); }
     else if (t.id === 'tray-keep') keepSet(state.set);
     else if (t.id === 'set-keep' && pageSet.length) keepSet(pageSet.map(g => g.id));
     else if (t.id === 'set-play' && pageSet.length) location.href = '/play/?g=' + pageSet.map(g => g.id).join(',');
@@ -819,8 +843,36 @@
     const seen = (Array.isArray(recent) ? recent : []).map(id => GAMES.find(x => x.id === id)).filter(Boolean);
     if (seen.length) { $('#recent-list').innerHTML = seen.map(x => '<a href="/game/' + x.id + '/">' + esc(x.name) + '</a>').join(''); $('#recent').hidden = false; }
   }
+  // 지금 시기에 맞는 게임 모음: 날짜(월-일)로 고릅니다
+  function paintSeason() {
+    const box = $('#season'), list = window.SULGAME.SEASONS || []; if (!box || !list.length) return;
+    const d = new Date(), md = String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const s = list.find(x => x.from <= md && md <= x.to); if (!s) return;
+    const gs = s.ids.map(id => GAMES.find(g => g.id === id)).filter(Boolean);
+    $('#season-name').textContent = s.name + '에 하기 좋은 게임'; $('#season-lead').textContent = s.lead;
+    $('#season-play').href = '/play/?g=' + gs.slice(0, 5).map(g => g.id).join(',');
+    $('#season-tiles').innerHTML = gs.map((g, n) => '<a class="tile c' + (n % 7 + 1) + '" href="/game/' + g.id + '/"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="' + ICON + '#i-' + g.id + '"/></svg><b>' + g.name + '</b><span>' + people(g) + ' · ' + g.time + '</span></a>').join('');
+    box.hidden = false;
+  }
+  // 영상 받아 두기: 인터넷이 약한 술집에서도 나오게 기기에 저장합니다. 설치 여부와 상관없이 됩니다.
+  const VCACHE = 'sulvideo-v1', vpath = g => g.video.split('?')[0], canKeep = 'caches' in window && 'serviceWorker' in navigator;
+  async function paintKeep() {
+    if (!canKeep) return;
+    try {
+      const c = await caches.open(VCACHE);
+      for (const b of document.querySelectorAll('[data-vkeep]')) { const g = GAMES.find(x => x.id === b.dataset.vkeep); const on = !!(await c.match(vpath(g))); b.hidden = false; b.setAttribute('aria-pressed', on); b.textContent = on ? '받아 둔 영상 지우기' : '인터넷 없이도 보게 저장'; }
+      const all = $('#set-vkeep');
+      if (all && pageSet.length) { let n = 0; for (const g of pageSet) if (g.video && await c.match(vpath(g))) n++; all.hidden = false; all.textContent = n === pageSet.length ? '영상 ' + n + '편 받아 뒀어요' : '영상 미리 받아 두기 (' + n + '/' + pageSet.length + ')'; }
+    } catch (e) { /* 저장소를 못 쓰는 환경 */ }
+  }
+  async function keepVideo(g, toggle) {
+    const c = await caches.open(VCACHE), has = await c.match(vpath(g));
+    if (has && toggle) { await c.delete(vpath(g)); return false; }
+    if (!has) await c.add(vpath(g));
+    return true;
+  }
   if (page === 'home') {
-    paintToday();
+    paintToday(); paintSeason();
     const fb = $('#fbox');
     if (fb && (window.matchMedia('(min-width:720px)').matches || state.size !== 'all' || state.gen !== 'all' || state.kind !== 'all' || state.nonalc)) fb.open = true;
   }
@@ -851,7 +903,7 @@
   });
 
   document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.setname) { const x = state.sets[+t.dataset.setname]; if (x) { x.n = t.value.trim().slice(0, 20) || x.n; save(); toast('이름을 바꿨어요.'); } } });
-  paintFav();
+  paintFav(); paintKeep();
   window.SUL = { toggleSet: toggleSet, toggleFav: toggleFav, hasSet: id => state.set.includes(id), hasFav: id => state.fav.includes(id), toast: toast, people: people,
     copy: (text, btn, ok) => { const no = () => toast('복사하지 못했어요. 브라우저의 공유 메뉴를 써 주세요.'); try { navigator.clipboard.writeText(text).then(() => { btn.textContent = ok; }, no); } catch (e) { no(); } } };
 

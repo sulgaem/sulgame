@@ -600,3 +600,7 @@ body.party-on .tabbar,body.party-on .tray,body.party-on .top{display:none}body.p
 body[data-page="play"] .tray{display:none}body[data-page="play"].has-tray{padding-bottom:0}
 @media (max-width:819px){body[data-page="play"].has-tray{padding-bottom:calc(66px + env(safe-area-inset-bottom))}body[data-page="play"].party-on{padding-bottom:0}}
 .party .actions{align-items:stretch;margin-top:12px}.party .actions .btn{margin:0}
+
+/* 시즌 모음 줄 */
+.season-lead{margin:-6px 0 12px;color:var(--muted);font-size:15px}
+.row.season .row-h h2::before{content:"";display:inline-block;width:10px;height:22px;margin-right:9px;border-radius:3px;background:var(--red);vertical-align:-3px}

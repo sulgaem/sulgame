@@ -1,8 +1,8 @@
 // 술껨 서비스 워커: 한 번 받은 페이지와 글꼴을 기기에 저장해 인터넷이 약한 곳에서도 열리게 합니다.
-// 페이지는 항상 새 내용을 먼저 받아 오고, 못 받을 때만 저장분을 씁니다. 영상은 저장하지 않습니다.
-const CACHE = 'sulgame-a86e02176b';
+// 페이지는 항상 새 내용을 먼저 받아 오고, 못 받을 때만 저장분을 씁니다. 영상은 사용자가 '저장'을 누른 것만 따로 보관합니다(sulvideo-v1).
+const CACHE = 'sulgame-17364c84cf';
 const PAGES = ["/", "/set/", "/tools/", "/shorts/", "/play/", "/about/", "/for/family/", "/for/campus/", "/for/friends/", "/for/couple/", "/for/couples/", "/for/work/", "/for/reunion/", "/game/nunchi/", "/game/three-six-nine/", "/game/generation-quiz/", "/game/intro-quiz/", "/game/yut-mission/", "/game/fold-finger/", "/game/balance/", "/game/telepathy/", "/game/initials/", "/game/toast-relay/", "/game/bunny/", "/game/strawberry/", "/game/game-of-death/", "/game/subway/", "/game/apartment/", "/game/image/", "/game/hunminjeongeum/", "/game/liar/", "/game/that-year/", "/game/baskin-31/", "/game/zero-zero-seven/", "/game/frying-pan/", "/game/up-down/", "/game/cap-flick/", "/game/love-you/", "/game/market/", "/game/fish-tree-bird/", "/game/perfect-pitch/", "/game/tofu/", "/game/cleopatra/", "/game/titanic/", "/game/zero/", "/game/roll-call/", "/game/truth-or-dare/", "/game/charades/", "/game/four-letters/", "/game/king/", "/game/forbidden-word/", "/game/question-cards/", "/game/what-if/", "/game/know-me/", "/game/who-more/", "/game/staring/", "/game/cham-cham-cham/", "/game/muk-jji-ppa/", "/game/twenty-questions/", "/game/five-seconds/", "/game/word-chain/", "/game/odd-even/"];
-const ASSETS = ["/assets/app.css?v=358a66e2", "/assets/fonts.css?v=22a1232a", "/assets/data.js?v=ce499e49", "/assets/app.js?v=09fc723e", "/assets/shorts.js?v=b0aec403", "/assets/play.js?v=fe9ebd40", "/assets/fonts/bhs-korean.6dc05ceb.woff2", "/assets/fonts/bhs-latin.cf228e19.woff2", "/assets/fonts/jua-korean.59a167ec.woff2", "/assets/fonts/plex-400-korean.f22e5de8.woff2", "/assets/fonts/plex-400-latin.2fa11620.woff2", "/assets/fonts/plex-500-korean.f2875d8e.woff2", "/assets/fonts/plex-500-latin.265048c5.woff2", "/assets/fonts/plex-600-korean.5c952e01.woff2", "/assets/fonts/plex-600-latin.b4455eb6.woff2", "/assets/fonts/plex-700-korean.652fa542.woff2", "/assets/fonts/plex-700-latin.fbb1ce6c.woff2", "/icons/icon-192.png", "/assets/hero-mascots.webp", "/assets/icons.svg?v=a5afb14b", "/assets/hero.js?v=0fa5b4e2"];
+const ASSETS = ["/assets/app.css?v=06c797ae", "/assets/fonts.css?v=dcd16780", "/assets/data.js?v=5cbecad3", "/assets/app.js?v=0b798892", "/assets/shorts.js?v=b0aec403", "/assets/play.js?v=fe9ebd40", "/assets/fonts/bhs-korean.d9814138.woff2", "/assets/fonts/bhs-latin.cf228e19.woff2", "/assets/fonts/jua-korean.59a167ec.woff2", "/assets/fonts/plex-400-korean.7c4ba25c.woff2", "/assets/fonts/plex-400-latin.2fa11620.woff2", "/assets/fonts/plex-500-korean.ec9ff2b4.woff2", "/assets/fonts/plex-500-latin.265048c5.woff2", "/assets/fonts/plex-600-korean.62023f99.woff2", "/assets/fonts/plex-600-latin.b4455eb6.woff2", "/assets/fonts/plex-700-korean.64f61da3.woff2", "/assets/fonts/plex-700-latin.fbb1ce6c.woff2", "/icons/icon-192.png", "/assets/hero-mascots.webp", "/assets/icons.svg?v=a5afb14b", "/assets/hero.js?v=0fa5b4e2"];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>
@@ -19,6 +19,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.startsWith('/video/') && url.pathname.endsWith('.mp4')) { event.respondWith(video(req, url)); return; }
   if (url.pathname.startsWith('/video/') || req.headers.has('range') || url.pathname === '/sw.js' || url.pathname === '/build.txt') return;
   if (req.mode === 'navigate') {
     // 페이지: 새 내용 먼저. 실패하면 저장분(주소 뒤의 ?값은 무시), 그것도 없으면 첫 화면.
@@ -40,3 +41,15 @@ self.addEventListener('fetch', event => {
     return hit || fresh;
   }));
 });
+
+// 받아 둔 영상: 통째로 저장해 두었다가, 재생기가 요청하는 구간만 잘라 돌려줍니다. 받아 둔 적이 없으면 그대로 인터넷에서 받습니다.
+async function video(req, url) {
+  try {
+    const cache = await caches.open('sulvideo-v1'), hit = await cache.match(url.pathname);
+    if (!hit) return fetch(req);
+    const buf = await hit.arrayBuffer(), size = buf.byteLength, range = /bytes=(\d+)-(\d*)/.exec(req.headers.get('range') || '');
+    if (!range) return new Response(buf, { headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(size), 'Accept-Ranges': 'bytes' } });
+    const start = Math.min(+range[1], size - 1), end = range[2] ? Math.min(+range[2], size - 1) : size - 1;
+    return new Response(buf.slice(start, end + 1), { status: 206, headers: { 'Content-Type': 'video/mp4', 'Content-Range': 'bytes ' + start + '-' + end + '/' + size, 'Content-Length': String(end - start + 1), 'Accept-Ranges': 'bytes' } });
+  } catch (e) { return fetch(req); }
+}

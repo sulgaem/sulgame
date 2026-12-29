@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="5e47aa9329">
+<html lang="ko" data-build="f2da6aeba5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,10 +27,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.f22e5de8.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.6dc05ceb.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=22a1232a">
-<link rel="stylesheet" href="/assets/app.css?v=358a66e2">
+<link rel="preload" href="/assets/fonts/plex-400-korean.7c4ba25c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.d9814138.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=dcd16780">
+<link rel="stylesheet" href="/assets/app.css?v=06c797ae">
 </head>
 <body data-page="home">
 <header class="top">
@@ -59,6 +59,11 @@
 </section>
 <section class="rows">
   <div class="wrap">
+    <div class="row season" id="season" hidden>
+      <div class="row-h"><h2 id="season-name"></h2><a id="season-play" href="/play/">이 코스로 진행 모드</a></div>
+      <p class="season-lead" id="season-lead"></p>
+      <div class="tiles" id="season-tiles"></div>
+    </div>
     <div class="row">
       <div class="row-h"><h2>어떤 자리인가요?</h2><a href="#games">전체 게임 49개</a></div>
       <div class="tiles"><a class="tile c1" href="/for/family/" data-sitgo="family" title="명절 가족 술자리 게임 모음"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg?v=a5afb14b#s-family"/></svg><b>가족·명절</b><span>게임 25개</span></a><a class="tile c2" href="/for/campus/" data-sitgo="campus" title="대학 MT 술게임 모음"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg?v=a5afb14b#s-campus"/></svg><b>대학·MT</b><span>게임 31개</span></a><a class="tile c3" href="/for/friends/" data-sitgo="friends" title="친구 모임 술게임 모음"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg?v=a5afb14b#s-friends"/></svg><b>친구 모임</b><span>게임 40개</span></a><a class="tile c4" href="/for/couple/" data-sitgo="couple" title="연인끼리 둘이서 하는 게임 모음"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg?v=a5afb14b#s-couple"/></svg><b>연인·둘이서</b><span>게임 17개</span></a><a class="tile c5" href="/for/couples/" data-sitgo="couples" title="커플 모임 게임 모음"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg?v=a5afb14b#s-couples"/></svg><b>커플 모임</b><span>게임 14개</span></a><a class="tile c6" href="/for/work/" data-sitgo="work" title="회식 게임 모음"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg?v=a5afb14b#s-work"/></svg><b>회식</b><span>게임 20개</span></a><a class="tile c7" href="/for/reunion/" data-sitgo="reunion" title="동창회 모임 게임 모음"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg?v=a5afb14b#s-reunion"/></svg><b>동창회·계모임</b><span>게임 17개</span></a></div>
@@ -101,7 +106,7 @@
 </section>
 <section class="games" id="games">
   <div class="wrap">
-    <div class="ghead"><h2>게임 찾기</h2><input type="search" id="q" placeholder="게임 이름으로 찾기" aria-label="게임 이름으로 찾기" autocomplete="off"></div>
+    <div class="ghead"><h2>게임 찾기</h2><input type="search" id="q" placeholder="이름, 초성(ㅂㄴ), 2명, 술 없이" aria-label="게임 찾기: 이름, 초성, 인원, 조건" autocomplete="off"></div>
     <div class="tabs" id="tabs"><button class="tab" type="button" data-sit="family" aria-pressed="true">가족·명절</button><button class="tab" type="button" data-sit="campus" aria-pressed="false">대학·MT</button><button class="tab" type="button" data-sit="friends" aria-pressed="false">친구 모임</button><button class="tab" type="button" data-sit="couple" aria-pressed="false">연인·둘이서</button><button class="tab" type="button" data-sit="couples" aria-pressed="false">커플 모임</button><button class="tab" type="button" data-sit="work" aria-pressed="false">회식</button><button class="tab" type="button" data-sit="reunion" aria-pressed="false">동창회·계모임</button></div>
     <details class="fbox" id="fbox"><summary><span>조건으로 좁히기</span><b id="fcount"></b></summary>
     <div class="filters" id="filters">
@@ -207,8 +212,8 @@
   </div>
 </div>
 <script>window.SULGAME_TODAY=["우리가 처음 만난 날 기억나? 첫인상은?", "이 중에서 가장 먼저 결혼할 것 같은 사람은?", "요즘 가장 많이 쓰는 앱은?", "최근에 가장 크게 웃었던 일은?", "학창 시절 별명과 그 이유는?", "요즘 가장 큰 고민 하나만 털어놓는다면?", "내 인생 최고의 여행지는?", "복권에 당첨되면 가장 먼저 할 일은?", "이 자리에서 가장 고마운 사람과 그 이유는?", "최근에 산 것 중 가장 잘 샀다고 생각하는 것은?", "남들은 모르는 나만의 소소한 버릇은?", "10년 전의 나에게 한마디 한다면?", "다시 태어나면 해 보고 싶은 직업은?", "요즘 빠져 있는 것 하나는?", "가장 기억에 남는 흑역사는?", "스트레스 받을 때 꼭 하는 일은?", "이 중에서 무인도에 같이 갈 한 명을 고른다면?", "올해 꼭 해 보고 싶은 일 하나는?", "지금까지 받은 선물 중 최고는?", "내가 가장 자신 있는 요리는?", "인생 영화나 드라마 하나를 추천한다면?", "아직 말 안 한 최근의 소소한 자랑거리는?", "휴대폰 사진첩의 가장 최근 사진은 뭐야?", "어릴 때 꿈은 뭐였어?", "잠들기 전에 꼭 하는 일은?", "우리 모임에서 내 역할은 뭐라고 생각해?", "가장 좋아하는 계절과 그 이유는?", "하루만 이 중 한 명으로 살 수 있다면 누구로 살래?", "최근에 새로 알게 된 사실 하나는?", "다음 모임에서 다 같이 하고 싶은 것은?"];</script>
-<script src="/assets/data.js?v=ce499e49"></script>
-<script src="/assets/app.js?v=09fc723e"></script>
+<script src="/assets/data.js?v=5cbecad3"></script>
+<script src="/assets/app.js?v=0b798892"></script>
 <script src="/assets/hero.js?v=0fa5b4e2" defer></script>
 </body>
 </html>

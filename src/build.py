@@ -304,6 +304,11 @@ def home():
 </section>
 <section class="rows">
   <div class="wrap">
+    <div class="row season" id="season" hidden>
+      <div class="row-h"><h2 id="season-name"></h2><a id="season-play" href="/play/">이 코스로 진행 모드</a></div>
+      <p class="season-lead" id="season-lead"></p>
+      <div class="tiles" id="season-tiles"></div>
+    </div>
     <div class="row">
       <div class="row-h"><h2>어떤 자리인가요?</h2><a href="#games">전체 게임 {len(GAMES)}개</a></div>
       <div class="tiles">{sit_tiles}</div>
@@ -346,7 +351,7 @@ def home():
 </section>
 <section class="games" id="games">
   <div class="wrap">
-    <div class="ghead"><h2>게임 찾기</h2><input type="search" id="q" placeholder="게임 이름으로 찾기" aria-label="게임 이름으로 찾기" autocomplete="off"></div>
+    <div class="ghead"><h2>게임 찾기</h2><input type="search" id="q" placeholder="이름, 초성(ㅂㄴ), 2명, 술 없이" aria-label="게임 찾기: 이름, 초성, 인원, 조건" autocomplete="off"></div>
     <div class="tabs" id="tabs">{tabs}</div>
     <details class="fbox" id="fbox"><summary><span>조건으로 좁히기</span><b id="fcount"></b></summary>
     <div class="filters" id="filters">
@@ -590,7 +595,9 @@ def game(g):
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
-          <button class="btn line" type="button" data-fav="{g['id']}" data-fav-text aria-pressed="false">찜하기</button>
+          <button class="btn line" type="button" data-fav="{g['id']}" data-fav-text aria-pressed="false">찜하기</button>{f'''
+          <a class="btn line" href="{g["video"].split("?")[0]}" download="술껨-{e(g["name"])}.mp4">영상 내려받기</a>
+          <button class="btn line" type="button" data-vkeep="{g["id"]}" hidden>인터넷 없이도 보게 저장</button>''' if g.get("video") else ""}
           <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
         <div id="copy-fallback" hidden>
@@ -743,7 +750,7 @@ PRIVACY = f'''    <p class="lead">시행일 {TODAY}</p>
     <h2>수집하는 개인정보</h2>
     <p>술껨은 회원 가입이 없으며, 이름, 연락처 같은 개인정보를 직접 수집하지 않습니다.</p>
     <h2>이용자 기기에 저장되는 정보</h2>
-    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 찜한 게임, 저장한 세트, 진행 모드의 진행 상황, 고른 질문 묶음, 술자리 도구에 적은 이름은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 찜한 게임, 저장한 세트, 미리 받아 둔 영상, 진행 모드의 진행 상황, 고른 질문 묶음, 술자리 도구에 적은 이름은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
     <h2>외부 서비스가 처리하는 정보</h2>
     <ul>
       <li>사이트는 GitHub Pages에서 제공됩니다. 접속 과정에서 GitHub이 보안과 운영을 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다.</li>
@@ -862,6 +869,7 @@ def set_page():
       <button class="btn" type="button" id="set-play" hidden>진행 모드로 시작</button>
       <button class="btn line" type="button" id="set-run" hidden>게임 페이지로 하나씩 보기</button>
       <button class="btn line" type="button" id="set-keep" hidden>이 세트 저장</button>
+      <button class="btn line" type="button" id="set-vkeep" hidden>영상 미리 받아 두기</button>
       <button class="btn line" type="button" id="set-share" hidden>이 세트 링크 복사</button>
       <button class="btn line" type="button" id="set-save" hidden>내 세트에 담기</button>
     </div>
