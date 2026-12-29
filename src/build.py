@@ -14,7 +14,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / 'src/games.json').read_text(encoding='utf-8'))
 # 빌드 번호: 내용이 바뀌면 달라집니다. 기기에 남은 옛 화면을 알아채는 데 씁니다.
-BUILD = hashlib.sha1(b''.join((ROOT / f).read_bytes() for f in ('src/games.json', 'src/build.py', 'src/game_icons.py', 'src/sw.js', 'assets/app.js', 'assets/app.css', 'assets/hero.js', 'assets/shorts.js', 'assets/play.js'))).hexdigest()[:10]
+BUILD = hashlib.sha1(b''.join((ROOT / f).read_bytes() for f in ('src/games.json', 'src/build.py', 'src/game_icons.py', 'src/sw.js', 'assets/app.js', 'assets/app.css', 'assets/hero.js', 'assets/shorts.js', 'assets/play.js', 'assets/mini.js'))).hexdigest()[:10]
 SITS, LEVEL, GEN, GAMES, DECKS = D['SITS'], D['LEVEL'], D['GEN'], D['GAMES'], D['DECKS']
 SITE = 'https://sulgame.com'
 TODAY = datetime.date.today().isoformat()
@@ -69,7 +69,7 @@ def meta_html(g):
 # 글꼴: 사이트에 나오는 글자만 남겨 직접 싣습니다. 글자는 이 파일의 문구, 게임 데이터, 스크립트에서 모읍니다.
 import fonts
 _site_chars = set()
-for _f in (pathlib.Path(__file__), ROOT / 'src' / 'games.json', ROOT / 'assets' / 'app.js', ROOT / 'assets' / 'hero.js', ROOT / 'assets' / 'shorts.js', ROOT / 'assets' / 'play.js'):
+for _f in (pathlib.Path(__file__), ROOT / 'src' / 'games.json', ROOT / 'assets' / 'app.js', ROOT / 'assets' / 'hero.js', ROOT / 'assets' / 'shorts.js', ROOT / 'assets' / 'play.js', ROOT / 'assets' / 'mini.js'):
     _site_chars |= set(_f.read_text(encoding='utf-8'))
 _site_chars |= set('←→↑↓○●·…©−×')   # 문구에 엔티티로 들어가 원문에 안 보이는 기호
 FONT_PRELOAD = ''.join(f'<link rel="preload" href="{u}" as="font" type="font/woff2" crossorigin>\n' for u in fonts.make(_site_chars))
@@ -272,7 +272,7 @@ def home():
                         for n, x in enumerate(SITS))
     video_tiles = ''.join(f'<a class="tile vid" href="/game/{g["id"]}/"><img src="/video/{g["id"]}-thumb.webp" width="300" height="400" loading="lazy" alt=""><em>20초</em><b>{e(g["name"])}</b></a>' for g in (next(x for x in GAMES if x['id'] == i) for i in FEATURED_VIDEO) if g.get('video'))
     tool_tiles = ''.join(f'<a class="tile c{c}" href="{h}">{use(sym)}<b>{t}</b><span>{d}</span></a>' for c, h, sym, t, d in (
-        (6, '/play/', 't-play', '진행 모드', '코스 짜서 한 판씩'), (2, '/tools/#pick', 't-pick', '한 명 뽑기', '술래 정하기'), (3, '/tools/#order', 't-order', '순서 정하기', '시작 순서'), (4, '/tools/#team', 't-team', '팀 나누기', '두 팀~네 팀'),
+        (6, '/play/', 't-play', '진행 모드', '코스 짜서 한 판씩'), (1, '/tools/#bomb', 't-bomb', '폭탄 돌리기', '터지면 걸려요'), (3, '/tools/#finger', 't-finger', '손가락 뽑기', '화면에 올리면 뽑아요'), (4, '/tools/#wheel', 't-wheel', '룰렛', '돌려서 정하기'), (5, '/tools/#ladder', 't-ladder', '사다리 타기', '내려가 봐야 알아요'), (7, '/tools/#dice', 't-dice', '주사위·동전', '굴리고 던지기'), (2, '/tools/#pick', 't-pick', '한 명 뽑기', '술래 정하기'), (3, '/tools/#order', 't-order', '순서 정하기', '시작 순서'), (4, '/tools/#team', 't-team', '팀 나누기', '두 팀~네 팀'),
         (1, '/game/question-cards/', 'i-question-cards', '질문 카드', '넘겨 가며 한 장씩'), (5, '#draw', 't-draw', '벌칙 뽑기', '카드 180장')))
     kind_groups = ''.join(
         f'<div class="kgroup k-{k}"><h4><i></i>{KIND[k]}<span>{sum(1 for g in GAMES if g["kind"] == k)}</span></h4><ul>'
@@ -808,14 +808,28 @@ def not_found():
 '''
 
 
+MINI_LIST = (('bomb', 't-bomb', '폭탄 돌리기', '언제 터질지 모르는 폭탄을 넘겨요. 터질 때 들고 있으면 걸려요.'),
+             ('finger', 't-finger', '손가락 뽑기', '모두 화면에 손가락을 올리면 걸릴 사람을 골라 줘요.'),
+             ('wheel', 't-wheel', '룰렛', '이름이나 벌칙을 돌려서 정해요.'),
+             ('ladder', 't-ladder', '사다리 타기', '이름을 누르면 사다리를 타고 내려가요.'),
+             ('dice', 't-dice', '주사위와 동전', '주사위를 굴리고 동전을 던져요.'))
+MINI_CARDS = '\n      '.join(f'<button class="mini-card" type="button" data-mini="{k}"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="{ICON_URL}#{sym}"/></svg><b>{n}</b><span>{d}</span></button>' for k, sym, n, d in MINI_LIST)
+
+
 def tools_page():
-    return head('술자리 도구: 한 명 뽑기, 순서 정하기, 팀 나누기 · 술껨', '이름을 넣고 한 명 뽑기, 순서 정하기, 팀 나누기를 바로 할 수 있어요. 가입 없이 무료로 써요.', '/tools/') + f'''<body data-page="tools">
+    return head('술자리 도구와 미니게임: 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기 · 술껨', '폰 하나로 하는 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기, 주사위와 한 명 뽑기, 순서 정하기, 팀 나누기. 가입 없이 무료로 써요.', '/tools/') + f'''<body data-page="tools">
 {HEADER}<main>
 <article class="doc tools">
   <div class="wrap">
     <a class="back" href="/">← 술껨 첫 화면</a>
     <h1>술자리 도구</h1>
-    <p class="lead">한 명 뽑기, 순서 정하기, 팀 나누기. 게임을 시작하기 전에 여기서 정해요.</p>
+    <p class="lead">폰 하나로 하는 미니게임과, 술래·순서·팀을 정하는 도구예요.</p>
+    <h2 class="tl-h">폰으로 하는 미니게임</h2>
+    <p class="lead">휴대폰 하나를 가운데 두거나 돌려 가며 바로 해요. 준비물이 없어요.</p>
+    <div class="mini-grid">
+      {MINI_CARDS}
+    </div>
+    <h2 class="tl-h">정하기 도구</h2>
     <div class="note">
       <h2>함께하는 사람</h2>
       <p class="beat-help">이름을 쉼표나 줄바꿈으로 나눠 적어요. 비워 두면 1번, 2번으로 불러요. 이름은 이 휴대폰에만 저장돼요.</p>
@@ -846,7 +860,8 @@ def tools_page():
   </div>
 </article>
 </main>
-{DRAW}{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
+<div class="mini" id="mini" hidden><button type="button" class="mini-close" id="mini-close">닫기</button><div class="mini-stage"></div></div>
+{DRAW}{footer()}{TRAY}{INTRO_HTML}{scripts()}<script src="/assets/mini.js?v={stamp('assets/mini.js')}" defer></script></body>
 </html>
 '''
 
@@ -952,7 +967,7 @@ def main():
     write('build.txt', BUILD + '\n')
     write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     pages = ['/', '/set/', '/tools/', '/shorts/', '/play/', '/about/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
-    assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js', 'shorts.js', 'play.js')]
+    assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js', 'shorts.js', 'play.js', 'mini.js')]
     assets += sorted('/assets/fonts/' + f.name for f in (ROOT / 'assets' / 'fonts').glob('*.woff2')) + ['/icons/icon-192.png', '/assets/hero-mascots.webp', ICON_URL, f'/assets/hero.js?v={stamp("assets/hero.js")}']
     version = hashlib.sha1(''.join(assets + [stamp('index.html')] + [stamp(f'game/{g["id"]}/index.html') for g in GAMES]).encode()).hexdigest()[:10]
     sw = (ROOT / 'src' / 'sw.js').read_text(encoding='utf-8')

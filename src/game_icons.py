@@ -91,6 +91,11 @@ EXTRA = {
     't-team': f'<circle cx="11" cy="14" r="6" fill="{R}" {S}/><circle cx="11" cy="34" r="6" fill="{R}" {S}/><circle cx="37" cy="14" r="6" fill="{F}" {S}/><circle cx="37" cy="34" r="6" fill="{F}" {S}/><path d="M24 4 V44" fill="none" stroke="{K}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 5"/>',
     't-draw': f'<rect x="13" y="5" width="26" height="38" rx="5" fill="{G}" {S} transform="rotate(9 26 24)"/><rect x="8" y="5" width="26" height="38" rx="5" fill="{W}" stroke="{R}" stroke-width="3.4"/><path d="M21 14 V26" fill="none" stroke="{R}" stroke-width="4.6" stroke-linecap="round"/><circle cx="21" cy="33" r="2.7" fill="{R}"/>',
     't-play': f'<rect x="5" y="7" width="38" height="34" rx="8" fill="{F}" {S}/><path d="M19 16 L33 24 L19 32 Z" fill="{G}" {S}/><circle cx="12" cy="13" r="1.8" fill="{W}"/><circle cx="18" cy="13" r="1.8" fill="{W}"/>',
+    't-bomb': f'<path d="M30 14 Q34 5 42 8" fill="none" {S}/><circle cx="43" cy="7" r="3.4" fill="{G}"/><rect x="23" y="11" width="11" height="8" rx="2" fill="{K}"/><circle cx="22" cy="30" r="15" fill="{K}"/><ellipse cx="16" cy="24" rx="4.5" ry="2.6" fill="{W}" opacity=".5" transform="rotate(-30 16 24)"/>',
+    't-finger': f'<circle cx="13" cy="15" r="8" fill="{R}" {S}/><circle cx="35" cy="13" r="8" fill="{G}" {S}/><circle cx="24" cy="34" r="10" fill="{F}" {S}/><circle cx="24" cy="34" r="4" fill="{W}"/>',
+    't-wheel': f'<circle cx="24" cy="26" r="18" fill="{W}" {S}/><path d="M24 26 L24 8 A18 18 0 0 1 39.6 35 Z" fill="{R}"/><path d="M24 26 L39.6 35 A18 18 0 0 1 8.4 35 Z" fill="{G}"/><circle cx="24" cy="26" r="18" fill="none" {S}/><circle cx="24" cy="26" r="3.5" fill="{K}"/><path d="M24 11 L19 2 H29 Z" fill="{K}"/>',
+    't-dice': f'<rect x="5" y="14" width="24" height="24" rx="5" fill="{W}" {S} transform="rotate(-8 17 26)"/><circle cx="12" cy="21" r="2.4" fill="{K}"/><circle cx="17" cy="26" r="2.4" fill="{K}"/><circle cx="22" cy="31" r="2.4" fill="{K}"/><circle cx="35" cy="17" r="10" fill="{G}" {S}/><path d="M35 12 V22 M31.5 14.5 H38.5" fill="none" stroke="{K}" stroke-width="2.2" stroke-linecap="round"/>',
+    't-ladder': f'<path d="M12 5 V43 M24 5 V43 M36 5 V43" fill="none" {S}/><path d="M12 14 H24 M24 24 H36 M12 33 H24" fill="none" stroke="{R}" stroke-width="3.4" stroke-linecap="round"/><circle cx="36" cy="43" r="3.2" fill="{G}"/>',
 }
 
 

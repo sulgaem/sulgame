@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="25d797301c">
+<html lang="ko" data-build="19564b569e">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>술자리 도구: 한 명 뽑기, 순서 정하기, 팀 나누기 · 술껨</title>
-<meta name="description" content="이름을 넣고 한 명 뽑기, 순서 정하기, 팀 나누기를 바로 할 수 있어요. 가입 없이 무료로 써요.">
+<title>술자리 도구와 미니게임: 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기 · 술껨</title>
+<meta name="description" content="폰 하나로 하는 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기, 주사위와 한 명 뽑기, 순서 정하기, 팀 나누기. 가입 없이 무료로 써요.">
 <link rel="canonical" href="https://sulgame.com/tools/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="술껨">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="술자리 도구: 한 명 뽑기, 순서 정하기, 팀 나누기 · 술껨">
-<meta property="og:description" content="이름을 넣고 한 명 뽑기, 순서 정하기, 팀 나누기를 바로 할 수 있어요. 가입 없이 무료로 써요.">
+<meta property="og:title" content="술자리 도구와 미니게임: 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기 · 술껨">
+<meta property="og:description" content="폰 하나로 하는 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기, 주사위와 한 명 뽑기, 순서 정하기, 팀 나누기. 가입 없이 무료로 써요.">
 <meta property="og:url" content="https://sulgame.com/tools/">
 <meta property="og:image" content="https://sulgame.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -25,10 +25,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.bd7f2e89.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.a3f09c33.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=adb06f2b">
-<link rel="stylesheet" href="/assets/app.css?v=190031d2">
+<link rel="preload" href="/assets/fonts/plex-400-korean.3602ee72.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.63318776.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=4566557e">
+<link rel="stylesheet" href="/assets/app.css?v=15a3e8fb">
 </head>
 <body data-page="tools">
 <header class="top">
@@ -43,7 +43,17 @@
   <div class="wrap">
     <a class="back" href="/">← 술껨 첫 화면</a>
     <h1>술자리 도구</h1>
-    <p class="lead">한 명 뽑기, 순서 정하기, 팀 나누기. 게임을 시작하기 전에 여기서 정해요.</p>
+    <p class="lead">폰 하나로 하는 미니게임과, 술래·순서·팀을 정하는 도구예요.</p>
+    <h2 class="tl-h">폰으로 하는 미니게임</h2>
+    <p class="lead">휴대폰 하나를 가운데 두거나 돌려 가며 바로 해요. 준비물이 없어요.</p>
+    <div class="mini-grid">
+      <button class="mini-card" type="button" data-mini="bomb"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg?v=070a98b6#t-bomb"/></svg><b>폭탄 돌리기</b><span>언제 터질지 모르는 폭탄을 넘겨요. 터질 때 들고 있으면 걸려요.</span></button>
+      <button class="mini-card" type="button" data-mini="finger"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg?v=070a98b6#t-finger"/></svg><b>손가락 뽑기</b><span>모두 화면에 손가락을 올리면 걸릴 사람을 골라 줘요.</span></button>
+      <button class="mini-card" type="button" data-mini="wheel"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg?v=070a98b6#t-wheel"/></svg><b>룰렛</b><span>이름이나 벌칙을 돌려서 정해요.</span></button>
+      <button class="mini-card" type="button" data-mini="ladder"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg?v=070a98b6#t-ladder"/></svg><b>사다리 타기</b><span>이름을 누르면 사다리를 타고 내려가요.</span></button>
+      <button class="mini-card" type="button" data-mini="dice"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg?v=070a98b6#t-dice"/></svg><b>주사위와 동전</b><span>주사위를 굴리고 동전을 던져요.</span></button>
+    </div>
+    <h2 class="tl-h">정하기 도구</h2>
     <div class="note">
       <h2>함께하는 사람</h2>
       <p class="beat-help">이름을 쉼표나 줄바꿈으로 나눠 적어요. 비워 두면 1번, 2번으로 불러요. 이름은 이 휴대폰에만 저장돼요.</p>
@@ -74,6 +84,7 @@
   </div>
 </article>
 </main>
+<div class="mini" id="mini" hidden><button type="button" class="mini-close" id="mini-close">닫기</button><div class="mini-stage"></div></div>
 <section class="draw" id="draw">
   <div class="wrap">
     <div>
@@ -131,7 +142,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=b4e3065a"></script>
+<script src="/assets/data.js?v=fca5dcd0"></script>
 <script src="/assets/app.js?v=83c03094"></script>
-</body>
+<script src="/assets/mini.js?v=c0a6a0f7" defer></script></body>
 </html>
