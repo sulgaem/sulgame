@@ -689,4 +689,4 @@ body.mini-on{overflow:hidden}
 .stamp svg{width:44px;height:44px;opacity:.32;filter:grayscale(1)}.stamp b{font-size:13.5px;font-weight:600;line-height:1.3;color:var(--muted)}
 .stamp.on{border-style:solid;border-color:var(--ink)}.stamp.on svg{opacity:1;filter:none}.stamp.on b{color:var(--ink)}
 .stamp.on svg{outline:3px solid #D62A2A;outline-offset:5px;border-radius:50%;transform:rotate(-6deg)}.stamp{padding-top:18px}
-.stamp-link{margin:14px 0 0;font-weight:600}.doc .stamp-link a,.stamp-link a{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink)}.stamp-link span{color:var(--muted);margin-left:6px}
+.stamp-link{margin:14px 0 0;font-weight:600}.doc .stamp-link a:not(.btn):not(.back),.stamp-link a{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink)}.stamp-link span{color:var(--muted);margin-left:6px}
