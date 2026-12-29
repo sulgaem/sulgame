@@ -178,3 +178,12 @@ dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 .allgames+.allgames{margin-top:22px;padding-top:0;border-top:0}
 .detail .meta .vid{background:var(--ink);color:var(--bg);box-shadow:none}
 @media (max-width:760px){.vwrap.has-video{grid-template-columns:minmax(0,1fr)}.vwrap.has-video .video{width:min(100%,320px);margin:0 auto}}
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.modebox .pen{margin-top:8px;font-size:15px;color:var(--muted)}
+.var{margin:0;display:grid;gap:10px}
+.var dt{font-weight:600}
+.var dt::before{content:"Q. ";color:var(--red)}
+.var dd{margin:2px 0 0;color:var(--muted)}
+.beats{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.beats span{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 13px;font-family:var(--display);font-size:20px;line-height:1.2}
+.beat-help{font-size:14px;color:var(--muted)}

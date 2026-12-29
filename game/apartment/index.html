@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=c6e6055f">
+<link rel="stylesheet" href="/assets/app.css?v=e6b8ee41">
 </head>
 <body data-page="game" data-game="apartment">
 <header class="top">
@@ -67,16 +67,23 @@
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>모두 가운데로 손을 내밀어 층층이 쌓아요.</span></div><div class="hw"><b>2</b><span>술래가 원하는 층수를 외쳐요.</span></div><div class="hw"><b>3</b><span>맨 아래 손부터 하나씩 빼서 맨 위로 올리며 층을 세요.</span></div><div class="hw"><b>4</b><span>외친 층에 해당하는 손의 주인이 걸려요.</span></div></div>
         </div>
         <div class="note">
+          <h3>시작 구호</h3>
+          <div class="beats"><span>아파트</span><span>아파트</span><span>아파트</span><span>아파트</span></div>
+          <p class="beat-help">칸 하나가 한 박자예요. 박수에 맞춰 다 같이 외쳐요.</p>
+        </div>
+        <div class="note">
           <h3>예시 한 판</h3>
           <ol id="d-ex"><li>여섯 명이 한 손씩 쌓아 6층.</li><li>술래: &quot;8층!&quot;</li><li>아래 손부터 올리며 여덟까지 세요. 여덟 번째 손의 주인이 걸려요.</li></ol>
         </div>
-        <div class="note">
-          <h3>우리 모임 룰</h3>
-          <p id="d-variant">두 손을 다 쌓으면 층수가 늘어나 더 오래 즐길 수 있어요.</p>
+        <div class="note modebox">
+          <h3>어떤 맛으로 할까요?</h3>
+          <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
+          <p id="mode-text">두 손을 다 쌓으면 층수가 늘어나 더 오래 즐길 수 있어요.</p>
+          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
         </div>
         <div class="note">
-          <h3>벌칙 추천</h3>
-          <p id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <h3>판정 시비 종결</h3>
+          <dl class="var"><dt>손을 빼는 순서가 꼬였다면?</dt><dd>맨 아래 손부터가 원칙이에요. 순서를 틀린 사람이 걸려요.</dd><dt>층수를 너무 크게 불렀다면?</dt><dd>시작 전에 최대 층수를 정해요. 보통 인원수의 세 배까지예요.</dd></dl>
         </div>
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
@@ -102,7 +109,7 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 술을 안 마시는 가족도 끼울 수 있게 세 가지 덱을 준비했어요.</p>
+      <p>걸린 사람이 한 장 뽑습니다. 자리와 분위기에 맞는 덱을 고르세요. 술을 안 마시는 사람도 낄 수 있어요.</p>
       <div class="decks" id="decks"></div>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
@@ -139,7 +146,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=c10edde7"></script>
-<script src="/assets/app.js?v=3d44e300"></script>
+<script src="/assets/data.js?v=11c64373"></script>
+<script src="/assets/app.js?v=5cd453fe"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=c6e6055f">
+<link rel="stylesheet" href="/assets/app.css?v=e6b8ee41">
 </head>
 <body data-page="game" data-game="frying-pan">
 <header class="top">
@@ -67,16 +67,23 @@
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>다 같이 무릎, 박수, 오른손 엄지, 왼손 엄지 순서로 네 박자를 만들어요.</span></div><div class="hw"><b>2</b><span>차례인 사람이 박자에 맞춰 다른 사람 이름과 1에서 4 사이 숫자를 불러요.</span></div><div class="hw"><b>3</b><span>불린 사람은 다음 네 박자의 뒤쪽에 맞춰 자기 이름을 그 숫자만큼 외쳐요.</span></div><div class="hw"><b>4</b><span>횟수나 박자를 틀리면 걸려요. 성공하면 바로 다른 사람을 불러요.</span></div></div>
         </div>
         <div class="note">
+          <h3>시작 구호</h3>
+          <div class="beats"><span>팅팅</span><span>탱탱</span><span>프라이팬</span><span>놀이</span></div>
+          <p class="beat-help">칸 하나가 한 박자예요. 박수에 맞춰 다 같이 외쳐요.</p>
+        </div>
+        <div class="note">
           <h3>예시 한 판</h3>
           <ol id="d-ex"><li>&quot;지우 셋!&quot;</li><li>지우가 한 박자 쉬고 &quot;지우, 지우, 지우&quot;.</li><li>지우가 &quot;민재 넷!&quot;을 불렀는데 민재가 세 번만 외쳐서 걸려요.</li></ol>
         </div>
-        <div class="note">
-          <h3>우리 모임 룰</h3>
-          <p id="d-variant">시작 구호는 모임마다 달라요. 숫자를 2까지만 쓰면 훨씬 쉬워져요.</p>
+        <div class="note modebox">
+          <h3>어떤 맛으로 할까요?</h3>
+          <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
+          <p id="mode-text">시작 구호는 모임마다 달라요. 숫자를 2까지만 쓰면 훨씬 쉬워져요.</p>
+          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
         </div>
         <div class="note">
-          <h3>벌칙 추천</h3>
-          <p id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <h3>판정 시비 종결</h3>
+          <dl class="var"><dt>횟수는 맞게 외쳤는데 박자가 밀렸다면?</dt><dd>박자가 밀려도 걸려요.</dd><dt>없는 이름이나 5 이상의 숫자를 불렀다면?</dt><dd>부른 사람이 걸려요.</dd></dl>
         </div>
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
@@ -102,7 +109,7 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 술을 안 마시는 가족도 끼울 수 있게 세 가지 덱을 준비했어요.</p>
+      <p>걸린 사람이 한 장 뽑습니다. 자리와 분위기에 맞는 덱을 고르세요. 술을 안 마시는 사람도 낄 수 있어요.</p>
       <div class="decks" id="decks"></div>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
@@ -139,7 +146,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=c10edde7"></script>
-<script src="/assets/app.js?v=3d44e300"></script>
+<script src="/assets/data.js?v=11c64373"></script>
+<script src="/assets/app.js?v=5cd453fe"></script>
 </body>
 </html>

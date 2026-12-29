@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=c6e6055f">
+<link rel="stylesheet" href="/assets/app.css?v=e6b8ee41">
 </head>
 <body data-page="game" data-game="intro-quiz">
 <header class="top">
@@ -70,13 +70,15 @@
           <h3>예시 한 판</h3>
           <ol id="d-ex"><li>진행자가 노래를 1초 틀어요.</li><li>아빠가 손을 들고 제목을 말했지만 오답.</li><li>1초 더 듣고 조카가 정답. 조카 1점.</li></ol>
         </div>
-        <div class="note">
-          <h3>우리 모임 룰</h3>
-          <p id="d-variant">제목 대신 다음 소절을 이어 부르면 정답으로 쳐 주는 노래방판도 있어요.</p>
+        <div class="note modebox">
+          <h3>어떤 맛으로 할까요?</h3>
+          <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
+          <p id="mode-text">제목 대신 다음 소절을 이어 부르면 정답으로 쳐 주는 노래방판도 있어요.</p>
+          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
         </div>
         <div class="note">
-          <h3>벌칙 추천</h3>
-          <p id="d-penalty">걸린 사람이 세뱃돈 미션이나 술 없이 벌칙을 한 장 뽑아요. 마시는 사람은 반 잔으로 바꿔도 돼요.</p>
+          <h3>판정 시비 종결</h3>
+          <dl class="var"><dt>제목은 맞혔는데 가수를 틀렸다면?</dt><dd>제목만 맞으면 정답이에요. 가수까지 맞히면 보너스 1점을 줘도 돼요.</dd><dt>두 사람이 동시에 손을 들었다면?</dt><dd>가위바위보로 답할 사람을 정해요.</dd></dl>
         </div>
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
@@ -102,7 +104,7 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 술을 안 마시는 가족도 끼울 수 있게 세 가지 덱을 준비했어요.</p>
+      <p>걸린 사람이 한 장 뽑습니다. 자리와 분위기에 맞는 덱을 고르세요. 술을 안 마시는 사람도 낄 수 있어요.</p>
       <div class="decks" id="decks"></div>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
@@ -139,7 +141,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=c10edde7"></script>
-<script src="/assets/app.js?v=3d44e300"></script>
+<script src="/assets/data.js?v=11c64373"></script>
+<script src="/assets/app.js?v=5cd453fe"></script>
 </body>
 </html>

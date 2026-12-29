@@ -26,6 +26,7 @@ INTRO_VIDEO = os.environ.get('SULGAME_INTRO', '')
 INTRO_POSTER = ''
 INTRO_IS_AI = True
 e = html.escape
+MODE_LABELS = {'mild': '순한맛', 'standard': '기본맛', 'comic': '병맛', 'flirt': '설렘맛'}
 
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
         "%3Crect width='64' height='64' rx='15' fill='%23D62A2A'/%3E"
@@ -110,7 +111,7 @@ DRAW = '''<section class="draw" id="draw">
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 술을 안 마시는 가족도 끼울 수 있게 세 가지 덱을 준비했어요.</p>
+      <p>걸린 사람이 한 장 뽑습니다. 자리와 분위기에 맞는 덱을 고르세요. 술을 안 마시는 사람도 낄 수 있어요.</p>
       <div class="decks" id="decks"></div>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
@@ -247,8 +248,21 @@ def game(g):
     desc = f"{g['one']}. {people(g)}, {g['time']}. 규칙 카드 네 장과 예시 한 판으로 20초 만에 배워요."
     rules = ''.join(f'<div class="hw"><b>{i + 1}</b><span>{e(c)}</span></div>' for i, c in enumerate(g['cards']))
     ex = ''.join(f'<li>{e(x)}</li>' for x in g['ex'])
-    penalty = ('걸린 사람이 세뱃돈 미션이나 술 없이 벌칙을 한 장 뽑아요. 마시는 사람은 반 잔으로 바꿔도 돼요.'
-               if g['nonalc'] else '걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.')
+    penalty = '걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.'
+    modes = g.get('modes', {})
+    mode_btns = ''.join(
+        f'<button class="chip" type="button" data-mode="{m}" aria-pressed="{"true" if m == "standard" else "false"}">{MODE_LABELS[m]}</button>'
+        for m in ('mild', 'standard', 'comic', 'flirt') if m == 'standard' or m in modes)
+    var_html = ''.join(f'<dt>{e(v["q"])}</dt><dd>{e(v["a"])}</dd>' for v in g.get('var', []))
+    chant_html = ''
+    if g.get('chant'):
+        beats = ''.join(f'<span>{e(b)}</span>' for b in g['chant'])
+        chant_html = f'''        <div class="note">
+          <h3>시작 구호</h3>
+          <div class="beats">{beats}</div>
+          <p class="beat-help">칸 하나가 한 박자예요. 박수에 맞춰 다 같이 외쳐요.</p>
+        </div>
+'''
     sit_links = ' · '.join(f'<a href="/for/{s["id"]}/">{s["name"]}</a>' for s in SITS if s['id'] in g['sit'])
     has_video = bool(g.get('video'))
     vid_attr = (f' src="{g["video"]}"' + (f' poster="{g["poster"]}"' if g.get('poster') else '')) if has_video else ' hidden'
@@ -293,17 +307,19 @@ def game(g):
           </div>
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기">{rules}</div>
         </div>
-        <div class="note">
+{chant_html}        <div class="note">
           <h3>예시 한 판</h3>
           <ol id="d-ex">{ex}</ol>
         </div>
-        <div class="note">
-          <h3>우리 모임 룰</h3>
-          <p id="d-variant">{e(g['variant'])}</p>
+        <div class="note modebox">
+          <h3>어떤 맛으로 할까요?</h3>
+          <div class="modes" id="modes">{mode_btns}</div>
+          <p id="mode-text">{e(g['variant'])}</p>
+          <p class="pen" id="d-penalty">{penalty}</p>
         </div>
         <div class="note">
-          <h3>벌칙 추천</h3>
-          <p id="d-penalty">{penalty}</p>
+          <h3>판정 시비 종결</h3>
+          <dl class="var">{var_html}</dl>
         </div>
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=c6e6055f">
+<link rel="stylesheet" href="/assets/app.css?v=e6b8ee41">
 </head>
 <body data-page="game" data-game="bunny">
 <header class="top">
@@ -67,16 +67,23 @@
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>지목받은 사람이 두 손을 토끼 귀처럼 들고 &quot;바니바니&quot;를 두 번 외쳐요.</span></div><div class="hw"><b>2</b><span>첫 번째는 자기 쪽으로, 두 번째는 다른 사람을 가리키며 넘겨요.</span></div><div class="hw"><b>3</b><span>바니를 외치는 사람의 양옆 사람은 동시에 &quot;당근당근&quot;을 외쳐요.</span></div><div class="hw"><b>4</b><span>박자를 놓치거나 구호를 헷갈린 사람이 걸려요.</span></div></div>
         </div>
         <div class="note">
+          <h3>시작 구호</h3>
+          <div class="beats"><span>하늘에서</span><span>내려온</span><span>토끼가</span><span>하는 말</span></div>
+          <p class="beat-help">칸 하나가 한 박자예요. 박수에 맞춰 다 같이 외쳐요.</p>
+        </div>
+        <div class="note">
           <h3>예시 한 판</h3>
           <ol id="d-ex"><li>A가 자기 쪽으로 &quot;바니바니&quot;, B를 가리키며 &quot;바니바니&quot;.</li><li>그동안 A의 양옆 두 사람은 &quot;당근당근&quot;.</li><li>넘겨받은 B의 옆 사람이 &quot;당근당근&quot;을 놓쳐서 걸려요.</li></ol>
         </div>
-        <div class="note">
-          <h3>우리 모임 룰</h3>
-          <p id="d-variant">동작과 구호는 모임마다 조금씩 달라요. 시작 전에 한 번 맞춰 보세요.</p>
+        <div class="note modebox">
+          <h3>어떤 맛으로 할까요?</h3>
+          <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
+          <p id="mode-text">동작과 구호는 모임마다 조금씩 달라요. 시작 전에 한 번 맞춰 보세요.</p>
+          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
         </div>
         <div class="note">
-          <h3>벌칙 추천</h3>
-          <p id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <h3>판정 시비 종결</h3>
+          <dl class="var"><dt>손은 A를 가리켰는데 눈은 B를 봤다면?</dt><dd>손끝이 기준이에요. 손끝도 애매하면 지목한 사람이 걸려요.</dd><dt>양옆이 아닌 사람이 &quot;당근당근&quot;을 했다면?</dt><dd>잘못 외친 그 사람이 걸려요.</dd></dl>
         </div>
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
@@ -102,7 +109,7 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 술을 안 마시는 가족도 끼울 수 있게 세 가지 덱을 준비했어요.</p>
+      <p>걸린 사람이 한 장 뽑습니다. 자리와 분위기에 맞는 덱을 고르세요. 술을 안 마시는 사람도 낄 수 있어요.</p>
       <div class="decks" id="decks"></div>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
@@ -139,7 +146,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=c10edde7"></script>
-<script src="/assets/app.js?v=3d44e300"></script>
+<script src="/assets/data.js?v=11c64373"></script>
+<script src="/assets/app.js?v=5cd453fe"></script>
 </body>
 </html>

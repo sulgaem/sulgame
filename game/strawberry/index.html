@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=c6e6055f">
+<link rel="stylesheet" href="/assets/app.css?v=e6b8ee41">
 </head>
 <body data-page="game" data-game="strawberry">
 <header class="top">
@@ -67,16 +67,23 @@
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>다 같이 무릎, 박수, 오른손 엄지, 왼손 엄지 순서로 네 박자를 만들어요.</span></div><div class="hw"><b>2</b><span>첫 사람은 박자 안에 &quot;딸기&quot;를 한 번 외쳐요.</span></div><div class="hw"><b>3</b><span>다음 사람부터 두 번, 세 번으로 한 번씩 늘려요.</span></div><div class="hw"><b>4</b><span>횟수를 틀리거나 박자를 놓치면 걸려요.</span></div></div>
         </div>
         <div class="note">
+          <h3>시작 구호</h3>
+          <div class="beats"><span>딸기가</span><span>좋아</span><span>딸기가</span><span>좋아</span></div>
+          <p class="beat-help">칸 하나가 한 박자예요. 박수에 맞춰 다 같이 외쳐요.</p>
+        </div>
+        <div class="note">
           <h3>예시 한 판</h3>
           <ol id="d-ex"><li>첫 사람: &quot;딸기&quot;.</li><li>둘째: &quot;딸기 딸기&quot;, 셋째: &quot;딸기 딸기 딸기&quot;.</li><li>넷째가 세 번만 외쳐서 걸려요.</li></ol>
         </div>
-        <div class="note">
-          <h3>우리 모임 룰</h3>
-          <p id="d-variant">여덟 번까지 올라갔다가 다시 줄어드는 규칙이 흔해요.</p>
+        <div class="note modebox">
+          <h3>어떤 맛으로 할까요?</h3>
+          <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
+          <p id="mode-text">여덟 번까지 올라갔다가 다시 줄어드는 규칙이 흔해요.</p>
+          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
         </div>
         <div class="note">
-          <h3>벌칙 추천</h3>
-          <p id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <h3>판정 시비 종결</h3>
+          <dl class="var"><dt>횟수는 맞는데 박자를 넘겼다면?</dt><dd>네 박자 안에 못 끝내면 걸려요.</dd><dt>지금 몇 번 차례인지 헷갈린다면?</dt><dd>직전 사람의 횟수가 기준이에요. 직전 사람이 기억하지 못하면 그 사람이 걸려요.</dd></dl>
         </div>
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
@@ -102,7 +109,7 @@
   <div class="wrap">
     <div>
       <h2>벌칙은 뽑기로 정해요</h2>
-      <p>걸린 사람이 한 장 뽑습니다. 술을 안 마시는 가족도 끼울 수 있게 세 가지 덱을 준비했어요.</p>
+      <p>걸린 사람이 한 장 뽑습니다. 자리와 분위기에 맞는 덱을 고르세요. 술을 안 마시는 사람도 낄 수 있어요.</p>
       <div class="decks" id="decks"></div>
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
@@ -139,7 +146,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=c10edde7"></script>
-<script src="/assets/app.js?v=3d44e300"></script>
+<script src="/assets/data.js?v=11c64373"></script>
+<script src="/assets/app.js?v=5cd453fe"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
   const $ = s => document.querySelector(s);
   const page = document.body.dataset.page;
   const current = GAMES.find(g => g.id === document.body.dataset.game) || null;
-  const state = { sit: 'family', size: 'all', gen: 'all', nonalc: false, q: '', deck: 'money', drawn: 0, set: [], big: false };
+  const state = { sit: 'family', size: 'all', gen: 'all', nonalc: false, q: '', deck: 'money', drawn: 0, set: [], big: false, mode: '' };
 
   // 예전 시안의 #game-이름 주소로 들어온 경우 새 주소로 보냅니다.
   const old = location.hash.match(/^#game-([a-z0-9-]+)$/);
@@ -16,6 +16,7 @@
     const s = JSON.parse(localStorage.getItem('sulkkem-set') || '[]');
     if (Array.isArray(s)) state.set = s.filter(id => GAMES.some(g => g.id === id));
     state.big = localStorage.getItem('sulkkem-big') === '1';
+    state.mode = localStorage.getItem('sulgame-mode') || '';
     const f = JSON.parse(sessionStorage.getItem('sulgame-filters') || 'null');
     if (f && typeof f === 'object') {
       for (const k of ['sit', 'size', 'gen', 'q']) if (typeof f[k] === 'string') state[k] = f[k];
@@ -28,6 +29,7 @@
     try {
       localStorage.setItem('sulkkem-set', JSON.stringify(state.set));
       localStorage.setItem('sulkkem-big', state.big ? '1' : '0');
+      if (state.mode) localStorage.setItem('sulgame-mode', state.mode);
       sessionStorage.setItem('sulgame-filters', JSON.stringify({ sit: state.sit, size: state.size, gen: state.gen, nonalc: state.nonalc, q: state.q }));
     } catch (e) { /* 무시 */ }
   }
@@ -130,6 +132,23 @@
     if (flip) { const r = $('#result'); r.classList.remove('flip'); void r.offsetWidth; r.classList.add('flip'); }
   }
 
+  // 맛(모드): 같은 게임을 자리 분위기에 맞게 바꿔 줍니다. 고른 맛에 맞는 벌칙 덱도 함께 바뀝니다.
+  const MODES = {
+    mild: { deck: 'soft', pen: '걸린 사람이 술 없이 벌칙이나 세뱃돈 미션을 한 장 뽑아요.' },
+    standard: { deck: 'drink', pen: '걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.' },
+    comic: { deck: 'comic', pen: '걸린 사람이 병맛 벌칙을 한 장 뽑아요.' },
+    flirt: { deck: 'flirt', pen: '걸린 사람이 설렘 미션을 한 장 뽑아요. 곤란하면 언제든 넘어가도 돼요.' }
+  };
+  function setMode(m, picked) {
+    if (!current) return;
+    if (m !== 'standard' && !(current.modes && current.modes[m])) m = 'standard';
+    document.querySelectorAll('#modes .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.mode === m));
+    $('#mode-text').textContent = m === 'standard' ? current.variant : current.modes[m];
+    $('#d-penalty').textContent = MODES[m].pen;
+    state.deck = MODES[m].deck; state.drawn = 0;
+    if (picked) { state.mode = m; save(); renderDraw(true); }
+  }
+
   // 자막 미리보기: 게임 이름, 규칙 네 컷, 걸리는 순간을 20초 동안 넘깁니다.
   let frames = [], fi = 0, timer = null;
   const FRAME_MS = 3300;
@@ -161,6 +180,7 @@
       vid.hidden = false; $('#ani').hidden = true; $('#ai-badge').hidden = false;
     }
     else paintFrame();
+    setMode(state.mode || (current.sit[0] === 'family' ? 'mild' : 'standard'), false);
     $('#rules').addEventListener('keydown', e => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.currentTarget.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 222, behavior: 'smooth' }); }
     });
@@ -207,6 +227,7 @@
     else if (t.id === 'intro-close') intro.close();
     else if (t.id === 'intro-sound') { introVideo.muted = false; t.hidden = true; const p = introVideo.play(); if (p && p.catch) p.catch(() => {}); }
     else if (t.dataset.sit) { state.sit = t.dataset.sit; state.q = ''; $('#q').value = ''; save(); renderList(); }
+    else if (t.dataset.mode) setMode(t.dataset.mode, true);
     else if (t.dataset.add) toggleSet(t.dataset.add);
     else if (t.id === 'd-add' && current) toggleSet(current.id);
     else if (t.id === 'set-link') copyText(setLinkText(setItems()), t, '복사했어요', $('#set-fallback'), $('#set-text'));
