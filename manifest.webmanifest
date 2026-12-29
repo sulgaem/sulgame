@@ -25,5 +25,110 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "id": "/",
+ "orientation": "portrait",
+ "categories": [
+  "entertainment",
+  "games",
+  "lifestyle"
+ ],
+ "shortcuts": [
+  {
+   "name": "술자리 진행 모드",
+   "short_name": "진행 모드",
+   "description": "코스를 짜서 한 판씩 진행해요",
+   "url": "/play/",
+   "icons": [
+    {
+     "src": "/icons/shortcut-play.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "벌칙 카드 뽑기",
+   "short_name": "벌칙 뽑기",
+   "description": "걸린 사람이 한 장 뽑아요",
+   "url": "/#draw",
+   "icons": [
+    {
+     "src": "/icons/shortcut-draw.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "게임 영상 넘겨 보기",
+   "short_name": "영상",
+   "description": "20초 영상으로 규칙을 봐요",
+   "url": "/shorts/",
+   "icons": [
+    {
+     "src": "/icons/shortcut-shorts.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "미니게임과 도구",
+   "short_name": "미니게임",
+   "description": "폭탄 돌리기, 손가락 뽑기, 룰렛",
+   "url": "/tools/",
+   "icons": [
+    {
+     "src": "/icons/shortcut-tools.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "/icons/shot-home.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "자리에 맞는 술게임을 바로 찾아요"
+  },
+  {
+   "src": "/icons/shot-game.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "20초 영상과 규칙 카드 네 장"
+  },
+  {
+   "src": "/icons/shot-shorts.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "게임 영상을 넘겨 가며 봐요"
+  },
+  {
+   "src": "/icons/shot-play.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "진행 모드로 규칙부터 벌칙까지"
+  },
+  {
+   "src": "/icons/shot-tools.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "폰 하나로 하는 미니게임"
+  },
+  {
+   "src": "/icons/shot-wide.jpg",
+   "sizes": "1280x800",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "술껨 첫 화면"
+  }
  ]
 }

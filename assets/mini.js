@@ -9,9 +9,11 @@
   const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
   const names = max => { const a = get('sulgame-names', '').split(/[,\n]/).map(x => x.trim()).filter(Boolean).slice(0, max || 12); if (a.length >= 2) return a; const n = Math.min(max || 12, Math.max(2, +get('sulgame-tools-n', 4) || 4)); return Array.from({ length: n }, (_, i) => (i + 1) + '번'); };
   const COL = ['#D62A2A', '#F2B826', '#2B5FA8', '#EE7B22', '#C4366C', '#3E8A4E', '#8A5A2E', '#7A5AC8', '#16A0A0', '#FFFDF8', '#56665C', '#E86FA0'];
-  const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { /* 무시 */ } };
+  const off = k => get(k, '1') === '0';   // 설정에서 끈 것
+  const buzz = p => { try { if (navigator.vibrate && !off('sulgame-vib')) navigator.vibrate(p); } catch (e) { /* 무시 */ } };
   let actx = null;
   function beep(freq, dur, type, gain, slide) {
+    if (off('sulgame-sfx')) return;
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
@@ -20,7 +22,7 @@
     } catch (e) { /* 소리를 못 내는 환경 */ }
   }
   let lock = null;
-  async function hold(on) { try { if (on && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } else if (!on && lock) { await lock.release(); lock = null; } } catch (e) { lock = null; } }
+  async function hold(on) { try { if (on && !lock && navigator.wakeLock && !off('sulgame-awake')) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } else if (!on && lock) { await lock.release(); lock = null; } } catch (e) { lock = null; } }
   let stop = () => {}, kind = '';
   const chips = (key, list, cur) => '<div class="modes">' + list.map(([v, l]) => '<button class="chip" type="button" data-opt="' + key + '" data-v="' + v + '" aria-pressed="' + (String(v) === String(cur)) + '">' + l + '</button>').join('') + '</div>';
   const opt = { len: 'mid', pick: 1, dice: 1, hits: 1, wheel: 'names' };

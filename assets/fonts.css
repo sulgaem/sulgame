@@ -1,11 +1,11 @@
-@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/plex-400-korean.6a36eb32.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/plex-400-korean.aa1a5f1a.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/plex-400-latin.2fa11620.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/plex-500-korean.e22e2ccd.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/plex-500-korean.f58a3edc.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/plex-500-latin.265048c5.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/plex-600-korean.05d10d3a.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/plex-600-korean.4d85338b.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/plex-600-latin.b4455eb6.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/plex-700-korean.c59529c2.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/plex-700-korean.77f86dba.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans KR";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/plex-700-latin.fbb1ce6c.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Black Han Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/bhs-korean.699dad94.woff2) format("woff2")}
+@font-face{font-family:"Black Han Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/bhs-korean.63392014.woff2) format("woff2")}
 @font-face{font-family:"Black Han Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/bhs-latin.cf228e19.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Jua";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/jua-korean.59a167ec.woff2) format("woff2")}

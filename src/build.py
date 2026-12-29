@@ -14,7 +14,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / 'src/games.json').read_text(encoding='utf-8'))
 # 빌드 번호: 내용이 바뀌면 달라집니다. 기기에 남은 옛 화면을 알아채는 데 씁니다.
-BUILD = hashlib.sha1(b''.join((ROOT / f).read_bytes() for f in ('src/games.json', 'src/build.py', 'src/game_icons.py', 'src/sw.js', 'assets/app.js', 'assets/app.css', 'assets/hero.js', 'assets/shorts.js', 'assets/play.js', 'assets/mini.js'))).hexdigest()[:10]
+BUILD = hashlib.sha1(b''.join((ROOT / f).read_bytes() for f in ('src/games.json', 'src/build.py', 'src/game_icons.py', 'src/sw.js', 'assets/app.js', 'assets/app.css', 'assets/hero.js', 'assets/shorts.js', 'assets/play.js', 'assets/mini.js', 'assets/settings.js'))).hexdigest()[:10]
 SITS, LEVEL, GEN, GAMES, DECKS = D['SITS'], D['LEVEL'], D['GEN'], D['GAMES'], D['DECKS']
 SITE = 'https://sulgame.com'
 TODAY = datetime.date.today().isoformat()
@@ -69,7 +69,7 @@ def meta_html(g):
 # 글꼴: 사이트에 나오는 글자만 남겨 직접 싣습니다. 글자는 이 파일의 문구, 게임 데이터, 스크립트에서 모읍니다.
 import fonts
 _site_chars = set()
-for _f in (pathlib.Path(__file__), ROOT / 'src' / 'games.json', ROOT / 'assets' / 'app.js', ROOT / 'assets' / 'hero.js', ROOT / 'assets' / 'shorts.js', ROOT / 'assets' / 'play.js', ROOT / 'assets' / 'mini.js'):
+for _f in (pathlib.Path(__file__), ROOT / 'src' / 'games.json', ROOT / 'assets' / 'app.js', ROOT / 'assets' / 'hero.js', ROOT / 'assets' / 'shorts.js', ROOT / 'assets' / 'play.js', ROOT / 'assets' / 'mini.js', ROOT / 'assets' / 'settings.js'):
     _site_chars |= set(_f.read_text(encoding='utf-8'))
 _site_chars |= set('←→↑↓○●·…©−×')   # 문구에 엔티티로 들어가 원문에 안 보이는 기호
 FONT_PRELOAD = ''.join(f'<link rel="preload" href="{u}" as="font" type="font/woff2" crossorigin>\n' for u in fonts.make(_site_chars))
@@ -143,7 +143,7 @@ HEADER = f'''<header class="top">
   <div class="wrap">
     <a class="logo" href="/">{LOGO_MARK}술껨</a>
     <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/shorts/">영상</a><a href="/play/">진행 모드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">술자리 도구</a></nav>
-    <div class="top-right">{INTRO_BUTTON}<button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
+    <div class="top-right">{INTRO_BUTTON}<button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button><a class="gear" href="/settings/" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3.9a7.6 7.6 0 0 0-2.6-1.5L14.1 2.5H9.9l-.4 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-.9-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4.2l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3.9 2-3.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a></div>
   </div>
 </header>
 '''
@@ -213,6 +213,7 @@ def footer():
       <a href="/privacy/">개인정보처리방침</a>
       <a href="/tools/">술자리 도구</a>
         <a href="/#install">앱처럼 설치</a>
+      <a href="/settings/">설정</a>
       {contact}
     </nav>
     <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다.{'' if ALL_VIDEO else ' 게임 영상은 순서대로 올라옵니다.'}</p>
@@ -906,6 +907,32 @@ def stamps_page():
 '''
 
 
+def settings_page():
+    return head('설정 · 술껨', '큰 글씨, 소리와 진동, 이 휴대폰에 저장된 기록 지우기.', '/settings/', extra='<meta name="robots" content="noindex">\n') + f'''<body data-page="settings">
+{HEADER}<main>
+<article class="doc settings" id="settings">
+  <div class="wrap">
+    <a class="back" href="/">← 술껨 첫 화면</a>
+    <h1>설정</h1>
+    <p class="lead">가입이 없어서 설정과 기록은 모두 이 휴대폰에만 저장돼요.</p>
+    <h2>화면과 소리</h2>
+    <ul class="set-list"><li><div><b>큰 글씨</b><span>글자를 크게 보여 줘요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="big" aria-label="큰 글씨"><span></span><i>끔</i></button></li><li><div><b>미니게임 효과음</b><span>폭탄, 룰렛, 주사위 소리</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="sfx" aria-label="미니게임 효과음"><span></span><i>끔</i></button></li><li><div><b>진동</b><span>걸렸을 때 휴대폰이 떨려요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="vib" aria-label="진동"><span></span><i>끔</i></button></li><li><div><b>화면 꺼짐 막기</b><span>진행 모드와 미니게임 중에 화면을 켜 둬요</span></div><button class="switch" type="button" role="switch" aria-checked="false" data-flag="awake" aria-label="화면 꺼짐 막기"><span></span><i>끔</i></button></li></ul>
+    <h2>이 휴대폰에 저장된 것</h2>
+    <ul class="set-list data"><li><div><b>함께하는 사람 이름</b><span>도구와 진행 모드에 적은 이름</span></div><em data-count="names">-</em><button class="tray-clear" type="button" data-clear="names" data-name="함께하는 사람 이름">지우기</button></li><li><div><b>찜한 게임</b><span>하트를 누른 게임</span></div><em data-count="fav">-</em><button class="tray-clear" type="button" data-clear="fav" data-name="찜한 게임">지우기</button></li><li><div><b>게임 세트</b><span>담아 둔 세트와 저장한 세트</span></div><em data-count="sets">-</em><button class="tray-clear" type="button" data-clear="sets" data-name="게임 세트">지우기</button></li><li><div><b>게임 도장</b><span>도장판에 찍힌 도장</span></div><em data-count="stamps">-</em><button class="tray-clear" type="button" data-clear="stamps" data-name="게임 도장">지우기</button></li><li><div><b>최근에 본 게임</b><span>첫 화면에 보이는 기록</span></div><em data-count="recent">-</em><button class="tray-clear" type="button" data-clear="recent" data-name="최근에 본 게임">지우기</button></li><li><div><b>모임 룰과 횟수판</b><span>고른 맛, 우리 모임 룰, 걸린 횟수</span></div><em data-count="rules">-</em><button class="tray-clear" type="button" data-clear="rules" data-name="모임 룰과 횟수판">지우기</button></li><li><div><b>내려받은 영상</b><span>인터넷 없이 보려고 저장한 영상</span></div><em data-count="video">-</em><button class="tray-clear" type="button" data-clear="video" data-name="내려받은 영상">지우기</button></li></ul>
+    <button class="btn line" type="button" id="clear-all">저장된 기록 모두 지우기</button>
+    <h2>앱 정보</h2>
+    <ul class="set-list">
+      <li><div><b>쓰는 방식</b><span id="app-way">브라우저로 쓰는 중</span></div><a class="tray-clear" href="/#install">설치 방법</a></li>
+      <li><div><b>버전</b><span id="app-ver">-</span></div><button class="tray-clear" type="button" id="app-refresh">최신으로 새로 고침</button></li>
+    </ul>
+  </div>
+</article>
+</main>
+{footer()}{TRAY}{scripts()}<script src="/assets/settings.js?v={stamp('assets/settings.js')}" defer></script></body>
+</html>
+'''
+
+
 def play_page():
     return head('술자리 진행 모드: 코스 짜서 한 판씩 · 술껨', '인원과 자리만 고르면 게임 코스를 짜 드려요. 큰 글씨로 규칙을 보고, 걸린 사람과 벌칙까지 한 화면에서 진행해요.', '/play/') + f'''<body data-page="play">
 {HEADER}<main>
@@ -984,22 +1011,30 @@ def main():
     write('shorts/index.html', shorts_page())
     write('play/index.html', play_page())
     write('stamps/index.html', stamps_page())
+    write('settings/index.html', settings_page())
     for sit in SITS:
         write(f'for/{sit["id"]}/index.html', sit_page(sit))
     # 앱처럼 설치하기: 안내 파일과, 한 번 받은 페이지를 인터넷 없이도 여는 서비스 워커를 씁니다.
     manifest = {'name': '술껨 · 술게임 규칙과 벌칙 카드', 'short_name': '술껨', 'description': '술게임 규칙을 20초 만에 보고, 벌칙 카드와 역할 카드까지 한곳에서.',
                 'lang': 'ko', 'start_url': '/', 'scope': '/', 'display': 'standalone', 'background_color': '#1E5A43', 'theme_color': '#1E5A43',
                 'icons': [{'src': '/icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
-                          {'src': '/icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}
+                          {'src': '/icons/maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
+                'id': '/', 'orientation': 'portrait', 'categories': ['entertainment', 'games', 'lifestyle'],
+                'shortcuts': [{'name': n, 'short_name': sn, 'description': d, 'url': u, 'icons': [{'src': f'/icons/shortcut-{k}.png', 'sizes': '96x96', 'type': 'image/png'}]} for k, n, sn, d, u in (
+                    ('play', '술자리 진행 모드', '진행 모드', '코스를 짜서 한 판씩 진행해요', '/play/'), ('draw', '벌칙 카드 뽑기', '벌칙 뽑기', '걸린 사람이 한 장 뽑아요', '/#draw'),
+                    ('shorts', '게임 영상 넘겨 보기', '영상', '20초 영상으로 규칙을 봐요', '/shorts/'), ('tools', '미니게임과 도구', '미니게임', '폭탄 돌리기, 손가락 뽑기, 룰렛', '/tools/'))],
+                'screenshots': [{'src': f'/icons/shot-{k}.jpg', 'sizes': '780x1688', 'type': 'image/jpeg', 'form_factor': 'narrow', 'label': lb} for k, lb in (
+                    ('home', '자리에 맞는 술게임을 바로 찾아요'), ('game', '20초 영상과 규칙 카드 네 장'), ('shorts', '게임 영상을 넘겨 가며 봐요'), ('play', '진행 모드로 규칙부터 벌칙까지'), ('tools', '폰 하나로 하는 미니게임'))]
+                               + [{'src': '/icons/shot-wide.jpg', 'sizes': '1280x800', 'type': 'image/jpeg', 'form_factor': 'wide', 'label': '술껨 첫 화면'}]}
     write('build.txt', BUILD + '\n')
     write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     pages = ['/', '/set/', '/tools/', '/shorts/', '/play/', '/stamps/', '/about/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
-    assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js', 'shorts.js', 'play.js', 'mini.js')]
+    assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js', 'shorts.js', 'play.js', 'mini.js', 'settings.js')]
     assets += sorted('/assets/fonts/' + f.name for f in (ROOT / 'assets' / 'fonts').glob('*.woff2')) + ['/icons/icon-192.png', '/assets/hero-mascots.webp', ICON_URL, f'/assets/hero.js?v={stamp("assets/hero.js")}']
     version = hashlib.sha1(''.join(assets + [stamp('index.html')] + [stamp(f'game/{g["id"]}/index.html') for g in GAMES]).encode()).hexdigest()[:10]
     sw = (ROOT / 'src' / 'sw.js').read_text(encoding='utf-8')
     write('sw.js', sw.replace('__VERSION__', version).replace('__PAGES__', json.dumps(pages)).replace('__ASSETS__', json.dumps(assets)))
-    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/tools/', '/shorts/', '/play/', '/stamps/', '/about/', '/terms/', '/privacy/']
+    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/tools/', '/shorts/', '/play/', '/stamps/', '/settings/', '/about/', '/terms/', '/privacy/']
     urls = ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in paths)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')

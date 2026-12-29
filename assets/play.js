@@ -28,7 +28,7 @@
   let lock = null;
   async function hold(on) {
     try {
-      if (on && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
+      if (on && !lock && navigator.wakeLock && get('sulgame-awake', '1') !== '0') { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
       else if (!on && lock) { await lock.release(); lock = null; }
     } catch (e) { lock = null; }
   }
