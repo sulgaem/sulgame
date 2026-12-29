@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="30621758a8">
+<html lang="ko" data-build="5ad6e8de30">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,7 @@
 <link rel="preload" href="/assets/fonts/plex-400-korean.0acb7ffe.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bhs-korean.dc7a3689.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=2bd17972">
-<link rel="stylesheet" href="/assets/app.css?v=9137254c">
+<link rel="stylesheet" href="/assets/app.css?v=c892a383">
 </head>
 <body data-page="game" data-game="titanic">
 <header class="top">
@@ -66,6 +66,10 @@
         </div>
       </div>
       <div class="side">
+        <nav class="jump" aria-label="이 페이지에서 바로 가기">
+          <a href="#sec-learn">규칙</a><a href="#sec-play">놀이 도구</a><a href="#sec-judge">판정·국룰</a><a href="#draw">벌칙 카드</a>
+        </nav>
+        <div class="sec" id="sec-learn">
         <div>
           <div class="rules-head">
             <h2>타이타닉 규칙</h2>
@@ -80,14 +84,17 @@
           <h3>이렇게 진행해요</h3>
           <ul class="howlist"><li><b>휴대폰 없이</b><span>규칙 카드와 영상을 같이 본 뒤 휴대폰은 내려놓아요. 박자 게임은 두 손이 비어야 해요.</span></li><li><b>걸렸을 때만</b><span>걸린 사람만 휴대폰을 집어 벌칙 한 장을 뽑고, 횟수판에서 자기 이름을 한 번 눌러요.</span></li></ul>
         </div>
+        <div class="note">
+          <h3>실전 대화</h3>
+          <div class="talk"><p><b>A</b><span>띄운 잔에 반쯤 따르고 &quot;이 정도는 괜찮지.&quot;</span></p><p><b>B</b><span>한 방울만 톡. &quot;통과!&quot;</span></p><p><b>C</b><span>조심조심 조금. 잔이 찰랑거려요.</span></p><p><b>D</b><span>&quot;한 방울만...&quot; 따르는 순간 잔이 가라앉아요.</span></p><p><b>모두</b><span>&quot;침몰! D 걸렸다!&quot;</span></p></div>
+        </div>
+        </div>
+        <div class="sec" id="sec-play">
+        <h2 class="sec-h">바로 쓰는 놀이 도구</h2>
         <div class="note info">
           <h3>잔을 띄우는 요령</h3>
           <p class="beat-help">처음에 잔을 잘 띄워야 게임이 길어져요.</p>
           <dl class="pairs"><dt>맥주 양</dt><dd>큰 잔의 절반쯤</dd><dt>띄우기</dt><dd>소주잔을 수평으로 살짝 내려놓아요</dd><dt>따르기</dt><dd>잔 가운데로 조금씩. 가장자리로 따르면 기울어요</dd><dt>술 없이</dt><dd>탄산음료 위에 주스를 따라도 똑같이 돼요</dd></dl>
-        </div>
-        <div class="note">
-          <h3>실전 대화</h3>
-          <div class="talk"><p><b>A</b><span>띄운 잔에 반쯤 따르고 &quot;이 정도는 괜찮지.&quot;</span></p><p><b>B</b><span>한 방울만 톡. &quot;통과!&quot;</span></p><p><b>C</b><span>조심조심 조금. 잔이 찰랑거려요.</span></p><p><b>D</b><span>&quot;한 방울만...&quot; 따르는 순간 잔이 가라앉아요.</span></p><p><b>모두</b><span>&quot;침몰! D 걸렸다!&quot;</span></p></div>
         </div>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
@@ -98,11 +105,14 @@
           <p class="pen-card" id="pen-card" hidden></p>
           <div class="pen-next" id="pen-next" hidden></div>
         </div>
-        <div class="note board" id="board">
-          <h3>걸린 횟수판</h3>
+        <details class="note board" id="board">
+          <summary><h3>걸린 횟수판</h3><span>누가 몇 번 걸렸는지 세기</span></summary>
           <p class="beat-help" id="board-lead">걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.</p>
           <div id="board-body"></div>
+        </details>
         </div>
+        <div class="sec" id="sec-judge">
+        <h2 class="sec-h">판정과 우리 모임 룰</h2>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>따르고 몇 초 뒤에 가라앉았다면?</dt><dd>다음 사람이 따르기 전이면 방금 따른 사람이 걸려요.</dd><dt>컵을 건드려서 가라앉았다면?</dt><dd>건드린 사람이 걸려요.</dd></dl>
@@ -114,6 +124,7 @@
           <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
         </div>
 
+        </div>
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
@@ -186,6 +197,6 @@
 </div>
 <script>window.SULGAME_GAME={"id":"titanic","name":"타이타닉","one":"띄운 잔을 가라앉히는 사람이 걸려요","sit":["friends","work","campus","reunion"],"min":3,"max":8,"gen":"peer","level":1,"nonalc":true,"time":"5분","cards":["큰 컵에 맥주나 음료를 반쯤 채우고, 빈 소주잔을 조심히 띄워요.","한 사람씩 돌아가며 띄운 잔에 술이나 음료를 조금씩 따라요.","따르는 양은 마음대로지만 한 방울이라도 꼭 따라야 해요.","잔을 가라앉힌 사람이 걸려요."],"variant":"\"잠수함 게임\"이라고도 불러요. 잔이 잘 안 뜨면 큰 컵을 조금 더 채워요.","ex":["첫 사람이 띄운 잔에 반쯤 따라요. 잔이 살짝 내려가요.","다음 사람들은 겁이 나서 한 방울씩만 따라요.","잔이 찰랑거릴 때 차례가 온 사람이 한 방울을 따르자 가라앉아요."],"var":[{"q":"따르고 몇 초 뒤에 가라앉았다면?","a":"다음 사람이 따르기 전이면 방금 따른 사람이 걸려요."},{"q":"컵을 건드려서 가라앉았다면?","a":"건드린 사람이 걸려요."}],"modes":{"mild":"큰 컵에는 탄산음료, 작은 잔에는 주스를 써요.","comic":"따르는 동안 숨을 참고, 다 따르면 \"출항!\"을 외쳐요. 안 외치면 한 번 더 따라요.","flirt":"두 사람이 병 하나를 같이 잡고 따라요."},"kind":"rhythm","talk":[{"who":"A","say":"띄운 잔에 반쯤 따르고 \"이 정도는 괜찮지.\""},{"who":"B","say":"한 방울만 톡. \"통과!\""},{"who":"C","say":"조심조심 조금. 잔이 찰랑거려요."},{"who":"D","say":"\"한 방울만...\" 따르는 순간 잔이 가라앉아요."},{"who":"모두","say":"\"침몰! D 걸렸다!\""}],"pens":{"standard":"잔을 가라앉힌 사람이 한 잔. 못 마시면 벌칙 카드로 대신해요.","mild":"잔을 가라앉힌 사람이 벌칙 카드 한 장.","comic":"가라앉힌 사람은 \"침몰!\"을 외치고 벌칙 카드를 뽑아요.","flirt":"가라앉힌 사람은 한 사람을 골라 같이 건배해요."},"poll":{"q":"따른 뒤 얼마나 버텨야 통과인가요?","a":"다음 사람이 따르기 시작할 때까지","b":"셋을 셀 때까지"},"penalties":["다음 판 잔 띄우기 담당","다음 판 첫 순서 맡기","뱃고동 소리 흉내 내기","선장처럼 \"출항!\" 외치기","다음 판은 눈 감고 따르기","모두의 잔에 음료 채워 주기"],"info":{"title":"잔을 띄우는 요령","help":"처음에 잔을 잘 띄워야 게임이 길어져요.","rows":[["맥주 양","큰 잔의 절반쯤"],["띄우기","소주잔을 수평으로 살짝 내려놓아요"],["따르기","잔 가운데로 조금씩. 가장자리로 따르면 기울어요"],["술 없이","탄산음료 위에 주스를 따라도 똑같이 돼요"]]},"next":["zero","four-letters"]};</script>
 <script src="/assets/data.js?v=4dc64fb4"></script>
-<script src="/assets/app.js?v=de57e3bc"></script>
+<script src="/assets/app.js?v=da88ce0a"></script>
 </body>
 </html>

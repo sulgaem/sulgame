@@ -307,3 +307,41 @@ a.today-card:hover{border-color:var(--red)}
 @media (max-width:720px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}}
 @media (prefers-reduced-motion:reduce){.beats span{transition:none}}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* 정돈: 목록 카드는 낮고 한눈에, 담기 버튼은 오른쪽 위 */
+.g{position:relative;display:block;padding:13px 16px 13px}
+.g a{gap:5px}
+.g h3{font-size:22px;padding-right:96px}
+.g p{font-size:14.5px}
+.g .add{position:absolute;top:11px;right:12px;padding:5px 10px;font-size:12.5px}
+.g .meta{gap:2px 0;font-size:13px;color:var(--muted);margin-top:2px}
+.g .meta span{background:none;padding:0;border-radius:0}
+.g .meta span:not(:last-child)::after{content:"·";margin:0 6px;color:var(--muted);font-weight:400}
+.g .meta .soft{box-shadow:none!important;color:var(--felt);font-weight:600}
+.g .meta .vid{background:none;color:var(--red-text);font-weight:700}
+:root[data-theme="dark"] .g .meta .soft{color:var(--on-felt)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g .meta .soft{color:var(--on-felt)}}
+/* 첫 화면 조건 접기 */
+.fbox{margin-bottom:14px}
+.fbox summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.fbox summary::-webkit-details-marker{display:none}
+.fbox summary::after{content:"펼치기";margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.fbox[open] summary::after{content:"접기"}
+.fbox summary b{font-size:13px;font-weight:600;color:var(--muted)}
+.fbox .filters{margin:12px 2px 0}
+/* 게임 페이지: 세 묶음과 바로 가기 */
+.sec{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;scroll-margin-top:calc(var(--bar-h,0px) + 62px)}
+.sec-h{font:400 22px/1.2 var(--display);margin-top:6px}
+.jump{position:sticky;top:var(--bar-h,0px);z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:-8px 0 -10px;background:var(--bg);scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;text-decoration:none;color:inherit}
+.jump a:hover{border-color:var(--red)}
+#draw{scroll-margin-top:var(--bar-h,0px)}
+details.board summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:30px}
+details.board summary::-webkit-details-marker{display:none}
+details.board summary h3{margin:0}
+details.board summary span{font-size:13px;color:var(--muted)}
+details.board summary::after{content:"펼치기";margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+details.board[open] summary::after{content:"접기"}
+details.board[open] summary{margin-bottom:6px}
+@media (max-width:720px){.hero{padding-bottom:34px}.fan{height:196px;--s:80px}.fan .hw{width:110px;min-height:150px;margin-left:-55px;top:16px;padding:10px}.fan b{font-size:32px}.fan span{font-size:12.5px}}
+

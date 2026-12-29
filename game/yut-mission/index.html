@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="30621758a8">
+<html lang="ko" data-build="5ad6e8de30">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,7 @@
 <link rel="preload" href="/assets/fonts/plex-400-korean.0acb7ffe.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bhs-korean.dc7a3689.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=2bd17972">
-<link rel="stylesheet" href="/assets/app.css?v=9137254c">
+<link rel="stylesheet" href="/assets/app.css?v=c892a383">
 </head>
 <body data-page="game" data-game="yut-mission">
 <header class="top">
@@ -66,6 +66,10 @@
         </div>
       </div>
       <div class="side">
+        <nav class="jump" aria-label="이 페이지에서 바로 가기">
+          <a href="#sec-learn">규칙</a><a href="#sec-play">놀이 도구</a><a href="#sec-judge">판정·국룰</a><a href="#draw">벌칙 카드</a>
+        </nav>
+        <div class="sec" id="sec-learn">
         <div>
           <div class="rules-head">
             <h2>윷놀이 미션판 규칙</h2>
@@ -80,6 +84,13 @@
           <h3>이렇게 진행해요</h3>
           <ul class="howlist"><li><b>휴대폰 하나</b><span>휴대폰 하나를 돌려요. 자기 차례에 카드 한 장을 넘겨 읽고 옆 사람에게 건네요.</span></li><li><b>진행자 한 명</b><span>사람이 많으면 한 명이 진행자가 되어 카드를 읽어 줘요. 진행자는 판마다 바꿔요.</span></li></ul>
         </div>
+        <div class="note">
+          <h3>실전 대화</h3>
+          <div class="talk"><p><b>A팀</b><span>윷을 던져요. &quot;걸이다! 세 칸.&quot;</span></p><p><b>A팀</b><span>말이 미션 칸에 멈췄어요. 카드를 넘기니 &quot;걸 · 노래 한 소절 부르기.&quot;</span></p><p><b>A팀</b><span>한 명이 노래 한 소절을 불러요.</span></p><p><b>B팀</b><span>윷을 던져요. &quot;모! 다섯 칸 가서 A팀 말을 잡았다.&quot;</span></p><p><b>모두</b><span>&quot;잡힌 A팀이 벌칙 카드 한 장!&quot;</span></p></div>
+        </div>
+        </div>
+        <div class="sec" id="sec-play">
+        <h2 class="sec-h">바로 쓰는 놀이 도구</h2>
         <div class="note tool" id="tool">
           <h3>바로 쓰는 카드 · 도개걸윷모 미션 카드</h3>
           <p class="beat-help">윷을 던진 뒤 나온 패의 카드가 보일 때까지 넘겨 그 미션을 해요.</p>
@@ -87,10 +98,6 @@
           <p class="tool-card" id="tool-card" aria-live="polite"></p>
           <div class="tool-nav"><button class="tbtn" type="button" data-tool="prev">이전</button><span id="tool-count"></span><button class="tbtn main" type="button" data-tool="next">다음 카드</button></div>
           <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>
-        </div>
-        <div class="note">
-          <h3>실전 대화</h3>
-          <div class="talk"><p><b>A팀</b><span>윷을 던져요. &quot;걸이다! 세 칸.&quot;</span></p><p><b>A팀</b><span>말이 미션 칸에 멈췄어요. 카드를 넘기니 &quot;걸 · 노래 한 소절 부르기.&quot;</span></p><p><b>A팀</b><span>한 명이 노래 한 소절을 불러요.</span></p><p><b>B팀</b><span>윷을 던져요. &quot;모! 다섯 칸 가서 A팀 말을 잡았다.&quot;</span></p><p><b>모두</b><span>&quot;잡힌 A팀이 벌칙 카드 한 장!&quot;</span></p></div>
         </div>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
@@ -101,11 +108,14 @@
           <p class="pen-card" id="pen-card" hidden></p>
           <div class="pen-next" id="pen-next" hidden></div>
         </div>
-        <div class="note board" id="board">
-          <h3>걸린 횟수판</h3>
+        <details class="note board" id="board">
+          <summary><h3>걸린 횟수판</h3><span>누가 몇 번 걸렸는지 세기</span></summary>
           <p class="beat-help" id="board-lead">걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.</p>
           <div id="board-body"></div>
+        </details>
         </div>
+        <div class="sec" id="sec-judge">
+        <h2 class="sec-h">판정과 우리 모임 룰</h2>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>윷가락이 판 밖으로 나갔다면?</dt><dd>낙으로 치고 그 차례는 무효예요.</dd><dt>미션 칸을 지나치기만 했다면?</dt><dd>정확히 그 칸에 멈췄을 때만 미션을 해요.</dd></dl>
@@ -117,6 +127,7 @@
           <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
         </div>
 
+        </div>
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
@@ -189,6 +200,6 @@
 </div>
 <script>window.SULGAME_GAME={"id":"yut-mission","name":"윷놀이 미션판","one":"윷판 모서리에 미션을 심어 둔 명절판","sit":["family","reunion"],"min":4,"max":12,"gen":"mixed","level":2,"nonalc":true,"time":"20분","cards":["두 팀으로 나눠 평소처럼 윷놀이를 해요.","시작 전에 윷판 모서리 네 칸에 미션을 하나씩 정해 둬요.","말이 미션 칸에 멈추면 그 팀이 미션을 해요.","상대 말을 잡으면 잡힌 팀이 벌칙 한 장을 뽑아요."],"variant":"빽도가 나오면 팀 전원이 건배하는 규칙을 더해 보세요.","ex":["우리 팀 말이 모서리 칸에 도착.","미리 정한 미션 \"덕담 한마디\"를 해요.","다음 차례에 상대 말을 잡으면 상대 팀이 벌칙을 뽑아요."],"var":[{"q":"윷가락이 판 밖으로 나갔다면?","a":"낙으로 치고 그 차례는 무효예요."},{"q":"미션 칸을 지나치기만 했다면?","a":"정확히 그 칸에 멈췄을 때만 미션을 해요."}],"modes":{"mild":"미션을 덕담, 어깨 안마, 노래 한 소절처럼 가벼운 것으로만 정해요.","comic":"빽도가 나오면 던진 사람이 그 자리에서 3초 댄스를 춰요."},"kind":"deck","tool":{"type":"deck","label":"도개걸윷모 미션 카드","help":"윷을 던진 뒤 나온 패의 카드가 보일 때까지 넘겨 그 미션을 해요.","items":["도 · 옆 사람과 하이파이브","도 · 팀원 한 명 칭찬하기","도 · 덕담 한마디 하기","도 · 제자리에서 한 바퀴 돌기","개 · 상대 팀에 박수 다섯 번","개 · 좋아하는 명절 음식 말하기","개 · 팀 구호 외치기","개 · 옆 사람 어깨 5초 주무르기","걸 · 노래 한 소절 부르기","걸 · 새해 소망 말하기","걸 · 3초 댄스","걸 · 가족이나 친구 성대모사","윷 · 팀 전원 만세 삼창","윷 · 팀 전원 하이파이브","윷 · 상대 팀 한 명에게 미션 넘기기","윷 · 한 번 더 던지기 전에 팀 구호","모 · 상대 팀이 덕담 한마디 해 주기","모 · 팀 전원 건배 (음료도 돼요)","모 · 왕처럼 걸어서 말 옮기기","모 · 상대 팀 한 명이 벌칙 카드 뽑기","빽도 · 던진 사람이 벌칙 카드 한 장","빽도 · 던진 사람이 3초 댄스","빽도 · 팀원에게 \"미안합니다\" 인사하기","빽도 · 팀원 어깨 5초 주물러 주기"]},"talk":[{"who":"A팀","say":"윷을 던져요. \"걸이다! 세 칸.\""},{"who":"A팀","say":"말이 미션 칸에 멈췄어요. 카드를 넘기니 \"걸 · 노래 한 소절 부르기.\""},{"who":"A팀","say":"한 명이 노래 한 소절을 불러요."},{"who":"B팀","say":"윷을 던져요. \"모! 다섯 칸 가서 A팀 말을 잡았다.\""},{"who":"모두","say":"\"잡힌 A팀이 벌칙 카드 한 장!\""}],"pens":{"standard":"말이 잡힌 팀이 한 잔씩. 못 마시는 사람은 벌칙 카드.","mild":"말이 잡힌 팀이 벌칙 카드 한 장.","comic":"빽도가 나오면 던진 사람이 3초 댄스를 춰요."},"poll":{"q":"미션 칸은 언제 하나요?","a":"정확히 멈췄을 때만","b":"지나가기만 해도"},"penalties":["팀 전원이 상대 팀에 덕담하기","던진 사람이 3초 댄스","상대 팀 어깨 5초 주물러 주기","팀 구호를 새로 지어 외치기","다음 판 윷판 정리 담당","팀 전원 만세 삼창"],"next":["initials","toast-relay"]};</script>
 <script src="/assets/data.js?v=4dc64fb4"></script>
-<script src="/assets/app.js?v=de57e3bc"></script>
+<script src="/assets/app.js?v=da88ce0a"></script>
 </body>
 </html>

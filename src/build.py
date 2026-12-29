@@ -272,6 +272,7 @@ def home():
   <div class="wrap">
     <div class="ghead"><h2>누구와, 어떤 자리인가요?</h2><input type="search" id="q" placeholder="게임 이름으로 찾기" aria-label="게임 이름으로 찾기" autocomplete="off"></div>
     <div class="tabs" id="tabs">{tabs}</div>
+    <details class="fbox" id="fbox"><summary><span>조건으로 좁히기</span><b id="fcount"></b></summary>
     <div class="filters" id="filters">
       <div class="fgroup"><span>인원</span>
         <button class="chip" type="button" data-k="size" data-v="all" aria-pressed="true">전체</button>
@@ -295,6 +296,7 @@ def home():
         <button class="chip" type="button" data-k="nonalc" data-v="toggle" aria-pressed="false">술 없이도 가능</button>
       </div>
     </div>
+    </details>
     <p class="count" id="count">가족·명절 게임 {len(family)}개</p>
     <div class="grid" id="grid">{grid}</div>
     <nav class="allgames" aria-label="자리별 모아보기">
@@ -471,6 +473,10 @@ def game(g):
         </div>
       </div>
       <div class="side">
+        <nav class="jump" aria-label="이 페이지에서 바로 가기">
+          <a href="#sec-learn">규칙</a><a href="#sec-play">놀이 도구</a><a href="#sec-judge">판정·국룰</a><a href="#draw">벌칙 카드</a>
+        </nav>
+        <div class="sec" id="sec-learn">
         <div>
           <div class="rules-head">
             <h2>{e(g['name'])} 규칙</h2>
@@ -481,10 +487,13 @@ def game(g):
           </div>
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기">{rules}</div>
         </div>
-{how_html}{tool_html}{timer_html}{info_html}{chant_html}        <div class="note">
+{how_html}{chant_html}        <div class="note">
           {example_html}
         </div>
-        <div class="note modebox">
+        </div>
+        <div class="sec" id="sec-play">
+        <h2 class="sec-h">바로 쓰는 놀이 도구</h2>
+{tool_html}{timer_html}{info_html}        <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
           <div class="modes" id="modes">{mode_btns}</div>
           <p id="mode-text">{e(g['variant'])}</p>
@@ -493,16 +502,20 @@ def game(g):
           <p class="pen-card" id="pen-card" hidden></p>
           <div class="pen-next" id="pen-next" hidden></div>
         </div>
-        <div class="note board" id="board">
-          <h3>걸린 횟수판</h3>
+        <details class="note board" id="board">
+          <summary><h3>걸린 횟수판</h3><span>누가 몇 번 걸렸는지 세기</span></summary>
           <p class="beat-help" id="board-lead">걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.</p>
           <div id="board-body"></div>
+        </details>
         </div>
+        <div class="sec" id="sec-judge">
+        <h2 class="sec-h">판정과 우리 모임 룰</h2>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var">{var_html}</dl>
         </div>
 {poll_html}
+        </div>
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>

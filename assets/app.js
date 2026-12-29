@@ -74,6 +74,8 @@
       const on = c.dataset.k === 'nonalc' ? state.nonalc : state[c.dataset.k] === c.dataset.v;
       c.setAttribute('aria-pressed', on);
     });
+    const used = (state.size !== 'all') + (state.gen !== 'all') + (state.kind !== 'all') + (state.nonalc ? 1 : 0);
+    const fc = $('#fcount'); if (fc) fc.textContent = used ? used + '개 적용 중' : '인원 · 구성 · 종류';
     const list = found();
     const sit = SITS.find(s => s.id === state.sit);
     const q = state.q.trim();
@@ -537,6 +539,8 @@
       + '<div class="tool-nav"><button class="tbtn" type="button" data-board="less">인원 −</button><span class="tool-n">' + board.n + '명</span><button class="tbtn" type="button" data-board="more">인원 +</button></div>'
       + '<button class="tbtn wide" type="button" data-board="clear">횟수 지우고 새로 시작</button>';
     boardLead();
+    // 적어 둔 이름이나 횟수가 있으면 펼쳐서 보여 줍니다.
+    const fold = $('#board'); if (fold && fold.tagName === 'DETAILS' && ((board.counts || []).some(c => c > 0) || (board.names || []).some(n => n))) fold.open = true;
   }
   function boardAct(a) {
     const m = a.match(/^(plus|minus)-(\d+)$/);
@@ -562,6 +566,7 @@
       + (i > 0 ? '<a href="' + link(i - 1) + '">← 이전</a>' : '')
       + (i < ids.length - 1 ? '<a class="go" href="' + link(i + 1) + '">다음: ' + esc(name(i + 1)) + ' →</a>' : '<a class="go" href="/set/?g=' + ids.join(',') + '">코스 끝! 목록으로</a>') + '</div>';
     document.querySelector('main').prepend(bar);
+    document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
   }
   function showNext() {
     const box = $('#pen-next'); if (!box) return;
@@ -740,7 +745,11 @@
     const seen = (Array.isArray(recent) ? recent : []).map(id => GAMES.find(x => x.id === id)).filter(Boolean);
     if (seen.length) { $('#recent-list').innerHTML = seen.map(x => '<a href="/game/' + x.id + '/">' + esc(x.name) + '</a>').join(''); $('#recent').hidden = false; }
   }
-  if (page === 'home') paintToday();
+  if (page === 'home') {
+    paintToday();
+    const fb = $('#fbox');
+    if (fb && (window.matchMedia('(min-width:720px)').matches || state.size !== 'all' || state.gen !== 'all' || state.kind !== 'all' || state.nonalc)) fb.open = true;
+  }
   if (page === 'game' && current) {
     try {
       let recent = JSON.parse(localStorage.getItem('sulgame-recent') || '[]'); if (!Array.isArray(recent)) recent = [];

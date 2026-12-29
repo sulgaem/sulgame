@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="30621758a8">
+<html lang="ko" data-build="5ad6e8de30">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,7 @@
 <link rel="preload" href="/assets/fonts/plex-400-korean.0acb7ffe.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bhs-korean.dc7a3689.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=2bd17972">
-<link rel="stylesheet" href="/assets/app.css?v=9137254c">
+<link rel="stylesheet" href="/assets/app.css?v=c892a383">
 </head>
 <body data-page="game" data-game="baskin-31">
 <header class="top">
@@ -66,6 +66,10 @@
         </div>
       </div>
       <div class="side">
+        <nav class="jump" aria-label="이 페이지에서 바로 가기">
+          <a href="#sec-learn">규칙</a><a href="#sec-play">놀이 도구</a><a href="#sec-judge">판정·국룰</a><a href="#draw">벌칙 카드</a>
+        </nav>
+        <div class="sec" id="sec-learn">
         <div>
           <div class="rules-head">
             <h2>배스킨라빈스 31 규칙</h2>
@@ -80,11 +84,6 @@
           <h3>이렇게 진행해요</h3>
           <ul class="howlist"><li><b>휴대폰 없이</b><span>규칙 카드와 영상을 같이 본 뒤 휴대폰은 내려놓아요. 박자 게임은 두 손이 비어야 해요.</span></li><li><b>걸렸을 때만</b><span>걸린 사람만 휴대폰을 집어 벌칙 한 장을 뽑고, 횟수판에서 자기 이름을 한 번 눌러요.</span></li></ul>
         </div>
-        <div class="note info">
-          <h3>둘이서 할 때 이기는 숫자</h3>
-          <p class="beat-help">둘이서 할 때는 아래 숫자에서 내 차례를 끝내면 상대가 31을 말하게 돼요. 셋 이상이면 통하지 않아요.</p>
-          <dl class="pairs"><dt>끝낼 숫자</dt><dd>2, 6, 10, 14, 18, 22, 26, 30</dd><dt>원리</dt><dd>상대가 몇 개를 말하든 둘이 합쳐 4개가 되게 맞춰요</dd><dt>먼저 시작하면</dt><dd>&quot;1, 2&quot;까지 말하고 넘겨요</dd></dl>
-        </div>
         <div class="note">
           <h3>시작 구호</h3>
           <div class="beats" id="beats"><span data-say="배스킨">배스킨</span><span data-say="라빈스">라빈스</span><span data-say="써리">써리</span><span data-say="원">원</span></div>
@@ -95,6 +94,14 @@
           <h3>실전 대화</h3>
           <div class="talk"><p><b>모두</b><span>&quot;배스킨라빈스 써리원!&quot;</span></p><p><b>A</b><span>&quot;1, 2&quot;</span></p><p><b>B</b><span>&quot;3, 4, 5&quot;</span></p><p><b>C</b><span>&quot;6&quot;</span></p><p><b>D</b><span>&quot;7, 8, 9&quot;</span></p><p><b>모두</b><span>이렇게 한 개에서 세 개씩 이어 가요.</span></p><p><b>C</b><span>&quot;28, 29, 30!&quot;</span></p><p><b>D</b><span>&quot;...31.&quot;</span></p><p><b>모두</b><span>&quot;D 당첨!&quot;</span></p></div>
         </div>
+        </div>
+        <div class="sec" id="sec-play">
+        <h2 class="sec-h">바로 쓰는 놀이 도구</h2>
+        <div class="note info">
+          <h3>둘이서 할 때 이기는 숫자</h3>
+          <p class="beat-help">둘이서 할 때는 아래 숫자에서 내 차례를 끝내면 상대가 31을 말하게 돼요. 셋 이상이면 통하지 않아요.</p>
+          <dl class="pairs"><dt>끝낼 숫자</dt><dd>2, 6, 10, 14, 18, 22, 26, 30</dd><dt>원리</dt><dd>상대가 몇 개를 말하든 둘이 합쳐 4개가 되게 맞춰요</dd><dt>먼저 시작하면</dt><dd>&quot;1, 2&quot;까지 말하고 넘겨요</dd></dl>
+        </div>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
           <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
@@ -104,11 +111,14 @@
           <p class="pen-card" id="pen-card" hidden></p>
           <div class="pen-next" id="pen-next" hidden></div>
         </div>
-        <div class="note board" id="board">
-          <h3>걸린 횟수판</h3>
+        <details class="note board" id="board">
+          <summary><h3>걸린 횟수판</h3><span>누가 몇 번 걸렸는지 세기</span></summary>
           <p class="beat-help" id="board-lead">걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.</p>
           <div id="board-body"></div>
+        </details>
         </div>
+        <div class="sec" id="sec-judge">
+        <h2 class="sec-h">판정과 우리 모임 룰</h2>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>숫자를 네 개 말했다면?</dt><dd>바로 걸려요.</dd><dt>숫자를 건너뛰거나 틀렸다면?</dt><dd>틀린 사람이 걸리고 1부터 다시 시작해요.</dd></dl>
@@ -120,6 +130,7 @@
           <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
         </div>
 
+        </div>
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
@@ -192,6 +203,6 @@
 </div>
 <script>window.SULGAME_GAME={"id":"baskin-31","name":"배스킨라빈스 31","one":"31을 말하게 되는 사람이 걸려요","sit":["family","campus","friends","work","couple"],"min":2,"max":99,"gen":"both","level":1,"nonalc":true,"time":"3분","cards":["한 사람씩 돌아가며 1부터 숫자를 이어 말해요.","한 번에 한 개에서 세 개까지 말할 수 있어요.","앞사람이 끝낸 숫자 바로 다음부터 이어 가요.","31을 말하게 되는 사람이 걸려요."],"variant":"끝 숫자를 21이나 41로 바꾸면 계산이 달라져서 새로워요.","ex":["첫 사람이 \"1, 2\", 다음 사람이 \"3, 4, 5\".","27까지 오자 다음 사람이 \"28, 29, 30\"을 한 번에 말해요.","그다음 사람은 \"31\"밖에 남지 않아서 걸려요."],"var":[{"q":"숫자를 네 개 말했다면?","a":"바로 걸려요."},{"q":"숫자를 건너뛰거나 틀렸다면?","a":"틀린 사람이 걸리고 1부터 다시 시작해요."}],"modes":{"mild":"끝 숫자를 21로 줄여 빨리 끝내요.","comic":"숫자를 귀여운 목소리로 말해야 해요. 정색하면 걸려요.","flirt":"31을 말한 사람은 옆 사람과 같이 건배해요."},"chant":["배스킨","라빈스","써리","원"],"kind":"rhythm","talk":[{"who":"모두","say":"\"배스킨라빈스 써리원!\""},{"who":"A","say":"\"1, 2\""},{"who":"B","say":"\"3, 4, 5\""},{"who":"C","say":"\"6\""},{"who":"D","say":"\"7, 8, 9\""},{"who":"모두","say":"이렇게 한 개에서 세 개씩 이어 가요."},{"who":"C","say":"\"28, 29, 30!\""},{"who":"D","say":"\"...31.\""},{"who":"모두","say":"\"D 당첨!\""}],"pens":{"standard":"31을 말한 사람이 한 잔.","mild":"31을 말한 사람이 벌칙 카드 한 장.","comic":"31을 말한 사람이 좋아하는 아이스크림 맛을 표정으로 표현해요.","flirt":"31을 말한 사람이 옆 사람과 같이 건배해요."},"poll":{"q":"30을 말해 31을 떠넘긴 사람은?","a":"통과, 31 말한 사람만 걸림","b":"떠넘긴 사람도 같이 걸림"},"penalties":["다음 판 끝 숫자 정하기 (21, 31, 41 중)","1부터 31까지 혼자 빠르게 세기","좋아하는 아이스크림 맛 세 가지 말하기","다음 판 첫 숫자는 영어로","10부터 거꾸로 세기","다음 판은 한 번에 한 개만 말하기"],"info":{"title":"둘이서 할 때 이기는 숫자","help":"둘이서 할 때는 아래 숫자에서 내 차례를 끝내면 상대가 31을 말하게 돼요. 셋 이상이면 통하지 않아요.","rows":[["끝낼 숫자","2, 6, 10, 14, 18, 22, 26, 30"],["원리","상대가 몇 개를 말하든 둘이 합쳐 4개가 되게 맞춰요"],["먼저 시작하면","\"1, 2\"까지 말하고 넘겨요"]]},"next":["zero-zero-seven","market"]};</script>
 <script src="/assets/data.js?v=4dc64fb4"></script>
-<script src="/assets/app.js?v=de57e3bc"></script>
+<script src="/assets/app.js?v=da88ce0a"></script>
 </body>
 </html>

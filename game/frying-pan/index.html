@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="30621758a8">
+<html lang="ko" data-build="5ad6e8de30">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,7 @@
 <link rel="preload" href="/assets/fonts/plex-400-korean.0acb7ffe.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bhs-korean.dc7a3689.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=2bd17972">
-<link rel="stylesheet" href="/assets/app.css?v=9137254c">
+<link rel="stylesheet" href="/assets/app.css?v=c892a383">
 </head>
 <body data-page="game" data-game="frying-pan">
 <header class="top">
@@ -66,6 +66,10 @@
         </div>
       </div>
       <div class="side">
+        <nav class="jump" aria-label="이 페이지에서 바로 가기">
+          <a href="#sec-learn">규칙</a><a href="#sec-play">놀이 도구</a><a href="#sec-judge">판정·국룰</a><a href="#draw">벌칙 카드</a>
+        </nav>
+        <div class="sec" id="sec-learn">
         <div>
           <div class="rules-head">
             <h2>프라이팬 놀이 규칙</h2>
@@ -90,6 +94,9 @@
           <h3>실전 대화</h3>
           <div class="talk"><p><b>모두</b><span>&quot;팅팅 탱탱 프라이팬 놀이!&quot;</span></p><p><b>A</b><span>&quot;B 셋!&quot;</span></p><p><b>B</b><span>한 박자 쉬고 &quot;B, B, B&quot;</span></p><p><b>B</b><span>&quot;D 둘!&quot;</span></p><p><b>D</b><span>두 박자 쉬고 &quot;D, D&quot;</span></p><p><b>D</b><span>&quot;C 넷!&quot;</span></p><p><b>C</b><span>&quot;C, C, C&quot;</span></p><p><b>모두</b><span>&quot;네 번인데 세 번만 했어, C 걸렸다!&quot;</span></p></div>
         </div>
+        </div>
+        <div class="sec" id="sec-play">
+        <h2 class="sec-h">바로 쓰는 놀이 도구</h2>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
           <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
@@ -99,11 +106,14 @@
           <p class="pen-card" id="pen-card" hidden></p>
           <div class="pen-next" id="pen-next" hidden></div>
         </div>
-        <div class="note board" id="board">
-          <h3>걸린 횟수판</h3>
+        <details class="note board" id="board">
+          <summary><h3>걸린 횟수판</h3><span>누가 몇 번 걸렸는지 세기</span></summary>
           <p class="beat-help" id="board-lead">걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.</p>
           <div id="board-body"></div>
+        </details>
         </div>
+        <div class="sec" id="sec-judge">
+        <h2 class="sec-h">판정과 우리 모임 룰</h2>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>횟수는 맞게 외쳤는데 박자가 밀렸다면?</dt><dd>박자가 밀려도 걸려요.</dd><dt>없는 이름이나 5 이상의 숫자를 불렀다면?</dt><dd>부른 사람이 걸려요.</dd></dl>
@@ -115,6 +125,7 @@
           <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
         </div>
 
+        </div>
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="share">이 게임 공유하기</button>
@@ -187,6 +198,6 @@
 </div>
 <script>window.SULGAME_GAME={"id":"frying-pan","name":"프라이팬 놀이","one":"불린 숫자만큼 박자에 맞춰 내 이름 외치기","sit":["campus","friends"],"min":4,"max":10,"gen":"peer","level":3,"nonalc":false,"time":"5분","cards":["다 같이 무릎, 박수, 오른손 엄지, 왼손 엄지 순서로 네 박자를 만들어요.","차례인 사람이 박자에 맞춰 다른 사람 이름과 1에서 4 사이 숫자를 불러요.","불린 사람은 다음 네 박자의 뒤쪽에 맞춰 자기 이름을 그 숫자만큼 외쳐요.","횟수나 박자를 틀리면 걸려요. 성공하면 바로 다른 사람을 불러요."],"variant":"시작 구호는 모임마다 달라요. 숫자를 2까지만 쓰면 훨씬 쉬워져요.","ex":["\"지우 셋!\"","지우가 한 박자 쉬고 \"지우, 지우, 지우\".","지우가 \"민재 넷!\"을 불렀는데 민재가 세 번만 외쳐서 걸려요."],"var":[{"q":"횟수는 맞게 외쳤는데 박자가 밀렸다면?","a":"박자가 밀려도 걸려요."},{"q":"없는 이름이나 5 이상의 숫자를 불렀다면?","a":"부른 사람이 걸려요."}],"modes":{"mild":"숫자를 1과 2만 써요.","comic":"이름 대신 별명으로 불러요. 별명은 시작 전에 옆 사람이 지어 줘요.","flirt":"이름을 부를 때 그 사람을 바라봐야 해요. 딴 곳을 보면 걸려요."},"chant":["팅팅","탱탱","프라이팬","놀이"],"kind":"rhythm","talk":[{"who":"모두","say":"\"팅팅 탱탱 프라이팬 놀이!\""},{"who":"A","say":"\"B 셋!\""},{"who":"B","say":"한 박자 쉬고 \"B, B, B\""},{"who":"B","say":"\"D 둘!\""},{"who":"D","say":"두 박자 쉬고 \"D, D\""},{"who":"D","say":"\"C 넷!\""},{"who":"C","say":"\"C, C, C\""},{"who":"모두","say":"\"네 번인데 세 번만 했어, C 걸렸다!\""}],"pens":{"standard":"횟수나 박자를 틀린 사람이 한 잔.","mild":"틀린 사람이 벌칙 카드 한 장.","comic":"틀린 사람은 다음 판에서 이름 대신 별명으로 불려요.","flirt":"틀린 사람은 자기를 부른 사람과 건배해요."},"poll":{"q":"이름은 어느 박자에 외치나요?","a":"뒤 박자에 맞춘다 (둘이면 셋째, 넷째 박자)","b":"앞 박자부터 채운다"},"penalties":["다음 판은 이름 대신 별명으로","자기 이름을 네 박자에 맞춰 네 번 외치기","다음 판 시작 구호 혼자 외치기","옆 사람 이름으로 삼행시","다음 판 박자 두 배 빠르게","모두의 이름을 한 번씩 부르기"],"next":["perfect-pitch","tofu"]};</script>
 <script src="/assets/data.js?v=4dc64fb4"></script>
-<script src="/assets/app.js?v=de57e3bc"></script>
+<script src="/assets/app.js?v=da88ce0a"></script>
 </body>
 </html>
