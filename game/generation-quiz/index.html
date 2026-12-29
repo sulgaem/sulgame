@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세대 공감 퀴즈 하는 법 · 술껨</title>
+<meta name="description" content="요즘 말 대 옛날 말, 서로의 세대를 맞혀요. 4명 이상, 10분. 규칙 카드 네 장과 예시 한 판으로 20초 만에 배워요.">
+<link rel="canonical" href="https://sulgame.com/game/generation-quiz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="술껨">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="세대 공감 퀴즈 하는 법 · 술껨">
+<meta property="og:description" content="요즘 말 대 옛날 말, 서로의 세대를 맞혀요. 4명 이상, 10분. 규칙 카드 네 장과 예시 한 판으로 20초 만에 배워요.">
+<meta property="og:url" content="https://sulgame.com/game/generation-quiz/">
+<meta property="og:image" content="https://sulgame.com/og/generation-quiz.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E5A43'/%3E%3Crect x='9' y='5' width='14' height='22' rx='3' fill='%23FFFDF8' stroke='%23D62A2A' stroke-width='3.5' transform='rotate(-10 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css?v=3397b607">
+</head>
+<body data-page="game" data-game="generation-quiz">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><i aria-hidden="true"></i>술껨</a>
+    <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button><span class="adult">19세 이상</span></div>
+  </div>
+</header>
+<main>
+<section class="detail" id="detail">
+  <div class="wrap">
+    <a class="back" href="/#games">← 게임 목록</a>
+    <h1 id="d-name">세대 공감 퀴즈</h1>
+    <p class="lead" id="d-one">요즘 말 대 옛날 말, 서로의 세대를 맞혀요</p>
+    <div class="meta" id="d-meta"><span>4명 이상</span><span>10분</span><span>난이도 쉬움</span><span>세대 혼합</span><span class="soft">술 없이도 가능</span></div>
+    <div class="d-body">
+      <div class="vwrap">
+        <div class="video" id="player">
+          <video id="vid" hidden playsinline controls preload="metadata"></video>
+          <span class="ai-badge" id="ai-badge" hidden>AI로 만든 영상</span>
+          <div class="ani" id="ani">
+            <small>자막 미리보기 · 영상 준비 중</small>
+            <div class="ani-mid" aria-live="polite"><b id="ani-step">4명 이상 · 10분</b><strong id="ani-text">세대 공감 퀴즈</strong></div>
+            <div>
+              <div class="bar" aria-hidden="true"><i id="ani-bar"></i></div>
+              <button type="button" class="ani-btn" id="ani-toggle">20초 미리보기 재생</button>
+            </div>
+          </div>
+        </div>
+        <div class="shots">
+          <h3>이런 자리에 좋아요</h3>
+          <p class="sits">가족·명절 · 동창회·계모임</p>
+        </div>
+      </div>
+      <div class="side">
+        <div>
+          <div class="rules-head">
+            <h2>세대 공감 퀴즈 규칙</h2>
+            <div class="nav">
+              <button type="button" id="prev" aria-label="이전 카드">←</button>
+              <button type="button" id="next" aria-label="다음 카드">→</button>
+            </div>
+          </div>
+          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>젊은 팀과 어른 팀으로 나눠 앉아요.</span></div><div class="hw"><b>2</b><span>젊은 팀은 요즘 줄임말을, 어른 팀은 옛날 유행어를 문제로 내요.</span></div><div class="hw"><b>3</b><span>상대 팀이 뜻을 맞히면 1점, 못 맞히면 낸 팀이 뜻을 알려 줘요.</span></div><div class="hw"><b>4</b><span>다섯 문제씩 주고받고, 진 팀이 벌칙을 받아요.</span></div></div>
+        </div>
+        <div class="note">
+          <h3>예시 한 판</h3>
+          <ol id="d-ex"><li>젊은 팀: &quot;갓생이 무슨 뜻일까요?&quot;</li><li>어른 팀이 못 맞히면 뜻을 알려 주고 점수는 없어요.</li><li>어른 팀: &quot;따봉은 언제 쓰는 말일까요?&quot;</li></ol>
+        </div>
+        <div class="note">
+          <h3>우리 모임 룰</h3>
+          <p id="d-variant">말 대신 그 시절 물건이나 유행한 놀이를 문제로 내도 좋아요.</p>
+        </div>
+        <div class="note">
+          <h3>벌칙 추천</h3>
+          <p id="d-penalty">걸린 사람이 세뱃돈 미션이나 술 없이 벌칙을 한 장 뽑아요. 마시는 사람은 반 잔으로 바꿔도 돼요.</p>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
+          <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
+          <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
+        </div>
+        <div id="copy-fallback" hidden>
+          <p class="copy-help">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사하세요.</p>
+          <textarea id="copy-text" readonly aria-label="단톡방용 규칙 글"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="more">
+  <div class="wrap">
+    <h2>같은 자리에서 하기 좋은 게임</h2>
+    <div class="grid"><article class="g"><a href="/game/nunchi/"><h3>눈치게임</h3><p>숫자만 셀 줄 알면 되는 국민 게임</p><div class="meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="nunchi" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/three-six-nine/"><h3>3·6·9</h3><p>3, 6, 9가 나오면 말 대신 박수</p><div class="meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="three-six-nine" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/intro-quiz/"><h3>전주 1초 퀴즈</h3><p>노래 앞부분 1초만 듣고 제목 맞히기</p><div class="meta"><span>3명 이상</span><span>10분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="intro-quiz" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/yut-mission/"><h3>윷놀이 미션판</h3><p>윷판 모서리에 미션을 심어 둔 명절판</p><div class="meta"><span>4~12명</span><span>20분</span><span>난이도 보통</span><span>세대 혼합</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="yut-mission" aria-pressed="false">세트에 담기</button></article></div>
+  </div>
+</section>
+</main>
+<section class="draw" id="draw">
+  <div class="wrap">
+    <div>
+      <h2>벌칙은 뽑기로 정해요</h2>
+      <p>걸린 사람이 한 장 뽑습니다. 술을 안 마시는 가족도 끼울 수 있게 세 가지 덱을 준비했어요.</p>
+      <div class="decks" id="decks"></div>
+      <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
+    </div>
+    <div class="hw result" id="result" aria-live="polite">
+      <b id="draw-deck">세뱃돈 미션</b>
+      <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <nav class="flinks" aria-label="안내">
+      <a href="/about/">서비스 소개</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      
+    </nav>
+    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라오며, 그 전까지는 자막 미리보기를 볼 수 있습니다.</p>
+    <p>19세 이상 이용. 지나친 음주는 건강에 해롭습니다. 못 마시는 사람에게는 음료 벌칙을 권해 주세요.</p>
+    <p>© 술껨</p>
+  </div>
+</footer>
+<div class="tray" id="tray" hidden>
+  <div class="wrap">
+    <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
+    <div class="tray-act">
+      <button class="btn" type="button" id="set-copy">세트 규칙 복사</button>
+      <button class="tray-clear" type="button" id="set-clear">비우기</button>
+    </div>
+    <div id="set-fallback" hidden>
+      <p class="copy-help">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사하세요.</p>
+      <textarea id="set-text" readonly aria-label="오늘의 게임 세트 규칙 글"></textarea>
+    </div>
+  </div>
+</div>
+<script src="/assets/data.js?v=ead6d493"></script>
+<script src="/assets/app.js?v=8a43814d"></script>
+</body>
+</html>

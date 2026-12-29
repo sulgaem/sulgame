@@ -3,80 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>술껨</title>
-<meta name="claude:search" content="술자리 게임 규칙을 20초 영상과 규칙 카드로 알려주는 술껨 웹서비스 시안입니다. 자리에 맞는 게임을 고르거나 이름으로 찾고, 20초 자막 미리보기와 규칙 카드, 예시 한 판을 봅니다. 게임을 세트로 담아 규칙을 한 번에 복사하고, 벌칙과 세뱃돈 미션을 한 장씩 뽑습니다. 초록 담요색 화면 위에 화투처럼 빨간 테를 두른 카드가 놓인 모습입니다. 술게임 모음, 파티 게임 규칙 안내 페이지.">
+<title>술껨 · 술게임 규칙, 20초면 끝</title>
 <meta name="description" content="술자리 게임 규칙을 20초 영상과 카드 네 장으로 알려 드려요. 가기 전에 단톡방에 공유하세요.">
 <link rel="canonical" href="https://sulgame.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="술껨">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="술껨 · 술게임 규칙, 20초면 끝">
-<meta property="og:description" content="영상 한 번, 카드 네 장. 가기 전에 단톡방에 던져 두면 모두가 규칙을 알고 옵니다.">
+<meta property="og:description" content="술자리 게임 규칙을 20초 영상과 카드 네 장으로 알려 드려요. 가기 전에 단톡방에 공유하세요.">
 <meta property="og:url" content="https://sulgame.com/">
 <meta property="og:image" content="https://sulgame.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="naver-site-verification" content="7842c04527d806ae07b2d9a482256d955dfa1f54">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E5A43'/%3E%3Crect x='9' y='5' width='14' height='22' rx='3' fill='%23FFFDF8' stroke='%23D62A2A' stroke-width='3.5' transform='rotate(-10 16 16)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{/* 화투판: 담요색 띠 위에 빨간 테 카드. 휴대폰 한 손 폭 우선, 넓은 화면은 카드 2~4열 */
---bg:#EDF1EB;--surface:#FFFFFF;--ink:#16211B;--muted:#56665C;--line:#D3DCD4;--red:#D62A2A;--felt:#1E5A43;--on-felt:#F3F7F1;--gold:#F2B826;--on-gold:#2A2203;--card:#FFFDF8;--card-ink:#1C1B19;
---display:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1D17;--surface:#172A22;--ink:#ECF2EC;--muted:#9DB1A5;--line:#2B4338;--red:#E8443C;--felt:#0C3B2B;--on-felt:#F3F7F1;--gold:#F5C542;--on-gold:#2A2203;--card:#FBF8F0;--card-ink:#1C1B19;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F1D17;--surface:#172A22;--ink:#ECF2EC;--muted:#9DB1A5;--line:#2B4338;--red:#E8443C;--felt:#0C3B2B;--on-felt:#F3F7F1;--gold:#F5C542;--on-gold:#2A2203;--card:#FBF8F0;--card-ink:#1C1B19;color-scheme:dark}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
-p{margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.hw{background:var(--card);color:var(--card-ink);border:7px solid var(--red);border-radius:12px;box-shadow:0 6px 18px rgb(0 0 0/.2)}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="/assets/app.css?v=3397b607">
 </head>
-<body>
-
-<style>
-.top{background:var(--felt);color:var(--on-felt)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 28px/1 var(--display);letter-spacing:.02em}
-.logo i{display:block;width:20px;height:28px;border-radius:4px;background:var(--card);border:4px solid var(--red);transform:rotate(-10deg)}
-.top-right{display:flex;align-items:center;gap:8px}
-.bigbtn{background:transparent;border:0;box-shadow:inset 0 0 0 1.5px rgb(243 247 241/.55);color:var(--on-felt);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
-.bigbtn[aria-pressed="true"]{background:var(--on-felt);color:var(--felt);box-shadow:none}
-html.big body{zoom:1.14}
-.adult{font-size:13px;font-weight:600;border:1.5px solid currentColor;border-radius:999px;padding:3px 10px;opacity:.85}
-</style>
+<body data-page="home">
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#games"><i aria-hidden="true"></i>술껨</a>
+    <a class="logo" href="/"><i aria-hidden="true"></i>술껨</a>
     <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button><span class="adult">19세 이상</span></div>
   </div>
 </header>
-
 <main>
-<div id="list-view">
-
-<style>
-.hero{background:var(--felt);color:var(--on-felt);padding:28px 0 52px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px;align-items:center}
-.eyebrow{font-size:14px;font-weight:600;color:var(--gold);margin-bottom:14px}
-.hero h1{font-size:clamp(34px,6.4vw,62px);margin-bottom:16px}
-.hero p{font-size:18px;max-width:30em;opacity:.92}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.btn{background:var(--gold);color:var(--on-gold);border:0;border-radius:10px;padding:13px 18px;font-weight:700;text-decoration:none;display:inline-block;transition:transform .12s}
-.btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:var(--on-felt);box-shadow:inset 0 0 0 2px rgb(243 247 241/.55)}
-.fan{position:relative;height:250px;--s:92px}
-.fan .hw{position:absolute;left:50%;top:26px;width:128px;min-height:184px;margin-left:-64px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;transform-origin:50% 100%;transform:translateX(calc(var(--d)*var(--s))) rotate(calc(var(--d)*9deg));animation:fan .7s cubic-bezier(.2,.8,.2,1) both}
-.fan b{font:400 38px/1 var(--display);color:var(--red)}
-.fan span{font-size:14px;font-weight:600;line-height:1.35}
-@keyframes fan{from{transform:translateX(0) rotate(0deg)}}
-@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:8px}.hero{padding-bottom:36px}.fan{height:236px;--s:84px}.fan .hw{width:112px;margin-left:-56px;min-height:168px}.fan b{font-size:32px}.fan span{font-size:13px}}
-</style>
 <section class="hero">
   <div class="wrap">
     <div>
@@ -95,190 +49,35 @@ html.big body{zoom:1.14}
     </div>
   </div>
 </section>
-
-<style>
-.games{padding:36px 0 56px}
-.ghead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
-.games h2{font-size:clamp(26px,4.6vw,36px)}
-#q{flex:0 1 260px;min-width:0;font:inherit;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
-.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:16px}
-.tab{flex:none;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 12px;font:400 20px/1.2 var(--display);color:var(--muted)}
-.tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--red)}
-.tab small{font:600 12px/1 var(--body);color:var(--red);margin-left:6px;vertical-align:middle}
-.filters{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:18px}
-.fgroup{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.fgroup>span{font-size:13px;font-weight:600;color:var(--muted);margin-right:2px}
-.chip{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:500}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.count{font-size:14px;color:var(--muted);margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px}
-.g{display:flex;flex-direction:column;gap:12px;padding:15px 16px 14px;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--red);border-radius:12px;transition:transform .15s,box-shadow .15s}
-.g a{display:flex;flex-direction:column;gap:8px;flex:1;text-decoration:none}
-.add{align-self:flex-start;background:none;border:0;box-shadow:inset 0 0 0 1.5px var(--line);border-radius:8px;padding:5px 11px;font-size:13px;font-weight:600}
-.add[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
-.g:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgb(0 0 0/.12)}
-.g h3{font-size:24px}
-.g p{font-size:15px;color:var(--muted);flex:1}
-.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:500}
-.meta span{background:var(--bg);border-radius:6px;padding:2px 8px}
-.meta .soft{background:none;box-shadow:inset 0 0 0 1.5px var(--felt);color:var(--felt)}
-:root[data-theme="dark"] .meta .soft{color:var(--on-felt);box-shadow:inset 0 0 0 1.5px var(--muted)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .meta .soft{color:var(--on-felt);box-shadow:inset 0 0 0 1.5px var(--muted)}}
-.empty{grid-column:1/-1;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:28px 20px;text-align:center;color:var(--muted)}
-.empty button{display:block;margin:12px auto 0;background:none;border:0;font-weight:700;color:var(--red);text-decoration:underline}
-</style>
 <section class="games" id="games">
   <div class="wrap">
     <div class="ghead"><h2>어떤 자리인가요?</h2><input type="search" id="q" placeholder="게임 이름으로 찾기" aria-label="게임 이름으로 찾기" autocomplete="off"></div>
-    <div class="tabs" id="tabs"></div>
+    <div class="tabs" id="tabs"><button class="tab" type="button" data-sit="family" aria-pressed="true">가족·명절<small>설 특집</small></button><button class="tab" type="button" data-sit="campus" aria-pressed="false">대학·MT</button><button class="tab" type="button" data-sit="friends" aria-pressed="false">친구 모임</button><button class="tab" type="button" data-sit="work" aria-pressed="false">회식</button><button class="tab" type="button" data-sit="reunion" aria-pressed="false">동창회·계모임</button></div>
     <div class="filters" id="filters">
       <div class="fgroup"><span>인원</span>
-        <button class="chip" type="button" data-k="size" data-v="all">전체</button>
-        <button class="chip" type="button" data-k="size" data-v="s">2~4명</button>
-        <button class="chip" type="button" data-k="size" data-v="m">5~8명</button>
-        <button class="chip" type="button" data-k="size" data-v="l">9명 이상</button>
+        <button class="chip" type="button" data-k="size" data-v="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-k="size" data-v="s" aria-pressed="false">2~4명</button>
+        <button class="chip" type="button" data-k="size" data-v="m" aria-pressed="false">5~8명</button>
+        <button class="chip" type="button" data-k="size" data-v="l" aria-pressed="false">9명 이상</button>
       </div>
       <div class="fgroup"><span>구성</span>
-        <button class="chip" type="button" data-k="gen" data-v="all">전체</button>
-        <button class="chip" type="button" data-k="gen" data-v="peer">또래끼리</button>
-        <button class="chip" type="button" data-k="gen" data-v="mixed">세대 혼합</button>
+        <button class="chip" type="button" data-k="gen" data-v="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-k="gen" data-v="peer" aria-pressed="false">또래끼리</button>
+        <button class="chip" type="button" data-k="gen" data-v="mixed" aria-pressed="false">세대 혼합</button>
       </div>
       <div class="fgroup">
-        <button class="chip" type="button" data-k="nonalc" data-v="toggle">술 없이도 가능</button>
+        <button class="chip" type="button" data-k="nonalc" data-v="toggle" aria-pressed="false">술 없이도 가능</button>
       </div>
     </div>
-    <p class="count" id="count"></p>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-</div>
-
-<style>
-.detail{padding:22px 0 52px}
-.back{display:inline-block;font-weight:600;font-size:15px;color:var(--muted);text-decoration:none;margin-bottom:16px}
-.back:hover{color:var(--ink)}
-.detail h1{font-size:clamp(38px,8vw,60px);margin-bottom:8px}
-.lead{font-size:18px;color:var(--muted);margin-bottom:12px}
-.detail .meta{font-size:14px;margin-bottom:26px}
-.detail .meta span{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
-.d-body{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:32px;align-items:start}
-.vwrap{display:grid;gap:14px;min-width:0}
-.video{aspect-ratio:9/16;background:var(--felt);color:var(--on-felt);border-radius:16px;position:relative;overflow:hidden}
-.video video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
-.ai-badge{position:absolute;top:8px;right:8px;background:rgb(0 0 0/.62);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
-.ani{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:14px 12px;text-align:center}
-.ani small{font-size:11px;opacity:.8}
-.ani-mid{display:grid;gap:8px}
-.ani-mid b{font:400 18px/1.1 var(--display);color:var(--gold)}
-.ani-mid strong{font-size:17px;font-weight:700;line-height:1.45}
-.bar{height:4px;background:rgb(243 247 241/.25);border-radius:2px;overflow:hidden;margin-bottom:10px}
-.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
-.ani-btn{background:var(--gold);color:var(--on-gold);border:0;border-radius:999px;padding:8px 10px;font-size:13px;font-weight:700;width:100%}
-.note ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
-.shots h3,.side h3{font:700 13px/1.4 var(--body);color:var(--muted);margin-bottom:6px}
-.shots ol{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
-.shots li{display:grid;grid-template-columns:62px 1fr;gap:8px}
-.shots li b{font-variant-numeric:tabular-nums;color:var(--red);font-weight:700}
-.side{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-.side>*{min-width:0}
-.rules-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.rules-head h2{font-size:26px}
-.nav{display:flex;gap:6px}
-.nav button{width:40px;height:40px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);font-size:18px;line-height:1}
-.rules{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px;margin-top:6px}
-.rules .hw{flex:0 0 208px;min-height:256px;scroll-snap-align:start;padding:14px;display:flex;flex-direction:column;gap:14px}
-.rules .hw b{font:400 46px/1 var(--display);color:var(--red)}
-.rules .hw span{font-size:16px;font-weight:500;line-height:1.5}
-.note{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn.line{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-#copy-text,#set-text{width:100%;min-height:150px;font:14px/1.5 var(--body);padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
-.copy-help{font-size:14px;color:var(--muted);margin-bottom:6px}
-@media (max-width:760px){.d-body{grid-template-columns:minmax(0,1fr);gap:26px}.vwrap{grid-template-columns:172px minmax(0,1fr);align-items:center}.ani-mid strong{font-size:15px}}
-</style>
-<section class="detail" id="detail" hidden>
-  <div class="wrap">
-    <a class="back" href="#games">← 게임 목록</a>
-    <h1 id="d-name"></h1>
-    <p class="lead" id="d-one"></p>
-    <div class="meta" id="d-meta"></div>
-    <div class="d-body">
-      <div class="vwrap">
-        <div class="video" id="player">
-          <video id="vid" hidden playsinline controls preload="metadata"></video>
-          <span class="ai-badge" id="ai-badge" hidden>AI로 만든 영상</span>
-          <div class="ani" id="ani">
-            <small>자막 미리보기 · 영상 제작 전</small>
-            <div class="ani-mid" aria-live="polite"><b id="ani-step"></b><strong id="ani-text"></strong></div>
-            <div>
-              <div class="bar" aria-hidden="true"><i id="ani-bar"></i></div>
-              <button type="button" class="ani-btn" id="ani-toggle">20초 미리보기 재생</button>
-            </div>
-          </div>
-        </div>
-        <div class="shots">
-          <h3>영상 구성</h3>
-          <ol>
-            <li><b>0~3초</b><span>게임 이름과 인원</span></li>
-            <li><b>3~17초</b><span>규칙 네 컷, 자막 필수</span></li>
-            <li><b>17~20초</b><span>걸리는 순간과 벌칙</span></li>
-          </ol>
-        </div>
-      </div>
-      <div class="side">
-        <div>
-          <div class="rules-head">
-            <h2>규칙 카드</h2>
-            <div class="nav">
-              <button type="button" id="prev" aria-label="이전 카드">←</button>
-              <button type="button" id="next" aria-label="다음 카드">→</button>
-            </div>
-          </div>
-          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"></div>
-        </div>
-        <div class="note">
-          <h3>예시 한 판</h3>
-          <ol id="d-ex"></ol>
-        </div>
-        <div class="note">
-          <h3>우리 모임 룰</h3>
-          <p id="d-variant"></p>
-        </div>
-        <div class="note">
-          <h3>벌칙 추천</h3>
-          <p id="d-penalty"></p>
-        </div>
-        <div class="actions">
-          <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
-          <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
-          <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
-        </div>
-        <div id="copy-fallback" hidden>
-          <p class="copy-help">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사하세요.</p>
-          <textarea id="copy-text" readonly aria-label="단톡방용 규칙 글"></textarea>
-        </div>
-      </div>
-    </div>
+    <p class="count" id="count">가족·명절 게임 10개</p>
+    <div class="grid" id="grid"><article class="g"><a href="/game/nunchi/"><h3>눈치게임</h3><p>숫자만 셀 줄 알면 되는 국민 게임</p><div class="meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="nunchi" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/three-six-nine/"><h3>3·6·9</h3><p>3, 6, 9가 나오면 말 대신 박수</p><div class="meta"><span>3명 이상</span><span>3분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="three-six-nine" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/generation-quiz/"><h3>세대 공감 퀴즈</h3><p>요즘 말 대 옛날 말, 서로의 세대를 맞혀요</p><div class="meta"><span>4명 이상</span><span>10분</span><span>난이도 쉬움</span><span>세대 혼합</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="generation-quiz" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/intro-quiz/"><h3>전주 1초 퀴즈</h3><p>노래 앞부분 1초만 듣고 제목 맞히기</p><div class="meta"><span>3명 이상</span><span>10분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="intro-quiz" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/yut-mission/"><h3>윷놀이 미션판</h3><p>윷판 모서리에 미션을 심어 둔 명절판</p><div class="meta"><span>4~12명</span><span>20분</span><span>난이도 보통</span><span>세대 혼합</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="yut-mission" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/fold-finger/"><h3>손병호 게임</h3><p>해당되면 손가락을 접는 고백 게임</p><div class="meta"><span>3명 이상</span><span>5분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="fold-finger" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/balance/"><h3>밸런스 게임</h3><p>둘 중 하나, 적게 고른 쪽이 걸려요</p><div class="meta"><span>4명 이상</span><span>5분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="balance" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/telepathy/"><h3>텔레파시 게임</h3><p>하나 둘 셋, 같은 답이 나와야 통과</p><div class="meta"><span>2명 이상</span><span>5분</span><span>난이도 쉬움</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="telepathy" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/initials/"><h3>초성 게임</h3><p>초성에 맞는 단어, 늦게 말하면 걸려요</p><div class="meta"><span>3명 이상</span><span>5분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="initials" aria-pressed="false">세트에 담기</button></article><article class="g"><a href="/game/toast-relay/"><h3>건배사 릴레이</h3><p>제시어 삼행시로 건배사를 이어 가요</p><div class="meta"><span>3명 이상</span><span>10분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div></a><button class="add" type="button" data-add="toast-relay" aria-pressed="false">세트에 담기</button></article></div>
+    <nav class="allgames" aria-label="전체 게임">
+      <h3>전체 게임 19개</h3>
+      <ul><li><a href="/game/nunchi/">눈치게임</a></li><li><a href="/game/three-six-nine/">3·6·9</a></li><li><a href="/game/generation-quiz/">세대 공감 퀴즈</a></li><li><a href="/game/intro-quiz/">전주 1초 퀴즈</a></li><li><a href="/game/yut-mission/">윷놀이 미션판</a></li><li><a href="/game/fold-finger/">손병호 게임</a></li><li><a href="/game/balance/">밸런스 게임</a></li><li><a href="/game/telepathy/">텔레파시 게임</a></li><li><a href="/game/initials/">초성 게임</a></li><li><a href="/game/toast-relay/">건배사 릴레이</a></li><li><a href="/game/bunny/">바니바니</a></li><li><a href="/game/strawberry/">딸기 게임</a></li><li><a href="/game/game-of-death/">더 게임 오브 데스</a></li><li><a href="/game/subway/">지하철 게임</a></li><li><a href="/game/apartment/">아파트 게임</a></li><li><a href="/game/image/">이미지 게임</a></li><li><a href="/game/hunminjeongeum/">훈민정음</a></li><li><a href="/game/liar/">라이어 게임</a></li><li><a href="/game/that-year/">그때 그 시절 퀴즈</a></li></ul>
+    </nav>
   </div>
 </section>
 </main>
-
-<style>
-.draw{background:var(--felt);color:var(--on-felt);padding:44px 0 48px}
-.draw .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:32px;align-items:center}
-.draw h2{font-size:clamp(28px,5vw,40px);margin-bottom:10px}
-.draw p{opacity:.92;max-width:28em}
-.decks{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 18px}
-.deck{background:transparent;border:0;box-shadow:inset 0 0 0 2px rgb(243 247 241/.5);border-radius:999px;padding:7px 15px;font-weight:600;color:var(--on-felt)}
-.deck[aria-pressed="true"]{background:var(--on-felt);color:var(--felt);box-shadow:none}
-.result{min-height:230px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(2deg)}
-.result b{font:400 22px/1 var(--display);color:var(--red)}
-.result span{font-size:22px;font-weight:700;line-height:1.4}
-.result.flip{animation:flip .35s ease-out}
-@keyframes flip{from{transform:rotate(2deg) rotateY(90deg)}}
-@media (max-width:760px){.draw .wrap{grid-template-columns:1fr}}
-</style>
 <section class="draw" id="draw">
   <div class="wrap">
     <div>
@@ -288,36 +87,24 @@ html.big body{zoom:1.14}
       <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
     </div>
     <div class="hw result" id="result" aria-live="polite">
-      <b id="draw-deck"></b>
-      <span id="draw-text"></span>
+      <b id="draw-deck">세뱃돈 미션</b>
+      <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
     </div>
   </div>
 </section>
-
-<style>
-footer{padding:26px 0 40px;font-size:13px;color:var(--muted)}
-footer p+p{margin-top:6px}
-</style>
 <footer>
   <div class="wrap">
-    <p>술껨 시안입니다. 영상은 아직 만들기 전이라 자막 미리보기로 대신했고, 규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다.</p>
+    <nav class="flinks" aria-label="안내">
+      <a href="/about/">서비스 소개</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      
+    </nav>
+    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라오며, 그 전까지는 자막 미리보기를 볼 수 있습니다.</p>
     <p>19세 이상 이용. 지나친 음주는 건강에 해롭습니다. 못 마시는 사람에게는 음료 벌칙을 권해 주세요.</p>
+    <p>© 술껨</p>
   </div>
 </footer>
-
-<style>
-.tray{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--bg);padding:10px 0;box-shadow:0 -6px 20px rgb(0 0 0/.25)}
-.tray .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
-.tray-info{flex:1 1 180px;min-width:0}
-.tray-info b{display:block;font-weight:700}
-.tray-info span{display:block;font-size:13px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tray-act{display:flex;align-items:center;gap:12px}
-.tray .btn{padding:10px 14px}
-.tray-clear{background:none;border:0;color:inherit;text-decoration:underline;font-size:14px}
-#set-fallback{flex:1 1 100%}
-#set-fallback .copy-help{color:inherit;opacity:.85}
-body.has-tray{padding-bottom:86px}
-</style>
 <div class="tray" id="tray" hidden>
   <div class="wrap">
     <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
@@ -331,295 +118,7 @@ body.has-tray{padding-bottom:86px}
     </div>
   </div>
 </div>
-
-<script>
-const SITS=[
- {id:'family',name:'가족·명절',note:'설 특집'},
- {id:'campus',name:'대학·MT'},
- {id:'friends',name:'친구 모임'},
- {id:'work',name:'회식'},
- {id:'reunion',name:'동창회·계모임'}
-];
-const LEVEL={1:'쉬움',2:'보통',3:'어려움'};
-const GEN={peer:'또래끼리',mixed:'세대 혼합',both:'누구나'};
-
-const GAMES=[
- {id:'nunchi',name:'눈치게임',one:'숫자만 셀 줄 알면 되는 국민 게임',sit:['family','campus','friends','work'],min:3,max:99,gen:'both',level:1,nonalc:true,time:'3분',
-  cards:['누군가 "눈치게임 시작!"을 외치면 시작해요.','아무나 일어나면서 1부터 차례로 숫자를 외쳐요.','두 사람이 같은 숫자를 동시에 외치면 둘 다 걸려요.','끝까지 못 일어난 마지막 한 사람도 걸려요.'],
-  variant:'일어나기 불편한 자리에서는 손만 번쩍 들어도 돼요.'},
- {id:'three-six-nine',name:'3·6·9',one:'3, 6, 9가 나오면 말 대신 박수',sit:['family','campus','work'],min:3,max:99,gen:'both',level:1,nonalc:true,time:'3분',
-  cards:['한 사람씩 돌아가며 1부터 숫자를 말해요.','3, 6, 9가 들어간 숫자는 말하지 않고 박수를 쳐요.','33, 36처럼 두 번 들어가면 박수도 두 번 쳐요.','숫자를 말해 버리거나 박자를 놓치면 걸려요.'],
-  variant:'어르신과 함께라면 30까지만 가고 다시 1부터 시작하세요.'},
- {id:'generation-quiz',name:'세대 공감 퀴즈',one:'요즘 말 대 옛날 말, 서로의 세대를 맞혀요',sit:['family','reunion'],min:4,max:99,gen:'mixed',level:1,nonalc:true,time:'10분',
-  cards:['젊은 팀과 어른 팀으로 나눠 앉아요.','젊은 팀은 요즘 줄임말을, 어른 팀은 옛날 유행어를 문제로 내요.','상대 팀이 뜻을 맞히면 1점, 못 맞히면 낸 팀이 뜻을 알려 줘요.','다섯 문제씩 주고받고, 진 팀이 벌칙을 받아요.'],
-  variant:'말 대신 그 시절 물건이나 유행한 놀이를 문제로 내도 좋아요.'},
- {id:'intro-quiz',name:'전주 1초 퀴즈',one:'노래 앞부분 1초만 듣고 제목 맞히기',sit:['family','reunion','friends'],min:3,max:99,gen:'both',level:2,nonalc:true,time:'10분',
-  cards:['진행자가 휴대폰으로 노래를 딱 1초만 틀어요.','가장 먼저 손을 든 사람이 제목을 말해요.','틀리면 그 문제에서 빠지고, 아무도 못 맞히면 1초 더 들려줘요.','세대별 히트곡을 번갈아 내고, 가장 적게 맞힌 사람이 걸려요.'],
-  variant:'제목 대신 다음 소절을 이어 부르면 정답으로 쳐 주는 노래방판도 있어요.'},
- {id:'yut-mission',name:'윷놀이 미션판',one:'윷판 모서리에 미션을 심어 둔 명절판',sit:['family','reunion'],min:4,max:12,gen:'mixed',level:2,nonalc:true,time:'20분',
-  cards:['두 팀으로 나눠 평소처럼 윷놀이를 해요.','시작 전에 윷판 모서리 네 칸에 미션을 하나씩 정해 둬요.','말이 미션 칸에 멈추면 그 팀이 미션을 해요.','상대 말을 잡으면 잡힌 팀이 벌칙 한 장을 뽑아요.'],
-  variant:'빽도가 나오면 팀 전원이 건배하는 규칙을 더해 보세요.'},
- {id:'fold-finger',name:'손병호 게임',one:'해당되면 손가락을 접는 고백 게임',sit:['family','campus','friends'],min:3,max:99,gen:'both',level:1,nonalc:true,time:'5분',
-  cards:['모두 한 손을 펴서 다섯 손가락을 보여 줘요.','차례인 사람이 "올해 세뱃돈 받은 사람 접어"처럼 조건을 말해요.','해당되는 사람은 손가락을 하나 접어요.','다섯 손가락을 가장 먼저 다 접은 사람이 걸려요.'],
-  variant:'가족끼리는 "작년에 여행 다녀온 사람"처럼 근황이 나오는 조건이 재밌어요.'},
- {id:'balance',name:'밸런스 게임',one:'둘 중 하나, 적게 고른 쪽이 걸려요',sit:['family','friends','work'],min:4,max:99,gen:'both',level:1,nonalc:true,time:'5분',
-  cards:['진행자가 고르기 어려운 두 가지를 내놓아요.','하나, 둘, 셋에 맞춰 모두 동시에 손으로 골라요.','사람이 적은 쪽을 고른 사람들이 걸려요.','걸린 사람 중 한 명이 다음 문제를 내요.'],
-  variant:'명절판 예시: 평생 떡국만 먹기 대 평생 전만 먹기.'},
- {id:'telepathy',name:'텔레파시 게임',one:'하나 둘 셋, 같은 답이 나와야 통과',sit:['family','friends'],min:2,max:99,gen:'both',level:1,nonalc:true,time:'5분',
-  cards:['두 사람이 짝이 되어 마주 봐요.','진행자가 "명절 음식 하면?" 같은 질문을 던져요.','하나, 둘, 셋에 동시에 답을 외쳐요.','답이 다르면 둘 다 걸리고, 같으면 다음 짝에게 넘어가요.'],
-  variant:'부부, 부모와 자녀처럼 짝을 지으면 반응이 가장 좋아요.'},
- {id:'initials',name:'초성 게임',one:'초성에 맞는 단어, 늦게 말하면 걸려요',sit:['family','campus','friends','work'],min:3,max:99,gen:'both',level:2,nonalc:true,time:'5분',
-  cards:['진행자가 "ㄱㅅ"처럼 초성 두 글자를 불러요.','초성에 맞는 단어를 떠오르는 대로 외쳐요.','이미 나온 단어는 다시 쓸 수 없어요.','가장 늦게 말한 사람이 걸려요.'],
-  variant:'주제를 음식이나 지명으로 좁히면 어르신도 쉽게 낄 수 있어요.'},
- {id:'toast-relay',name:'건배사 릴레이',one:'제시어 삼행시로 건배사를 이어 가요',sit:['family','work','reunion'],min:3,max:99,gen:'both',level:2,nonalc:true,time:'10분',
-  cards:['첫 사람이 "새해복"처럼 세 글자 제시어를 정해요.','옆 사람이 그 제시어로 삼행시 건배사를 지어요.','모두가 잔을 들고 건배하면 통과, 5초 넘게 막히면 걸려요.','통과한 사람이 다음 제시어를 정해요.'],
-  variant:'회식에서는 팀 이름이나 올해 목표를 제시어로 써 보세요.'},
- {id:'bunny',name:'바니바니',one:'"바니바니"와 "당근당근"을 박자에 맞춰',sit:['campus'],min:5,max:12,gen:'peer',level:3,nonalc:false,time:'5분',
-  cards:['지목받은 사람이 두 손을 토끼 귀처럼 들고 "바니바니"를 두 번 외쳐요.','첫 번째는 자기 쪽으로, 두 번째는 다른 사람을 가리키며 넘겨요.','바니를 외치는 사람의 양옆 사람은 동시에 "당근당근"을 외쳐요.','박자를 놓치거나 구호를 헷갈린 사람이 걸려요.'],
-  variant:'동작과 구호는 모임마다 조금씩 달라요. 시작 전에 한 번 맞춰 보세요.'},
- {id:'strawberry',name:'딸기 게임',one:'박자 안에 "딸기"를 한 번씩 늘려 외쳐요',sit:['campus'],min:4,max:10,gen:'peer',level:3,nonalc:false,time:'5분',
-  cards:['다 같이 무릎, 박수, 오른손 엄지, 왼손 엄지 순서로 네 박자를 만들어요.','첫 사람은 박자 안에 "딸기"를 한 번 외쳐요.','다음 사람부터 두 번, 세 번으로 한 번씩 늘려요.','횟수를 틀리거나 박자를 놓치면 걸려요.'],
-  variant:'여덟 번까지 올라갔다가 다시 줄어드는 규칙이 흔해요.'},
- {id:'game-of-death',name:'더 게임 오브 데스',one:'손가락이 가리키는 대로 숫자만큼 이동',sit:['campus','friends'],min:5,max:99,gen:'peer',level:2,nonalc:false,time:'3분',
-  cards:['구호가 끝나는 순간 모두가 동시에 한 사람을 가리켜요.','술래가 숫자 하나를 외쳐요.','술래부터 손가락이 가리키는 사람을 따라 그 숫자만큼 넘어가요.','마지막에 지목된 사람이 걸려요.'],
-  variant:'서로를 가리킨 두 사람 사이만 오가다 끝나도 그대로 인정해요.'},
- {id:'subway',name:'지하철 게임',one:'호선 하나 정하고 역 이름 이어 말하기',sit:['campus','friends','work'],min:3,max:99,gen:'both',level:2,nonalc:false,time:'5분',
-  cards:['첫 사람이 "2호선"처럼 호선을 정해요.','박자에 맞춰 한 사람씩 그 호선의 역 이름을 말해요.','이미 나온 역이나 다른 호선 역을 말하면 걸려요.','3초 안에 말하지 못해도 걸려요.'],
-  variant:'지하철이 낯선 모임이라면 음식 이름이나 우리 동네 지명으로 바꿔요.'},
- {id:'apartment',name:'아파트 게임',one:'손을 쌓고, 외친 층의 주인이 걸려요',sit:['campus','friends'],min:4,max:8,gen:'peer',level:1,nonalc:false,time:'3분',
-  cards:['모두 가운데로 손을 내밀어 층층이 쌓아요.','술래가 원하는 층수를 외쳐요.','맨 아래 손부터 하나씩 빼서 맨 위로 올리며 층을 세요.','외친 층에 해당하는 손의 주인이 걸려요.'],
-  variant:'두 손을 다 쌓으면 층수가 늘어나 더 오래 즐길 수 있어요.'},
- {id:'image',name:'이미지 게임',one:'"가장 ~할 것 같은 사람"을 동시에 지목',sit:['campus','friends','work'],min:4,max:99,gen:'peer',level:1,nonalc:false,time:'5분',
-  cards:['차례인 사람이 "가장 먼저 결혼할 것 같은 사람"처럼 질문을 던져요.','하나, 둘, 셋에 모두 동시에 한 사람을 가리켜요.','가장 많이 지목받은 사람이 걸려요.','걸린 사람이 다음 질문을 내요.'],
-  variant:'상처가 될 질문은 피하고 칭찬형 질문을 섞으면 분위기가 좋아요.'},
- {id:'hunminjeongeum',name:'훈민정음',one:'정한 시간 동안 외래어를 쓰면 걸려요',sit:['friends','work'],min:3,max:99,gen:'both',level:2,nonalc:false,time:'30분',
-  cards:['시작 시간과 끝나는 시간을 정해요.','그동안 영어와 외래어를 쓰지 않고 대화해요.','외래어가 튀어나오면 들은 사람이 바로 짚어요.','짚인 사람이 걸려요. 짚다가 외래어를 쓰면 그 사람이 걸려요.'],
-  variant:'"오케이", "파이팅"처럼 입에 붙은 말이 가장 많이 걸려요.'},
- {id:'liar',name:'라이어 게임',one:'제시어를 모르는 한 명을 찾아내요',sit:['friends','work'],min:4,max:10,gen:'both',level:2,nonalc:true,time:'10분',
-  cards:['한 명만 빼고 모두가 같은 제시어를 확인해요.','돌아가며 제시어를 한 마디씩 설명해요. 너무 뻔하면 라이어가 눈치채요.','설명이 끝나면 라이어라고 생각하는 사람에게 투표해요.','라이어가 지목돼도 제시어를 맞히면 라이어가 이겨요.'],
-  variant:'제시어는 진행자가 휴대폰 메모를 한 명씩 보여 주면 돼요.'},
- {id:'that-year',name:'그때 그 시절 퀴즈',one:'졸업한 해의 유행을 누가 더 기억하나',sit:['reunion'],min:4,max:99,gen:'peer',level:1,nonalc:true,time:'10분',
-  cards:['진행자가 졸업한 해나 입학한 해를 하나 정해요.','그해 유행한 노래, 드라마, 물건을 돌아가며 하나씩 말해요.','이미 나온 답이나 다른 해의 유행을 말하면 걸려요.','5초 안에 떠올리지 못해도 걸려요.'],
-  variant:'담임 선생님 성함, 매점 인기 메뉴처럼 우리 학교 문제로 바꾸면 더 뜨거워져요.'}
-];
-
-const EX={
- 'nunchi':['삼촌이 "1!" 하며 일어나요.','조카가 "2!"','엄마와 이모가 동시에 "3!" 둘 다 걸려요.'],
- 'three-six-nine':['"1", "2" 다음 사람은 말 없이 박수.','"4", "5" 다음 사람도 박수.','13 차례에 "십삼!"이라고 말하면 걸려요.'],
- 'generation-quiz':['젊은 팀: "갓생이 무슨 뜻일까요?"','어른 팀이 못 맞히면 뜻을 알려 주고 점수는 없어요.','어른 팀: "따봉은 언제 쓰는 말일까요?"'],
- 'intro-quiz':['진행자가 노래를 1초 틀어요.','아빠가 손을 들고 제목을 말했지만 오답.','1초 더 듣고 조카가 정답. 조카 1점.'],
- 'yut-mission':['우리 팀 말이 모서리 칸에 도착.','미리 정한 미션 "덕담 한마디"를 해요.','다음 차례에 상대 말을 잡으면 상대 팀이 벌칙을 뽑아요.'],
- 'fold-finger':['"안경 쓴 사람 접어." 세 명이 하나씩 접어요.','"오늘 늦잠 잔 사람 접어." 두 명이 접어요.','이모가 다섯 번째 손가락을 접어서 걸려요.'],
- 'balance':['"평생 떡국만 대 평생 전만, 하나 둘 셋!"','떡국 다섯 명, 전 두 명.','전을 고른 두 명이 걸려요.'],
- 'telepathy':['"명절 음식 하면? 하나 둘 셋!"','엄마는 "떡국!", 아빠는 "갈비찜!"','답이 달라서 둘 다 걸려요.'],
- 'initials':['진행자: "ㄱㅅ!"','"감사!", "고속!", "가수!"가 차례로 나와요.','끝까지 못 외친 한 사람이 걸려요.'],
- 'toast-relay':['제시어는 "새해복".','"새해에는, 해마다, 복 받으세요!" 모두 건배.','다음 사람이 5초 넘게 막혀서 걸려요.'],
- 'bunny':['A가 자기 쪽으로 "바니바니", B를 가리키며 "바니바니".','그동안 A의 양옆 두 사람은 "당근당근".','넘겨받은 B의 옆 사람이 "당근당근"을 놓쳐서 걸려요.'],
- 'strawberry':['첫 사람: "딸기".','둘째: "딸기 딸기", 셋째: "딸기 딸기 딸기".','넷째가 세 번만 외쳐서 걸려요.'],
- 'game-of-death':['모두 동시에 한 사람을 가리켜요.','술래: "5!"','술래부터 손가락을 따라 다섯 번 넘어가서 도착한 사람이 걸려요.'],
- 'subway':['"2호선!"','"강남", "홍대입구", "잠실".','다음 사람이 "서울역"이라고 말해요. 2호선이 아니라서 걸려요.'],
- 'apartment':['여섯 명이 한 손씩 쌓아 6층.','술래: "8층!"','아래 손부터 올리며 여덟까지 세요. 여덟 번째 손의 주인이 걸려요.'],
- 'image':['"가장 먼저 결혼할 것 같은 사람? 하나 둘 셋!"','손가락 네 개가 한 사람에게 모여요.','가장 많이 지목받은 그 사람이 걸려요.'],
- 'hunminjeongeum':['"지금부터 30분, 시작!"','"이 안주 진짜 맛있다, 오케이?" 오케이 때문에 걸려요.','짚던 사람이 "아웃!"이라고 외치면 그 사람도 걸려요.'],
- 'liar':['제시어는 "떡볶이". 한 명만 몰라요.','"매워요", "분식집에 있어요". 라이어는 "자주 먹어요".','투표로 라이어가 지목돼도 "떡볶이"를 맞히면 라이어 승리.'],
- 'that-year':['진행자: "2002년!"','"월드컵 응원", "붉은 티셔츠"가 나와요.','다음 사람이 5초 동안 못 떠올려서 걸려요.']
-};
-GAMES.forEach(g=>{g.ex=EX[g.id]||[];});
-/* 영상이 준비되면 게임에 video:'videos/nunchi.mp4'처럼 파일 경로를 넣으면 자막 미리보기 대신 영상이 나옵니다. */
-
-const DECKS={
- money:{name:'세뱃돈 미션',items:['가장 어린 사람에게 천 원 보태기','가장 어른께 큰절하고 덕담 받아 오기','옆 사람과 천 원 걸고 가위바위보 한 판','올해 목표 하나 말하고 박수 받기','조카에게 용돈 대신 칭찬 세 가지 하기','다음 판 세뱃돈 은행 맡기, 판돈 천 원 보관','받은 덕담을 그대로 옆 사람에게 전달하기','세뱃돈 봉투에 응원 한 줄 적어 건네기']},
- drink:{name:'술 벌칙',items:['반 잔만 마시기','고마운 사람과 짠 하고 한 잔','흑기사 한 명 지목할 수 있음','물 한 컵 마시고 통과','건배사 한마디 하고 한 모금','다음 판까지 잔 채우기 담당']},
- soft:{name:'술 없이 벌칙',items:['오늘 설거지 당번','과일 깎아 오기','어깨 안마 1분','노래 한 소절 부르기','사이다 한 컵 원샷','다음 판 진행 맡기','전 부치기 10분 돕기','가족 단체 사진 찍어 주기']}
-};
-
-const LIVE=/(^|\.)sulgame\.com$/.test(location.hostname);
-const SITE='https://sulgame.com/';
-let current=null;
-const state={sit:'family',size:'all',gen:'all',nonalc:false,deck:'money',drawn:0,q:'',set:[],big:false};
-const $=s=>document.querySelector(s);
-const people=g=>g.max>=99?g.min+'명 이상':g.min+'~'+g.max+'명';
-
-function match(g){
- if(!g.sit.includes(state.sit))return false;
- if(state.size==='s'&&g.min>4)return false;
- if(state.size==='m'&&!(g.min<=8&&g.max>=5))return false;
- if(state.size==='l'&&g.max<9)return false;
- if(state.gen!=='all'&&g.gen!=='both'&&g.gen!==state.gen)return false;
- if(state.nonalc&&!g.nonalc)return false;
- return true;
-}
-function metaHTML(g){
- return '<span>'+people(g)+'</span><span>'+g.time+'</span><span>난이도 '+LEVEL[g.level]+'</span><span>'+GEN[g.gen]+'</span>'+(g.nonalc?'<span class="soft">술 없이도 가능</span>':'');
-}
-const norm=t=>t.replace(/\s/g,'').toLowerCase();
-function found(){
- const q=norm(state.q);
- return q?GAMES.filter(g=>norm(g.name).includes(q)||norm(g.one).includes(q)):GAMES.filter(match);
-}
-function save(){try{localStorage.setItem('sulkkem-set',JSON.stringify(state.set));localStorage.setItem('sulkkem-big',state.big?'1':'0');}catch(e){}}
-function renderList(){
- $('#tabs').innerHTML=SITS.map(s=>'<button class="tab" type="button" data-sit="'+s.id+'" aria-pressed="'+(s.id===state.sit)+'">'+s.name+(s.note?'<small>'+s.note+'</small>':'')+'</button>').join('');
- document.querySelectorAll('#filters .chip').forEach(c=>{
-  const on=c.dataset.k==='nonalc'?state.nonalc:state[c.dataset.k]===c.dataset.v;
-  c.setAttribute('aria-pressed',on);
- });
- const list=found();
- const sit=SITS.find(s=>s.id===state.sit);
- const q=state.q.trim();
- $('#count').textContent=q?'모든 자리에서 찾은 게임 '+list.length+'개':sit.name+' 게임 '+list.length+'개';
- $('#grid').innerHTML=list.length?list.map(g=>'<article class="g"><a href="#game-'+g.id+'"><h3>'+g.name+'</h3><p>'+g.one+'</p><div class="meta">'+metaHTML(g)+'</div></a><button class="add" type="button" data-add="'+g.id+'"></button></article>').join('')
-  :'<div class="empty">'+(q?'그 이름의 게임은 아직 없어요.':'조건에 맞는 게임이 아직 없어요.')+'<button type="button" id="reset">'+(q?'검색 지우기':'필터 모두 풀기')+'</button></div>';
- renderTray();
-}
-function setItems(){return state.set.map(id=>GAMES.find(g=>g.id===id)).filter(Boolean);}
-function renderTray(){
- const items=setItems();
- $('#tray').hidden=!items.length;
- document.body.classList.toggle('has-tray',!!items.length);
- $('#tray-count').textContent='오늘의 세트 '+items.length+'개';
- $('#tray-names').textContent=items.map(g=>g.name).join(', ');
- $('#set-copy').textContent='세트 규칙 복사';
- $('#set-fallback').hidden=true;
- document.querySelectorAll('[data-add]').forEach(b=>{const on=state.set.includes(b.dataset.add);b.setAttribute('aria-pressed',on);b.textContent=on?'담았어요':'세트에 담기';});
- if(current){const on=state.set.includes(current.id);const b=$('#d-add');b.setAttribute('aria-pressed',on);b.textContent=on?'세트에서 빼기':'세트에 담기';}
-}
-function toggleSet(id){
- const i=state.set.indexOf(id);
- if(i>=0)state.set.splice(i,1);else state.set.push(id);
- save();renderTray();
-}
-function setText(){
- const items=setItems();
- return '[술껨] 오늘의 게임 세트 '+items.length+'개\n\n'+items.map((g,i)=>(i+1)+'. '+shareText(g).replace('[술껨] ','')).join('\n\n')+(LIVE?'\n\n술껨에서 더 보기: '+SITE:'');
-}
-function copyText(text,btn,okLabel,box,area){
- const fail=()=>{box.hidden=false;area.value=text;area.focus();area.select();};
- try{navigator.clipboard.writeText(text).then(()=>{btn.textContent=okLabel;},fail);}catch(err){fail();}
-}
-function applyBig(){document.documentElement.classList.toggle('big',state.big);$('#big').setAttribute('aria-pressed',state.big);}
-
-let frames=[],fi=0,timer=null;
-const FRAME_MS=3300;
-function paintFrame(){
- const f=frames[fi];if(!f)return;
- $('#ani-step').textContent=f.s;$('#ani-text').textContent=f.t;
- $('#ani-bar').style.width=(timer||fi>0?(fi+1)/frames.length*100:0)+'%';
-}
-function stopAni(){clearInterval(timer);timer=null;}
-function toggleAni(){
- const b=$('#ani-toggle');
- if(timer){stopAni();b.textContent='이어서 재생';return;}
- if(fi>=frames.length-1)fi=0;
- b.textContent='멈춤';
- timer=setInterval(()=>{
-  if(fi>=frames.length-1){stopAni();b.textContent='다시 보기';return;}
-  fi++;paintFrame();
- },FRAME_MS);
- paintFrame();
-}
-function renderDraw(flip){
- $('#decks').innerHTML=Object.keys(DECKS).map(k=>'<button class="deck" type="button" data-deck="'+k+'" aria-pressed="'+(k===state.deck)+'">'+DECKS[k].name+'</button>').join('');
- const d=DECKS[state.deck];
- $('#draw-deck').textContent=d.name;
- $('#draw-text').textContent=d.items[state.drawn%d.items.length];
- if(flip){const r=$('#result');r.classList.remove('flip');void r.offsetWidth;r.classList.add('flip');}
-}
-
-function shareText(g){
- const n=['①','②','③','④','⑤'];
- return '[술껨] '+g.name+'\n'+g.one+'\n'+people(g)+' · '+g.time+' · 난이도 '+LEVEL[g.level]+'\n\n'+g.cards.map((c,i)=>n[i]+' '+c).join('\n')+'\n\n우리 모임 룰: '+g.variant+(LIVE?'\n\n영상과 카드로 보기: '+SITE+'#game-'+g.id:'');
-}
-function showDetail(g){
- current=g;
- $('#list-view').hidden=true;$('#detail').hidden=false;
- $('#d-name').textContent=g.name;
- $('#d-one').textContent=g.one;
- $('#d-meta').innerHTML=metaHTML(g);
- $('#rules').innerHTML=g.cards.map((c,i)=>'<div class="hw"><b>'+(i+1)+'</b><span>'+c+'</span></div>').join('');
- $('#rules').scrollLeft=0;
- $('#d-ex').innerHTML=g.ex.map(x=>'<li>'+x+'</li>').join('');
- stopAni();fi=0;
- frames=[{s:people(g)+' · '+g.time,t:g.name}].concat(g.cards.map((c,i)=>({s:'규칙 '+(i+1),t:c})),[{s:'걸리면',t:'벌칙 한 장 뽑기'}]);
- $('#ani-toggle').textContent='20초 미리보기 재생';
- const vid=$('#vid');
- if(g.video){vid.src=g.video;vid.hidden=false;$('#ani').hidden=true;$('#ai-badge').hidden=false;}
- else{vid.removeAttribute('src');vid.hidden=true;$('#ani').hidden=false;$('#ai-badge').hidden=true;paintFrame();}
- $('#d-variant').textContent=g.variant;
- $('#d-penalty').textContent=g.nonalc?'걸린 사람이 세뱃돈 미션이나 술 없이 벌칙을 한 장 뽑아요. 마시는 사람은 반 잔으로 바꿔도 돼요.':'걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.';
- $('#copy').textContent='단톡방용 규칙 복사';
- $('#copy-fallback').hidden=true;
- document.title=g.name+' · 술껨';
- renderTray();
- window.scrollTo(0,0);
-}
-function showList(){
- current=null;stopAni();
- try{$('#vid').pause();}catch(e){}
- $('#detail').hidden=true;$('#list-view').hidden=false;
- document.title='술껨';
-}
-function route(){
- const h=location.hash;
- const m=h.match(/^#game-([a-z0-9-]+)$/);
- const g=m&&GAMES.find(x=>x.id===m[1]);
- if(g)showDetail(g);
- else if(h!=='#draw')showList();
-}
-
-document.addEventListener('click',e=>{
- const t=e.target.closest('button');
- if(!t)return;
- if(t.dataset.sit){state.sit=t.dataset.sit;state.q='';$('#q').value='';renderList();}
- else if(t.dataset.add){toggleSet(t.dataset.add);}
- else if(t.id==='d-add'&&current){toggleSet(current.id);}
- else if(t.id==='set-copy'){copyText(setText(),t,'복사했어요. 단톡방에 붙여 넣으세요',$('#set-fallback'),$('#set-text'));}
- else if(t.id==='set-clear'){state.set=[];save();renderTray();}
- else if(t.id==='big'){state.big=!state.big;save();applyBig();}
- else if(t.id==='ani-toggle'){toggleAni();}
- else if(t.dataset.k){
-  if(t.dataset.k==='nonalc')state.nonalc=!state.nonalc;else state[t.dataset.k]=t.dataset.v;
-  renderList();
- }
- else if(t.id==='reset'){state.size='all';state.gen='all';state.nonalc=false;state.q='';$('#q').value='';renderList();}
- else if(t.id==='random'){
-  const pool=found();const list=pool.length?pool:GAMES;
-  location.hash='game-'+list[Math.floor(Math.random()*list.length)].id;
- }
- else if(t.dataset.deck){state.deck=t.dataset.deck;state.drawn=0;renderDraw(true);}
- else if(t.id==='draw-btn'){
-  const n=DECKS[state.deck].items.length;let i=state.drawn;
-  while(n>1&&i===state.drawn)i=Math.floor(Math.random()*n);
-  state.drawn=i;renderDraw(true);
- }
- else if(t.id==='prev'||t.id==='next'){
-  $('#rules').scrollBy({left:(t.id==='next'?1:-1)*222,behavior:'smooth'});
- }
- else if(t.id==='copy'&&current){
-  copyText(shareText(current),t,'복사했어요. 단톡방에 붙여 넣으세요',$('#copy-fallback'),$('#copy-text'));
- }
-});
-$('#rules').addEventListener('keydown',e=>{
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.currentTarget.scrollBy({left:(e.key==='ArrowRight'?1:-1)*222,behavior:'smooth'});}
-});
-addEventListener('hashchange',route);
-$('#q').addEventListener('input',e=>{state.q=e.target.value;renderList();});
-
-function start(d){
- try{const s=JSON.parse(localStorage.getItem('sulkkem-set')||'[]');if(Array.isArray(s))state.set=s;state.big=localStorage.getItem('sulkkem-big')==='1';}catch(e){}
- if(d&&typeof d==='object'){
-  for(const k of Object.keys(state))if(k in d&&typeof d[k]===typeof state[k])state[k]=d[k];
-  if(!SITS.some(s=>s.id===state.sit))state.sit='family';
-  if(!DECKS[state.deck])state.deck='money';
- }
- if(!Array.isArray(state.set))state.set=[];
- state.set=state.set.filter(id=>GAMES.some(g=>g.id===id));
- $('#q').value=state.q;applyBig();
- renderList();renderDraw(false);route();
-}
-const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>state);
-if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
-</script>
+<script src="/assets/data.js?v=ead6d493"></script>
+<script src="/assets/app.js?v=8a43814d"></script>
 </body>
 </html>

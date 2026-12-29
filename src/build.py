@@ -1,0 +1,426 @@
+#!/usr/bin/env python3
+"""술껨 사이트 생성기.
+
+src/games.json 을 읽어 첫 화면, 게임별 페이지, 안내 페이지, 사이트 지도를 만든다.
+실행: python3 src/build.py   (저장소 맨 위 폴더에서)
+게임 미리보기 이미지는 src/og.py 가 따로 만든다.
+"""
+import datetime
+import hashlib
+import html
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+D = json.loads((ROOT / 'src/games.json').read_text(encoding='utf-8'))
+SITS, LEVEL, GEN, GAMES, DECKS = D['SITS'], D['LEVEL'], D['GEN'], D['GAMES'], D['DECKS']
+SITE = 'https://sulgame.com'
+TODAY = datetime.date.today().isoformat()
+NAVER_VERIFY = '7842c04527d806ae07b2d9a482256d955dfa1f54'
+GOOGLE_VERIFY = ''
+CONTACT_EMAIL = ''
+e = html.escape
+
+ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+        "%3Crect width='32' height='32' rx='7' fill='%231E5A43'/%3E"
+        "%3Crect x='9' y='5' width='14' height='22' rx='3' fill='%23FFFDF8' stroke='%23D62A2A' "
+        "stroke-width='3.5' transform='rotate(-10 16 16)'/%3E%3C/svg%3E")
+
+
+def people(g):
+    return f"{g['min']}명 이상" if g['max'] >= 99 else f"{g['min']}~{g['max']}명"
+
+
+def meta_html(g):
+    out = (f"<span>{people(g)}</span><span>{e(g['time'])}</span>"
+           f"<span>난이도 {LEVEL[str(g['level'])]}</span><span>{GEN[g['gen']]}</span>")
+    if g['nonalc']:
+        out += '<span class="soft">술 없이도 가능</span>'
+    return out
+
+
+def stamp(rel):
+    data = (ROOT / rel).read_bytes()
+    return hashlib.sha1(data).hexdigest()[:8]
+
+
+def head(title, desc, path, image='/og.png', extra=''):
+    url = SITE + path
+    return f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="술껨">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{extra}<link rel="icon" href="{ICON}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css?v={stamp('assets/app.css')}">
+</head>
+'''
+
+
+HEADER = '''<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><i aria-hidden="true"></i>술껨</a>
+    <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button><span class="adult">19세 이상</span></div>
+  </div>
+</header>
+'''
+
+DRAW = '''<section class="draw" id="draw">
+  <div class="wrap">
+    <div>
+      <h2>벌칙은 뽑기로 정해요</h2>
+      <p>걸린 사람이 한 장 뽑습니다. 술을 안 마시는 가족도 끼울 수 있게 세 가지 덱을 준비했어요.</p>
+      <div class="decks" id="decks"></div>
+      <button class="btn" type="button" id="draw-btn">한 장 뽑기</button>
+    </div>
+    <div class="hw result" id="result" aria-live="polite">
+      <b id="draw-deck">세뱃돈 미션</b>
+      <span id="draw-text">가장 어린 사람에게 천 원 보태기</span>
+    </div>
+  </div>
+</section>
+'''
+
+TRAY = '''<div class="tray" id="tray" hidden>
+  <div class="wrap">
+    <div class="tray-info"><b id="tray-count"></b><span id="tray-names"></span></div>
+    <div class="tray-act">
+      <button class="btn" type="button" id="set-copy">세트 규칙 복사</button>
+      <button class="tray-clear" type="button" id="set-clear">비우기</button>
+    </div>
+    <div id="set-fallback" hidden>
+      <p class="copy-help">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사하세요.</p>
+      <textarea id="set-text" readonly aria-label="오늘의 게임 세트 규칙 글"></textarea>
+    </div>
+  </div>
+</div>
+'''
+
+
+def footer():
+    contact = (f'<a href="mailto:{CONTACT_EMAIL}">문의 {CONTACT_EMAIL}</a>' if CONTACT_EMAIL else '')
+    return f'''<footer>
+  <div class="wrap">
+    <nav class="flinks" aria-label="안내">
+      <a href="/about/">서비스 소개</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      {contact}
+    </nav>
+    <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라오며, 그 전까지는 자막 미리보기를 볼 수 있습니다.</p>
+    <p>19세 이상 이용. 지나친 음주는 건강에 해롭습니다. 못 마시는 사람에게는 음료 벌칙을 권해 주세요.</p>
+    <p>© 술껨</p>
+  </div>
+</footer>
+'''
+
+
+def scripts():
+    return (f'<script src="/assets/data.js?v={stamp("assets/data.js")}"></script>\n'
+            f'<script src="/assets/app.js?v={stamp("assets/app.js")}"></script>\n')
+
+
+def card(g):
+    return (f'<article class="g"><a href="/game/{g["id"]}/"><h3>{e(g["name"])}</h3><p>{e(g["one"])}</p>'
+            f'<div class="meta">{meta_html(g)}</div></a>'
+            f'<button class="add" type="button" data-add="{g["id"]}" aria-pressed="false">세트에 담기</button></article>')
+
+
+def home():
+    verify = ''
+    if NAVER_VERIFY:
+        verify += f'<meta name="naver-site-verification" content="{NAVER_VERIFY}">\n'
+    if GOOGLE_VERIFY:
+        verify += f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n'
+    tabs = ''.join(
+        f'<button class="tab" type="button" data-sit="{s["id"]}" aria-pressed="{"true" if s["id"] == "family" else "false"}">'
+        f'{s["name"]}{"<small>" + s["note"] + "</small>" if s.get("note") else ""}</button>' for s in SITS)
+    family = [g for g in GAMES if 'family' in g['sit']]
+    grid = ''.join(card(g) for g in family)
+    index = ''.join(f'<li><a href="/game/{g["id"]}/">{e(g["name"])}</a></li>' for g in GAMES)
+    return head('술껨 · 술게임 규칙, 20초면 끝',
+                '술자리 게임 규칙을 20초 영상과 카드 네 장으로 알려 드려요. 가기 전에 단톡방에 공유하세요.',
+                '/', extra=verify) + f'''<body data-page="home">
+{HEADER}<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">설 특집 · 가족·명절 술자리 세트부터 엽니다</p>
+      <h1>규칙 설명하다 식는 술자리, 20초면 끝.</h1>
+      <p>영상 한 번, 카드 네 장. 가기 전에 단톡방에 던져 두면 모두가 규칙을 알고 옵니다.</p>
+      <div class="cta">
+        <button class="btn" id="random" type="button">아무거나 한 판 뽑기</button>
+        <a class="btn ghost" href="#draw">세뱃돈 미션 뽑기</a>
+      </div>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div class="hw" style="--d:-1"><b>20초</b><span>영상으로<br>한 판 시연</span></div>
+      <div class="hw" style="--d:0"><b>4장</b><span>규칙 카드로<br>다시 확인</span></div>
+      <div class="hw" style="--d:1"><b>1장</b><span>벌칙은<br>뽑기로</span></div>
+    </div>
+  </div>
+</section>
+<section class="games" id="games">
+  <div class="wrap">
+    <div class="ghead"><h2>어떤 자리인가요?</h2><input type="search" id="q" placeholder="게임 이름으로 찾기" aria-label="게임 이름으로 찾기" autocomplete="off"></div>
+    <div class="tabs" id="tabs">{tabs}</div>
+    <div class="filters" id="filters">
+      <div class="fgroup"><span>인원</span>
+        <button class="chip" type="button" data-k="size" data-v="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-k="size" data-v="s" aria-pressed="false">2~4명</button>
+        <button class="chip" type="button" data-k="size" data-v="m" aria-pressed="false">5~8명</button>
+        <button class="chip" type="button" data-k="size" data-v="l" aria-pressed="false">9명 이상</button>
+      </div>
+      <div class="fgroup"><span>구성</span>
+        <button class="chip" type="button" data-k="gen" data-v="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-k="gen" data-v="peer" aria-pressed="false">또래끼리</button>
+        <button class="chip" type="button" data-k="gen" data-v="mixed" aria-pressed="false">세대 혼합</button>
+      </div>
+      <div class="fgroup">
+        <button class="chip" type="button" data-k="nonalc" data-v="toggle" aria-pressed="false">술 없이도 가능</button>
+      </div>
+    </div>
+    <p class="count" id="count">가족·명절 게임 {len(family)}개</p>
+    <div class="grid" id="grid">{grid}</div>
+    <nav class="allgames" aria-label="전체 게임">
+      <h3>전체 게임 {len(GAMES)}개</h3>
+      <ul>{index}</ul>
+    </nav>
+  </div>
+</section>
+</main>
+{DRAW}{footer()}{TRAY}{scripts()}</body>
+</html>
+'''
+
+
+def game(g):
+    gid = g['id']
+    title = f"{g['name']} 하는 법 · 술껨"
+    desc = f"{g['one']}. {people(g)}, {g['time']}. 규칙 카드 네 장과 예시 한 판으로 20초 만에 배워요."
+    rules = ''.join(f'<div class="hw"><b>{i + 1}</b><span>{e(c)}</span></div>' for i, c in enumerate(g['cards']))
+    ex = ''.join(f'<li>{e(x)}</li>' for x in g['ex'])
+    penalty = ('걸린 사람이 세뱃돈 미션이나 술 없이 벌칙을 한 장 뽑아요. 마시는 사람은 반 잔으로 바꿔도 돼요.'
+               if g['nonalc'] else '걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.')
+    sit_names = [s['name'] for s in SITS if s['id'] in g['sit']]
+    related = [x for x in GAMES if x['id'] != gid and set(x['sit']) & set(g['sit'])][:4]
+    rel = ''.join(card(x) for x in related)
+    return head(title, desc, f'/game/{gid}/', image=f'/og/{gid}.png') + f'''<body data-page="game" data-game="{gid}">
+{HEADER}<main>
+<section class="detail" id="detail">
+  <div class="wrap">
+    <a class="back" href="/#games">← 게임 목록</a>
+    <h1 id="d-name">{e(g['name'])}</h1>
+    <p class="lead" id="d-one">{e(g['one'])}</p>
+    <div class="meta" id="d-meta">{meta_html(g)}</div>
+    <div class="d-body">
+      <div class="vwrap">
+        <div class="video" id="player">
+          <video id="vid" hidden playsinline controls preload="metadata"></video>
+          <span class="ai-badge" id="ai-badge" hidden>AI로 만든 영상</span>
+          <div class="ani" id="ani">
+            <small>자막 미리보기 · 영상 준비 중</small>
+            <div class="ani-mid" aria-live="polite"><b id="ani-step">{people(g)} · {e(g['time'])}</b><strong id="ani-text">{e(g['name'])}</strong></div>
+            <div>
+              <div class="bar" aria-hidden="true"><i id="ani-bar"></i></div>
+              <button type="button" class="ani-btn" id="ani-toggle">20초 미리보기 재생</button>
+            </div>
+          </div>
+        </div>
+        <div class="shots">
+          <h3>이런 자리에 좋아요</h3>
+          <p class="sits">{' · '.join(sit_names)}</p>
+        </div>
+      </div>
+      <div class="side">
+        <div>
+          <div class="rules-head">
+            <h2>{e(g['name'])} 규칙</h2>
+            <div class="nav">
+              <button type="button" id="prev" aria-label="이전 카드">←</button>
+              <button type="button" id="next" aria-label="다음 카드">→</button>
+            </div>
+          </div>
+          <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기">{rules}</div>
+        </div>
+        <div class="note">
+          <h3>예시 한 판</h3>
+          <ol id="d-ex">{ex}</ol>
+        </div>
+        <div class="note">
+          <h3>우리 모임 룰</h3>
+          <p id="d-variant">{e(g['variant'])}</p>
+        </div>
+        <div class="note">
+          <h3>벌칙 추천</h3>
+          <p id="d-penalty">{penalty}</p>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
+          <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
+          <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
+        </div>
+        <div id="copy-fallback" hidden>
+          <p class="copy-help">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사하세요.</p>
+          <textarea id="copy-text" readonly aria-label="단톡방용 규칙 글"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="more">
+  <div class="wrap">
+    <h2>같은 자리에서 하기 좋은 게임</h2>
+    <div class="grid">{rel}</div>
+  </div>
+</section>
+</main>
+{DRAW}{footer()}{TRAY}{scripts()}</body>
+</html>
+'''
+
+
+def doc(title, desc, path, body):
+    return head(f'{title} · 술껨', desc, path) + f'''<body data-page="doc">
+{HEADER}<main>
+<article class="doc">
+  <div class="wrap">
+    <a class="back" href="/">← 술껨 첫 화면</a>
+    <h1>{e(title)}</h1>
+{body}
+  </div>
+</article>
+</main>
+{footer()}{TRAY}{scripts()}</body>
+</html>
+'''
+
+
+CONTACT_LINE = (f'문의는 <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>로 보내 주세요.'
+                if CONTACT_EMAIL else '문의 창구는 준비 중이며, 마련되는 대로 이 페이지에 안내합니다.')
+
+ABOUT = f'''    <p class="lead">술껨은 술자리 게임 규칙을 20초 영상과 규칙 카드 네 장으로 알려 주는 서비스입니다.</p>
+    <h2>이렇게 쓰세요</h2>
+    <ul>
+      <li>술자리 가기 전에 게임 링크나 규칙 글을 단톡방에 공유해서 다 같이 미리 익혀 옵니다.</li>
+      <li>자리에서 규칙이 헷갈리면 규칙 카드와 예시 한 판으로 바로 확인합니다.</li>
+      <li>여러 게임을 세트로 담아 한 번에 공유하고, 벌칙은 뽑기로 정합니다.</li>
+    </ul>
+    <h2>이용 연령</h2>
+    <p>술껨은 19세 이상을 위한 서비스입니다. 가족 모임용 게임에는 술 없이 할 수 있는 벌칙을 함께 안내합니다.</p>
+    <h2>건강한 술자리를 위한 약속</h2>
+    <ul>
+      <li>술은 권하지 않습니다. 못 마시거나 안 마시는 사람은 음료 벌칙으로 바꿉니다.</li>
+      <li>게임은 누구든 언제든 빠질 수 있습니다.</li>
+      <li>술을 마신 날에는 운전하지 않습니다.</li>
+    </ul>
+    <h2>게임 규칙에 대하여</h2>
+    <p>규칙은 널리 알려진 기본 룰을 기준으로 정리했습니다. 지역과 모임마다 다를 수 있어서 게임마다 변형 룰을 함께 적어 둡니다.</p>
+    <h2>영상에 대하여</h2>
+    <p>술껨의 게임 영상은 생성형 인공지능으로 만듭니다. 영상에 나오는 인물은 모두 가상의 인물이며, 해당 영상에는 "AI로 만든 영상" 표시가 붙습니다. 영상이 아직 없는 게임은 자막 미리보기로 대신합니다.</p>
+    <h2>문의</h2>
+    <p>{CONTACT_LINE}</p>
+'''
+
+TERMS = f'''    <p class="lead">시행일 {TODAY}</p>
+    <h2>제1조 목적</h2>
+    <p>이 약관은 술껨(이하 "서비스")이 제공하는 술자리 게임 안내 서비스의 이용 조건을 정합니다.</p>
+    <h2>제2조 서비스 내용</h2>
+    <p>서비스는 술자리 게임의 규칙, 예시, 영상, 벌칙 뽑기 등을 무료로 제공합니다. 회원 가입 없이 이용할 수 있습니다.</p>
+    <h2>제3조 이용 연령</h2>
+    <p>서비스는 19세 이상 이용자를 대상으로 합니다.</p>
+    <h2>제4조 이용자의 책임</h2>
+    <ul>
+      <li>음주 여부와 음주량은 이용자 본인이 결정하고 책임집니다.</li>
+      <li>다른 사람에게 음주나 게임 참여를 강요하지 않습니다.</li>
+      <li>음주 후에는 운전하지 않습니다.</li>
+    </ul>
+    <h2>제5조 콘텐츠</h2>
+    <p>서비스가 만든 글, 이미지, 영상의 권리는 서비스에 있습니다. 이용자는 개인적인 용도로 링크와 규칙 글을 자유롭게 공유할 수 있으며, 영리 목적으로 복제하거나 배포하려면 사전 동의가 필요합니다.</p>
+    <h2>제6조 인공지능으로 만든 콘텐츠</h2>
+    <p>서비스의 영상 일부는 생성형 인공지능으로 제작되며, 해당 영상에는 그 사실을 표시합니다. 영상 속 인물은 가상의 인물입니다.</p>
+    <h2>제7조 책임의 한계</h2>
+    <p>게임 규칙은 참고용 정보입니다. 서비스는 이용자가 게임이나 음주 과정에서 입은 손해에 대해 관련 법령이 허용하는 범위에서 책임을 지지 않습니다.</p>
+    <h2>제8조 약관의 변경</h2>
+    <p>약관을 바꿀 때에는 시행일과 바뀐 내용을 이 페이지에 미리 알립니다.</p>
+    <h2>제9조 문의</h2>
+    <p>{CONTACT_LINE}</p>
+'''
+
+PRIVACY = f'''    <p class="lead">시행일 {TODAY}</p>
+    <h2>수집하는 개인정보</h2>
+    <p>술껨은 회원 가입이 없으며, 이름, 연락처 같은 개인정보를 직접 수집하지 않습니다.</p>
+    <h2>이용자 기기에 저장되는 정보</h2>
+    <p>담아 둔 게임 세트, 큰 글씨 설정, 마지막으로 고른 자리와 필터는 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+    <h2>외부 서비스가 처리하는 정보</h2>
+    <ul>
+      <li>사이트는 GitHub Pages에서 제공됩니다. 접속 과정에서 GitHub이 보안과 운영을 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다.</li>
+      <li>글꼴은 Google Fonts에서 불러옵니다. 이 과정에서 이용자의 IP 주소가 Google에 전달될 수 있습니다.</li>
+    </ul>
+    <h2>방문 통계</h2>
+    <p>현재 방문 통계 도구를 쓰지 않습니다. 도입하게 되면 수집 항목과 목적을 이 방침에 먼저 반영합니다.</p>
+    <h2>방침의 변경</h2>
+    <p>방침을 바꿀 때에는 시행일과 바뀐 내용을 이 페이지에 알립니다.</p>
+    <h2>문의</h2>
+    <p>{CONTACT_LINE}</p>
+'''
+
+def not_found():
+    return head('찾는 페이지가 없어요 · 술껨', '주소가 바뀌었거나 없는 페이지입니다.', '/404.html',
+                extra='<meta name="robots" content="noindex">\n') + f'''<body data-page="doc">
+{HEADER}<main>
+<article class="doc">
+  <div class="wrap">
+    <h1>찾는 페이지가 없어요</h1>
+    <p class="lead">주소가 바뀌었거나 잘못 입력된 것 같아요. 첫 화면에서 게임을 다시 찾아보세요.</p>
+    <p><a class="btn" href="/">술껨 첫 화면으로</a></p>
+  </div>
+</article>
+</main>
+{footer()}{TRAY}{scripts()}</body>
+</html>
+'''
+
+
+def write(rel, text):
+    p = ROOT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding='utf-8')
+
+
+def main():
+    data_js = 'window.SULGAME=' + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + ';\n'
+    write('assets/data.js', data_js)
+    write('index.html', home())
+    for g in GAMES:
+        write(f'game/{g["id"]}/index.html', game(g))
+    write('about/index.html', doc('서비스 소개', '술껨이 어떤 서비스인지, 이용 연령과 영상 제작 방식을 안내합니다.', '/about/', ABOUT))
+    write('terms/index.html', doc('이용약관', '술껨 이용약관입니다.', '/terms/', TERMS))
+    write('privacy/index.html', doc('개인정보처리방침', '술껨이 개인정보를 어떻게 다루는지 안내합니다.', '/privacy/', PRIVACY))
+    write('404.html', not_found())
+    paths = ['/'] + [f'/game/{g["id"]}/' for g in GAMES] + ['/about/', '/terms/', '/privacy/']
+    urls = ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in paths)
+    write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
+    write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    print('pages:', len(paths) + 1)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,200 @@
+/* 술껨 화면 동작. 게임 데이터는 assets/data.js(src/games.json에서 생성)에 있습니다.
+   영상이 준비된 게임은 games.json에 "video": "/video/nunchi.mp4"처럼 경로를 넣으면 자막 미리보기 대신 재생됩니다. */
+(function () {
+  const { SITS, LEVEL, GEN, GAMES, DECKS } = window.SULGAME;
+  const SITE = 'https://sulgame.com/';
+  const $ = s => document.querySelector(s);
+  const page = document.body.dataset.page;
+  const current = GAMES.find(g => g.id === document.body.dataset.game) || null;
+  const state = { sit: 'family', size: 'all', gen: 'all', nonalc: false, q: '', deck: 'money', drawn: 0, set: [], big: false };
+
+  // 예전 시안의 #game-이름 주소로 들어온 경우 새 주소로 보냅니다.
+  const old = location.hash.match(/^#game-([a-z0-9-]+)$/);
+  if (old && GAMES.some(g => g.id === old[1])) { location.replace('/game/' + old[1] + '/'); return; }
+
+  try {
+    const s = JSON.parse(localStorage.getItem('sulkkem-set') || '[]');
+    if (Array.isArray(s)) state.set = s.filter(id => GAMES.some(g => g.id === id));
+    state.big = localStorage.getItem('sulkkem-big') === '1';
+    const f = JSON.parse(sessionStorage.getItem('sulgame-filters') || 'null');
+    if (f && typeof f === 'object') {
+      for (const k of ['sit', 'size', 'gen', 'q']) if (typeof f[k] === 'string') state[k] = f[k];
+      if (typeof f.nonalc === 'boolean') state.nonalc = f.nonalc;
+      if (!SITS.some(x => x.id === state.sit)) state.sit = 'family';
+    }
+  } catch (e) { /* 저장소를 못 쓰는 환경에서는 기본값으로 동작 */ }
+
+  function save() {
+    try {
+      localStorage.setItem('sulkkem-set', JSON.stringify(state.set));
+      localStorage.setItem('sulkkem-big', state.big ? '1' : '0');
+      sessionStorage.setItem('sulgame-filters', JSON.stringify({ sit: state.sit, size: state.size, gen: state.gen, nonalc: state.nonalc, q: state.q }));
+    } catch (e) { /* 무시 */ }
+  }
+
+  const people = g => g.max >= 99 ? g.min + '명 이상' : g.min + '~' + g.max + '명';
+  const norm = t => t.replace(/\s/g, '').toLowerCase();
+  const url = g => SITE + 'game/' + g.id + '/';
+
+  function match(g) {
+    if (!g.sit.includes(state.sit)) return false;
+    if (state.size === 's' && g.min > 4) return false;
+    if (state.size === 'm' && !(g.min <= 8 && g.max >= 5)) return false;
+    if (state.size === 'l' && g.max < 9) return false;
+    if (state.gen !== 'all' && g.gen !== 'both' && g.gen !== state.gen) return false;
+    if (state.nonalc && !g.nonalc) return false;
+    return true;
+  }
+  function found() {
+    const q = norm(state.q);
+    return q ? GAMES.filter(g => norm(g.name).includes(q) || norm(g.one).includes(q)) : GAMES.filter(match);
+  }
+  function metaHTML(g) {
+    return '<span>' + people(g) + '</span><span>' + g.time + '</span><span>난이도 ' + LEVEL[g.level] + '</span><span>' + GEN[g.gen] + '</span>' + (g.nonalc ? '<span class="soft">술 없이도 가능</span>' : '');
+  }
+  function cardHTML(g) {
+    return '<article class="g"><a href="/game/' + g.id + '/"><h3>' + g.name + '</h3><p>' + g.one + '</p><div class="meta">' + metaHTML(g) + '</div></a><button class="add" type="button" data-add="' + g.id + '"></button></article>';
+  }
+
+  function renderList() {
+    if (page !== 'home') return;
+    document.querySelectorAll('#tabs .tab').forEach(t => t.setAttribute('aria-pressed', t.dataset.sit === state.sit));
+    document.querySelectorAll('#filters .chip').forEach(c => {
+      const on = c.dataset.k === 'nonalc' ? state.nonalc : state[c.dataset.k] === c.dataset.v;
+      c.setAttribute('aria-pressed', on);
+    });
+    const list = found();
+    const sit = SITS.find(s => s.id === state.sit);
+    const q = state.q.trim();
+    $('#count').textContent = q ? '모든 자리에서 찾은 게임 ' + list.length + '개' : sit.name + ' 게임 ' + list.length + '개';
+    $('#grid').innerHTML = list.length ? list.map(cardHTML).join('')
+      : '<div class="empty">' + (q ? '그 이름의 게임은 아직 없어요.' : '조건에 맞는 게임이 아직 없어요.') + '<button type="button" id="reset">' + (q ? '검색 지우기' : '필터 모두 풀기') + '</button></div>';
+    renderTray();
+  }
+
+  const setItems = () => state.set.map(id => GAMES.find(g => g.id === id)).filter(Boolean);
+  function renderTray() {
+    const items = setItems();
+    $('#tray').hidden = !items.length;
+    document.body.classList.toggle('has-tray', !!items.length);
+    $('#tray-count').textContent = '오늘의 세트 ' + items.length + '개';
+    $('#tray-names').textContent = items.map(g => g.name).join(', ');
+    $('#set-copy').textContent = '세트 규칙 복사';
+    $('#set-fallback').hidden = true;
+    document.querySelectorAll('[data-add]').forEach(b => {
+      const on = state.set.includes(b.dataset.add);
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? '담았어요' : '세트에 담기';
+    });
+    const d = $('#d-add');
+    if (d && current) {
+      const on = state.set.includes(current.id);
+      d.setAttribute('aria-pressed', on);
+      d.textContent = on ? '세트에서 빼기' : '세트에 담기';
+    }
+  }
+  function toggleSet(id) {
+    const i = state.set.indexOf(id);
+    if (i >= 0) state.set.splice(i, 1); else state.set.push(id);
+    save(); renderTray();
+  }
+
+  function rulesText(g) {
+    const n = ['①', '②', '③', '④', '⑤'];
+    return g.name + '\n' + g.one + '\n' + people(g) + ' · ' + g.time + ' · 난이도 ' + LEVEL[g.level] + '\n\n' + g.cards.map((c, i) => n[i] + ' ' + c).join('\n') + '\n\n우리 모임 룰: ' + g.variant;
+  }
+  const shareText = g => '[술껨] ' + rulesText(g) + '\n\n영상과 카드로 보기: ' + url(g);
+  function setText() {
+    const items = setItems();
+    return '[술껨] 오늘의 게임 세트 ' + items.length + '개\n\n' + items.map((g, i) => (i + 1) + '. ' + rulesText(g) + '\n' + url(g)).join('\n\n');
+  }
+  function copyText(text, btn, okLabel, box, area) {
+    const fail = () => { box.hidden = false; area.value = text; area.focus(); area.select(); };
+    try { navigator.clipboard.writeText(text).then(() => { btn.textContent = okLabel; }, fail); } catch (err) { fail(); }
+  }
+
+  function applyBig() {
+    document.documentElement.classList.toggle('big', state.big);
+    $('#big').setAttribute('aria-pressed', state.big);
+  }
+
+  function renderDraw(flip) {
+    if (!$('#draw')) return;
+    $('#decks').innerHTML = Object.keys(DECKS).map(k => '<button class="deck" type="button" data-deck="' + k + '" aria-pressed="' + (k === state.deck) + '">' + DECKS[k].name + '</button>').join('');
+    const d = DECKS[state.deck];
+    $('#draw-deck').textContent = d.name;
+    $('#draw-text').textContent = d.items[state.drawn % d.items.length];
+    if (flip) { const r = $('#result'); r.classList.remove('flip'); void r.offsetWidth; r.classList.add('flip'); }
+  }
+
+  // 자막 미리보기: 게임 이름, 규칙 네 컷, 걸리는 순간을 20초 동안 넘깁니다.
+  let frames = [], fi = 0, timer = null;
+  const FRAME_MS = 3300;
+  function paintFrame() {
+    const f = frames[fi]; if (!f) return;
+    $('#ani-step').textContent = f.s; $('#ani-text').textContent = f.t;
+    $('#ani-bar').style.width = (timer || fi > 0 ? (fi + 1) / frames.length * 100 : 0) + '%';
+  }
+  function stopAni() { clearInterval(timer); timer = null; }
+  function toggleAni() {
+    const b = $('#ani-toggle');
+    if (timer) { stopAni(); b.textContent = '이어서 재생'; return; }
+    if (fi >= frames.length - 1) fi = 0;
+    b.textContent = '멈춤';
+    timer = setInterval(() => {
+      if (fi >= frames.length - 1) { stopAni(); b.textContent = '다시 보기'; return; }
+      fi++; paintFrame();
+    }, FRAME_MS);
+    paintFrame();
+  }
+  function setupGame() {
+    if (!current) return;
+    frames = [{ s: people(current) + ' · ' + current.time, t: current.name }]
+      .concat(current.cards.map((c, i) => ({ s: '규칙 ' + (i + 1), t: c })), [{ s: '걸리면', t: '벌칙 한 장 뽑기' }]);
+    const vid = $('#vid');
+    if (current.video) { vid.src = current.video; vid.hidden = false; $('#ani').hidden = true; $('#ai-badge').hidden = false; }
+    else paintFrame();
+    $('#rules').addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.currentTarget.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 222, behavior: 'smooth' }); }
+    });
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.dataset.sit) { state.sit = t.dataset.sit; state.q = ''; $('#q').value = ''; save(); renderList(); }
+    else if (t.dataset.add) toggleSet(t.dataset.add);
+    else if (t.id === 'd-add' && current) toggleSet(current.id);
+    else if (t.id === 'set-copy') copyText(setText(), t, '복사했어요. 단톡방에 붙여 넣으세요', $('#set-fallback'), $('#set-text'));
+    else if (t.id === 'set-clear') { state.set = []; save(); renderTray(); }
+    else if (t.id === 'big') { state.big = !state.big; save(); applyBig(); }
+    else if (t.id === 'ani-toggle') toggleAni();
+    else if (t.dataset.k) {
+      if (t.dataset.k === 'nonalc') state.nonalc = !state.nonalc; else state[t.dataset.k] = t.dataset.v;
+      save(); renderList();
+    }
+    else if (t.id === 'reset') { state.size = 'all'; state.gen = 'all'; state.nonalc = false; state.q = ''; $('#q').value = ''; save(); renderList(); }
+    else if (t.id === 'random') {
+      const pool = found(); const list = pool.length ? pool : GAMES;
+      location.href = '/game/' + list[Math.floor(Math.random() * list.length)].id + '/';
+    }
+    else if (t.dataset.deck) { state.deck = t.dataset.deck; state.drawn = 0; renderDraw(true); }
+    else if (t.id === 'draw-btn') {
+      const n = DECKS[state.deck].items.length; let i = state.drawn;
+      while (n > 1 && i === state.drawn) i = Math.floor(Math.random() * n);
+      state.drawn = i; renderDraw(true);
+    }
+    else if (t.id === 'prev' || t.id === 'next') $('#rules').scrollBy({ left: (t.id === 'next' ? 1 : -1) * 222, behavior: 'smooth' });
+    else if (t.id === 'copy' && current) copyText(shareText(current), t, '복사했어요. 단톡방에 붙여 넣으세요', $('#copy-fallback'), $('#copy-text'));
+  });
+
+  if (page === 'home') {
+    $('#q').value = state.q;
+    $('#q').addEventListener('input', e => { state.q = e.target.value; save(); renderList(); });
+    renderList();
+  }
+  if (page === 'game') setupGame();
+  applyBig();
+  renderDraw(false);
+  renderTray();
+})();
