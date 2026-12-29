@@ -208,6 +208,9 @@ def card(g):
 
 
 def home():
+    # 오늘의 질문: 질문 카드의 친구 묶음에서 날짜에 따라 한 장을 고릅니다.
+    qs = next(pk['items'] for g in GAMES if g['id'] == 'question-cards' for pk in g['tool']['packs'] if pk['id'] == 'friend')
+    today_script = '<script>window.SULGAME_TODAY=' + json.dumps(qs, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n'
     verify = ''
     if NAVER_VERIFY:
         verify += f'<meta name="naver-site-verification" content="{NAVER_VERIFY}">\n'
@@ -249,9 +252,23 @@ def home():
     </div>
   </div>
 </section>
+<section class="today" id="today" hidden>
+  <div class="wrap">
+    <div class="today-grid">
+      <a class="today-card" id="today-game" href="/">
+        <small>오늘의 한 판</small><b id="today-name"></b><span id="today-one"></span><em>규칙 보고 바로 시작</em>
+      </a>
+      <div class="today-card">
+        <small>오늘의 질문</small><b id="today-q"></b>
+        <div class="today-act"><button class="tbtn" type="button" id="today-next">다른 질문</button><a class="tbtn" href="/game/question-cards/">질문 카드로 이어 하기</a></div>
+      </div>
+    </div>
+    <div class="recent" id="recent" hidden><span>최근에 본 게임</span><div id="recent-list"></div></div>
+  </div>
+</section>
 <section class="games" id="games">
   <div class="wrap">
-    <div class="ghead"><h2>어떤 자리인가요?</h2><input type="search" id="q" placeholder="게임 이름으로 찾기" aria-label="게임 이름으로 찾기" autocomplete="off"></div>
+    <div class="ghead"><h2>누구와, 어떤 자리인가요?</h2><input type="search" id="q" placeholder="게임 이름으로 찾기" aria-label="게임 이름으로 찾기" autocomplete="off"></div>
     <div class="tabs" id="tabs">{tabs}</div>
     <div class="filters" id="filters">
       <div class="fgroup"><span>인원</span>
@@ -289,7 +306,7 @@ def home():
   </div>
 </section>
 </main>
-{DRAW}{INSTALL}{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
+{DRAW}{INSTALL}{footer()}{TRAY}{INTRO_HTML}{today_script}{scripts()}</body>
 </html>
 '''
 
@@ -360,8 +377,15 @@ def game(g):
         nav = ('<div class="tool-nav"><button class="tbtn" type="button" data-tool="prev">이전</button>'
                '<span id="tool-count"></span><button class="tbtn main" type="button" data-tool="next">다음 카드</button></div>\n'
                '          <button class="tbtn wide" type="button" data-tool="shuffle">섞기</button>')
+        if t.get('pass'):
+            nav = nav.replace('>다음 카드<', '>답했어요 · 넘기기<')
+        if t.get('packs'):
+            packs_html = ('<div class="packs" id="tool-packs"><span>누구와 하나요?</span>'
+                          + ''.join(f'<button class="chip" type="button" data-pack="{e(pk["id"])}" aria-pressed="false">{e(pk["name"])}</button>' for pk in t['packs']) + '</div>\n          ')
+        else:
+            packs_html = ''
         if t['type'] == 'deck':
-            inner = '<p class="tool-card" id="tool-card" aria-live="polite"></p>\n          ' + nav
+            inner = packs_html + '<p class="tool-card" id="tool-card" aria-live="polite"></p>\n          ' + nav
         elif t['type'] == 'quiz':
             inner = ('<div class="tool-card quiz" aria-live="polite"><small id="tool-tag"></small><b id="tool-q"></b><span id="tool-a" class="shut"></span></div>\n'
                      f'          <button class="tbtn wide main" type="button" data-tool="reveal" id="tool-reveal">{e(t.get("words", {}).get("show", "정답 보기"))}</button>\n          ' + nav.replace('tbtn main', 'tbtn'))
@@ -374,6 +398,9 @@ def game(g):
           {inner}
         </div>
 '''
+    how = g.get('how') or HOW.get((g.get('tool') or {}).get('sub')) or HOW[g['kind']]
+    how_html = ('        <div class="note how">\n          <h3>이렇게 진행해요</h3>\n          <ul class="howlist">'
+                + ''.join(f'<li><b>{e(h["tag"])}</b><span>{e(h["text"])}</span></li>' for h in how) + '</ul>\n        </div>\n')
     info_html = ''
     if g.get('info'):
         nf = g['info']
@@ -399,12 +426,14 @@ def game(g):
         for m in ('mild', 'standard', 'comic', 'flirt') if m == 'standard' or m in modes)
     var_html = ''.join(f'<dt>{e(v["q"])}</dt><dd>{e(v["a"])}</dd>' for v in g.get('var', []))
     chant_html = ''
+    SAY = {'시~': '시이', '두~부': '두우부', '빵!': '빵', '작!': '작', '숫자!': '숫자'}
     if g.get('chant'):
-        beats = ''.join(f'<span>{e(b)}</span>' for b in g['chant'])
+        beats = ''.join(f'<span data-say="{e(SAY.get(b, b.replace("~", "").replace("○○", "뭐뭐")))}">{e(b)}</span>' for b in g['chant'])
         chant_html = f'''        <div class="note">
           <h3>시작 구호</h3>
-          <div class="beats">{beats}</div>
-          <p class="beat-help">칸 하나가 한 박자예요. 박수에 맞춰 다 같이 외쳐요.</p>
+          <div class="beats" id="beats">{beats}</div>
+          <button class="tbtn" type="button" id="chant-play" aria-pressed="false">구호 듣기</button>
+          <p class="beat-help" id="chant-help">칸 하나가 한 박자예요. 박수에 맞춰 다 같이 외쳐요. 구호 듣기는 휴대폰의 읽어 주기 음성으로 들려줘요.</p>
         </div>
 '''
     sit_links = ' · '.join(f'<a href="/for/{s["id"]}/">{s["name"]}</a>' for s in SITS if s['id'] in g['sit'])
@@ -450,7 +479,7 @@ def game(g):
           </div>
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기">{rules}</div>
         </div>
-{tool_html}{timer_html}{info_html}{chant_html}        <div class="note">
+{how_html}{tool_html}{timer_html}{info_html}{chant_html}        <div class="note">
           {example_html}
         </div>
         <div class="note modebox">
@@ -474,6 +503,7 @@ def game(g):
 {poll_html}
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
+          <button class="btn line" type="button" id="share">이 게임 공유하기</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
           <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
@@ -502,8 +532,30 @@ SIT_PAGES = {
     'family': ('명절 가족 술자리 게임 모음', '명절에 가족과 하기 좋은 게임', '세대가 섞여도, 술을 안 마셔도 다 같이 할 수 있는 게임을 모았어요.'),
     'campus': ('대학 MT 술게임 모음', 'MT와 개강총회에서 하는 술게임', '가기 전에 미리 보면 처음 가는 자리도 걱정 없어요.'),
     'friends': ('친구 모임 술게임 모음', '친구 모임에서 하기 좋은 술게임', '오랜만에 모인 자리를 바로 달궈 줄 게임을 모았어요.'),
+    'couple': ('연인끼리 둘이서 하는 게임 모음', '연인끼리 둘이서 하기 좋은 게임', '둘만 있어도 되는 게임과, 서로를 더 알게 되는 질문 카드를 모았어요.'),
+    'couples': ('커플 모임 게임 모음', '커플 모임에서 하기 좋은 게임', '커플 대항으로 하거나 서로의 짝을 맞혀 보는 게임을 모았어요.'),
     'work': ('회식 게임 모음', '회식 분위기를 띄우는 게임', '준비물 없이 바로 시작할 수 있고, 술을 못 마셔도 낄 수 있는 게임 위주예요.'),
     'reunion': ('동창회 모임 게임 모음', '동창회와 계모임에서 하기 좋은 게임', '규칙이 쉽고 옛 이야기가 절로 나오는 게임을 모았어요.'),
+}
+
+
+# 게임 종류별 기본 진행 방식. 게임에 how가 있으면 그것을 씁니다.
+HOW = {
+    'rhythm': [{'tag': '휴대폰 없이', 'text': '규칙 카드와 영상을 같이 본 뒤 휴대폰은 내려놓아요. 박자 게임은 두 손이 비어야 해요.'},
+               {'tag': '걸렸을 때만', 'text': '걸린 사람만 휴대폰을 집어 벌칙 한 장을 뽑고, 횟수판에서 자기 이름을 한 번 눌러요.'}],
+    'deck': [{'tag': '휴대폰 하나', 'text': '휴대폰 하나를 돌려요. 자기 차례에 카드 한 장을 넘겨 읽고 옆 사람에게 건네요.'},
+             {'tag': '진행자 한 명', 'text': '사람이 많으면 한 명이 진행자가 되어 카드를 읽어 줘요. 진행자는 판마다 바꿔요.'}],
+    'quiz': [{'tag': '출제자 휴대폰', 'text': '출제자만 화면을 봐요. 문제를 읽어 주고, 답이 나오면 정답 보기를 눌러 확인해요.'},
+             {'tag': '넘겨받기', 'text': '맞힌 사람이 휴대폰을 넘겨받아 다음 출제자가 돼요.'}],
+    'secret': [{'tag': '휴대폰 하나', 'text': '한 명씩 돌려 가며 자기 것만 확인하고, 화면을 가린 뒤 옆 사람에게 넘겨요.'}],
+    'king': [{'tag': '각자 휴대폰', 'text': '방을 만들어 단톡방에 링크를 올려요. 각자 자기 휴대폰에서 자리 번호를 누르면 서로 안 보이게 번호와 왕이 정해져요.'},
+             {'tag': '휴대폰 하나', 'text': '한 명씩 돌려 가며 자기 것만 확인하고, 화면을 가린 뒤 옆 사람에게 넘겨요.'}],
+    'liar': [{'tag': '각자 휴대폰', 'text': '방을 만들어 단톡방에 링크를 올려요. 각자 자기 휴대폰에서 자리 번호를 누르면 제시어나 라이어가 나와요.'},
+             {'tag': '휴대폰 하나', 'text': '한 명씩 돌려 가며 자기 것만 확인하고, 화면을 가린 뒤 옆 사람에게 넘겨요.'}],
+    'updown': [{'tag': '진행자 휴대폰', 'text': '진행자만 화면에서 숫자를 확인해요. 나머지가 숫자를 부르면 업, 다운만 말해 줘요.'},
+               {'tag': '넘겨받기', 'text': '걸린 사람이 휴대폰을 넘겨받아 다음 진행자가 돼요.'}],
+    'taboo': [{'tag': '휴대폰 하나', 'text': '한 명씩 눈을 감고, 옆 사람이 휴대폰을 들어 나머지에게만 그 사람의 금지어를 보여 줘요.'},
+              {'tag': '그다음엔 내려놓기', 'text': '모두 정해지면 휴대폰을 내려놓고 자유롭게 대화해요. 답을 확인할 때만 다시 열어요.'}],
 }
 
 
@@ -604,7 +656,7 @@ PRIVACY = f'''    <p class="lead">시행일 {TODAY}</p>
     <h2>수집하는 개인정보</h2>
     <p>술껨은 회원 가입이 없으며, 이름, 연락처 같은 개인정보를 직접 수집하지 않습니다.</p>
     <h2>이용자 기기에 저장되는 정보</h2>
-    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터는 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
+    <p>담아 둔 게임 세트, 큰 글씨 설정, 걸린 횟수판에 적은 이름과 횟수, 고른 맛과 우리 모임 룰, 마지막으로 고른 자리와 필터, 최근에 본 게임, 고른 질문 묶음은 이용자의 브라우저에만 저장되며 술껨 서버로 전송되지 않습니다. 한 번 본 페이지는 인터넷이 약한 곳에서도 열리도록 브라우저에 함께 저장됩니다. 브라우저의 사이트 데이터를 지우면 함께 삭제됩니다.</p>
     <h2>외부 서비스가 처리하는 정보</h2>
     <ul>
       <li>사이트는 GitHub Pages에서 제공됩니다. 접속 과정에서 GitHub이 보안과 운영을 위해 접속 기록(IP 주소 등)을 처리할 수 있습니다.</li>
@@ -627,6 +679,8 @@ def not_found():
     <h1>찾는 페이지가 없어요</h1>
     <p class="lead">주소가 바뀌었거나 잘못 입력된 것 같아요. 첫 화면에서 게임을 다시 찾아보세요.</p>
     <p><a class="btn" href="/">술껨 첫 화면으로</a></p>
+    <h2>많이 찾는 게임</h2>
+    <ul class="quick">{''.join(f'<li><a href="/game/{i}/">{e(next(g["name"] for g in GAMES if g["id"] == i))}</a></li>' for i in ('nunchi', 'three-six-nine', 'bunny', 'baskin-31', 'liar', 'king'))}</ul>
   </div>
 </article>
 </main>

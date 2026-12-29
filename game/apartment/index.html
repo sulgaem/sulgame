@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="c7a7e2f168">
+<html lang="ko" data-build="d37b0176f7">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,10 +27,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.c1cf184e.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.ca4185b1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=92af9a82">
-<link rel="stylesheet" href="/assets/app.css?v=6ed0e75f">
+<link rel="preload" href="/assets/fonts/plex-400-korean.0acb7ffe.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.dc7a3689.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=2bd17972">
+<link rel="stylesheet" href="/assets/app.css?v=add278b6">
 </head>
 <body data-page="game" data-game="apartment">
 <header class="top">
@@ -76,10 +76,15 @@
           </div>
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>모두 가운데로 손을 내밀어 층층이 쌓아요.</span></div><div class="hw"><b>2</b><span>술래가 원하는 층수를 외쳐요.</span></div><div class="hw"><b>3</b><span>맨 아래 손부터 하나씩 빼서 맨 위로 올리며 층을 세요.</span></div><div class="hw"><b>4</b><span>외친 층에 해당하는 손의 주인이 걸려요.</span></div></div>
         </div>
+        <div class="note how">
+          <h3>이렇게 진행해요</h3>
+          <ul class="howlist"><li><b>휴대폰 없이</b><span>규칙 카드와 영상을 같이 본 뒤 휴대폰은 내려놓아요. 박자 게임은 두 손이 비어야 해요.</span></li><li><b>걸렸을 때만</b><span>걸린 사람만 휴대폰을 집어 벌칙 한 장을 뽑고, 횟수판에서 자기 이름을 한 번 눌러요.</span></li></ul>
+        </div>
         <div class="note">
           <h3>시작 구호</h3>
-          <div class="beats"><span>아파트</span><span>아파트</span><span>아파트</span><span>아파트</span></div>
-          <p class="beat-help">칸 하나가 한 박자예요. 박수에 맞춰 다 같이 외쳐요.</p>
+          <div class="beats" id="beats"><span data-say="아파트">아파트</span><span data-say="아파트">아파트</span><span data-say="아파트">아파트</span><span data-say="아파트">아파트</span></div>
+          <button class="tbtn" type="button" id="chant-play" aria-pressed="false">구호 듣기</button>
+          <p class="beat-help" id="chant-help">칸 하나가 한 박자예요. 박수에 맞춰 다 같이 외쳐요. 구호 듣기는 휴대폰의 읽어 주기 음성으로 들려줘요.</p>
         </div>
         <div class="note">
           <h3>실전 대화</h3>
@@ -112,6 +117,7 @@
 
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
+          <button class="btn line" type="button" id="share">이 게임 공유하기</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
           <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
@@ -180,7 +186,7 @@
   </div>
 </div>
 <script>window.SULGAME_GAME={"id":"apartment","name":"아파트 게임","one":"손을 쌓고, 외친 층의 주인이 걸려요","sit":["campus","friends"],"min":4,"max":8,"gen":"peer","level":1,"nonalc":false,"time":"3분","cards":["모두 가운데로 손을 내밀어 층층이 쌓아요.","술래가 원하는 층수를 외쳐요.","맨 아래 손부터 하나씩 빼서 맨 위로 올리며 층을 세요.","외친 층에 해당하는 손의 주인이 걸려요."],"variant":"두 손을 다 쌓으면 층수가 늘어나 더 오래 즐길 수 있어요.","ex":["여섯 명이 한 손씩 쌓아 6층.","술래: \"8층!\"","아래 손부터 올리며 여덟까지 세요. 여덟 번째 손의 주인이 걸려요."],"var":[{"q":"손을 빼는 순서가 꼬였다면?","a":"맨 아래 손부터가 원칙이에요. 순서를 틀린 사람이 걸려요."},{"q":"층수를 너무 크게 불렀다면?","a":"시작 전에 최대 층수를 정해요. 보통 인원수의 세 배까지예요."}],"modes":{"mild":"한 손씩만 쌓아요.","comic":"층을 셀 때 다 같이 엘리베이터 안내 목소리로 세요.","flirt":"걸린 사람과 바로 아래 손의 주인이 같이 건배해요."},"chant":["아파트","아파트","아파트","아파트"],"kind":"rhythm","talk":[{"who":"모두","say":"\"아파트, 아파트!\" 하며 한 손씩 층층이 쌓아요. 아래부터 A, B, C, D 순서예요."},{"who":"D","say":"\"6층!\""},{"who":"모두","say":"맨 아래 손부터 빼서 위로 올리며 세요. \"1층, 2층, 3층, 4층, 5층, 6층!\""},{"who":"B","say":"\"어, 6층이 내 손이네.\""},{"who":"A","say":"\"B 당첨! 한 장 뽑아.\""}],"pens":{"standard":"외친 층의 손 주인이 한 잔.","mild":"외친 층의 손 주인이 벌칙 카드 한 장.","comic":"손 주인이 엘리베이터 안내 목소리로 \"문이 닫힙니다\"를 세 번 말해요.","flirt":"손 주인과 바로 아래 손의 주인이 같이 건배해요."},"poll":{"q":"층수는 누가 부르나요?","a":"직전에 걸린 사람","b":"돌아가며 한 명씩"},"penalties":["다음 판 층수를 눈 감고 부르기","다음 판은 두 손 다 쌓기","걸린 층수만큼 박수 치기","다음 판 술래 맡기","엘리베이터 안내 방송 흉내 내기","다음 판은 주먹으로 쌓기"],"next":["hunminjeongeum","liar"]};</script>
-<script src="/assets/data.js?v=78b982ad"></script>
-<script src="/assets/app.js?v=46a564d5"></script>
+<script src="/assets/data.js?v=71090fbe"></script>
+<script src="/assets/app.js?v=de57e3bc"></script>
 </body>
 </html>

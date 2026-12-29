@@ -66,7 +66,10 @@
 
   function renderList() {
     if (page !== 'home') return;
-    document.querySelectorAll('#tabs .tab').forEach(t => t.setAttribute('aria-pressed', t.dataset.sit === state.sit));
+    document.querySelectorAll('#tabs .tab').forEach(t => {
+      const on = t.dataset.sit === state.sit; t.setAttribute('aria-pressed', on);
+      if (on) { const box = $('#tabs'), r = t.getBoundingClientRect(), q = box.getBoundingClientRect(); if (r.left < q.left || r.right > q.right - 30) box.scrollLeft += r.left - q.left - 16; }
+    });
     document.querySelectorAll('#filters .chip').forEach(c => {
       const on = c.dataset.k === 'nonalc' ? state.nonalc : state[c.dataset.k] === c.dataset.v;
       c.setAttribute('aria-pressed', on);
@@ -183,19 +186,40 @@
   const sec = { phase: 'setup', n: 5, i: 0, max: 50 };
   const rand = n => Math.floor(Math.random() * n);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  function toolItems() { const t = current.tool; return (t.byMode && t.byMode[curMode]) || t.items; }
+  // 누구와 하는지에 따라 고르는 카드 묶음(연인, 친구, 가족 등). 묶음이 있는 게임은 맛보다 묶음이 먼저입니다.
+  let curPack = '', covered = false;
+  function packOf() { const t = current.tool; return t.packs ? (t.packs.find(p => p.id === curPack) || t.packs[0]) : null; }
+  function pickPack() {
+    const t = current && current.tool; if (!t || !t.packs) return;
+    let saved = ''; try { saved = localStorage.getItem('sulgame-pack-' + current.id) || ''; } catch (e) { /* 무시 */ }
+    const bySit = t.packs.find(p => p.sit && p.sit.includes(state.sit));
+    curPack = t.packs.some(p => p.id === saved) ? saved : (bySit || t.packs[0]).id;
+  }
+  function setPack(id) {
+    curPack = id; try { localStorage.setItem('sulgame-pack-' + current.id, id); } catch (e) { /* 무시 */ }
+    resetTool(true);
+  }
+  function toolItems() { const t = current.tool, pk = packOf(); return pk ? pk.items : (t.byMode && t.byMode[curMode]) || t.items; }
   function resetTool(mix) {
     const t = current && current.tool; if (!t) return;
     if (t.type === 'secret') { paintSecret(false); return; }
     order = toolItems().map((_, i) => i);
     if (mix) for (let i = order.length - 1; i > 0; i--) { const j = rand(i + 1); const x = order[i]; order[i] = order[j]; order[j] = x; }
-    ti = 0; shown = false; paintTool();
+    ti = 0; shown = false; covered = false; paintTool();
   }
   function paintTool() {
     const t = current.tool, items = toolItems(), it = items[order[ti]];
     $('#tool-count').textContent = (ti + 1) + ' / ' + items.length;
-    $('#tool-pack').textContent = '지금 묶음: ' + (t.byMode ? (t.byMode[curMode] ? MODE_NAME[curMode] + ' 전용' : '기본') : '모든 맛 공통') + ' ' + items.length + '장';
-    if (t.type === 'deck') { $('#tool-card').textContent = it; return; }
+    const pk = packOf();
+    $('#tool-pack').textContent = '지금 묶음: ' + (pk ? pk.name : t.byMode ? (t.byMode[curMode] ? MODE_NAME[curMode] + ' 전용' : '기본') : '모든 맛 공통') + ' ' + items.length + '장';
+    if (pk) document.querySelectorAll('#tool-packs .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.pack === pk.id));
+    if (t.type === 'deck') {
+      const card = $('#tool-card');
+      // 넘겨 가며 하는 게임: 답한 뒤에는 질문을 가리고, 받은 사람이 눌러서 엽니다.
+      card.textContent = t.pass && covered ? '휴대폰을 옆 사람에게 넘겨요' : it; card.classList.toggle('cover', !!(t.pass && covered));
+      if (t.pass) $('#tool [data-tool="next"]').textContent = covered ? '받았어요 · 질문 보기' : '답했어요 · 넘기기';
+      return;
+    }
     $('#tool-tag').textContent = it.tag; $('#tool-q').textContent = it.q;
     const w = t.words || { show: '정답 보기', hide: '정답 가리기', shut: '정답은 가려져 있어요' };
     const a = $('#tool-a'); a.textContent = shown ? it.a : w.shut; a.classList.toggle('shut', !shown);
@@ -374,8 +398,8 @@
     if (t.type === 'secret') { secretAct(a); return; }
     const n = toolItems().length;
     if (a === 'shuffle') { resetTool(true); return; }
-    if (a === 'next') { ti = (ti + 1) % n; shown = false; }
-    else if (a === 'prev') { ti = (ti - 1 + n) % n; shown = false; }
+    if (a === 'next') { if (t.pass && covered) covered = false; else { ti = (ti + 1) % n; covered = !!t.pass; } shown = false; }
+    else if (a === 'prev') { ti = (ti - 1 + n) % n; shown = false; covered = false; }
     else if (a === 'reveal') shown = !shown;
     paintTool();
   }
@@ -414,6 +438,7 @@
   }
   function setupGame() {
     if (!current) return;
+    pickPack();
     frames = [{ s: people(current) + ' · ' + current.time, t: current.name }]
       .concat(current.cards.map((c, i) => ({ s: '규칙 ' + (i + 1), t: c })), [{ s: '걸리면', t: '벌칙 한 장 뽑기' }]);
     const vid = $('#vid');
@@ -588,6 +613,10 @@
     else if (t.id === 'intro-sound') { introVideo.muted = false; t.hidden = true; const p = introVideo.play(); if (p && p.catch) p.catch(() => {}); }
     else if (t.dataset.sit) { state.sit = t.dataset.sit; state.q = ''; $('#q').value = ''; save(); renderList(); }
     else if (t.dataset.mode) setMode(t.dataset.mode, true);
+    else if (t.dataset.pack) setPack(t.dataset.pack);
+    else if (t.id === 'chant-play') chantPlay();
+    else if (t.id === 'share' && current) shareGame(t);
+    else if (t.id === 'today-next') { todayShift++; paintToday(); }
     else if (t.dataset.poll) setPoll(t.getAttribute('aria-pressed') === 'true' ? '' : t.dataset.poll, true);
     else if (t.id === 'pen-draw' && current) drawPenalty();
     else if (t.dataset.tool) toolAct(t.dataset.tool);
@@ -642,6 +671,83 @@
   renderDraw(false);
   renderTray();
   paintBoard();
+
+  // 시작 구호 듣기: 휴대폰의 읽어 주기 음성으로 한 칸씩 읽고, 읽는 칸에 불을 켭니다.
+  // 음성이 없는 브라우저에서는 박자 소리와 불빛만 보여 줍니다.
+  let chantOn = false, chantTimer = 0, chantMode = '', actx = null;
+  function tickSound(strong) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain(), now = actx.currentTime;
+      o.frequency.value = strong ? 1100 : 800; g.gain.setValueAtTime(.16, now); g.gain.exponentialRampToValueAtTime(.001, now + .07);
+      o.connect(g); g.connect(actx.destination); o.start(now); o.stop(now + .08);
+    } catch (e) { /* 소리를 못 내는 환경에서는 불빛만 */ }
+  }
+  function chantStop() {
+    chantOn = false; chantMode = ''; clearTimeout(chantTimer);
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { /* 무시 */ }
+    document.querySelectorAll('#beats span').forEach(c => c.classList.remove('on'));
+    const b = $('#chant-play'); if (b) { b.textContent = '구호 듣기'; b.setAttribute('aria-pressed', 'false'); }
+  }
+  function chantPlay() {
+    const cells = Array.from(document.querySelectorAll('#beats span')), b = $('#chant-play'), help = $('#chant-help');
+    if (!cells.length) return;
+    if (chantOn) { chantStop(); return; }
+    chantOn = true; b.textContent = '멈추기'; b.setAttribute('aria-pressed', 'true');
+    const mark = i => cells.forEach((c, k) => c.classList.toggle('on', k === i));
+    const beatOnly = why => {
+      chantMode = 'beat'; if (why) help.textContent = why;
+      let i = 0; const step = () => { if (!chantOn) return; if (i >= cells.length) { chantStop(); return; } mark(i); tickSound(i === 0); i++; chantTimer = setTimeout(step, 620); };
+      step();
+    };
+    const synth = window.speechSynthesis;
+    if (!synth || typeof SpeechSynthesisUtterance !== 'function') { beatOnly('이 브라우저는 음성을 지원하지 않아 박자만 들려 드려요.'); return; }
+    let voices = []; try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+    const ko = voices.find(v => /^ko/i.test(v.lang));
+    if (voices.length && !ko) { beatOnly('이 기기에는 한국어 음성이 없어 박자만 들려 드려요.'); return; }
+    chantMode = 'voice'; let started = false;
+    try { synth.cancel(); } catch (e) { /* 무시 */ }
+    cells.forEach((c, i) => {
+      const u = new SpeechSynthesisUtterance(c.dataset.say || c.textContent);
+      u.lang = 'ko-KR'; u.rate = 1.15; u.pitch = 1.1; if (ko) u.voice = ko;
+      u.onstart = () => { if (!chantOn || chantMode !== 'voice') return; started = true; mark(i); tickSound(i === 0); };
+      if (i === cells.length - 1) u.onend = () => { if (chantOn && chantMode === 'voice') chantStop(); };
+      synth.speak(u);
+    });
+    // 음성이 끝내 시작되지 않으면 박자만 들려줍니다.
+    chantTimer = setTimeout(() => { if (chantOn && !started) { chantMode = 'beat'; try { synth.cancel(); } catch (e) { /* 무시 */ } beatOnly('이 브라우저에서는 음성이 나오지 않아 박자만 들려 드려요.'); } }, 1800);
+  }
+  try { window.speechSynthesis && window.speechSynthesis.getVoices(); } catch (e) { /* 음성 목록을 미리 불러 둡니다 */ }
+
+  // 공유하기: 휴대폰의 공유 창을 띄우고, 없으면 주소를 복사합니다.
+  function shareGame(btn) {
+    const data = { title: current.name + ' · 술껨', text: current.name + ' - ' + current.one, url: url(current) };
+    if (navigator.share) { navigator.share(data).catch(() => {}); return; }
+    copyText(data.text + '\n' + data.url, btn, '주소를 복사했어요', $('#copy-fallback'), $('#copy-text'));
+  }
+
+  // 오늘의 한 판과 오늘의 질문: 한국 날짜가 바뀌면 같이 바뀝니다. 최근에 본 게임은 이 기기에만 적어 둡니다.
+  let todayShift = 0;
+  const dayNo = Math.floor((Date.now() + 9 * 3600000) / 86400000);
+  const mixNo = n => (Math.imul(n, 2654435761) >>> 0);
+  function paintToday() {
+    const box = $('#today'); if (!box) return;
+    const pool = GAMES.filter(g => g.level <= 2), g = pool[mixNo(dayNo) % pool.length], qs = window.SULGAME_TODAY || [];
+    $('#today-game').href = '/game/' + g.id + '/'; $('#today-name').textContent = g.name; $('#today-one').textContent = g.one + ' · ' + people(g) + ' · ' + g.time;
+    if (qs.length) $('#today-q').textContent = qs[(mixNo(dayNo + 17) + todayShift) % qs.length];
+    box.hidden = false;
+    let recent = []; try { recent = JSON.parse(localStorage.getItem('sulgame-recent') || '[]'); } catch (e) { recent = []; }
+    const seen = (Array.isArray(recent) ? recent : []).map(id => GAMES.find(x => x.id === id)).filter(Boolean);
+    if (seen.length) { $('#recent-list').innerHTML = seen.map(x => '<a href="/game/' + x.id + '/">' + esc(x.name) + '</a>').join(''); $('#recent').hidden = false; }
+  }
+  if (page === 'home') paintToday();
+  if (page === 'game' && current) {
+    try {
+      let recent = JSON.parse(localStorage.getItem('sulgame-recent') || '[]'); if (!Array.isArray(recent)) recent = [];
+      recent = [current.id].concat(recent.filter(id => id !== current.id)).slice(0, 6);
+      localStorage.setItem('sulgame-recent', JSON.stringify(recent));
+    } catch (e) { /* 무시 */ }
+  }
 
   // 새 버전 확인: 기기에 남은 옛 화면을 보고 있으면 새 내용으로 바꿉니다.
   // 아직 아무것도 누르지 않았으면 바로 새로 받고, 쓰는 중이면 알림 줄만 보여 줍니다.

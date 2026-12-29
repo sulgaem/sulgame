@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="c7a7e2f168">
+<html lang="ko" data-build="d37b0176f7">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>초성 게임 하는 법, 규칙 정리 · 술껨</title>
-<meta name="description" content="초성에 맞는 단어, 늦게 말하면 걸려요. 3명 이상, 5분. 규칙 카드 네 장, 실전 대화, 바로 쓰는 초성 카드, 판정 기준까지 한 번에 봐요.">
+<meta name="description" content="초성에 맞는 단어, 늦게 말하면 걸려요. 2명 이상, 5분. 규칙 카드 네 장, 실전 대화, 바로 쓰는 초성 카드, 판정 기준까지 한 번에 봐요.">
 <link rel="canonical" href="https://sulgame.com/game/initials/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="술껨">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="초성 게임 하는 법, 규칙 정리 · 술껨">
-<meta property="og:description" content="초성에 맞는 단어, 늦게 말하면 걸려요. 3명 이상, 5분. 규칙 카드 네 장, 실전 대화, 바로 쓰는 초성 카드, 판정 기준까지 한 번에 봐요.">
+<meta property="og:description" content="초성에 맞는 단어, 늦게 말하면 걸려요. 2명 이상, 5분. 규칙 카드 네 장, 실전 대화, 바로 쓰는 초성 카드, 판정 기준까지 한 번에 봐요.">
 <meta property="og:url" content="https://sulgame.com/game/initials/">
 <meta property="og:image" content="https://sulgame.com/og/initials.png">
 <meta property="og:image:width" content="1200">
@@ -27,10 +27,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.c1cf184e.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.ca4185b1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=92af9a82">
-<link rel="stylesheet" href="/assets/app.css?v=6ed0e75f">
+<link rel="preload" href="/assets/fonts/plex-400-korean.0acb7ffe.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.dc7a3689.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=2bd17972">
+<link rel="stylesheet" href="/assets/app.css?v=add278b6">
 </head>
 <body data-page="game" data-game="initials">
 <header class="top">
@@ -45,7 +45,7 @@
     <a class="back" href="/#games">← 게임 목록</a>
     <h1 id="d-name">초성 게임</h1>
     <p class="lead" id="d-one">초성에 맞는 단어, 늦게 말하면 걸려요</p>
-    <div class="meta" id="d-meta"><span>3명 이상</span><span>5분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div>
+    <div class="meta" id="d-meta"><span>2명 이상</span><span>5분</span><span>난이도 보통</span><span>누구나</span><span class="soft">술 없이도 가능</span></div>
     <div class="d-body">
       <div class="vwrap">
         <div class="video" id="player">
@@ -53,7 +53,7 @@
           <span class="ai-badge" id="ai-badge" hidden>AI로 만든 영상</span>
           <div class="ani" id="ani">
             <small>자막 미리보기 · 영상 준비 중</small>
-            <div class="ani-mid" aria-live="polite"><b id="ani-step">3명 이상 · 5분</b><strong id="ani-text">초성 게임</strong></div>
+            <div class="ani-mid" aria-live="polite"><b id="ani-step">2명 이상 · 5분</b><strong id="ani-text">초성 게임</strong></div>
             <div>
               <div class="bar" aria-hidden="true"><i id="ani-bar"></i></div>
               <button type="button" class="ani-btn" id="ani-toggle">20초 미리보기 재생</button>
@@ -62,7 +62,7 @@
         </div>
         <div class="shots">
           <h3>이런 자리에 좋아요</h3>
-          <p class="sits"><a href="/for/family/">가족·명절</a> · <a href="/for/campus/">대학·MT</a> · <a href="/for/friends/">친구 모임</a> · <a href="/for/work/">회식</a></p>
+          <p class="sits"><a href="/for/family/">가족·명절</a> · <a href="/for/campus/">대학·MT</a> · <a href="/for/friends/">친구 모임</a> · <a href="/for/couple/">연인·둘이서</a> · <a href="/for/work/">회식</a></p>
         </div>
       </div>
       <div class="side">
@@ -75,6 +75,10 @@
             </div>
           </div>
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기"><div class="hw"><b>1</b><span>진행자가 &quot;ㄱㅅ&quot;처럼 초성 두 글자를 불러요.</span></div><div class="hw"><b>2</b><span>초성에 맞는 단어를 떠오르는 대로 외쳐요.</span></div><div class="hw"><b>3</b><span>이미 나온 단어는 다시 쓸 수 없어요.</span></div><div class="hw"><b>4</b><span>가장 늦게 말한 사람이 걸려요.</span></div></div>
+        </div>
+        <div class="note how">
+          <h3>이렇게 진행해요</h3>
+          <ul class="howlist"><li><b>휴대폰 하나</b><span>휴대폰 하나를 돌려요. 자기 차례에 카드 한 장을 넘겨 읽고 옆 사람에게 건네요.</span></li><li><b>진행자 한 명</b><span>사람이 많으면 한 명이 진행자가 되어 카드를 읽어 줘요. 진행자는 판마다 바꿔요.</span></li></ul>
         </div>
         <div class="note tool" id="tool">
           <h3>바로 쓰는 카드 · 초성 카드</h3>
@@ -115,6 +119,7 @@
 
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
+          <button class="btn line" type="button" id="share">이 게임 공유하기</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
           <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
@@ -182,8 +187,8 @@
     </div>
   </div>
 </div>
-<script>window.SULGAME_GAME={"id":"initials","name":"초성 게임","one":"초성에 맞는 단어, 늦게 말하면 걸려요","sit":["family","campus","friends","work"],"min":3,"max":99,"gen":"both","level":2,"nonalc":true,"time":"5분","cards":["진행자가 \"ㄱㅅ\"처럼 초성 두 글자를 불러요.","초성에 맞는 단어를 떠오르는 대로 외쳐요.","이미 나온 단어는 다시 쓸 수 없어요.","가장 늦게 말한 사람이 걸려요."],"variant":"주제를 음식이나 지명으로 좁히면 어르신도 쉽게 낄 수 있어요.","ex":["진행자: \"ㄱㅅ!\"","\"감사!\", \"고속!\", \"가수!\"가 차례로 나와요.","끝까지 못 외친 한 사람이 걸려요."],"var":[{"q":"사전에 없는 말이나 줄임말이라면?","a":"절반 넘는 사람이 아는 말이면 인정해요."},{"q":"사람 이름이나 상표를 말했다면?","a":"시작 전에 정해요. 안 정했다면 인정하지 않아요."}],"modes":{"mild":"주제를 음식이나 지명으로 좁혀요.","comic":"말한 단어를 몸으로도 표현해야 인정돼요.","flirt":"그 초성으로 옆 사람을 칭찬하는 말을 만들어요. 못 만들면 걸려요."},"kind":"deck","tool":{"type":"deck","label":"초성 카드","help":"진행자가 한 장 넘기고 초성을 크게 불러요.","items":["ㄱㅅ","ㅅㄱ","ㅇㅅ","ㄱㅈ","ㅂㅅ","ㅈㅅ","ㅇㄱ","ㅅㅈ","ㄴㅁ","ㅁㅈ","ㄷㄹ","ㅊㄱ","ㅎㅅ","ㄱㅁ","ㅇㅈ","ㅂㄹ","ㅈㄱ","ㅅㅇ","ㄱㅂ","ㅎㄱ"],"byMode":{"mild":["음식 · ㄱㅂ","음식 · ㄱㅊ","음식 · ㄹㅁ","음식 · ㅁㄷ","음식 · ㅂㅂㅂ","음식 · ㅈㅈㅁ","지명 · ㅂㅅ","지명 · ㄷㄱ","지명 · ㅈㅈ","지명 · ㄱㅈ","지명 · ㅅㅇ","지명 · ㅇㅊ","음식 · ㅅㄱㅅ","음식 · ㄷㄲㅅ","지명 · ㄷㅈ","지명 · ㅊㅊ"],"comic":["동물 · ㄱㅇㅇ","동물 · ㅌㄲ","동물 · ㅇㅅㅇ","운동 · ㅊㄱ","운동 · ㅅㅇ","운동 · ㅂㄹ","동작 · ㅂㅅ","동작 · ㅈㅍ","직업 · ㅇㄹㅅ","직업 · ㄱㅅ","음식 · ㄹㅁ","음식 · ㅊㅋ","물건 · ㅇㅅ","물건 · ㅈㅈㄱ","악기 · ㄱㅌ","악기 · ㅍㅇㄴ"],"flirt":["칭찬 · ㅁㅈ","칭찬 · ㅇㅃ","칭찬 · ㅊㄱ","칭찬 · ㄷㅈ","칭찬 · ㅊㅈ","칭찬 · ㅅㅅ","칭찬 · ㄱㅇ","칭찬 · ㄷㄷ","칭찬 · ㅅㅈ","칭찬 · ㅇㅁ","칭찬 · ㅁㄹ","칭찬 · ㅈㅊ","칭찬 · ㅎㅎ","칭찬 · ㄸㄸ","칭찬 · ㅂㄱ","칭찬 · ㅅㅅㅎ"]}},"talk":[{"who":"진행자","say":"\"초성은 ㄱㅅ!\""},{"who":"A","say":"\"가수!\""},{"who":"C","say":"\"감사!\""},{"who":"B","say":"\"고속!\""},{"who":"D","say":"\"어... 가수!\""},{"who":"모두","say":"\"가수는 벌써 나왔어, D 걸렸다!\""}],"pens":{"standard":"가장 늦었거나 이미 나온 단어를 말한 사람이 한 잔.","mild":"걸린 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 방금 나온 단어 하나를 몸으로 표현해요.","flirt":"걸린 사람은 그 초성으로 옆 사람을 칭찬하는 말을 만들어요."},"poll":{"q":"초성은 몇 글자로 하나요?","a":"두 글자","b":"세 글자"},"penalties":["방금 나온 단어 하나를 몸으로 표현하기","자기 이름 초성으로 단어 세 개 말하기","다음 판 초성 정하기","옆 사람 이름 초성으로 칭찬하기","나온 단어를 전부 이어 문장 만들기","다음 판 진행자 맡기"],"next":["bunny","strawberry"]};</script>
-<script src="/assets/data.js?v=78b982ad"></script>
-<script src="/assets/app.js?v=46a564d5"></script>
+<script>window.SULGAME_GAME={"id":"initials","name":"초성 게임","one":"초성에 맞는 단어, 늦게 말하면 걸려요","sit":["family","campus","friends","work","couple"],"min":2,"max":99,"gen":"both","level":2,"nonalc":true,"time":"5분","cards":["진행자가 \"ㄱㅅ\"처럼 초성 두 글자를 불러요.","초성에 맞는 단어를 떠오르는 대로 외쳐요.","이미 나온 단어는 다시 쓸 수 없어요.","가장 늦게 말한 사람이 걸려요."],"variant":"주제를 음식이나 지명으로 좁히면 어르신도 쉽게 낄 수 있어요.","ex":["진행자: \"ㄱㅅ!\"","\"감사!\", \"고속!\", \"가수!\"가 차례로 나와요.","끝까지 못 외친 한 사람이 걸려요."],"var":[{"q":"사전에 없는 말이나 줄임말이라면?","a":"절반 넘는 사람이 아는 말이면 인정해요."},{"q":"사람 이름이나 상표를 말했다면?","a":"시작 전에 정해요. 안 정했다면 인정하지 않아요."}],"modes":{"mild":"주제를 음식이나 지명으로 좁혀요.","comic":"말한 단어를 몸으로도 표현해야 인정돼요.","flirt":"그 초성으로 옆 사람을 칭찬하는 말을 만들어요. 못 만들면 걸려요."},"kind":"deck","tool":{"type":"deck","label":"초성 카드","help":"진행자가 한 장 넘기고 초성을 크게 불러요.","items":["ㄱㅅ","ㅅㄱ","ㅇㅅ","ㄱㅈ","ㅂㅅ","ㅈㅅ","ㅇㄱ","ㅅㅈ","ㄴㅁ","ㅁㅈ","ㄷㄹ","ㅊㄱ","ㅎㅅ","ㄱㅁ","ㅇㅈ","ㅂㄹ","ㅈㄱ","ㅅㅇ","ㄱㅂ","ㅎㄱ"],"byMode":{"mild":["음식 · ㄱㅂ","음식 · ㄱㅊ","음식 · ㄹㅁ","음식 · ㅁㄷ","음식 · ㅂㅂㅂ","음식 · ㅈㅈㅁ","지명 · ㅂㅅ","지명 · ㄷㄱ","지명 · ㅈㅈ","지명 · ㄱㅈ","지명 · ㅅㅇ","지명 · ㅇㅊ","음식 · ㅅㄱㅅ","음식 · ㄷㄲㅅ","지명 · ㄷㅈ","지명 · ㅊㅊ"],"comic":["동물 · ㄱㅇㅇ","동물 · ㅌㄲ","동물 · ㅇㅅㅇ","운동 · ㅊㄱ","운동 · ㅅㅇ","운동 · ㅂㄹ","동작 · ㅂㅅ","동작 · ㅈㅍ","직업 · ㅇㄹㅅ","직업 · ㄱㅅ","음식 · ㄹㅁ","음식 · ㅊㅋ","물건 · ㅇㅅ","물건 · ㅈㅈㄱ","악기 · ㄱㅌ","악기 · ㅍㅇㄴ"],"flirt":["칭찬 · ㅁㅈ","칭찬 · ㅇㅃ","칭찬 · ㅊㄱ","칭찬 · ㄷㅈ","칭찬 · ㅊㅈ","칭찬 · ㅅㅅ","칭찬 · ㄱㅇ","칭찬 · ㄷㄷ","칭찬 · ㅅㅈ","칭찬 · ㅇㅁ","칭찬 · ㅁㄹ","칭찬 · ㅈㅊ","칭찬 · ㅎㅎ","칭찬 · ㄸㄸ","칭찬 · ㅂㄱ","칭찬 · ㅅㅅㅎ"]}},"talk":[{"who":"진행자","say":"\"초성은 ㄱㅅ!\""},{"who":"A","say":"\"가수!\""},{"who":"C","say":"\"감사!\""},{"who":"B","say":"\"고속!\""},{"who":"D","say":"\"어... 가수!\""},{"who":"모두","say":"\"가수는 벌써 나왔어, D 걸렸다!\""}],"pens":{"standard":"가장 늦었거나 이미 나온 단어를 말한 사람이 한 잔.","mild":"걸린 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 방금 나온 단어 하나를 몸으로 표현해요.","flirt":"걸린 사람은 그 초성으로 옆 사람을 칭찬하는 말을 만들어요."},"poll":{"q":"초성은 몇 글자로 하나요?","a":"두 글자","b":"세 글자"},"penalties":["방금 나온 단어 하나를 몸으로 표현하기","자기 이름 초성으로 단어 세 개 말하기","다음 판 초성 정하기","옆 사람 이름 초성으로 칭찬하기","나온 단어를 전부 이어 문장 만들기","다음 판 진행자 맡기"],"next":["bunny","strawberry"]};</script>
+<script src="/assets/data.js?v=71090fbe"></script>
+<script src="/assets/app.js?v=de57e3bc"></script>
 </body>
 </html>
