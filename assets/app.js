@@ -60,8 +60,9 @@
   function metaHTML(g) {
     return '<span>' + people(g) + '</span><span>' + g.time + '</span><span>난이도 ' + LEVEL[g.level] + '</span><span>' + GEN[g.gen] + '</span>' + (g.nonalc ? '<span class="soft">술 없이도 가능</span>' : '') + (g.video ? '<span class="vid">영상</span>' : '');
   }
+  const KIND_SHORT = { rhythm: '박자', deck: '카드', quiz: '퀴즈', secret: '역할' };
   function cardHTML(g) {
-    return '<article class="g"><a href="/game/' + g.id + '/"><h3>' + g.name + '</h3><p>' + g.one + '</p></a>'
+    return '<article class="g k-' + g.kind + '"><span class="pae" aria-hidden="true"><b>' + g.name.trim().charAt(0) + '</b><i>' + KIND_SHORT[g.kind] + '</i></span><a href="/game/' + g.id + '/"><h3>' + g.name + '</h3><p>' + g.one + '</p></a>'
       + '<div class="gfoot"><span class="gmeta"><b>' + people(g) + '</b><span>' + g.time + '</span><span>' + LEVEL[g.level] + '</span></span>'
       + (g.nonalc ? '<i class="tag soft">술 없이 가능</i>' : '') + (g.video ? '<i class="tag vid">영상</i>' : '')
       + '<button class="add" type="button" data-add="' + g.id + '" aria-label="' + g.name + ' 세트에 담기"></button></div></article>';
@@ -741,7 +742,7 @@
   function paintToday() {
     const box = $('#today'); if (!box) return;
     const pool = GAMES.filter(g => g.level <= 2), g = pool[mixNo(dayNo) % pool.length], qs = window.SULGAME_TODAY || [];
-    $('#today-game').href = '/game/' + g.id + '/'; $('#today-name').textContent = g.name; $('#today-one').textContent = g.one + ' · ' + people(g) + ' · ' + g.time;
+    $('#today-game').href = '/game/' + g.id + '/'; $('#today-name').textContent = g.name; $('#today-mark').textContent = g.name.trim().charAt(0); $('#today-kind').textContent = KIND_SHORT[g.kind]; $('#today-game').className = 'today-card pick k-' + g.kind; $('#today-one').textContent = g.one + ' · ' + people(g) + ' · ' + g.time;
     if (qs.length) $('#today-q').textContent = qs[(mixNo(dayNo + 17) + todayShift) % qs.length];
     box.hidden = false;
     let recent = []; try { recent = JSON.parse(localStorage.getItem('sulgame-recent') || '[]'); } catch (e) { recent = []; }

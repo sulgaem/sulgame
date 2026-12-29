@@ -121,6 +121,7 @@ INTRO_HTML = (f'''<dialog class="intro" id="intro" aria-label="술껨 소개 영
 HEADER = f'''<header class="top">
   <div class="wrap">
     <a class="logo" href="/">{LOGO_MARK}술껨</a>
+    <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/game/question-cards/">질문 카드</a><a href="/#draw">벌칙 카드</a></nav>
     <div class="top-right">{INTRO_BUTTON}<button class="bigbtn" type="button" id="install-open" data-install="1" hidden>앱 설치</button><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
@@ -200,10 +201,19 @@ def scripts():
             f'<script src="/assets/app.js?v={stamp("assets/app.js")}"></script>\n')
 
 
+KIND = {'rhythm': '박자·구호', 'deck': '주제 카드', 'quiz': '퀴즈', 'secret': '역할·비밀'}
+KIND_SHORT = {'rhythm': '박자', 'deck': '카드', 'quiz': '퀴즈', 'secret': '역할'}
+
+
+def pae(g, extra=''):
+    # 게임 패: 화투패처럼 생긴 작은 카드. 게임 이름 첫 글자와 종류를 보여 줍니다.
+    return f'<span class="pae{extra}" aria-hidden="true"><b>{e(g["name"].strip()[0])}</b><i>{KIND_SHORT[g["kind"]]}</i></span>'
+
+
 def card(g):
     # 목록 카드: 제목과 한 줄 설명, 아래에 인원·시간·난이도와 담기 버튼. 카드 어디를 눌러도 게임으로 갑니다.
     tags = ('<i class="tag soft">술 없이 가능</i>' if g['nonalc'] else '') + ('<i class="tag vid">영상</i>' if g.get('video') else '')
-    return (f'<article class="g"><a href="/game/{g["id"]}/"><h3>{e(g["name"])}</h3><p>{e(g["one"])}</p></a>'
+    return (f'<article class="g k-{g["kind"]}">{pae(g)}<a href="/game/{g["id"]}/"><h3>{e(g["name"])}</h3><p>{e(g["one"])}</p></a>'
             f'<div class="gfoot"><span class="gmeta"><b>{people(g)}</b><span>{e(g["time"])}</span><span>{LEVEL[str(g["level"])]}</span></span>{tags}'
             f'<button class="add" type="button" data-add="{g["id"]}" aria-pressed="false" aria-label="{e(g["name"])} 세트에 담기">담기</button></div></article>')
 
@@ -212,6 +222,11 @@ def home():
     # 오늘의 질문: 질문 카드의 친구 묶음에서 날짜에 따라 한 장을 고릅니다.
     qs = next(pk['items'] for g in GAMES if g['id'] == 'question-cards' for pk in g['tool']['packs'] if pk['id'] == 'friend')
     starter = ''.join(f'<a href="/game/{i}/">{e(next(g["name"] for g in GAMES if g["id"] == i))}</a>' for i in ('nunchi', 'three-six-nine', 'baskin-31', 'balance', 'question-cards'))
+    sit_tiles = ''.join(f'<li><a href="/for/{x["id"]}/" title="{e(SIT_PAGES[x["id"]][0])}"><b>{e(x["name"])}</b><span>게임 {sum(1 for g in GAMES if x["id"] in g["sit"])}개</span></a></li>' for x in SITS)
+    kind_groups = ''.join(
+        f'<div class="kgroup k-{k}"><h4><i></i>{KIND[k]}<span>{sum(1 for g in GAMES if g["kind"] == k)}</span></h4><ul>'
+        + ''.join(f'<li><a href="/game/{g["id"]}/">{e(g["name"])}</a></li>' for g in GAMES if g['kind'] == k) + '</ul></div>'
+        for k in ('rhythm', 'deck', 'quiz', 'secret'))
     today_script = '<script>window.SULGAME_TODAY=' + json.dumps(qs, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n'
     verify = ''
     if NAVER_VERIFY:
@@ -246,21 +261,19 @@ def home():
         <button class="btn ghost" id="random" type="button">아무거나 한 판 뽑기</button>
         <a class="btn ghost" href="#draw">벌칙 카드 뽑기</a>
       </div>
+      <ul class="hero-facts"><li>게임 {len(GAMES)}종</li><li>벌칙·미션 카드 {sum(len(v["items"]) for v in D["DECKS"].values())}장</li><li>게임 영상 {sum(1 for g in GAMES if g.get("video"))}편</li><li>가입 없이 무료</li></ul>
     </div>
-    <div class="fan" aria-hidden="true">
-      <div class="hw" style="--d:-1"><b>20초</b><span>영상으로<br>한 판 시연</span></div>
-      <div class="hw" style="--d:0"><b>4장</b><span>규칙 카드로<br>다시 확인</span></div>
-      <div class="hw" style="--d:1"><b>1장</b><span>벌칙은<br>뽑기로</span></div>
-    </div>
+    <div class="hero-art"><img src="/assets/hero-mascots.webp" width="900" height="701" alt="탁자에 둘러앉은 술껨 마스코트 다섯" fetchpriority="high"></div>
   </div>
 </section>
 <section class="today" id="today" hidden>
   <div class="wrap">
     <div class="today-grid">
-      <a class="today-card" id="today-game" href="/">
-        <small>오늘의 한 판</small><b id="today-name"></b><span id="today-one"></span><em>규칙 보고 바로 시작</em>
+      <a class="today-card pick" id="today-game" href="/">
+        <span class="pae big" aria-hidden="true"><b id="today-mark"></b><i id="today-kind"></i></span>
+        <span class="today-body"><small>오늘의 한 판</small><b id="today-name"></b><span id="today-one"></span><em>규칙 보고 바로 시작</em></span>
       </a>
-      <div class="today-card">
+      <div class="today-card ask">
         <small>오늘의 질문</small><b id="today-q"></b>
         <div class="today-act"><button class="tbtn" type="button" id="today-next">다른 질문</button><a class="tbtn" href="/game/question-cards/">질문 카드로 이어 하기</a></div>
       </div>
@@ -300,13 +313,13 @@ def home():
     </details>
     <p class="count" id="count">가족·명절 게임 {len(family)}개</p>
     <div class="grid" id="grid">{grid}</div>
-    <nav class="allgames" aria-label="자리별 모아보기">
-      <h3>자리별 모아보기</h3>
-      <ul>{sits}</ul>
+    <nav class="sitgrid" aria-label="자리별 모아보기">
+      <h3>자리별로 모아 보기</h3>
+      <ul>{sit_tiles}</ul>
     </nav>
-    <nav class="allgames" aria-label="전체 게임">
+    <nav class="kindlist" aria-label="전체 게임">
       <h3>전체 게임 {len(GAMES)}개</h3>
-      <ul>{index}</ul>
+      {kind_groups}
     </nav>
   </div>
 </section>
@@ -770,7 +783,7 @@ def main():
     write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     pages = ['/', '/set/', '/about/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
     assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js')]
-    assets += sorted('/assets/fonts/' + f.name for f in (ROOT / 'assets' / 'fonts').glob('*.woff2')) + ['/icons/icon-192.png']
+    assets += sorted('/assets/fonts/' + f.name for f in (ROOT / 'assets' / 'fonts').glob('*.woff2')) + ['/icons/icon-192.png', '/assets/hero-mascots.webp']
     version = hashlib.sha1(''.join(assets + [stamp('index.html')] + [stamp(f'game/{g["id"]}/index.html') for g in GAMES]).encode()).hexdigest()[:10]
     sw = (ROOT / 'src' / 'sw.js').read_text(encoding='utf-8')
     write('sw.js', sw.replace('__VERSION__', version).replace('__PAGES__', json.dumps(pages)).replace('__ASSETS__', json.dumps(assets)))

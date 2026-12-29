@@ -46,6 +46,12 @@ THEMES = {
                                  3, None, None, 10, None, 12, None, None, 14, None, 12, None, 10, None, None, None, 9, None, 7, None, 5, None, 3, None, 0, None, None, None, 12, None, None, None],
                             bass=[0, None, 0, 10, None, 0, None, 7, 0, None, 0, 10, None, 5, 7, None, -2, None, -2, 8, None, -2, None, 5, 0, None, 0, 10, None, 7, 5, None],
                             bass_len=.26, kick=[0], clap=[], hat=(.0, .06), block=[2]),
+    # 두부 게임: "으쌰 으쌰" 하고 다 같이 힘쓰는 느낌. 박마다 쿵, 통통 튀는 나무 소리 가락
+    'tofu': dict(bpm=116, root=5, lead='tri', lead_len=.12, lead_rel=.10, lead_gain=.19, swing=0, hop=1,
+                 mel=[0, None, 0, None, 4, None, 2, None, 0, None, 0, None, 7, None, 4, None, 5, None, 5, None, 9, None, 7, None, 4, None, 2, None, 0, None, None, None,
+                      7, None, 7, None, 9, None, 7, None, 4, None, 4, None, 7, None, 4, None, 2, None, 2, None, 5, None, 4, None, 2, None, 0, None, 0, None, None, None],
+                 bass=[0, None, None, None, 0, None, 7, None, 0, None, None, None, 0, None, 7, None, 5, None, None, None, 5, None, 0, None, 7, None, None, None, 0, None, None, None],
+                 bass_len=.4, kick=[0, 2], clap=[], hat=(.0, .0), block=[1, 3]),
 }
 def music(buf, dur, theme='default'):
     th = THEMES[theme]; beat = 60 / th['bpm']; step = beat / 2; steps = int(dur / step); root = th['root']
