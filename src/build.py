@@ -139,6 +139,20 @@ INTRO_HTML = (f'''<dialog class="intro" id="intro" aria-label="술껨 소개 영
 </dialog>
 ''' if INTRO_VIDEO else '')
 
+# 첫 화면 배경에 떠다니는 작은 그림: 소주잔, 병뚜껑, 반짝이. 장식이라 화면 읽기 도구에는 숨깁니다.
+_GLASS = '<svg viewBox="0 0 32 36"><path d="M5 4 H27 L24 32 H8 Z" fill="none" stroke="#FFFDF8" stroke-width="2.4" stroke-linejoin="round"/><path d="M7.6 17 H24.4 L23 30 H9 Z" fill="#F2B826"/></svg>'
+_CAP = '<svg viewBox="0 0 32 32"><path d="M16 3 l3 2.6 4-.6 1.4 3.8 3.8 1.4-.6 4 2.6 3-2.6 3 .6 4-3.8 1.4-1.4 3.8-4-.6-3 2.6-3-2.6-4 .6-1.4-3.8-3.8-1.4.6-4-2.6-3 2.6-3-.6-4 3.8-1.4 1.4-3.8 4 .6z" fill="none" stroke="#FFFDF8" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16.2" r="5.4" fill="#D62A2A"/></svg>'
+_SPARK = '<svg viewBox="0 0 32 32"><path d="M16 3 C17 11 21 15 29 16 C21 17 17 21 16 29 C15 21 11 17 3 16 C11 15 15 11 16 3Z" fill="#F2B826"/></svg>'
+_BOTTLE = '<svg viewBox="0 0 24 44"><path d="M9 3 H15 V12 C15 16 20 17 20 23 V38 a3 3 0 0 1-3 3 H7 a3 3 0 0 1-3-3 V23 C4 17 9 16 9 12 Z" fill="#3E8A4E" stroke="#FFFDF8" stroke-width="2.2" stroke-linejoin="round"/><rect x="6.4" y="25" width="11.2" height="8" rx="1.5" fill="#FFFDF8"/></svg>'
+FLOATIES = '<div class="floaties" aria-hidden="true">' + ''.join(
+    f'<i style="--x:{x}%;--y:{y}%;--mx:{mx}%;--my:{my}%;--w:{w}px;--r:{r}deg;--d:{d}s;--o:{o}">{pic}</i>'
+    # 그림, 넓은 화면 위치(x, y), 휴대폰 위치(mx, my), 크기, 기울기, 한 번 오가는 시간, 진하기
+    for pic, x, y, mx, my, w, r, d, o in (
+        (_GLASS, 47, 9, 86, 5, 40, 12, 7, .8), (_CAP, 31, 6, 4, 60, 30, 10, 9, .6), (_SPARK, 56, 24, 93, 46, 22, 0, 5, .9),
+        (_BOTTLE, 95, 12, 90, 66, 34, 16, 10, .75), (_GLASS, 3, 22, 3, 84, 44, -14, 8, .7), (_SPARK, 12, 9, 12, 70, 20, 0, 6, .85),
+        (_CAP, 71, 5, 50, 50, 28, -8, 8, .6), (_GLASS, 93, 62, 50, 50, 42, 10, 9, .7), (_SPARK, 88, 38, 50, 50, 22, 0, 7, .85),
+        (_CAP, 5, 70, 50, 50, 32, 14, 10, .55))) + '</div>'
+
 HEADER = f'''<header class="top">
   <div class="wrap">
     <a class="logo" href="/">{LOGO_MARK}술껨</a>
@@ -304,6 +318,7 @@ def home():
 {HEADER}<main>
 <section class="hero">
   <div class="wrap">
+    {FLOATIES}
     <div>
       <p class="eyebrow">술게임 {len(GAMES)}종 · 규칙부터 벌칙 카드까지 한곳에서</p>
       <h1>규칙 설명하다 식는 술자리, 20초면 끝.</h1>

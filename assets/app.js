@@ -912,6 +912,22 @@
 
   document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.setname) { const x = state.sets[+t.dataset.setname]; if (x) { x.n = t.value.trim().slice(0, 20) || x.n; save(); toast('이름을 바꿨어요.'); } } });
   paintFav(); paintKeep();
+  // 넓은 화면: 한 줄 타일을 화살표로 넘깁니다. 넘칠 때만 화살표가 보입니다.
+  document.querySelectorAll('.rows .row').forEach(row => {
+    const t = row.querySelector('.tiles'); if (!t) return;
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mk = (dir, label) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'row-nav ' + (dir < 0 ? 'prev' : 'next'); b.setAttribute('aria-label', label); b.textContent = dir < 0 ? '←' : '→'; b.hidden = true;
+      b.addEventListener('click', () => t.scrollBy({ left: dir * t.clientWidth, behavior: calm ? 'auto' : 'smooth' })); row.appendChild(b); return b;
+    };
+    const name = (row.querySelector('h2') || {}).textContent || '목록', prev = mk(-1, name + ' 이전 보기'), next = mk(1, name + ' 더 보기');
+    const paint = () => { const max = t.scrollWidth - t.clientWidth; prev.hidden = t.scrollLeft < 8; next.hidden = max < 8 || t.scrollLeft > max - 8; };
+    t.addEventListener('scroll', paint, { passive: true }); window.addEventListener('resize', paint);
+    if (window.ResizeObserver) new ResizeObserver(paint).observe(t);
+    if (window.MutationObserver) new MutationObserver(paint).observe(t, { childList: true });
+    paint();
+  });
+
   // 게임 도장: 해 본 게임을 이 휴대폰에만 적어 둡니다
   const stamps = () => { try { const m = JSON.parse(localStorage.getItem('sulgame-stamps') || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } };
   function stamp(id, on) {

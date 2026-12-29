@@ -728,3 +728,27 @@ details.kgroup ul{padding:2px 12px 14px}
 @media (prefers-reduced-motion:reduce){.switch span,.switch span::after{transition:none}}
 .doc .set-list a.tray-clear:not(.btn):not(.back){color:var(--ink);font-weight:600}
 .doc ul.set-list{padding:0}.doc ul.set-list li{margin:0;padding:10px 16px}
+
+/* ---------- 첫 화면 배경: 떠다니는 소주잔과 병뚜껑 ---------- */
+.hero .wrap{position:relative}
+.hero .wrap>*:not(.floaties){position:relative;z-index:1}
+.floaties{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:0;pointer-events:none;overflow:hidden}
+.floaties i{position:absolute;left:var(--x);top:var(--y);width:var(--w);opacity:var(--o);animation:floaty var(--d) ease-in-out infinite alternate;animation-delay:calc(var(--d) * -.4)}
+.floaties svg{display:block;width:100%;height:auto;transform:rotate(var(--r));filter:drop-shadow(0 4px 6px rgb(0 0 0/.18))}
+@keyframes floaty{from{transform:translate3d(-4px,10px,0) rotate(-7deg)}to{transform:translate3d(8px,-14px,0) rotate(8deg)}}
+@media (max-width:1180px){.floaties i:nth-child(n+8){display:none}.floaties i:nth-child(5){display:none}}
+@media (max-width:760px){.floaties{left:0;width:100%;border-radius:24px}.floaties i{left:var(--mx);top:var(--my);width:calc(var(--w) * .72)}.floaties i:nth-child(5){display:block}.floaties i:nth-child(n+7){display:none}}
+@media (prefers-reduced-motion:reduce){.floaties i{animation:none}}
+/* ---------- 줄 정돈: 넓은 화면에서도 타일을 한 줄로, 넘치면 화살표로 넘기기 ---------- */
+.row-nav{display:none}
+@media (min-width:761px){
+  .row{position:relative}
+  .rows .tiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/7);gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 0 10px}
+  .rows .tiles::-webkit-scrollbar{display:none}
+  .rows .tile{scroll-snap-align:start;min-height:152px}
+  .row-nav{display:grid;place-items:center;position:absolute;top:calc(50% + 18px);transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 18px/1 var(--body);box-shadow:0 6px 16px rgb(0 0 0/.16)}
+  .row-nav[hidden]{display:none}
+  .row-nav.prev{left:-16px}.row-nav.next{right:-16px}
+  .row-nav:hover{border-color:var(--ink)}
+}
+@media (min-width:761px) and (max-width:1039px){.rows .tiles{grid-auto-columns:calc((100% - 48px)/5)}.row-nav.prev{left:-6px}.row-nav.next{right:-6px}}
