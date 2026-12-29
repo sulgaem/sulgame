@@ -153,3 +153,4 @@ body.has-tray{padding-bottom:86px}
 .doc p+p{margin-top:10px}
 .doc ul{margin:0;padding-left:1.25em;display:grid;gap:6px}
 .doc a:not(.btn):not(.back){color:var(--red);font-weight:600}
+@media (min-width:1100px){.rules{overflow:visible;padding-bottom:6px}.rules .hw{flex:1 1 0;min-width:0;padding:13px 12px}.rules .hw span{font-size:15px}.rules-head .nav{display:none}}
