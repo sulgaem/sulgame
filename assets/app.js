@@ -130,7 +130,8 @@
   const DECK_MODE = { soft: 'mild', drink: 'standard', comic: 'comic', flirt: 'flirt' };
   const bags = {};
   function deckPool(key) {
-    const own = key !== 'money' && current && current.penalties ? current.penalties : [];
+    // 설렘맛과 세뱃돈 덱에는 게임 전용 벌칙을 섞지 않습니다. 맛에 맞는 카드만 나오게 하려는 것입니다.
+    const own = key !== 'money' && key !== 'flirt' && current && current.penalties ? current.penalties : [];
     return DECKS[key].items.map(t => ({ t: t, own: false })).concat(own.map(t => ({ t: t, own: true })));
   }
   function nextCard(key) {
