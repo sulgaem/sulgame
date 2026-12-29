@@ -102,7 +102,7 @@ INTRO_HTML = (f'''<dialog class="intro" id="intro" aria-label="술껨 소개 영
 HEADER = f'''<header class="top">
   <div class="wrap">
     <a class="logo" href="/">{LOGO_MARK}술껨</a>
-    <div class="top-right">{INTRO_BUTTON}<button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button><span class="adult">19세 이상</span></div>
+    <div class="top-right">{INTRO_BUTTON}<button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
 '''
@@ -151,7 +151,7 @@ def footer():
       {contact}
     </nav>
     <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라오며, 그 전까지는 자막 미리보기를 볼 수 있습니다.</p>
-    <p>19세 이상 이용. 지나친 음주는 건강에 해롭습니다. 못 마시는 사람에게는 음료 벌칙을 권해 주세요.</p>
+    <p>게임은 온 가족이 함께, 술 벌칙은 성인만. 미성년자나 못 마시는 사람은 술 없이 벌칙으로 즐겨 주세요. 지나친 음주는 건강에 해롭습니다.</p>
     <p>© 술껨</p>
   </div>
 </footer>
@@ -248,7 +248,22 @@ def game(g):
     desc = f"{g['one']}. {people(g)}, {g['time']}. 규칙 카드 네 장과 예시 한 판으로 20초 만에 배워요."
     rules = ''.join(f'<div class="hw"><b>{i + 1}</b><span>{e(c)}</span></div>' for i, c in enumerate(g['cards']))
     ex = ''.join(f'<li>{e(x)}</li>' for x in g['ex'])
-    penalty = '걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.'
+    penalty = g.get('pens', {}).get('standard', '걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.')
+    if g.get('talk'):
+        rows = ''.join(f'<p><b>{e(t["who"])}</b><span>{e(t["say"])}</span></p>' for t in g['talk'])
+        example_html = f'<h3>실전 대화</h3>\n          <div class="talk">{rows}</div>'
+    else:
+        example_html = f'<h3>예시 한 판</h3>\n          <ol id="d-ex">{ex}</ol>'
+    poll_html = ''
+    if g.get('poll'):
+        pl = g['poll']
+        poll_html = f'''        <div class="note">
+          <h3>우리 모임 국룰 정하기</h3>
+          <p class="poll-q">{e(pl["q"])}</p>
+          <div class="poll" id="poll"><button class="chip" type="button" data-poll="a" aria-pressed="false">{e(pl["a"])}</button><button class="chip" type="button" data-poll="b" aria-pressed="false">{e(pl["b"])}</button></div>
+          <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
+        </div>
+'''
     modes = g.get('modes', {})
     mode_btns = ''.join(
         f'<button class="chip" type="button" data-mode="{m}" aria-pressed="{"true" if m == "standard" else "false"}">{MODE_LABELS[m]}</button>'
@@ -308,19 +323,21 @@ def game(g):
           <div class="rules" id="rules" tabindex="0" aria-label="규칙 카드, 좌우 화살표로 넘기기">{rules}</div>
         </div>
 {chant_html}        <div class="note">
-          <h3>예시 한 판</h3>
-          <ol id="d-ex">{ex}</ol>
+          {example_html}
         </div>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
           <div class="modes" id="modes">{mode_btns}</div>
           <p id="mode-text">{e(g['variant'])}</p>
-          <p class="pen" id="d-penalty">{penalty}</p>
+          <p class="pen" id="d-penalty">{e(penalty)}</p>
+          <button class="btn" type="button" id="pen-draw">걸렸다! 벌칙 뽑기</button>
+          <p class="pen-card" id="pen-card" hidden></p>
         </div>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var">{var_html}</dl>
         </div>
+{poll_html}
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
@@ -408,7 +425,7 @@ ABOUT = f'''    <p class="lead">술껨은 술자리 게임 규칙을 20초 영�
       <li>여러 게임을 세트로 담아 한 번에 공유하고, 벌칙은 뽑기로 정합니다.</li>
     </ul>
     <h2>이용 연령</h2>
-    <p>술껨은 19세 이상을 위한 서비스입니다. 가족 모임용 게임에는 술 없이 할 수 있는 벌칙을 함께 안내합니다.</p>
+    <p>술껨의 게임은 가족 모임에서 아이부터 어르신까지 함께 할 수 있습니다. 다만 술이 들어가는 벌칙은 성인만 해당하며, 모든 게임에 술 없이 할 수 있는 벌칙을 함께 안내합니다.</p>
     <h2>건강한 술자리를 위한 약속</h2>
     <ul>
       <li>술은 권하지 않습니다. 못 마시거나 안 마시는 사람은 음료 벌칙으로 바꿉니다.</li>
@@ -429,7 +446,7 @@ TERMS = f'''    <p class="lead">시행일 {TODAY}</p>
     <h2>제2조 서비스 내용</h2>
     <p>서비스는 술자리 게임의 규칙, 예시, 영상, 벌칙 뽑기 등을 무료로 제공합니다. 회원 가입 없이 이용할 수 있습니다.</p>
     <h2>제3조 이용 연령</h2>
-    <p>서비스는 19세 이상 이용자를 대상으로 합니다.</p>
+    <p>서비스는 누구나 이용할 수 있습니다. 술이 들어가는 벌칙은 법적으로 음주가 허용된 성인만 해당하며, 미성년자에게 술을 권하거나 마시게 해서는 안 됩니다.</p>
     <h2>제4조 이용자의 책임</h2>
     <ul>
       <li>음주 여부와 음주량은 이용자 본인이 결정하고 책임집니다.</li>

@@ -187,3 +187,13 @@ dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 .beats{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
 .beats span{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 13px;font-family:var(--display);font-size:20px;line-height:1.2}
 .beat-help{font-size:14px;color:var(--muted)}
+.talk{display:grid;gap:7px}
+.talk p{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;margin:0}
+.talk b{color:var(--red);font-weight:700}
+.poll-q{font-weight:600}
+.poll{display:grid;gap:8px;margin:10px 0 8px}
+.poll .chip{padding:10px 14px;font-size:15px;text-align:left;border-radius:12px}
+#pen-draw{margin-top:12px}
+.pen-card{margin-top:10px;background:var(--card);color:var(--card-ink);border:5px solid var(--red);border-radius:12px;padding:14px 16px;font-weight:700;font-size:18px}
+.pen-card.flip{animation:penflip .3s ease-out}
+@keyframes penflip{from{transform:rotateX(80deg);opacity:.2}}

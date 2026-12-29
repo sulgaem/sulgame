@@ -20,13 +20,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=e6b8ee41">
+<link rel="stylesheet" href="/assets/app.css?v=b1ab413d">
 </head>
 <body data-page="game" data-game="cap-flick">
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
-    <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button><span class="adult">19세 이상</span></div>
+    <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
 <main>
@@ -75,11 +75,14 @@
           <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
           <p id="mode-text">끊은 사람의 바로 앞 차례만 걸리는 룰도 있어요. 시작 전에 정하세요.</p>
           <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <button class="btn" type="button" id="pen-draw">걸렸다! 벌칙 뽑기</button>
+          <p class="pen-card" id="pen-card" hidden></p>
         </div>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>꼬리가 꺾였지만 뚜껑에 붙어 있다면?</dt><dd>떨어져 날아가야 끊어진 거예요. 계속 진행해요.</dd><dt>손가락으로 튕기지 않고 손톱으로 긁었다면?</dt><dd>반칙이에요. 긁은 사람이 걸려요.</dd></dl>
         </div>
+
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
@@ -123,7 +126,7 @@
       
     </nav>
     <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라오며, 그 전까지는 자막 미리보기를 볼 수 있습니다.</p>
-    <p>19세 이상 이용. 지나친 음주는 건강에 해롭습니다. 못 마시는 사람에게는 음료 벌칙을 권해 주세요.</p>
+    <p>게임은 온 가족이 함께, 술 벌칙은 성인만. 미성년자나 못 마시는 사람은 술 없이 벌칙으로 즐겨 주세요. 지나친 음주는 건강에 해롭습니다.</p>
     <p>© 술껨</p>
   </div>
 </footer>
@@ -141,7 +144,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=3bcb86c3"></script>
-<script src="/assets/app.js?v=5cd453fe"></script>
+<script src="/assets/data.js?v=e1d94210"></script>
+<script src="/assets/app.js?v=56ebe0d0"></script>
 </body>
 </html>

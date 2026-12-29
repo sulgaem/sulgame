@@ -139,12 +139,30 @@
     comic: { deck: 'comic', pen: '걸린 사람이 병맛 벌칙을 한 장 뽑아요.' },
     flirt: { deck: 'flirt', pen: '걸린 사람이 설렘 미션을 한 장 뽑아요. 곤란하면 언제든 넘어가도 돼요.' }
   };
+  let curMode = 'standard', lastPen = -1;
+  // 지금 고른 맛의 벌칙 덱에 이 게임 전용 벌칙을 섞어 한 장 뽑습니다.
+  function drawPenalty() {
+    const pool = DECKS[MODES[curMode].deck].items.concat(current.penalties || []);
+    let i = lastPen;
+    while (pool.length > 1 && i === lastPen) i = Math.floor(Math.random() * pool.length);
+    lastPen = i;
+    const c = $('#pen-card'); c.textContent = pool[i]; c.hidden = false;
+    c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip');
+  }
+  // 우리 모임 국룰: 고른 답을 이 기기에만 기억합니다.
+  function setPoll(v, saveIt) {
+    if (!current || !current.poll) return;
+    document.querySelectorAll('#poll .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.poll === v));
+    $('#poll-note').textContent = v ? '우리 모임 룰: ' + current.poll[v] : '시작 전에 하나로 정해 두면 다툴 일이 없어요.';
+    if (saveIt) { try { localStorage.setItem('sulgame-rule-' + current.id, v); } catch (e) { /* 무시 */ } }
+  }
   function setMode(m, picked) {
     if (!current) return;
     if (m !== 'standard' && !(current.modes && current.modes[m])) m = 'standard';
     document.querySelectorAll('#modes .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.mode === m));
     $('#mode-text').textContent = m === 'standard' ? current.variant : current.modes[m];
-    $('#d-penalty').textContent = MODES[m].pen;
+    $('#d-penalty').textContent = (current.pens && current.pens[m]) || MODES[m].pen;
+    curMode = m; lastPen = -1; $('#pen-card').hidden = true;
     state.deck = MODES[m].deck; state.drawn = 0;
     if (picked) { state.mode = m; save(); renderDraw(true); }
   }
@@ -181,6 +199,7 @@
     }
     else paintFrame();
     setMode(state.mode || (current.sit[0] === 'family' ? 'mild' : 'standard'), false);
+    if (current.poll) { let v = ''; try { v = localStorage.getItem('sulgame-rule-' + current.id) || ''; } catch (e) { /* 무시 */ } if (v === 'a' || v === 'b') setPoll(v, false); }
     $('#rules').addEventListener('keydown', e => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.currentTarget.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 222, behavior: 'smooth' }); }
     });
@@ -228,6 +247,8 @@
     else if (t.id === 'intro-sound') { introVideo.muted = false; t.hidden = true; const p = introVideo.play(); if (p && p.catch) p.catch(() => {}); }
     else if (t.dataset.sit) { state.sit = t.dataset.sit; state.q = ''; $('#q').value = ''; save(); renderList(); }
     else if (t.dataset.mode) setMode(t.dataset.mode, true);
+    else if (t.dataset.poll) setPoll(t.getAttribute('aria-pressed') === 'true' ? '' : t.dataset.poll, true);
+    else if (t.id === 'pen-draw' && current) drawPenalty();
     else if (t.dataset.add) toggleSet(t.dataset.add);
     else if (t.id === 'd-add' && current) toggleSet(current.id);
     else if (t.id === 'set-link') copyText(setLinkText(setItems()), t, '복사했어요', $('#set-fallback'), $('#set-text'));

@@ -20,13 +20,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=e6b8ee41">
+<link rel="stylesheet" href="/assets/app.css?v=b1ab413d">
 </head>
 <body data-page="game" data-game="baskin-31">
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/"><svg aria-hidden="true" viewBox="0 0 150 180"><path d="M14 14 L136 14 L116 166 L34 166 Z" fill="#FFFDF8" stroke="#FFFDF8" stroke-width="16" stroke-linejoin="round"/><path d="M58 70 L108 104 L58 138 Z" fill="#D62A2A" stroke="#D62A2A" stroke-width="8" stroke-linejoin="round"/></svg>술껨</a>
-    <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button><span class="adult">19세 이상</span></div>
+    <div class="top-right"><button class="bigbtn" type="button" id="big" aria-pressed="false">큰 글씨</button></div>
   </div>
 </header>
 <main>
@@ -72,19 +72,28 @@
           <p class="beat-help">칸 하나가 한 박자예요. 박수에 맞춰 다 같이 외쳐요.</p>
         </div>
         <div class="note">
-          <h3>예시 한 판</h3>
-          <ol id="d-ex"><li>첫 사람이 &quot;1, 2&quot;, 다음 사람이 &quot;3, 4, 5&quot;.</li><li>27까지 오자 다음 사람이 &quot;28, 29, 30&quot;을 한 번에 말해요.</li><li>그다음 사람은 &quot;31&quot;밖에 남지 않아서 걸려요.</li></ol>
+          <h3>실전 대화</h3>
+          <div class="talk"><p><b>모두</b><span>&quot;배스킨라빈스 써리원!&quot;</span></p><p><b>A</b><span>&quot;1, 2&quot;</span></p><p><b>B</b><span>&quot;3, 4, 5&quot;</span></p><p><b>C</b><span>&quot;6&quot;</span></p><p><b>D</b><span>&quot;7, 8, 9&quot;</span></p><p><b>모두</b><span>이렇게 한 개에서 세 개씩 이어 가요.</span></p><p><b>C</b><span>&quot;28, 29, 30!&quot;</span></p><p><b>D</b><span>&quot;...31.&quot;</span></p><p><b>모두</b><span>&quot;D 당첨!&quot;</span></p></div>
         </div>
         <div class="note modebox">
           <h3>어떤 맛으로 할까요?</h3>
           <div class="modes" id="modes"><button class="chip" type="button" data-mode="mild" aria-pressed="false">순한맛</button><button class="chip" type="button" data-mode="standard" aria-pressed="true">기본맛</button><button class="chip" type="button" data-mode="comic" aria-pressed="false">병맛</button><button class="chip" type="button" data-mode="flirt" aria-pressed="false">설렘맛</button></div>
           <p id="mode-text">끝 숫자를 21이나 41로 바꾸면 계산이 달라져서 새로워요.</p>
-          <p class="pen" id="d-penalty">걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.</p>
+          <p class="pen" id="d-penalty">31을 말한 사람이 한 잔.</p>
+          <button class="btn" type="button" id="pen-draw">걸렸다! 벌칙 뽑기</button>
+          <p class="pen-card" id="pen-card" hidden></p>
         </div>
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>숫자를 네 개 말했다면?</dt><dd>바로 걸려요.</dd><dt>숫자를 건너뛰거나 틀렸다면?</dt><dd>틀린 사람이 걸리고 1부터 다시 시작해요.</dd></dl>
         </div>
+        <div class="note">
+          <h3>우리 모임 국룰 정하기</h3>
+          <p class="poll-q">30을 말해 31을 떠넘긴 사람은?</p>
+          <div class="poll" id="poll"><button class="chip" type="button" data-poll="a" aria-pressed="false">통과, 31 말한 사람만 걸림</button><button class="chip" type="button" data-poll="b" aria-pressed="false">떠넘긴 사람도 같이 걸림</button></div>
+          <p class="beat-help" id="poll-note">시작 전에 하나로 정해 두면 다툴 일이 없어요.</p>
+        </div>
+
         <div class="actions">
           <button class="btn" type="button" id="copy">단톡방용 규칙 복사</button>
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
@@ -128,7 +137,7 @@
       
     </nav>
     <p>규칙은 널리 알려진 기본 룰 기준이라 모임마다 다를 수 있습니다. 게임 영상은 순서대로 올라오며, 그 전까지는 자막 미리보기를 볼 수 있습니다.</p>
-    <p>19세 이상 이용. 지나친 음주는 건강에 해롭습니다. 못 마시는 사람에게는 음료 벌칙을 권해 주세요.</p>
+    <p>게임은 온 가족이 함께, 술 벌칙은 성인만. 미성년자나 못 마시는 사람은 술 없이 벌칙으로 즐겨 주세요. 지나친 음주는 건강에 해롭습니다.</p>
     <p>© 술껨</p>
   </div>
 </footer>
@@ -146,7 +155,7 @@
     </div>
   </div>
 </div>
-<script src="/assets/data.js?v=3bcb86c3"></script>
-<script src="/assets/app.js?v=5cd453fe"></script>
+<script src="/assets/data.js?v=e1d94210"></script>
+<script src="/assets/app.js?v=56ebe0d0"></script>
 </body>
 </html>
