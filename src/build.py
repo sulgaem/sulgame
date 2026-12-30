@@ -169,7 +169,7 @@ SIDE = ('<aside class="lnb"><div class="lnb-in"><nav aria-label="전체 메뉴">
             ('/cards/', 't-draw', '벌칙 카드'), ('/tools/', 't-dice', '미니게임'), ('/stamps/', 't-stamp', '도장판'))) + '</ul>'
         '<p class="lnb-h">자리로 찾기</p><ul class="lnb-list">' + ''.join(f'<li><a href="/for/{x["id"]}/"><span>{x["name"]}</span></a></li>' for x in SITS) + '</ul>'
         '<p class="lnb-h">인원으로 찾기</p><ul class="lnb-chips">' + ''.join(f'<li><a href="/guide/{x["id"]}/">{x["short"]}</a></li>' for x in D['GUIDES'] if x['group'] == 'people') + '</ul>'
-        '<p class="lnb-h">상황으로 찾기</p><ul class="lnb-chips">' + ''.join(f'<li><a href="/guide/{x["id"]}/">{x["short"]}</a></li>' for x in D['GUIDES'] if x['group'] == 'topic') + '</ul>'
+        '<p class="lnb-h">상황으로 찾기</p><ul class="lnb-chips">' + ''.join(f'<li><a href="/guide/{x["id"]}/">{x["short"]}</a></li>' for x in D['GUIDES'] if x['group'] == 'topic') + '<li><a href="/seollal/">설날</a></li></ul>'
         '</nav></div></aside>\n')
 
 HEADER = f'''<header class="top">
@@ -797,7 +797,7 @@ def guide_nav(skip=None):
     </nav>
     <nav class="allgames" aria-label="상황으로 찾기">
       <h3>상황으로 찾기</h3>
-      <ul>{links('topic')}</ul>
+      <ul>{links('topic')}{'' if skip == 'seollal' else '<li><a href="/seollal/">설날</a></li>'}</ul>
     </nav>'''
 
 
@@ -1125,6 +1125,84 @@ def settings_page():
 '''
 
 
+SEOL = (('온 가족이 둘러앉아', (
+            ('yut-mission', '윷판 모서리마다 미션을 심어 두면 평범한 윷놀이가 훨씬 시끄러워져요.'),
+            ('acrostic', '"세뱃돈"으로 삼행시를 지어 보세요. 박수로 뽑으니 준비물이 없어요.'),
+            ('proverbs', '어른이 유리한 게임이라 조부모님이 주인공이 돼요.'),
+            ('generation-quiz', '요즘 말과 옛날 말을 서로 맞히며 세대가 섞여요.'),
+            ('silent-shout', '귀를 막고 입 모양으로만 전해요. 구경하는 사람이 더 웃어요.'))),
+        ('아이와 함께', (
+            ('coco', '다섯 살도 바로 따라 해요. 진행자를 아이에게 맡겨도 좋아요.'),
+            ('flags', '"올리지 마"에 속는 어른이 꼭 나와요.'),
+            ('red-light', '거실에서 걸어서만 해도 충분해요.'),
+            ('speed-quiz', '아이 편과 어른 편으로 나눠 1분씩 겨뤄요.'),
+            ('bingo', '종이와 펜만 있으면 열 명도 같이 해요.'))),
+        ('어른들끼리 한 판 더', (
+            ('ten-seconds', '휴대폰 하나로 해요. 화면을 안 보고 10초에 멈추면 돼요.'),
+            ('that-year', '졸업한 해의 유행을 누가 더 기억하는지 겨뤄요.'),
+            ('intro-quiz', '콧노래만 듣고 노래 제목을 맞혀요.'),
+            ('telepathy', '하나 둘 셋에 같은 답이 나와야 통과예요.'))))
+
+
+def seollal_page():
+    by = {g['id']: g for g in GAMES}; n = 0; secs = ''; order = []
+    for h, picks in SEOL:
+        lis = ''.join(f'<li><a href="/game/{i}/">{pic_of(by[i])}<b>{e(by[i]["name"])}</b><em>{people(by[i])} · {e(by[i]["time"])}</em><span>{e(why)}</span></a></li>' for i, why in picks)
+        secs += f'<h2 class="guide-h">{h}</h2>\n    <ol class="picks" start="{n + 1}" style="counter-reset:p {n}">{lis}</ol>\n    '
+        n += len(picks); order += [i for i, _ in picks]
+    assert all(by[i]['nonalc'] for i in order)
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'ItemList', 'name': '설날 가족 게임', 'numberOfItems': n,
+                     'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': by[i]['name'], 'url': f'{SITE}/game/{i}/'} for k, i in enumerate(order)]}, ensure_ascii=False)
+    course = 'coco,acrostic,yut-mission'
+    desc = f'설날에 온 가족이 술 없이 하는 게임 {n}개와 세뱃돈 미션 카드 {len(DECKS["money"]["items"])}장. 20초 영상과 규칙 카드로 바로 배워요.'
+    return head('설날 가족 게임 모음: 윷놀이 미션, 세뱃돈 미션 카드 · 술껨', desc, '/seollal/', image='/og/seollal.png', extra=f'<script type="application/ld+json">{ld}</script>\n') + f"""<body data-page="list">
+{HEADER}<main>
+<section class="games">
+  <div class="wrap">
+    <a class="back" href="/">← 술껨 첫 화면</a>
+    <h1>설날 가족 게임</h1>
+    <p class="lead">아이부터 어르신까지 한 상에서 하는 게임 {n}개를 골랐어요. 모두 술 없이 하고, 준비물은 휴대폰 하나면 돼요.</p>
+    <p class="guide-go"><a class="btn" href="/play/?g={course}">설날 3게임 코스로 시작</a><button class="btn line" type="button" id="page-share" data-title="설날 가족 게임 모음" data-text="설날에 온 가족이 할 게임, 여기서 골라요.">가족 단톡방에 보내기</button></p>
+    {secs}<h2 class="guide-h">세뱃돈과 덕담은 카드로</h2>
+    <p class="lead">걸린 사람이 한 장 뽑아요. 세뱃돈 미션은 덕담, 심부름, 세뱃돈 내기를 섞은 카드예요.</p>
+    <div class="deck-grid">{deck_tiles(('money', 'fam', 'kids'))}</div>
+    <nav class="allgames" aria-label="자리별 게임">
+      <h3>더 찾아보기</h3>
+      <ul><li><a href="/for/family/">가족·명절 게임 {sum(1 for g in GAMES if 'family' in g['sit'])}개</a></li><li><a href="/for/kids/">아이와 함께 게임 {sum(1 for g in GAMES if 'kids' in g['sit'])}개</a></li><li><a href="/guide/no-alcohol/">술 없이 하는 게임</a></li><li><a href="/tools/">미니게임</a></li></ul>
+    </nav>
+    {guide_nav('seollal')}
+  </div>
+</section>
+</main>
+{DRAW.replace('id="draw"', 'id="draw" data-start="money"')}{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
+</html>
+"""
+
+
+def result_page():
+    return head('오늘의 결과 카드 · 술껨', '걸린 횟수판에 적어 둔 기록으로 단톡방에 올릴 결과 카드 한 장을 만들어요.', '/result/',
+                extra='<meta name="robots" content="noindex">\n') + f"""<body data-page="result">
+{HEADER}<main>
+<article class="wrap result-page">
+  <a class="back" href="/">← 술껨 첫 화면</a>
+  <h1>오늘의 결과 카드</h1>
+  <p class="lead">누가 몇 번 걸렸는지 그림 한 장으로 만들어 단톡방에 올려요. 그림은 이 휴대폰에서만 만들어지고 어디에도 올라가지 않아요.</p>
+  <div class="p-shot" id="r-shot"></div>
+  <p class="beat-help" id="r-empty" hidden>아직 걸린 기록이 없어요. 아래 횟수판에 이름을 적고, 걸릴 때마다 "걸렸다"를 누르면 카드가 만들어져요.</p>
+  <h2 class="vh">기록 고치기</h2>
+  <div class="note board" id="board">
+    <h3>걸린 횟수판</h3>
+    <p class="beat-help" id="board-lead">걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.</p>
+    <div id="board-body"></div>
+  </div>
+  <div class="actions"><a class="btn line" href="/#games">게임 고르러 가기</a><a class="btn line" href="/play/">진행 모드로 하기</a></div>
+</article>
+</main>
+{footer()}{TRAY}{scripts()}<script src="/assets/result.js?v={stamp('assets/result.js')}" defer></script></body>
+</html>
+"""
+
+
 def play_page():
     return head('술자리 진행 모드: 코스 짜서 한 판씩 · 술껨', '인원과 자리만 고르면 게임 코스를 짜 드려요. 큰 글씨로 규칙을 보고, 걸린 사람과 벌칙까지 한 화면에서 진행해요.', '/play/') + f'''<body data-page="play">
 {HEADER}<main>
@@ -1204,6 +1282,8 @@ def main():
     write('shorts/index.html', shorts_page())
     write('play/index.html', play_page())
     write('stamps/index.html', stamps_page())
+    write('seollal/index.html', seollal_page())
+    write('result/index.html', result_page())
     for x in GUIDES: write(f'guide/{x["id"]}/index.html', guide_page(x))
     write('cards/index.html', cards_index())
     for k in DECKS: write(f'cards/{k}/index.html', cards_page(k))
@@ -1224,13 +1304,13 @@ def main():
                                + [{'src': '/icons/shot-wide.jpg', 'sizes': '1280x800', 'type': 'image/jpeg', 'form_factor': 'wide', 'label': '술껨 첫 화면'}]}
     write('build.txt', BUILD + '\n')
     write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
-    pages = ['/', '/set/', '/tools/', '/shorts/', '/play/', '/stamps/', '/about/', '/cards/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
-    assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js', 'shorts.js', 'play.js', 'mini.js', 'settings.js')]
+    pages = ['/', '/set/', '/tools/', '/shorts/', '/play/', '/stamps/', '/about/', '/cards/', '/result/', '/seollal/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/game/{g["id"]}/' for g in GAMES]
+    assets = [f'/assets/{n}?v={stamp("assets/" + n)}' for n in ('app.css', 'fonts.css', 'data.js', 'app.js', 'shorts.js', 'play.js', 'mini.js', 'settings.js', 'result.js')]
     assets += sorted('/assets/fonts/' + f.name for f in (ROOT / 'assets' / 'fonts').glob('*.woff2')) + ['/icons/icon-192.png', '/assets/hero-mascots.webp', ICON_URL, f'/assets/hero.js?v={stamp("assets/hero.js")}']
     version = hashlib.sha1(''.join(assets + [stamp('index.html')] + [stamp(f'game/{g["id"]}/index.html') for g in GAMES]).encode()).hexdigest()[:10]
     sw = (ROOT / 'src' / 'sw.js').read_text(encoding='utf-8')
     write('sw.js', sw.replace('__VERSION__', version).replace('__PAGES__', json.dumps(pages)).replace('__ASSETS__', json.dumps(assets)))
-    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/guide/{x["id"]}/' for x in GUIDES] + ['/cards/'] + [f'/cards/{k}/' for k in DECKS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/tools/', '/shorts/', '/play/', '/stamps/', '/settings/', '/about/', '/terms/', '/privacy/']
+    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/guide/{x["id"]}/' for x in GUIDES] + ['/cards/'] + [f'/cards/{k}/' for k in DECKS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/seollal/', '/tools/', '/shorts/', '/play/', '/stamps/', '/settings/', '/about/', '/terms/', '/privacy/']
     urls = ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in paths)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')

@@ -13723,14 +13723,18 @@
    "lead": "아이부터 어르신까지 한 상에서 할 수 있는 게임이에요.",
    "ids": [
     "yut-mission",
+    "acrostic",
+    "proverbs",
     "generation-quiz",
-    "that-year",
-    "fold-finger",
-    "word-chain",
-    "know-me",
-    "cham-cham-cham",
-    "market"
-   ]
+    "coco",
+    "silent-shout",
+    "flags",
+    "ten-seconds"
+   ],
+   "more": {
+    "href": "/seollal/",
+    "label": "설날 가족 게임 모아 보기"
+   }
   },
   {
    "id": "mt",

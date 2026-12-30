@@ -695,6 +695,7 @@
     const who = counts.map((c, i) => (c === max ? (board.names[i] || (i + 1) + '번') : null)).filter(Boolean);
     $('#board-lead').textContent = max > 0 ? '지금 가장 많이 걸린 사람: ' + who.join(', ') + ' (' + max + '번)' : '걸릴 때마다 눌러요. 이름은 이 휴대폰에만 저장돼요.';
     document.querySelectorAll('#board-body .brow').forEach((r, i) => { r.classList.toggle('lead', max > 0 && counts[i] === max); r.querySelector('b').textContent = counts[i]; });
+    const bs = $('#board-shot'); if (bs) bs.hidden = !(max > 0);
   }
   function paintBoard() {
     const box = $('#board-body'); if (!box) return;
@@ -702,7 +703,8 @@
       '<div class="brow"><input class="bname" type="text" data-bi="' + i + '" value="' + esc(board.names[i] || '') + '" placeholder="' + (i + 1) + '번" maxlength="8" aria-label="' + (i + 1) + '번 이름">'
       + '<b>0</b><button class="tbtn" type="button" data-board="minus-' + i + '" aria-label="한 번 빼기">−</button><button class="tbtn main" type="button" data-board="plus-' + i + '">걸렸다</button></div>').join('')
       + '<div class="tool-nav"><button class="tbtn" type="button" data-board="less">인원 −</button><span class="tool-n">' + board.n + '명</span><button class="tbtn" type="button" data-board="more">인원 +</button></div>'
-      + '<button class="tbtn wide" type="button" data-board="clear">횟수 지우고 새로 시작</button>';
+      + '<button class="tbtn wide" type="button" data-board="clear">횟수 지우고 새로 시작</button>'
+      + (page === 'result' ? '' : '<a class="tbtn wide main" id="board-shot" href="/result/" hidden>결과 카드 만들어 단톡방에 올리기</a>');
     boardLead();
     // 적어 둔 이름이나 횟수가 있으면 펼쳐서 보여 줍니다.
     const fold = $('#board'); if (fold && fold.tagName === 'DETAILS' && ((board.counts || []).some(c => c > 0) || (board.names || []).some(n => n))) fold.open = true;
@@ -789,6 +791,12 @@
     else if (t.dataset.pack) setPack(t.dataset.pack);
     else if (t.id === 'chant-play') { chantPlay(); if (current) track('chant_play', { game: current.id }); }
     else if (t.id === 'share' && current) shareGame(t);
+    else if (t.id === 'page-share') {   // 모음 페이지를 통째로 보내기
+      const data = { title: t.dataset.title + ' · 술껨', text: t.dataset.text, url: location.origin + location.pathname };
+      track('share_page', { path: location.pathname });
+      if (navigator.share) navigator.share(data).catch(() => {});
+      else { const no = () => toast('복사하지 못했어요. 주소 창의 주소를 복사해 주세요.'); try { navigator.clipboard.writeText(data.text + '\n' + data.url).then(() => toast('주소를 복사했어요. 단톡방에 붙여 넣어 보세요.'), no); } catch (e) { no(); } }
+    }
     else if (t.id === 'today-next') { todayShift++; paintToday(); }
     else if (t.dataset.poll) setPoll(t.getAttribute('aria-pressed') === 'true' ? '' : t.dataset.poll, true);
     else if (t.id === 'pen-draw' && current) { drawPenalty(); track('penalty_draw', { game: current.id }); }
@@ -954,6 +962,7 @@
     const s = list.find(x => x.from <= md && md <= x.to); if (!s) return;
     const gs = s.ids.map(id => GAMES.find(g => g.id === id)).filter(Boolean);
     $('#season-name').textContent = s.name + '에 하기 좋은 게임'; $('#season-lead').textContent = s.lead;
+    if (s.more) { const m = document.createElement('a'); m.href = s.more.href; m.textContent = s.more.label; m.className = 'season-more'; $('#season-lead').append(' ', m); }
     // 이 시기에 맞는 미션 덱이 있으면 바로 뽑으러 갈 수 있게 합니다.
     const dk = groupKeys('day').find(k => inSeason(DECKS[k])), sb = $('#season-deck');
     if (dk && sb && $('#draw')) { sb.dataset.seasonDeck = dk; sb.textContent = DECKS[dk].name + ' 카드 ' + DECKS[dk].items.length + '장 뽑기'; sb.hidden = false; }

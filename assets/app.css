@@ -337,6 +337,9 @@ footer nav a{display:inline-block;padding:7px 0}
 .beats span.on{background:var(--gold);border-color:var(--gold);color:var(--on-gold);transform:translateY(-3px)}
 #chant-play{min-height:44px;padding:8px 16px;font-size:15px;margin-bottom:8px}
 a.tbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+a.tbtn.wide{display:flex;box-sizing:border-box}a.tbtn.wide[hidden]{display:none}
+.season-more{font-weight:700;white-space:nowrap}
+.result-page .p-shot:empty{display:none}.result-page .board{margin-top:18px}.result-page>.actions{margin-top:18px}
 .recent{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .recent>span{font-size:13px;font-weight:600;color:var(--muted)}
 #recent-list,.chips-row{display:flex;flex-wrap:wrap;gap:6px}

@@ -49,6 +49,15 @@ def decks_page():
 <div class="brand">{MARK}술껨</div><div class="name" style="font-size:92px;white-space:nowrap">벌칙·미션<br>카드 {total}장</div>
 <div class="one">설날, 추석, 송년회, 회식, MT, 커플까지</div><div class="chips"><span>{len(D['DECKS'])}덱</span><span>한 장씩 뽑기</span></div></div>
 <div class="fan2">{fan}</div></body></html>'''
+def seollal_page():
+    gi = lambda k: f'<svg viewBox="0 0 48 48">{game_icons.ICONS[k]}</svg>'
+    fan = ''.join(f'<div class="mini" style="transform:translate({x}px,{y}px) rotate({r}deg)">{ic}</div>' for ic, x, y, r in (
+        (gi('yut-mission'), -150, 30, -12), (icon('money'), 0, -10, 0), (gi('acrostic'), 150, 30, 12), (gi('coco'), -75, 230, -5), (gi('proverbs'), 78, 232, 6)))
+    return f'''<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><style>{CSS}{DCSS}
+.fan2{{position:relative;width:470px;height:470px;flex:none}}.mini{{position:absolute;left:150px;top:20px;width:170px;height:210px;box-sizing:border-box;background:#FFFDF8;border:8px solid #D62A2A;border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}}.mini svg{{width:110px;height:110px}}</style><body><div class="t">
+<div class="brand">{MARK}술껨</div><div class="name" style="font-size:104px;white-space:nowrap">설날<br>가족 게임</div>
+<div class="one">윷놀이 미션, 세뱃돈 미션 카드, 아이와 함께</div><div class="chips"><span>술 없이</span><span>20초 영상</span></div></div>
+<div class="fan2">{fan}</div></body></html>'''
 ART = (ROOT / 'assets' / 'hero-mascots.webp').as_uri()
 HOME = f'''<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><style>{CSS}
 .share{{background:radial-gradient(90% 120% at 80% 62%,#2C7558 0%,#1E5A43 60%);padding:0 0 0 70px;gap:10px;align-items:center}}
@@ -63,7 +72,8 @@ with sync_playwright() as pw:
     pg = b.new_page(viewport={'width': 1200, 'height': 630})
     cards = [(decks_page(), ROOT / 'og' / 'cards.png')] + [(deck_page(k), ROOT / 'og' / f'cards-{k}.png') for k in D['DECKS']]
     # 인자: home은 첫 화면만, cards는 벌칙 카드만, 없으면 모두
-    jobs = [(HOME, ROOT / 'og.png')] if 'home' in sys.argv[1:] else cards if 'cards' in sys.argv[1:] else [(HOME, ROOT / 'og.png')] + [(page(g), ROOT / 'og' / f"{g['id']}.png") for g in D['GAMES']] + cards
+    seol = [(seollal_page(), ROOT / 'og' / 'seollal.png')]
+    jobs = seol if 'seollal' in sys.argv[1:] else [(HOME, ROOT / 'og.png')] if 'home' in sys.argv[1:] else cards if 'cards' in sys.argv[1:] else [(HOME, ROOT / 'og.png')] + [(page(g), ROOT / 'og' / f"{g['id']}.png") for g in D['GAMES']] + cards + seol
     for doc, out in jobs:
         tmp.write_text(doc, encoding='utf-8')
         pg.goto(tmp.as_uri()); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(150)
