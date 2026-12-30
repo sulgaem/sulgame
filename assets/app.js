@@ -241,8 +241,14 @@
   function inSeason(d) { const md = monthDay(); return !!(d && d.when && d.when.some(w => w[0] <= md && md <= w[1])); }
   // 한 묶음의 덱 목록. 제철인 덱을 앞에 두고, 기간이 짧은 것(크리스마스)이 긴 것(송년회)보다 먼저 옵니다.
   function span(d) { return d.when ? Math.min.apply(null, d.when.map(w => (+w[1].slice(0, 2) * 31 + +w[1].slice(3)) - (+w[0].slice(0, 2) * 31 + +w[0].slice(3)))) : 999; }
+  // 아이와 함께 하는 자리와 게임에서는 술 벌칙(기본맛)과 설렘맛 덱을 보여 주지 않습니다.
+  function kidCtx() {
+    return current ? !!current.kid : (location.pathname.indexOf('/for/kids/') === 0 || (document.body.dataset.page === 'home' && state.sit === 'kids'));
+  }
+  function kidDeck() { if (kidCtx() && (state.deck === 'drink' || state.deck === 'flirt')) { state.deck = 'soft'; state.card = ''; } }
   function groupKeys(g) {
-    const keys = Object.keys(DECKS).filter(k => (DECKS[k].group || 'taste') === g);
+    const kid = g === 'taste' && kidCtx();
+    const keys = Object.keys(DECKS).filter(k => (DECKS[k].group || 'taste') === g && !(kid && (k === 'drink' || k === 'flirt')));
     return keys.filter(k => inSeason(DECKS[k])).sort((a, b) => span(DECKS[a]) - span(DECKS[b])).concat(keys.filter(k => !inSeason(DECKS[k])));
   }
   // 묶음을 누르면 그 묶음에서 가장 어울리는 덱을 고릅니다: 방금 쓰던 덱, 고른 자리의 덱, 제철 덱 순서.
@@ -277,6 +283,7 @@
   }
   function renderDraw(flip, draw) {
     if (!$('#draw')) return;
+    kidDeck();
     const d = DECKS[state.deck], grp = d.group || 'taste';
     groupDeck[grp] = state.deck;
     // 묶음(맛, 자리, 특별한 날)을 먼저 고르고, 그 묶음의 덱만 보여 줍니다. 제철인 덱은 맨 앞에 "지금"을 달아요.
@@ -757,7 +764,7 @@
     if (t.id === 'intro-open') openIntro(false);
     else if (t.id === 'intro-close') intro.close();
     else if (t.id === 'intro-sound') { introVideo.muted = false; t.hidden = true; const p = introVideo.play(); if (p && p.catch) p.catch(() => {}); }
-    else if (t.dataset.sit) { state.sit = t.dataset.sit; state.q = ''; $('#q').value = ''; save(); renderList(); }
+    else if (t.dataset.sit) { state.sit = t.dataset.sit; state.q = ''; $('#q').value = ''; save(); renderList(); renderDraw(false); }
     else if (t.dataset.mode) setMode(t.dataset.mode, true);
     else if (t.dataset.pack) setPack(t.dataset.pack);
     else if (t.id === 'chant-play') { chantPlay(); if (current) track('chant_play', { game: current.id }); }
@@ -971,7 +978,7 @@
   document.addEventListener('click', e => {
     const go = e.target.closest('[data-sitgo]');
     if (go && page === 'home') {       // 자리 타일: 그 자리의 게임 목록으로 내려갑니다
-      e.preventDefault(); state.sit = go.dataset.sitgo; state.q = ''; $('#q').value = ''; save(); renderList();
+      e.preventDefault(); state.sit = go.dataset.sitgo; state.q = ''; $('#q').value = ''; save(); renderList(); renderDraw(false);
       $('#games').scrollIntoView({ behavior: 'smooth', block: 'start' }); return;
     }
     const tab = e.target.closest('.tabbar [data-tab]'); if (!tab) return;
