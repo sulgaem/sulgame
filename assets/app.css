@@ -349,6 +349,7 @@ footer nav a{display:inline-block;padding:7px 0}
 a.tbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 a.tbtn.wide{display:flex;box-sizing:border-box}a.tbtn.wide[hidden]{display:none}
 .season-more{font-weight:700;white-space:nowrap}
+.poster-page .actions{margin:16px 0 20px}.poster-view{display:block;max-width:360px;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);box-shadow:0 10px 26px rgb(0 0 0/.12)}.poster-view img{display:block;width:100%;height:auto}.poster-page .beat-help{margin-top:16px;max-width:520px}
 .result-page .p-shot:empty{display:none}.result-page .board{margin-top:18px}.result-page>.actions{margin-top:18px}
 .recent{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .recent>span{font-size:13px;font-weight:600;color:var(--muted)}
