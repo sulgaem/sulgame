@@ -21,7 +21,7 @@
     cards: { keys: () => ['sulgame-mycards'], count: () => list('sulgame-mycards').length, unit: '장' },
     stamps: { keys: () => ['sulgame-stamps'], count: () => Object.keys(SUL.stamps()).length, unit: '개' },
     recent: { keys: () => ['sulgame-recent'], count: () => list('sulgame-recent').length, unit: '개' },
-    rules: { keys: () => keys(k => k === 'sulgame-board' || k === 'sulgame-room' || k === 'sulgame-mode' || k.indexOf('sulgame-rule-') === 0 || k.indexOf('sulgame-pack-') === 0), count: () => DATA.rules.keys().length, unit: '건' }
+    rules: { keys: () => keys(k => k === 'sulgame-board' || k === 'sulgame-envelopes' || k === 'sulgame-room' || k === 'sulgame-mode' || k.indexOf('sulgame-rule-') === 0 || k.indexOf('sulgame-pack-') === 0), count: () => DATA.rules.keys().length, unit: '건' }
   };
   async function paintData() {
     Object.keys(DATA).forEach(k => { const el = root.querySelector('[data-count="' + k + '"]'), n = DATA[k].count(); if (el) el.textContent = n ? n + DATA[k].unit : '없음'; const b = root.querySelector('[data-clear="' + k + '"]'); if (b) b.disabled = !n; });

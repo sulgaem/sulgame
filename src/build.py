@@ -1005,12 +1005,13 @@ MINI_LIST = (('bomb', 't-bomb', '폭탄 돌리기', '언제 터질지 모르는 
              ('finger', 't-finger', '손가락 뽑기', '모두 화면에 손가락을 올리면 걸릴 사람을 골라 줘요.'),
              ('wheel', 't-wheel', '룰렛', '이름이나 벌칙을 돌려서 정해요.'),
              ('ladder', 't-ladder', '사다리 타기', '이름을 누르면 사다리를 타고 내려가요.'),
-             ('dice', 't-dice', '주사위와 동전', '주사위를 굴리고 동전을 던져요.'))
+             ('dice', 't-dice', '주사위와 동전', '주사위를 굴리고 동전을 던져요.'),
+             ('envelope', 't-envelope', '봉투 뽑기', '봉투에 세뱃돈이나 미션을 넣고 하나씩 골라 열어요.'))
 MINI_CARDS = '\n      '.join(f'<button class="mini-card" type="button" data-mini="{k}"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="{ICON_URL}#{sym}"/></svg><b>{n}</b><span>{d}</span></button>' for k, sym, n, d in MINI_LIST)
 
 
 def tools_page():
-    return head('미니게임: 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기 · 술껨', '폰 하나로 하는 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기, 주사위와 한 명 뽑기, 순서 정하기, 팀 나누기. 가입 없이 무료로 써요.', '/tools/') + f'''<body data-page="tools">
+    return head('미니게임: 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기 · 술껨', '폰 하나로 하는 폭탄 돌리기, 손가락 뽑기, 룰렛, 사다리 타기, 세뱃돈 봉투 뽑기, 주사위와 한 명 뽑기, 순서 정하기, 팀 나누기. 가입 없이 무료로 써요.', '/tools/') + f'''<body data-page="tools">
 {HEADER}<main>
 <article class="doc tools">
   <div class="wrap">
@@ -1162,7 +1163,7 @@ def seollal_page():
     <a class="back" href="/">← 술껨 첫 화면</a>
     <h1>설날 가족 게임</h1>
     <p class="lead">아이부터 어르신까지 한 상에서 하는 게임 {n}개를 골랐어요. 모두 술 없이 하고, 준비물은 휴대폰 하나면 돼요.</p>
-    <p class="guide-go"><a class="btn" href="/play/?g={course}">설날 3게임 코스로 시작</a><button class="btn line" type="button" id="page-share" data-title="설날 가족 게임 모음" data-text="설날에 온 가족이 할 게임, 여기서 골라요.">가족 단톡방에 보내기</button></p>
+    <p class="guide-go"><a class="btn" href="/play/?g={course}">설날 3게임 코스로 시작</a><a class="btn line" href="/tools/#envelope">세뱃돈 봉투 뽑기</a><button class="btn line" type="button" id="page-share" data-title="설날 가족 게임 모음" data-text="설날에 온 가족이 할 게임, 여기서 골라요.">가족 단톡방에 보내기</button></p>
     {secs}<h2 class="guide-h">세뱃돈과 덕담은 카드로</h2>
     <p class="lead">걸린 사람이 한 장 뽑아요. 세뱃돈 미션은 덕담, 심부름, 세뱃돈 내기를 섞은 카드예요.</p>
     <div class="deck-grid">{deck_tiles(('money', 'fam', 'kids'))}</div>

@@ -1,4 +1,4 @@
-/* 술껨 미니게임: 폰 하나로 바로 하는 폭탄 돌리기, 손가락 뽑기, 룰렛, 주사위·동전, 사다리 타기.
+/* 술껨 미니게임: 폰 하나로 바로 하는 폭탄 돌리기, 손가락 뽑기, 룰렛, 주사위·동전, 사다리 타기, 봉투 뽑기.
    이름은 술자리 도구에 적어 둔 것을 같이 쓰고, 아무것도 서버로 보내지 않습니다. */
 (function () {
   'use strict';
@@ -167,8 +167,52 @@
     redraw = () => { make(); draw(); }; make(); draw();
   }
 
+  /* ---------- 봉투 뽑기 ---------- */
+  // 어른이 봉투에 넣을 것을 적어 두면, 섞어서 번호만 보여 줍니다. 한 사람씩 하나를 골라 엽니다. 적은 내용은 이 휴대폰에만 남습니다.
+  const ENV_SETS = {
+    money: ['천 원', '천 원', '이천 원', '오천 원', '만 원', '덕담 한마디 듣기', '어깨 주무르기 열 번', '꽝! 대신 안아 주기'],
+    mission: ['덕담 한마디 하기', '어깨 주무르기 열 번', '노래 한 소절', '설거지 돕기', '가족사진 찍어 주기', '칭찬 세 가지 말하기', '윷 던지기 시범', '꽝! 한 번 더 뽑기']
+  };
+  const envClean = t => String(t).split('\n').map(x => x.trim().slice(0, 20)).filter(Boolean).slice(0, 12);
+  function envelope() {
+    let items = []; try { const v = JSON.parse(get('sulgame-envelopes', '[]')); if (Array.isArray(v)) items = envClean(v.join('\n')); } catch (e) { items = []; }
+    let editing = items.length < 2, deck = [], opened = [], last = -1, draft = (items.length ? items : ENV_SETS.money).join('\n'), msg = '';
+    const shuffle = () => { deck = mix(items); opened = []; last = -1; };
+    const draw = () => {
+      if (editing) {
+        stage.innerHTML = '<h2>봉투 뽑기</h2><p class="mini-lead">봉투에 넣을 것을 한 줄에 하나씩 적어요. 세뱃돈 금액이나 미션, 무엇이든 좋아요. 적는 동안에는 화면을 가려 주세요.</p>'
+          + '<div class="modes"><button class="chip" type="button" data-m="set-money">세뱃돈 섞은 보기</button><button class="chip" type="button" data-m="set-mission">미션만 보기</button></div>'
+          + '<textarea class="env-edit" id="env-text" rows="9" maxlength="300" aria-label="봉투에 넣을 것, 한 줄에 하나씩">' + esc(draft) + '</textarea>'
+          + '<p class="mini-lead env-msg" id="env-msg" aria-live="polite">' + esc(msg || '봉투는 두 개부터 열두 개까지, 한 줄은 스무 자까지예요.') + '</p>'
+          + '<button class="btn p-wide" type="button" data-m="env-start">봉투 섞어서 시작</button>';
+        return;
+      }
+      const left = deck.length - opened.length;
+      stage.innerHTML = '<h2>봉투 뽑기</h2><p class="mini-lead">' + (left ? '한 사람씩 봉투 하나를 골라 눌러요. 남은 봉투 ' + left + '개.' : '봉투를 모두 열었어요.') + '</p>'
+        + '<p class="mini-result" id="env-out" aria-live="polite">' + (last >= 0 ? esc(deck[last]) : '&nbsp;') + '</p>'
+        + '<div class="env-grid">' + deck.map((t, i) => opened.includes(i)
+          ? '<div class="env open' + (i === last ? ' now' : '') + '"><span>' + esc(t) + '</span></div>'
+          : '<button class="env" type="button" data-m="env-' + i + '" aria-label="' + (i + 1) + '번 봉투 열기"><b>' + (i + 1) + '</b></button>').join('') + '</div>'
+        + '<div class="actions"><button class="btn line" type="button" data-m="env-again">다시 섞기</button><button class="btn line" type="button" data-m="env-edit">내용 고치기</button></div>';
+    };
+    act = a => {
+      const ta = document.getElementById('env-text');
+      if (a === 'set-money' || a === 'set-mission') { draft = ENV_SETS[a.slice(4)].join('\n'); msg = ''; draw(); }
+      else if (a === 'env-start') {
+        const list = envClean(ta ? ta.value : draft); draft = ta ? ta.value : draft;
+        if (list.length < 2) { msg = '봉투가 두 개는 있어야 해요. 한 줄에 하나씩 적어 주세요.'; draw(); return; }
+        items = list; msg = ''; try { localStorage.setItem('sulgame-envelopes', JSON.stringify(items)); } catch (e) { /* 저장하지 못해도 이번 판은 됩니다 */ }
+        editing = false; shuffle(); draw(); beep(660, .1, 'triangle', .12);
+      }
+      else if (a === 'env-again') { shuffle(); draw(); beep(520, .08, 'triangle', .1); }
+      else if (a === 'env-edit') { editing = true; draft = items.join('\n'); draw(); }
+      else if (/^env-\d+$/.test(a)) { const i = +a.slice(4); if (i < deck.length && !opened.includes(i)) { opened.push(i); last = i; draw(); beep(880, .14, 'triangle', .15); buzz(70); } }
+    };
+    redraw = null; if (!editing) shuffle(); draw();
+  }
+
   let act = () => {}, redraw = null, lad = () => {};
-  const GAMES = { bomb: bomb, finger: finger, wheel: wheel, dice: dice, ladder: ladder };
+  const GAMES = { bomb: bomb, finger: finger, wheel: wheel, dice: dice, ladder: ladder, envelope: envelope };
   function open(k) { if (!GAMES[k]) return; stop(); stop = () => {}; redraw = null; kind = k; box.hidden = false; box.dataset.kind = k; box.classList.remove('boom', 'ticking'); document.body.classList.add('mini-on'); GAMES[k](); hold(true); box.scrollTop = 0; if (location.hash !== '#' + k) history.replaceState(null, '', '#' + k); }
   function close() { stop(); stop = () => {}; kind = ''; box.hidden = true; box.classList.remove('boom', 'ticking'); document.body.classList.remove('mini-on'); stage.innerHTML = ''; hold(false); history.replaceState(null, '', location.pathname); }
   document.addEventListener('click', e => {

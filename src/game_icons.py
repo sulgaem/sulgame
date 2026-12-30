@@ -134,6 +134,8 @@ ICONS.update({
     'proverbs': f'<path d="M4 8 Q4 4 8 4 H40 Q44 4 44 8 V30 Q44 34 40 34 H22 L12 44 V34 H8 Q4 34 4 30 Z" fill="{W}" {S}/><path d="M24 4 V34" fill="none" stroke="{K}" stroke-width="1.8" stroke-dasharray="3 3"/><path d="M9 14 H19 M9 21 H17" fill="none" stroke="{K}" stroke-width="3" stroke-linecap="round"/>' + T(34, 25, '?', 18, R),
     'blind-drawing': f'<rect x="5" y="6" width="30" height="37" rx="4" fill="{W}" {S}/><path d="M12 22 C10 14 20 10 25 15 C31 21 26 31 19 31 C13 31 11 27 12 22 Z" fill="none" stroke="{K}" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="20" r="1.6" fill="{K}"/><circle cx="29" cy="17" r="1.6" fill="{K}"/><path d="M15 26 Q19 29 23 25" fill="none" stroke="{R}" stroke-width="2.2" stroke-linecap="round"/><path d="M45 13 L30 38 L27.5 44 L33 40.5 L48 15.5 Z" fill="{G}" {S}/><path d="M30 38 L33 40.5" fill="none" stroke="{K}" stroke-width="1.8"/>',
 })
+EXTRA['t-envelope'] = (f'<rect x="5" y="11" width="38" height="28" rx="5" fill="{R}" {S}/><path d="M5 15 L24 28 L43 15" fill="none" stroke="{K}" stroke-width="2.6" stroke-linejoin="round"/>'
+                       f'<circle cx="24" cy="29" r="6.5" fill="{G}" {S}/>')
 EXTRA['m-video'] = (f'<rect x="5" y="8" width="38" height="32" rx="7" fill="{R}" {S}/><path d="M20 17 L32 24 L20 31 Z" fill="{W}" {S}/>'
                     f'<circle cx="10.5" cy="14" r="1.6" fill="{W}"/><circle cx="10.5" cy="24" r="1.6" fill="{W}"/><circle cx="10.5" cy="34" r="1.6" fill="{W}"/>')
 EXTRA['s-kids'] = (f'<path d="M15 26 Q13 34 17 44 M33 24 Q36 33 31 44" fill="none" stroke="{K}" stroke-width="2" stroke-linecap="round"/>'
