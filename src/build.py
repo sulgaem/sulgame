@@ -731,6 +731,7 @@ def sit_page(sit):
 
 
 DECK_GROUPS = (('taste', '맛으로 고르기', '게임에서 고른 맛과 같은 덱을 뽑아요.'), ('sit', '자리에 맞춰', '누구와 하느냐에 맞춘 미션이에요.'), ('day', '특별한 날', '명절과 기념일에 꺼내는 미션이에요. 그 시기가 되면 뽑기 화면 맨 앞에 나와요.'))
+DECK_KIND = {'taste': ('맛별 벌칙', '맛'), 'sit': ('자리별 미션', '자리'), 'day': ('특별한 날 미션', '특별한 날')}
 CARD_TOTAL = sum(len(d['items']) for d in DECKS.values())
 
 
@@ -760,7 +761,7 @@ def cards_index():
 
 
 def cards_page(k):
-    d = DECKS[k]; n = len(d['items']); group = next(name for g, name, _ in DECK_GROUPS if g == d['group'])
+    d = DECKS[k]; n = len(d['items']); group, short = DECK_KIND[d['group']]
     items = ''.join(f'<li>{e(t)}</li>' for t in d['items'])
     same = deck_tiles([x for x, o in DECKS.items() if o['group'] == d['group'] and x != k])
     sits = ''.join(f'<li><a href="/for/{s["id"]}/">{s["name"]} 게임</a></li>' for s in SITS if s['id'] in d.get('sits', []))
@@ -782,7 +783,7 @@ def cards_page(k):
     <h2>카드 {n}장 모두 보기</h2>
     <ol class="cardlist">{items}</ol>
     {f'<nav class="allgames" aria-label="어울리는 자리"><h3>이 카드와 어울리는 게임</h3><ul>{sits}</ul></nav>' if sits else ''}
-    <h2>다른 {group} 덱</h2>
+    <h2>다른 {short} 덱</h2>
     <div class="deck-grid">{same}</div>
   </div>
 </article>
