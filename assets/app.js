@@ -98,8 +98,8 @@
   const favHTML = g => '<button class="fav" type="button" data-fav="' + g.id + '" aria-pressed="false" aria-label="' + g.name + ' 찜하기">' + HEART + '</button>';
   function cardHTML(g) {
     return '<article class="g k-' + g.kind + '"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="' + ICON + '#i-' + g.id + '"/></svg><i>' + KIND_SHORT[g.kind] + '</i></span><a href="/game/' + g.id + '/"><h3>' + g.name + '</h3><p>' + g.one + '</p></a>'
-      + '<div class="gfoot"><span class="gmeta"><b>' + people(g) + '</b><span>' + g.time + '</span><span>' + LEVEL[g.level] + '</span></span>'
-      + (g.nonalc ? '<i class="tag soft">' + (g.kid ? '아이와 함께' : '술 없이 가능') + '</i>' : '') + (g.video && !ALLVID ? '<i class="tag vid">영상</i>' : '') + favHTML(g)
+      + '<div class="gfoot"><span class="gmeta"><b>' + people(g) + '</b><span>' + g.time + '</span><span>' + LEVEL[g.level] + '</span>'
+      + (g.nonalc ? '<i class="tag soft">' + (g.kid ? '아이와 함께' : '술 없이 가능') + '</i>' : '') + (g.video && !ALLVID ? '<i class="tag vid">영상</i>' : '') + '</span>' + favHTML(g)
       + '<button class="add" type="button" data-add="' + g.id + '" aria-label="' + g.name + ' 세트에 담기"></button></div></article>';
   }
 

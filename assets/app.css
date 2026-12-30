@@ -400,8 +400,8 @@ details.board[open] summary{margin-bottom:6px}
 .g a::after{content:"";position:absolute;inset:0;border-radius:16px}
 .g h3{font-size:24px}
 .g p{font-size:14.5px;color:var(--muted)}
-.gfoot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:34px;padding-top:10px;border-top:1px dashed var(--line)}
-.gmeta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13.5px;font-weight:500;color:var(--muted);min-width:0}
+.gfoot{grid-column:1/-1;display:flex;align-items:center;gap:6px;min-height:34px;padding-top:10px;border-top:1px dashed var(--line)}
+.gmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13.5px;font-weight:500;color:var(--muted);min-width:0;flex:1 1 0}
 .gmeta b{font-weight:700;color:var(--ink)}
 .tag{font-style:normal;font-size:12px;font-weight:700;line-height:1.5;border-radius:6px;padding:0 6px;white-space:nowrap}
 .tag.soft{color:var(--felt);box-shadow:inset 0 0 0 1.5px var(--felt)}

@@ -299,7 +299,7 @@ def card(g):
     # 목록 카드: 제목과 한 줄 설명, 아래에 인원·시간·난이도와 담기 버튼. 카드 어디를 눌러도 게임으로 갑니다.
     tags = (('<i class="tag soft">' + ('아이와 함께' if g.get('kid') else '술 없이 가능') + '</i>') if g['nonalc'] else '') + ('<i class="tag vid">영상</i>' if g.get('video') and not ALL_VIDEO else '')
     return (f'<article class="g k-{g["kind"]}">{pae(g)}<a href="/game/{g["id"]}/"><h3>{e(g["name"])}</h3><p>{e(g["one"])}</p></a>'
-            f'<div class="gfoot"><span class="gmeta"><b>{people(g)}</b><span>{e(g["time"])}</span><span>{LEVEL[str(g["level"])]}</span></span>{tags}'
+            f'<div class="gfoot"><span class="gmeta"><b>{people(g)}</b><span>{e(g["time"])}</span><span>{LEVEL[str(g["level"])]}</span>{tags}</span>'
             f'<button class="fav" type="button" data-fav="{g["id"]}" aria-pressed="false" aria-label="{e(g["name"])} 찜하기">{HEART}</button>'
             f'<button class="add" type="button" data-add="{g["id"]}" aria-pressed="false" aria-label="{e(g["name"])} 세트에 담기">담기</button></div></article>')
 
