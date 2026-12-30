@@ -286,6 +286,7 @@
     if (ed) { if (grp === 'mine' && ed.hidden) { $('#mine-text').value = d.items.join('\n'); $('#mine-msg').textContent = ''; } ed.hidden = grp !== 'mine'; }
     if (all) { all.hidden = grp === 'mine'; all.href = '/cards/' + state.deck + '/'; all.textContent = d.name + ' ' + n + '장 모두 보기'; }
     $('#draw-btn').disabled = !n;
+    if ($('#draw-share')) $('#draw-share').hidden = !state.card;
     { const ic = $('#draw-ico use'); if (ic && d.ico) ic.setAttribute('href', window.SULGAME.ICON + '#' + d.ico); }
     $('#draw-deck').textContent = d.name + (state.cardOwn ? ' · 이 게임 전용' : '');
     $('#draw-desc').textContent = n ? d.desc + ' 모두 ' + n + '장.' + (grp === 'mine' ? ' 이 휴대폰에만 저장돼요.' : '') : '한 줄에 한 장씩 적고 "카드 저장"을 누르면 이 덱으로 뽑을 수 있어요. 적은 카드는 이 휴대폰에만 저장돼요.';
@@ -795,6 +796,7 @@
     else if (t.dataset.seasonDeck) { pickDeck(t.dataset.seasonDeck); $('#draw').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
     else if (t.dataset.deckGroup) pickGroup(t.dataset.deckGroup);
     else if (t.id === 'mine-save') saveMine();
+    else if (t.id === 'draw-share') shareCard();
     else if (t.dataset.deck) pickDeck(t.dataset.deck);
     else if (t.id === 'draw-btn') renderDraw(true, true);
     else if (t.id === 'prev' || t.id === 'next') $('#rules').scrollBy({ left: (t.id === 'next' ? 1 : -1) * 222, behavior: 'smooth' });
@@ -876,6 +878,17 @@
     chantTimer = setTimeout(() => { if (chantOn && !started) { chantMode = 'beat'; try { synth.cancel(); } catch (e) { /* 무시 */ } beatOnly('이 브라우저에서는 음성이 나오지 않아 박자만 들려 드려요.'); } }, 1800);
   }
   try { window.speechSynthesis && window.speechSynthesis.getVoices(); } catch (e) { /* 음성 목록을 미리 불러 둡니다 */ }
+
+  // 뽑은 카드 보내기: 단톡방에 벌칙을 그대로 붙일 수 있게 덱 이름, 카드 내용, 그 덱의 주소를 보냅니다.
+  function shareCard() {
+    if (!state.card) return;
+    const d = DECKS[state.deck], link = SITE + (d.group === 'mine' ? 'cards/' : 'cards/' + state.deck + '/');
+    const data = { title: d.name + ' · 술껨', text: '[술껨 ' + d.name + '] ' + state.card, url: link };
+    track('share_card', { deck: state.deck });
+    if (navigator.share) { navigator.share(data).catch(() => {}); return; }
+    const no = () => toast('복사하지 못했어요. 카드를 길게 눌러 복사해 주세요.');
+    try { navigator.clipboard.writeText(data.text + '\n' + link).then(() => toast('카드를 복사했어요. 단톡방에 붙여 넣어 보세요.'), no); } catch (e) { no(); }
+  }
 
   // 공유하기: 휴대폰의 공유 창을 띄우고, 없으면 주소를 복사합니다.
   function shareGame(btn) {

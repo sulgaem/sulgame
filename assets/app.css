@@ -126,7 +126,7 @@ html.big body{zoom:1.14}
 .deck-row{display:flex;flex-wrap:wrap;gap:8px}
 .deck em{font-style:normal;font-size:11px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--gold);color:var(--on-gold);vertical-align:1px}
 .chip.deck-more{border-style:dashed;color:var(--muted)}
-.deck,.mine-save{background:transparent;border:0;box-shadow:inset 0 0 0 2px rgb(243 247 241/.5);border-radius:999px;padding:7px 15px;font-weight:600;color:var(--on-felt)}
+.deck,.mine-save,.draw-share{background:transparent;border:0;box-shadow:inset 0 0 0 2px rgb(243 247 241/.5);border-radius:999px;padding:7px 15px;font-weight:600;color:var(--on-felt)}
 .deck[aria-pressed="true"]{background:var(--on-felt);color:var(--felt);box-shadow:none}
 .result{min-height:230px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(2deg)}
 .result{position:relative}
@@ -618,6 +618,7 @@ body[data-page="shorts"] .tray,body[data-page="shorts"] .fresh{display:none}
 .p-who i{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--red-text);margin-top:3px}
 .p-sub{font-size:19px;font-weight:700;margin:0 0 12px}
 .p-card{background:var(--card);color:var(--card-ink);border:6px solid var(--red);border-radius:22px;padding:28px 22px 34px;text-align:center;box-shadow:0 14px 26px rgb(0 0 0/.16)}
+.p-ico{display:block;width:64px;height:64px;margin:-6px auto 10px}
 .p-card span{display:block;font:400 22px/1.2 var(--display);color:#C62222;margin-bottom:16px}.p-card b{display:block;font-size:30px;line-height:1.35;font-weight:700}
 .p-course,.p-rank{list-style:none;margin:16px 0 4px;padding:0;display:grid;gap:10px;counter-reset:c}
 .p-course li,.p-rank li{counter-increment:c;display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}

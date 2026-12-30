@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="1e4296ac58">
+<html lang="ko" data-build="8a4f6d0e30">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/plex-400-korean.6ccd5a99.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bhs-korean.aa985dc2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=48c294af">
-<link rel="stylesheet" href="/assets/app.css?v=3cdf2d3d">
+<link rel="stylesheet" href="/assets/app.css?v=afde2ebd">
 </head>
 <body data-page="game" data-game="image">
 <header class="top">
@@ -172,7 +172,7 @@
         <textarea id="mine-text" rows="5" maxlength="2600" placeholder="한 줄에 한 장씩 적어요&#10;다음 모임 총무 맡기&#10;단톡방 이름 정하기" aria-label="내 벌칙 카드, 한 줄에 한 장"></textarea>
         <div class="mine-acts"><button class="mine-save" type="button" id="mine-save">카드 저장</button><span id="mine-msg" role="status"></span></div>
       </div>
-      <div class="draw-acts"><button class="btn" type="button" id="draw-btn">한 장 뽑기</button><a class="draw-all" id="draw-all" href="/cards/">카드 모두 보기</a></div>
+      <div class="draw-acts"><button class="btn" type="button" id="draw-btn">한 장 뽑기</button><button class="draw-share" type="button" id="draw-share">카드 보내기</button><a class="draw-all" id="draw-all" href="/cards/">카드 모두 보기</a></div>
     </div>
     <div class="hw result" id="result" aria-live="polite">
       <svg class="draw-ico" id="draw-ico" viewBox="0 0 48 48" aria-hidden="true"><use href=""/></svg>
@@ -227,6 +227,6 @@
 </div>
 <script>window.SULGAME_GAME={"id":"image","name":"이미지 게임","one":"\"가장 ~할 것 같은 사람\"을 동시에 지목","sit":["campus","friends","work","couples"],"min":4,"max":99,"gen":"peer","level":1,"nonalc":false,"time":"5분","cards":["차례인 사람이 \"가장 먼저 결혼할 것 같은 사람\"처럼 질문을 던져요.","하나, 둘, 셋에 모두 동시에 한 사람을 가리켜요.","가장 많이 지목받은 사람이 걸려요.","걸린 사람이 다음 질문을 내요."],"variant":"상처가 될 질문은 피하고 칭찬형 질문을 섞으면 분위기가 좋아요.","ex":["\"가장 먼저 결혼할 것 같은 사람? 하나 둘 셋!\"","손가락 네 개가 한 사람에게 모여요.","가장 많이 지목받은 그 사람이 걸려요."],"var":[{"q":"가장 많이 지목받은 사람이 여럿이라면?","a":"동률인 사람 모두 걸려요."},{"q":"자기 자신을 가리켰다면?","a":"인정하지 않아요. 다시 가리켜요."}],"modes":{"mild":"칭찬 질문만 내요. 예: \"가장 믿음직한 사람\".","comic":"걸린 사람은 왜 자기가 뽑혔을지 직접 추측해서 말해요.","flirt":"설레는 질문만 내요. 예: \"첫인상이 가장 좋았던 사람\"."},"kind":"talk","tool":{"type":"deck","label":"질문 카드","help":"질문이 안 떠오를 때 한 장씩 넘겨 읽어요. 맛을 바꾸면 질문 묶음도 바뀌어요.","items":["가장 먼저 결혼할 것 같은 사람","무인도에서 끝까지 살아남을 것 같은 사람","복권에 당첨돼도 티를 안 낼 것 같은 사람","학창 시절 반장이었을 것 같은 사람","가장 늦게까지 놀 것 같은 사람","길을 가장 잘 잃을 것 같은 사람","가장 먼저 사장님이 될 것 같은 사람","몰래 일기를 쓸 것 같은 사람","약속에 가장 늦을 것 같은 사람","귀신을 가장 무서워할 것 같은 사람","예능에 나가면 가장 웃길 것 같은 사람","택배가 가장 많이 올 것 같은 사람","방이 가장 깨끗할 것 같은 사람","아침에 가장 못 일어날 것 같은 사람","눈물이 가장 많을 것 같은 사람","거짓말을 가장 못할 것 같은 사람","여행 계획을 분 단위로 짤 것 같은 사람","10년 뒤에도 그대로일 것 같은 사람"],"byMode":{"mild":["가장 믿음직한 사람","가장 잘 웃는 사람","요리를 가장 잘할 것 같은 사람","고민을 가장 잘 들어 줄 것 같은 사람","가장 성실한 사람","선물을 가장 잘 고를 것 같은 사람","가장 유머 있는 사람","정리를 가장 잘할 것 같은 사람","가장 먼저 꿈을 이룰 것 같은 사람","아이들이 가장 좋아할 것 같은 사람","길을 가장 잘 찾을 것 같은 사람","약속을 가장 잘 지킬 것 같은 사람","가장 따뜻한 말을 잘하는 사람","가장 부지런한 사람","사진을 가장 잘 찍어 줄 것 같은 사람","모임을 가장 잘 챙기는 사람"],"flirt":["첫인상이 가장 좋았던 사람","연애하면 가장 다정할 것 같은 사람","고백을 가장 많이 받아 봤을 것 같은 사람","연애편지를 가장 잘 쓸 것 같은 사람","짝사랑을 가장 오래 할 것 같은 사람","기념일을 가장 잘 챙길 것 같은 사람","목소리가 가장 설레는 사람","질투를 가장 귀엽게 할 것 같은 사람","데이트 코스를 가장 잘 짤 것 같은 사람","눈웃음이 가장 예쁜 사람","연인에게 가장 잘해 줄 것 같은 사람","소개팅에 나가면 가장 인기 있을 것 같은 사람","손 편지를 가장 잘 쓸 것 같은 사람","가장 로맨틱한 고백을 할 것 같은 사람","연인의 말을 가장 잘 들어 줄 것 같은 사람","첫 데이트에서 가장 긴장할 것 같은 사람"],"comic":["좀비가 나타나면 가장 먼저 물릴 것 같은 사람","외계인에게 지구 대표로 보내고 싶은 사람","전생에 장군이었을 것 같은 사람","혼자 있을 때 가장 이상한 춤을 출 것 같은 사람","냉장고에 유통 기한 지난 음식이 가장 많을 것 같은 사람","무인도에서 가장 먼저 포기할 것 같은 사람","복권에 당첨되면 다음 날 회사에 안 나올 것 같은 사람","잠꼬대를 가장 크게 할 것 같은 사람","놀이 기구에서 가장 크게 소리 지를 것 같은 사람","요리하다 주방을 가장 어지럽힐 것 같은 사람","알람을 열 개 맞추고도 못 일어날 것 같은 사람","길에서 연예인으로 오해받을 것 같은 사람","택배 상자를 가장 오래 쌓아 둘 것 같은 사람","노래방에서 마이크를 절대 안 놓을 것 같은 사람","자기 농담에 가장 먼저 웃을 것 같은 사람","비밀번호를 가장 자주 까먹을 것 같은 사람"]}},"talk":[{"who":"A","say":"\"가장 늦잠 잘 것 같은 사람은? 하나, 둘, 셋!\""},{"who":"A, B, D","say":"동시에 C를 가리켜요."},{"who":"C","say":"B를 가리켜요. \"어, 나야?\""},{"who":"모두","say":"\"세 표! C 걸렸다.\""},{"who":"C","say":"\"다음 질문은 내가. 가장 먼저 사장님이 될 것 같은 사람은?\""}],"pens":{"standard":"가장 많이 지목받은 사람이 한 잔.","mild":"가장 많이 지목받은 사람이 벌칙 카드 한 장.","comic":"걸린 사람은 왜 자기가 뽑혔을지 직접 추측해서 말해요.","flirt":"걸린 사람은 자기를 지목한 사람 중 한 명과 건배해요."},"poll":{"q":"지목한 이유를 말해 주나요?","a":"한 명씩 이유를 말해 준다","b":"이유는 비밀로 한다"},"penalties":["왜 뽑혔을지 직접 추측해서 말하기","다음 질문 내기","자기를 지목한 사람에게 한마디 하기","뽑힌 소감을 수상 소감처럼 말하기","다음 판은 두 손으로 두 명 지목하기","지목한 사람 중 한 명 칭찬하기"],"play":"deck","video":"/video/image.mp4?v=7","poster":"/video/image.jpg?v=7","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["hunminjeongeum","liar"]};</script>
 <script src="/assets/data.js?v=bbcc19bf"></script>
-<script src="/assets/app.js?v=a2fb8646"></script>
+<script src="/assets/app.js?v=ac6fc8ca"></script>
 </body>
 </html>
