@@ -119,9 +119,11 @@
     const sit = SITS.find(s => s.id === state.sit);
     const q = state.q.trim();
     $('#count').textContent = q ? '모든 자리에서 찾은 게임 ' + list.length + '개' : sit.name + ' 게임 ' + list.length + '개';
-    // 첫 화면이 길어지지 않게 여덟 개만 먼저 보여 주고, 찾기나 조건을 쓸 때는 전부 보여 줍니다.
+    // 첫 화면이 길어지지 않게 여덟 개쯤만 먼저 보여 주고, 찾기나 조건을 쓸 때는 전부 보여 줍니다.
+    // 마지막 줄이 비지 않게 한 줄에 들어가는 칸 수의 배수로 맞춥니다(세 칸이면 아홉 개).
+    const cols = Math.max(1, getComputedStyle($('#grid')).gridTemplateColumns.split(' ').filter(Boolean).length), first = Math.ceil(8 / cols) * cols;
     const key = state.sit; if (renderList.key !== key) { renderList.key = key; renderList.all = false; }
-    const cut = !q && !used && !renderList.all && list.length > 10 ? 8 : list.length;
+    const cut = !q && !used && !renderList.all && list.length > first + 2 ? first : list.length;
     $('#grid').innerHTML = list.length ? list.slice(0, cut).map(cardHTML).join('') + (cut < list.length ? '<button class="morebtn" type="button" id="more">' + sit.name + ' 게임 ' + (list.length - cut) + '개 더 보기</button>' : '')
       : '<div class="empty">' + (q ? '찾는 게임이 아직 없어요. 초성(ㅂㄴ)이나 "2명", "술 없이" 같은 조건으로도 찾을 수 있어요.' : '조건에 맞는 게임이 아직 없어요.') + '<button type="button" id="reset">' + (q ? '검색 지우기' : '필터 모두 풀기') + '</button></div>';
     renderTray();
@@ -817,6 +819,8 @@
     if (!seen) openIntro(true);
   }
   { const ds = $('#draw') && $('#draw').dataset.start; if (ds && DECKS[ds]) state.deck = ds; }   // 덱 페이지에서는 그 덱으로 시작
+  // 왼쪽 메뉴에서 지금 보는 페이지를 표시합니다.
+  document.querySelectorAll('.lnb a').forEach(a => { if (a.getAttribute('href') === location.pathname) a.setAttribute('aria-current', 'page'); });
   renderDraw(false);
   renderTray();
   paintBoard();

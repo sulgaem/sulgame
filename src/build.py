@@ -159,6 +159,15 @@ FLOATIES = '<div class="floaties" aria-hidden="true">' + ''.join(
         (_CARD, 71, 5, 50, 50, 28, -8, 8, .85), (_GLASS, 93, 62, 50, 50, 42, 10, 9, .7), (_SPARK, 88, 38, 50, 50, 22, 0, 7, .85),
         (_CARD, 5, 70, 50, 50, 30, 14, 10, .8))) + '</div>'
 
+# 넓은 화면(1240px 이상)에서만 보이는 왼쪽 메뉴. 좁은 화면에서는 위쪽 메뉴와 아래 탭이 그 일을 합니다.
+SIDE = ('<aside class="lnb"><div class="lnb-in"><nav aria-label="전체 메뉴">'
+        '<ul class="lnb-main"><li><a href="/#games">게임 찾기</a></li><li><a href="/shorts/">20초 영상</a></li><li><a href="/play/">진행 모드</a></li>'
+        '<li><a href="/cards/">벌칙 카드</a></li><li><a href="/tools/">미니게임</a></li><li><a href="/stamps/">도장판</a></li></ul>'
+        '<p class="lnb-h">자리로 찾기</p><ul class="lnb-list">' + ''.join(f'<li><a href="/for/{x["id"]}/">{x["name"]}</a></li>' for x in SITS) + '</ul>'
+        '<p class="lnb-h">인원으로 찾기</p><ul class="lnb-chips">' + ''.join(f'<li><a href="/guide/{x["id"]}/">{x["short"]}</a></li>' for x in D['GUIDES'] if x['group'] == 'people') + '</ul>'
+        '<p class="lnb-h">상황으로 찾기</p><ul class="lnb-chips">' + ''.join(f'<li><a href="/guide/{x["id"]}/">{x["short"]}</a></li>' for x in D['GUIDES'] if x['group'] == 'topic') + '</ul>'
+        '</nav></div></aside>\n')
+
 HEADER = f'''<header class="top">
   <div class="wrap">
     <a class="logo" href="/">{LOGO_MARK}술껨</a>
@@ -166,7 +175,7 @@ HEADER = f'''<header class="top">
     <div class="top-right">{INTRO_BUTTON}<button class="gear" type="button" id="install-open" data-install="1" aria-label="앱 설치" title="앱으로 설치" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5 V13.5 M9.2 11 L12 13.8 L14.8 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17.6 H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="gear big" type="button" id="big" aria-pressed="false" aria-label="큰 글씨" title="큰 글씨"><span aria-hidden="true">가<sup>+</sup></span></button><a class="gear" href="/settings/" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3.9a7.6 7.6 0 0 0-2.6-1.5L14.1 2.5H9.9l-.4 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-.9-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4.2l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3.9 2-3.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a></div>
   </div>
 </header>
-'''
+{SIDE}'''
 
 DRAW = '''<section class="draw" id="draw">
   <div class="wrap">
@@ -429,6 +438,7 @@ def home():
       <p class="kind-help">종류를 누르면 그 종류의 게임이 한 줄 설명과 함께 펼쳐져요.</p>
       <div class="kgrid">{kind_groups}</div>
     </nav>
+    {guide_nav()}
   </div>
 </section>
 </main>
@@ -735,6 +745,7 @@ def sit_page(sit):
       <h3>다른 자리의 게임</h3>
       <ul>{others}</ul>
     </nav>
+    {guide_nav()}
   </div>
 </section>
 </main>
@@ -746,6 +757,65 @@ def sit_page(sit):
 DECK_GROUPS = (('taste', '맛으로 고르기', '게임에서 고른 맛과 같은 덱을 뽑아요.'), ('sit', '자리에 맞춰', '누구와 하느냐에 맞춘 미션이에요.'), ('day', '특별한 날', '명절과 기념일에 꺼내는 미션이에요. 그 시기가 되면 뽑기 화면 맨 앞에 나와요.'))
 DECK_KIND = {'taste': ('맛별 벌칙', '맛'), 'sit': ('자리별 미션', '자리'), 'day': ('특별한 날 미션', '특별한 날')}
 CARD_TOTAL = sum(len(d['items']) for d in DECKS.values())
+
+
+GUIDES = D['GUIDES']
+
+
+def guide_games(x):
+    # 이 안내의 조건에 맞는 게임 전체
+    def ok(g):
+        if 'n' in x and not (g['min'] <= x['n'][0] and g['max'] >= x['n'][1]): return False
+        if x.get('nonalc') and not g.get('nonalc'): return False
+        if 'level' in x and g['level'] != x['level']: return False
+        if 'time' in x and g['time'] != x['time']: return False
+        return True
+    return [g for g in GAMES if ok(g)]
+
+
+def guide_nav(skip=None):
+    def links(group): return ''.join(f'<li><a href="/guide/{x["id"]}/">{x["short"]}</a></li>' for x in GUIDES if x['group'] == group and x['id'] != skip)
+    return f'''<nav class="allgames" aria-label="인원과 상황으로 찾기">
+      <h3>인원으로 찾기</h3>
+      <ul>{links('people')}</ul>
+    </nav>
+    <nav class="allgames" aria-label="상황으로 찾기">
+      <h3>상황으로 찾기</h3>
+      <ul>{links('topic')}</ul>
+    </nav>'''
+
+
+def guide_page(x):
+    by = {g['id']: g for g in GAMES}; games = guide_games(x); picked = [i for i, _ in x['picks']]
+    # 인원 제한이 뚜렷한 게임을 앞에 두고 18개까지만 보여 줍니다. 나머지는 게임 찾기에서 좁혀 보게 합니다.
+    rest = sorted((g for g in games if g['id'] not in picked), key=lambda g: g['max'])[:18]; more = len(games) - len(picked) - len(rest)
+    picks = ''.join(f'<li><a href="/game/{i}/">{pic_of(by[i])}<b>{e(by[i]["name"])}</b><em>{people(by[i])} · {e(by[i]["time"])}</em><span>{e(why)}</span></a></li>' for i, why in x['picks'])
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'ItemList', 'name': x['h1'], 'numberOfItems': len(x['picks']),
+                     'itemListElement': [{'@type': 'ListItem', 'position': n + 1, 'name': by[i]['name'], 'url': f'{SITE}/game/{i}/'} for n, (i, _) in enumerate(x['picks'])]}, ensure_ascii=False)
+    desc = f'{x["lead"]} 추천 {len(x["picks"])}개와 조건에 맞는 게임 {len(games)}개를 20초 영상과 규칙 카드로 배워요.'
+    return head(f'{x["title"]} · 술껨', desc, f'/guide/{x["id"]}/', extra=f'<script type="application/ld+json">{ld}</script>\n') + f'''<body data-page="list">
+{HEADER}<main>
+<section class="games">
+  <div class="wrap">
+    <a class="back" href="/">← 술껨 첫 화면</a>
+    <h1>{x["h1"]}</h1>
+    <p class="lead">{x["lead"]}</p>
+    <h2 class="guide-h">먼저 해 볼 게임 {len(x["picks"])}개</h2>
+    <ol class="picks">{picks}</ol>
+    <p class="guide-go"><a class="btn" href="/play/?g={",".join(picked[:5])}">이 순서로 진행 모드 시작</a><a class="btn line" href="#draw">벌칙 카드 뽑기</a></p>
+    {f'<h2 class="guide-h">조건에 맞는 다른 게임</h2><div class="grid">{"".join(card(g) for g in rest)}</div>' if rest else ''}
+    {f'<p class="guide-more">조건에 맞는 게임이 {more}개 더 있어요. <a href="/#games">게임 찾기에서 인원과 종류로 좁혀 보기</a></p>' if more > 0 else ''}
+    {guide_nav(x['id'])}
+    <nav class="allgames" aria-label="자리별 게임">
+      <h3>자리로 찾기</h3>
+      <ul>{''.join(f'<li><a href="/for/{s["id"]}/">{s["name"]}</a></li>' for s in SITS)}</ul>
+    </nav>
+  </div>
+</section>
+</main>
+{DRAW}{footer()}{TRAY}{INTRO_HTML}{scripts()}</body>
+</html>
+'''
 
 
 def deck_tiles(keys):
@@ -1118,6 +1188,7 @@ def main():
     write('shorts/index.html', shorts_page())
     write('play/index.html', play_page())
     write('stamps/index.html', stamps_page())
+    for x in GUIDES: write(f'guide/{x["id"]}/index.html', guide_page(x))
     write('cards/index.html', cards_index())
     for k in DECKS: write(f'cards/{k}/index.html', cards_page(k))
     write('settings/index.html', settings_page())
@@ -1143,7 +1214,7 @@ def main():
     version = hashlib.sha1(''.join(assets + [stamp('index.html')] + [stamp(f'game/{g["id"]}/index.html') for g in GAMES]).encode()).hexdigest()[:10]
     sw = (ROOT / 'src' / 'sw.js').read_text(encoding='utf-8')
     write('sw.js', sw.replace('__VERSION__', version).replace('__PAGES__', json.dumps(pages)).replace('__ASSETS__', json.dumps(assets)))
-    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + ['/cards/'] + [f'/cards/{k}/' for k in DECKS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/tools/', '/shorts/', '/play/', '/stamps/', '/settings/', '/about/', '/terms/', '/privacy/']
+    paths = ['/'] + [f'/for/{s["id"]}/' for s in SITS] + [f'/guide/{x["id"]}/' for x in GUIDES] + ['/cards/'] + [f'/cards/{k}/' for k in DECKS] + [f'/game/{g["id"]}/' for g in GAMES] + ['/tools/', '/shorts/', '/play/', '/stamps/', '/settings/', '/about/', '/terms/', '/privacy/']
     urls = ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in paths)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
