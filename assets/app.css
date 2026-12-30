@@ -294,6 +294,13 @@ dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 .pairs dd{margin:0}
 .timer-time{font:400 64px/1 var(--display);text-align:center;margin:8px 0 4px;font-variant-numeric:tabular-nums}
 .timer.done .timer-time{color:var(--red-text)}
+.stopw.run .timer-time{color:var(--muted);letter-spacing:.04em}
+.stopw .stopw-log{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.stopw-log:empty{display:none}
+.stopw-log li{display:flex;align-items:baseline;gap:6px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;font-variant-numeric:tabular-nums;background:var(--surface)}
+.stopw-log li i{margin-left:auto;font-style:normal;font-weight:700;color:var(--muted)}
+.stopw-log li.far{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--surface))}
+.stopw-log li.far i{color:var(--red-text)}
 .brow{display:grid;grid-template-columns:minmax(0,1fr) 34px 48px auto;gap:8px;align-items:center;margin-top:8px}
 .brow b{text-align:center;font:400 26px/1 var(--display)}
 .brow.lead b{color:var(--red-text)}

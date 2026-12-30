@@ -561,6 +561,16 @@ def game(g):
           <div class="tool-nav"><button class="tbtn main" type="button" data-timer="go" id="timer-go">시작</button><button class="tbtn" type="button" data-timer="reset">처음으로</button></div>
         </div>
 '''
+    if g.get('stop'):
+        st = g['stop']
+        timer_html += f'''        <div class="note timer stopw" id="stopw" data-sec="{st["sec"]}">
+          <h3>초 맞히기 · {e(st["label"])}</h3>
+          <p class="timer-time" id="stopw-time" aria-live="polite">0.00</p>
+          <p class="beat-help" id="stopw-msg">"시작"을 누르면 숫자가 가려져요. {st["sec"]}초가 됐다 싶을 때 멈춰요.</p>
+          <div class="tool-nav"><button class="tbtn main" type="button" data-stopw="go" id="stopw-go">시작</button><button class="tbtn" type="button" data-stopw="reset">기록 지우기</button></div>
+          <ol class="stopw-log" id="stopw-log" aria-label="이번 판 기록"></ol>
+        </div>
+'''
     modes = g.get('modes', {}); base_mode = 'mild' if g.get('kid') else 'standard'
     mode_btns = ''.join(
         f'<button class="chip" type="button" data-mode="{m}" aria-pressed="{"true" if m == base_mode else "false"}">{MODE_LABELS[m]}</button>'

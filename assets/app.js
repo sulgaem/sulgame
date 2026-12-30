@@ -666,6 +666,26 @@
     }
     paintTimer();
   }
+  // 초 맞히기: 시작을 누르면 숫자를 가리고, 멈추면 기록과 목표와의 차이를 보여 줍니다. 기록은 이 화면에만 쌓입니다.
+  const sw = { t0: 0, log: [] };
+  function paintStop() {
+    const box = $('#stopw'), sec = +box.dataset.sec, run = !!sw.t0, last = sw.log[sw.log.length - 1];
+    $('#stopw-time').textContent = run ? '?.??' : last ? last.toFixed(2) : '0.00';
+    $('#stopw-go').textContent = run ? '멈춰!' : sw.log.length ? '다음 사람 시작' : '시작';
+    box.classList.toggle('run', run);
+    let far = -1;
+    if (sw.log.length > 1) sw.log.forEach((t, i) => { if (far < 0 || Math.abs(t - sec) > Math.abs(sw.log[far] - sec)) far = i; });
+    $('#stopw-msg').textContent = run ? '속으로 세요. ' + sec + '초가 됐다 싶을 때 멈춰요.'
+      : last ? sec + '초와 ' + Math.abs(last - sec).toFixed(2) + '초 차이예요.' + (far >= 0 ? ' 지금까지 가장 먼 기록은 ' + (far + 1) + '번째예요.' : ' 휴대폰을 다음 사람에게 넘겨요.')
+      : '"시작"을 누르면 숫자가 가려져요. ' + sec + '초가 됐다 싶을 때 멈춰요.';
+    $('#stopw-log').innerHTML = sw.log.map((t, i) => '<li' + (i === far ? ' class="far"' : '') + '><b>' + (i + 1) + '번째</b> ' + t.toFixed(2) + '초 <i>' + (t >= sec ? '+' : '−') + Math.abs(t - sec).toFixed(2) + '</i></li>').join('');
+  }
+  function stopAct(a) {
+    if (a === 'reset') { sw.t0 = 0; sw.log = []; }
+    else if (sw.t0) { sw.log.push(Math.min(99.99, (performance.now() - sw.t0) / 1000)); sw.t0 = 0; if (sw.log.length > 12) sw.log.shift(); }
+    else sw.t0 = performance.now();
+    paintStop();
+  }
   // 걸린 횟수판: 누가 몇 번 걸렸는지 이 기기에만 적어 둡니다. 게임을 옮겨 다녀도 이어집니다.
   const board = { n: 4, names: [], counts: [] };
   try { const b = JSON.parse(localStorage.getItem('sulgame-board') || 'null'); if (b && b.n >= 2 && b.n <= 12) { board.n = b.n; board.names = (b.names || []).slice(0, 12).map(x => (x == null ? '' : String(x))); board.counts = (b.counts || []).slice(0, 12).map(x => Math.max(0, x | 0)); } } catch (e) { /* 무시 */ }
@@ -797,6 +817,7 @@
     else if (t.id === 'reset') { state.size = 'all'; state.gen = 'all'; state.kind = 'all'; state.nonalc = false; state.q = ''; $('#q').value = ''; save(); renderList(); }
     else if (t.dataset.cut) seekCut(+t.dataset.cut, !!t.dataset.scroll);
     else if (t.dataset.timer && current && current.timer) timerAct(t.dataset.timer);
+    else if (t.dataset.stopw && $('#stopw')) stopAct(t.dataset.stopw);
     else if (t.dataset.board) boardAct(t.dataset.board);
     else if (t.id === 'pen-again') { $('#pen-card').hidden = true; $('#pen-next').hidden = true; $('#rules').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     else if (t.id === 'set-run' && pageSet.length) location.href = '/game/' + pageSet[0].id + '/?c=' + pageSet.map(g => g.id).join(',') + '&i=0';
