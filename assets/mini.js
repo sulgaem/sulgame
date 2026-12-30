@@ -211,8 +211,61 @@
     redraw = null; if (!editing) shuffle(); draw();
   }
 
+  /* ---------- 당번 정하기 ---------- */
+  // 사람과 할 일을 적으면 섞어서 나눠 줍니다. 할 일이 사람보다 적으면 남는 사람은 쉬고, 많으면 돌아가며 하나씩 더 맡습니다. 적은 내용은 이 휴대폰에만 남습니다.
+  const CHORES = ['설거지', '청소기 돌리기', '걸레질', '화장실 청소', '분리수거', '빨래 개기', '창문 닦기', '상 차리기', '신발장 정리', '먼지 털기', '쓰레기 버리기'];
+  const REST = '쉬기';
+  const dutyClean = (t, n) => String(t).split('\n').map(x => x.trim().slice(0, n)).filter(Boolean).slice(0, 12);
+  function duty() {
+    let people = [], tasks = [];
+    try { const v = JSON.parse(get('sulgame-duty', '{}')); if (v && Array.isArray(v.people) && Array.isArray(v.tasks)) { people = dutyClean(v.people.join('\n'), 8); tasks = dutyClean(v.tasks.join('\n'), 14); } } catch (e) { people = []; tasks = []; }
+    let editing = people.length < 2 || !tasks.length, dp = (people.length ? people : ['엄마', '아빠', '첫째', '둘째']).join('\n'), dt = (tasks.length ? tasks : ['설거지']).join('\n'), msg = '', deal = [], shown = [], last = -1;
+    const share = () => {   // 사람마다 맡을 일 목록
+      const order = mix(people.map((_, i) => i)), got = people.map(() => []);
+      mix(tasks).forEach((t, k) => got[order[k % people.length]].push(t));
+      deal = got.map(g => g.length ? g.join(', ') : REST); shown = []; last = -1;
+    };
+    const draw = () => {
+      if (editing) {
+        stage.innerHTML = '<h2>당번 정하기</h2><p class="mini-lead">설거지 당번, 대청소 역할, 심부름. 사람과 할 일을 한 줄에 하나씩 적으면 섞어서 나눠 드려요.</p>'
+          + '<div class="modes"><button class="chip" type="button" data-m="duty-one">한 명만 걸리기</button><button class="chip" type="button" data-m="duty-rest">한 명만 쉬기</button><button class="chip" type="button" data-m="duty-all">모두 하나씩</button></div>'
+          + '<div class="duty-cols"><label><span>사람</span><textarea class="env-edit duty-edit" id="duty-people" rows="6" maxlength="120" aria-label="사람, 한 줄에 한 명씩">' + esc(dp) + '</textarea></label>'
+          + '<label><span>할 일</span><textarea class="env-edit duty-edit" id="duty-tasks" rows="6" maxlength="200" aria-label="할 일, 한 줄에 하나씩">' + esc(dt) + '</textarea></label></div>'
+          + '<p class="mini-lead env-msg" id="duty-msg" aria-live="polite">' + esc(msg || '할 일이 사람보다 적으면 남는 사람은 쉬어요. 많으면 돌아가며 하나씩 더 맡아요.') + '</p>'
+          + '<button class="btn p-wide" type="button" data-m="duty-start">섞어서 정하기</button>';
+        return;
+      }
+      const left = people.length - shown.length;
+      stage.innerHTML = '<h2>당번 정하기</h2><p class="mini-lead">' + (left ? '자기 이름을 눌러 확인해요. 남은 사람 ' + left + '명.' : '모두 정해졌어요. 바꾸기 없기!') + '</p>'
+        + '<p class="mini-result" id="duty-out" aria-live="polite">' + (last >= 0 ? esc(people[last] + ' · ' + deal[last]) : '&nbsp;') + '</p>'
+        + '<div class="duty-list">' + people.map((n, i) => shown.includes(i)
+          ? '<div class="duty open' + (deal[i] === REST ? ' rest' : '') + (i === last ? ' now' : '') + '"><b>' + esc(n) + '</b><span>' + esc(deal[i]) + '</span></div>'
+          : '<button class="duty" type="button" data-m="duty-' + i + '" aria-label="' + esc(n) + ' 확인하기"><b>' + esc(n) + '</b><span>눌러서 확인</span></button>').join('') + '</div>'
+        + '<div class="actions">' + (left ? '<button class="btn line" type="button" data-m="duty-show">한 번에 보기</button>' : '') + '<button class="btn line" type="button" data-m="duty-again">다시 정하기</button><button class="btn line" type="button" data-m="duty-edit">고치기</button></div>';
+    };
+    const read = () => { const a = document.getElementById('duty-people'), b = document.getElementById('duty-tasks'); if (a) dp = a.value; if (b) dt = b.value; };
+    act = a => {
+      if (a === 'duty-one' || a === 'duty-rest' || a === 'duty-all') {
+        read(); const n = Math.max(2, dutyClean(dp, 8).length);
+        dt = (a === 'duty-one' ? ['설거지'] : CHORES.slice(0, a === 'duty-rest' ? n - 1 : n)).join('\n'); msg = ''; draw();
+      }
+      else if (a === 'duty-start') {
+        read(); const pl = dutyClean(dp, 8), tl = dutyClean(dt, 14);
+        if (pl.length < 2) { msg = '사람은 두 명부터예요. 한 줄에 한 명씩 적어 주세요.'; draw(); return; }
+        if (!tl.length) { msg = '할 일을 하나는 적어 주세요.'; draw(); return; }
+        people = pl; tasks = tl; msg = ''; try { localStorage.setItem('sulgame-duty', JSON.stringify({ people: people, tasks: tasks })); } catch (e) { /* 저장하지 못해도 이번 판은 됩니다 */ }
+        editing = false; share(); draw(); beep(660, .1, 'triangle', .12); if (SUL.track) SUL.track('mini_play', { mini: 'duty' });
+      }
+      else if (a === 'duty-again') { share(); draw(); beep(520, .08, 'triangle', .1); }
+      else if (a === 'duty-edit') { editing = true; dp = people.join('\n'); dt = tasks.join('\n'); draw(); }
+      else if (a === 'duty-show') { shown = people.map((_, i) => i); last = -1; draw(); beep(880, .14, 'triangle', .15); }
+      else if (/^duty-\d+$/.test(a)) { const i = +a.slice(5); if (i < people.length && !shown.includes(i)) { shown.push(i); last = i; draw(); if (deal[i] === REST) beep(880, .14, 'triangle', .15); else { beep(300, .25, 'sawtooth', .16, 120); buzz([120, 50, 160]); } } }
+    };
+    redraw = null; if (!editing) share(); draw();
+  }
+
   let act = () => {}, redraw = null, lad = () => {};
-  const GAMES = { bomb: bomb, finger: finger, wheel: wheel, dice: dice, ladder: ladder, envelope: envelope };
+  const GAMES = { bomb: bomb, finger: finger, wheel: wheel, dice: dice, ladder: ladder, envelope: envelope, duty: duty };
   function open(k) { if (!GAMES[k]) return; stop(); stop = () => {}; redraw = null; kind = k; box.hidden = false; box.dataset.kind = k; box.classList.remove('boom', 'ticking'); document.body.classList.add('mini-on'); GAMES[k](); hold(true); box.scrollTop = 0; if (location.hash !== '#' + k) history.replaceState(null, '', '#' + k); }
   function close() { stop(); stop = () => {}; kind = ''; box.hidden = true; box.classList.remove('boom', 'ticking'); document.body.classList.remove('mini-on'); stage.innerHTML = ''; hold(false); history.replaceState(null, '', location.pathname); }
   document.addEventListener('click', e => {

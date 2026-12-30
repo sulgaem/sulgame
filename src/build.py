@@ -1009,7 +1009,8 @@ MINI_LIST = (('bomb', 't-bomb', '폭탄 돌리기', '언제 터질지 모르는 
              ('wheel', 't-wheel', '룰렛', '이름이나 벌칙을 돌려서 정해요.'),
              ('ladder', 't-ladder', '사다리 타기', '이름을 누르면 사다리를 타고 내려가요.'),
              ('dice', 't-dice', '주사위와 동전', '주사위를 굴리고 동전을 던져요.'),
-             ('envelope', 't-envelope', '봉투 뽑기', '봉투에 세뱃돈이나 미션을 넣고 하나씩 골라 열어요.'))
+             ('envelope', 't-envelope', '봉투 뽑기', '봉투에 세뱃돈이나 미션을 넣고 하나씩 골라 열어요.'),
+             ('duty', 't-duty', '당번 정하기', '설거지 당번, 대청소 역할을 섞어서 나눠요. 한 명만 쉬기도 돼요.'))
 MINI_CARDS = '\n      '.join(f'<button class="mini-card" type="button" data-mini="{k}"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="{ICON_URL}#{sym}"/></svg><b>{n}</b><span>{d}</span></button>' for k, sym, n, d in MINI_LIST)
 
 
