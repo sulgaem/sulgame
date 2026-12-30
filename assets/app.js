@@ -213,7 +213,7 @@
 
   function applyBig() {
     document.documentElement.classList.toggle('big', state.big);
-    $('#big').setAttribute('aria-pressed', state.big);
+    const b = $('#big'); if (b) b.setAttribute('aria-pressed', state.big);   // 큰 글씨는 설정 화면에서 켜고 끕니다
   }
 
   // 벌칙 뽑기: 덱의 카드에 지금 보는 게임의 전용 벌칙을 섞고, 한 바퀴를 다 돌 때까지 같은 카드가 다시 나오지 않게 합니다.
@@ -1101,7 +1101,7 @@
   });
   paintStamps();
 
-  window.SUL = { inSeason: inSeason, groupKeys: groupKeys, stamp: stamp, stamps: stamps, toggleSet: toggleSet, toggleFav: toggleFav, hasSet: id => state.set.includes(id), hasFav: id => state.fav.includes(id), toast: toast, people: people, track: track,
+  window.SUL = { toggleBig: () => { state.big = !state.big; save(); applyBig(); }, inSeason: inSeason, groupKeys: groupKeys, stamp: stamp, stamps: stamps, toggleSet: toggleSet, toggleFav: toggleFav, hasSet: id => state.set.includes(id), hasFav: id => state.fav.includes(id), toast: toast, people: people, track: track,
     copy: (text, btn, ok) => { const no = () => toast('복사하지 못했어요. 브라우저의 공유 메뉴를 써 주세요.'); try { navigator.clipboard.writeText(text).then(() => { btn.textContent = ok; }, no); } catch (e) { no(); } } };
 
   // 술자리 도구: 한 명 뽑기, 순서 정하기, 팀 나누기. 이름은 이 기기에만 적어 둡니다.

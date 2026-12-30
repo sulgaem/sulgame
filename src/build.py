@@ -176,7 +176,7 @@ HEADER = f'''<header class="top">
   <div class="wrap">
     <a class="logo" href="/">{LOGO_MARK}술껨</a>
     <nav class="topnav" aria-label="주요 메뉴"><a href="/#games">게임 찾기</a><a href="/shorts/">영상</a><a href="/play/">진행 모드</a><a href="/#draw">벌칙 카드</a><a href="/tools/">미니게임</a></nav>
-    <div class="top-right">{INTRO_BUTTON}<a class="gear" href="/poster/" aria-label="QR 포스터 받기" title="QR 포스터 받기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 H10.4 V10.4 H4 Z M13.6 4 H20 V10.4 H13.6 Z M4 13.6 H10.4 V20 H4 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.4 13.4 H16 V16 H13.4 Z M17.4 17.4 H20 V20 H17.4 Z M17.6 13.4 H20 V15.6 H17.6 Z M13.4 17.6 H15.6 V20 H13.4 Z M6.4 6.4 H8 V8 H6.4 Z M16 6.4 H17.6 V8 H16 Z M6.4 16 H8 V17.6 H6.4 Z" fill="currentColor"/></svg></a><button class="gear" type="button" id="install-open" data-install="1" aria-label="앱 설치" title="앱으로 설치" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5 V13.5 M9.2 11 L12 13.8 L14.8 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17.6 H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="gear big" type="button" id="big" aria-pressed="false" aria-label="큰 글씨" title="큰 글씨"><span aria-hidden="true">가<sup>+</sup></span></button><a class="gear" href="/settings/" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3.9a7.6 7.6 0 0 0-2.6-1.5L14.1 2.5H9.9l-.4 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-.9-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4.2l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3.9 2-3.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a></div>
+    <div class="top-right">{INTRO_BUTTON}<a class="gear" href="/poster/" aria-label="QR 포스터 받기" title="QR 포스터 받기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 H10.4 V10.4 H4 Z M13.6 4 H20 V10.4 H13.6 Z M4 13.6 H10.4 V20 H4 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.4 13.4 H16 V16 H13.4 Z M17.4 17.4 H20 V20 H17.4 Z M17.6 13.4 H20 V15.6 H17.6 Z M13.4 17.6 H15.6 V20 H13.4 Z M6.4 6.4 H8 V8 H6.4 Z M16 6.4 H17.6 V8 H16 Z M6.4 16 H8 V17.6 H6.4 Z" fill="currentColor"/></svg></a><button class="gear" type="button" id="install-open" data-install="1" aria-label="앱 설치" title="앱으로 설치" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5 V13.5 M9.2 11 L12 13.8 L14.8 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17.6 H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><a class="gear" href="/settings/" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3.9a7.6 7.6 0 0 0-2.6-1.5L14.1 2.5H9.9l-.4 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-.9-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4.2l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3.9 2-3.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a></div>
   </div>
 </header>
 {SIDE}'''
@@ -677,7 +677,6 @@ def game(g):
           <button class="btn line" type="button" id="d-add" aria-pressed="false">세트에 담기</button>
           <button class="btn line" type="button" data-fav="{g['id']}" data-fav-text aria-pressed="false">찜하기</button>
           <button class="btn line" type="button" data-stamp="{g['id']}" aria-pressed="false">해 봤어요, 도장 찍기</button>
-          <a class="btn line" href="#draw">벌칙 뽑으러 가기</a>
         </div>
         <div id="copy-fallback" hidden>
           <p class="copy-help">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사하세요.</p>
@@ -1208,7 +1207,7 @@ def result_page():
 
 
 def poster_page():
-    return head('QR 포스터 받기: 붙여 두면 술게임 규칙이 20초 · 술껨', '술집, 펜션, MT 숙소, 집 냉장고에 붙이는 술껨 QR 포스터. A4 한 장을 PDF나 그림으로 바로 받아요.', '/poster/', image='/poster/preview.jpg') + f"""<body data-page="poster">
+    return head('QR 포스터 받기: 붙여 두면 술게임 규칙이 20초 · 술껨', '술집, 펜션, MT 숙소, 집 냉장고에 붙이는 술껨 QR 포스터와 테이블 카드. A4 한 장을 PDF나 그림으로 바로 받아요.', '/poster/', image='/poster/preview.jpg') + f"""<body data-page="poster">
 {HEADER}<main>
 <article class="wrap poster-page">
   <a class="back" href="/">← 술껨 첫 화면</a>
@@ -1217,6 +1216,10 @@ def poster_page():
   <div class="actions"><a class="btn" href="/poster/sulkkem-poster.pdf" download="sulkkem-poster.pdf">인쇄용 PDF 받기</a><a class="btn line" href="/poster/sulkkem-poster.png" download="sulkkem-poster.png">그림으로 받기</a></div>
   <a class="poster-view" href="/poster/sulkkem-poster.pdf"><img src="/poster/preview.jpg?v={stamp('poster/preview.jpg')}" width="720" height="1018" alt="술껨 QR 포스터. 초록 바탕에 술게임 규칙, 20초면 끝이라는 글과 술껨 친구들, 아래에 QR 코드와 sulgame.com"></a>
   <p class="beat-help">A4 용지에 맞춰 인쇄하세요. 흑백으로 뽑아도 QR은 읽혀요. 가게나 숙소에 자유롭게 붙이셔도 됩니다.</p>
+  <h2 class="guide-h">테이블 카드</h2>
+  <p class="lead">A4 한 장에 네 개가 들어 있어요. 점선을 따라 잘라서 테이블이나 방마다 하나씩 올려 두세요.</p>
+  <div class="actions"><a class="btn" href="/poster/sulkkem-table-cards.pdf" download="sulkkem-table-cards.pdf">테이블 카드 PDF 받기</a></div>
+  <a class="poster-view" href="/poster/sulkkem-table-cards.pdf"><img src="/poster/preview-table.jpg?v={stamp('poster/preview-table.jpg')}" width="720" height="1018" loading="lazy" alt="술껨 테이블 카드. A4 한 장에 같은 카드 네 개, 카드마다 QR 코드와 sulgame.com"></a>
 </article>
 </main>
 {footer()}{TRAY}{scripts()}</body>

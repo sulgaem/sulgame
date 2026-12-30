@@ -32,7 +32,7 @@
     const f = e.target.closest('[data-flag]');
     if (f) {
       const k = f.dataset.flag;
-      if (k === 'big') { const b = document.getElementById('big'); if (b) b.click(); }
+      if (k === 'big') SUL.toggleBig();
       else { const on = get(FLAGS[k]) !== '0'; try { localStorage.setItem(FLAGS[k], on ? '0' : '1'); } catch (err) { SUL.toast('설정을 저장하지 못했어요.'); } if (k === 'vib' && on === false && navigator.vibrate) navigator.vibrate(80); }
       paintFlags(); SUL.track('setting_change', { name: k }); return;
     }
