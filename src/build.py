@@ -575,9 +575,6 @@ def game(g):
         # 아이와 함께 하는 게임(kid)은 술이 걸린 기본맛과 설렘맛 없이 순한맛과 병맛만 보여 줍니다.
         for m in ('mild', 'standard', 'comic', 'flirt') if (m in modes if g.get('kid') else (m == 'standard' or m in modes)))
     var_html = ''.join(f'<dt>{e(v["q"])}</dt><dd>{e(v["a"])}</dd>' for v in g.get('var', []))
-    import urllib.parse as _up
-    report = 'mailto:' + CONTACT_EMAIL + '?' + _up.urlencode({'subject': f'[술껨] {g["name"]} 규칙 제보', 'body': f'게임: {g["name"]}\n주소: {SITE}/game/{g["id"]}/\n\n우리 모임에서는 이렇게 해요:\n'}, quote_via=_up.quote)
-    report = e(report)
     chant_html = ''
     SAY = {'시~': '시이', '두~부': '두우부', '빵!': '빵', '작!': '작', '숫자!': '숫자'}
     if g.get('chant'):
@@ -670,7 +667,6 @@ def game(g):
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var">{var_html}</dl>
-          <p class="rule-report">우리 모임 룰은 다른가요? <a href="{report}">규칙 알려 주기</a></p>
         </div>
 {poll_html}
         </div>
