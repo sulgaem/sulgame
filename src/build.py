@@ -485,7 +485,7 @@ def game(g):
     cut_of = {c['card']: c for c in cuts or [] if c.get('card')}
     def cut_btn(i):
         c = cut_of.get(i)
-        return f'<button class="cutbtn" type="button" data-cut="{c["t"]}" data-scroll="1">영상에서 보기 · 0:{c["t"]:02d}</button>' if c else ''
+        return f'<button class="cutbtn" type="button" data-cut="{c["t"]}" data-scroll="1" aria-label="영상에서 이 규칙 보기, 0:{c["t"]:02d}">영상 보기 · 0:{c["t"]:02d}</button>' if c else ''
     rules = ''.join(f'<div class="hw"><b>{i + 1}</b><span>{e(c)}</span>{cut_btn(i + 1)}</div>' for i, c in enumerate(g['cards']))
     cuts_html = ''
     if cuts:

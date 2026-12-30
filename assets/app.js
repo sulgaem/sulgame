@@ -879,8 +879,9 @@
   if (intro && page === 'home') {
     let seen = true;
     try { seen = localStorage.getItem('sulgame-intro-seen') === '1'; } catch (e) { /* 저장소를 못 쓰면 자동으로 띄우지 않음 */ }
-    const installed = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;   // 앱으로 설치해 여는 사람에게는 자동으로 띄우지 않음
-    if (!seen && !installed) openIntro(true);
+    let inside = false;   // 사이트 안에서 넘어왔거나 벌칙 카드처럼 바로 갈 곳이 있는 사람은 가로막지 않음
+    try { inside = !!location.hash || (document.referrer && new URL(document.referrer).origin === location.origin); } catch (e) { /* 무시 */ }
+    if (!seen && !inside) openIntro(true);
   }
   { const ds = $('#draw') && $('#draw').dataset.start; if (ds && DECKS[ds]) state.deck = ds; }   // 덱 페이지에서는 그 덱으로 시작
   // 왼쪽 메뉴에서 지금 보는 페이지를 표시합니다.

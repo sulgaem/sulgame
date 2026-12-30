@@ -178,7 +178,7 @@ body.has-tray{padding-bottom:86px}
 #page-text{width:100%;min-height:110px;font:14px/1.5 var(--body);padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
 .doc .actions{margin-top:16px}
 .tray-act{flex-wrap:wrap}
-dialog.intro{border:0;padding:0;background:#000;color:#fff;border-radius:16px;width:min(92vw,400px);max-height:92vh;overflow:hidden}
+dialog.intro{border:0;padding:0;background:#000;color:#fff;border-radius:16px;width:min(92vw,400px,calc(76vh*9/16));max-height:92vh;overflow:hidden}
 dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 .intro-frame{position:relative}
 .intro-frame video{display:block;width:100%;max-height:76vh;background:#000}
@@ -246,7 +246,7 @@ dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 .cutlist .chip{padding:7px 12px;min-height:38px}
 .cutlist .chip b{font-variant-numeric:tabular-nums;color:var(--red-text);margin-right:4px}
 .cutlist .chip[aria-pressed="true"] b{color:inherit}
-.cutbtn{margin-top:auto;align-self:flex-start;background:none;border:1.5px solid var(--red);color:var(--red-text);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.cutbtn{margin-top:auto;align-self:flex-start;white-space:nowrap;background:none;border:1.5px solid var(--red);color:var(--red-text);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
 .more-lead{color:var(--muted);margin:-6px 0 14px}
 @media (min-width:761px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}}
 @media (max-width:760px){.vwrap.has-video .cuts{width:min(100%,320px);margin:0 auto}}
