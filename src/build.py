@@ -38,8 +38,8 @@ FRIENDS_HTML = '<div class="friends">' + ''.join(
 # 소개(인트로) 영상. 파일을 video/intro.mp4 로 넣고 아래 경로를 채우면 첫 화면에 처음 들어온 사람에게 한 번 뜨고,
 # 상단의 '소개 영상' 버튼으로 언제든 다시 볼 수 있다. 비워 두면 버튼과 창이 모두 나오지 않는다.
 import os
-INTRO_VIDEO = os.environ.get('SULGAME_INTRO', '')
-INTRO_POSTER = ''
+INTRO_VIDEO = os.environ.get('SULGAME_INTRO', '/video/intro.mp4?v=1')
+INTRO_POSTER = '/video/intro.jpg?v=1'
 INTRO_IS_AI = True
 e = html.escape
 MODE_LABELS = {'mild': '순한맛', 'standard': '기본맛', 'comic': '병맛', 'flirt': '설렘맛'}
@@ -131,7 +131,8 @@ def head(title, desc, path, image='/og.png', extra=''):
 '''
 
 
-INTRO_BUTTON = '<button class="bigbtn" type="button" id="intro-open">소개 영상</button>' if INTRO_VIDEO else ''
+INTRO_BUTTON = ('<button class="gear" type="button" id="intro-open" aria-label="소개 영상 보기" title="소개 영상 보기"><svg viewBox="0 0 24 24" aria-hidden="true">'
+                '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10 8.2 L16.2 12 L10 15.8 Z" fill="currentColor"/></svg></button>') if INTRO_VIDEO else ''
 INTRO_HTML = (f'''<dialog class="intro" id="intro" aria-label="술껨 소개 영상">
   <div class="intro-frame">
     <video id="intro-video" src="{INTRO_VIDEO}" {('poster="' + INTRO_POSTER + '" ') if INTRO_POSTER else ''}playsinline controls preload="metadata"></video>
