@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-build="d5b910897e">
+<html lang="ko" data-build="c3cca5e4de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,10 @@
 <meta name="theme-color" content="#1E5A43">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="술껨">
-<link rel="preload" href="/assets/fonts/plex-400-korean.da412226.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bhs-korean.79246159.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css?v=a8eb6c27">
-<link rel="stylesheet" href="/assets/app.css?v=1fd460f2">
+<link rel="preload" href="/assets/fonts/plex-400-korean.dbf00f16.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bhs-korean.39b6f221.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=f0fcbcad">
+<link rel="stylesheet" href="/assets/app.css?v=1530b5b3">
 </head>
 <body data-page="game" data-game="electric">
 <header class="top">
@@ -121,6 +121,7 @@
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var"><dt>술래가 틀리게 가리켰다면?</dt><dd>전기는 계속 돌아요. 세 번 틀리면 술래가 벌칙이에요.</dd><dt>표정으로 티가 났다면?</dt><dd>그것도 실력이에요. 시치미를 잘 떼야 해요.</dd></dl>
+          <p class="rule-report">우리 모임 룰은 다른가요? <a href="mailto:youadokgon@naver.com?subject=%5B%EC%88%A0%EA%BB%A8%5D%20%EC%A0%84%EA%B8%B0%20%EA%B2%8C%EC%9E%84%20%EA%B7%9C%EC%B9%99%20%EC%A0%9C%EB%B3%B4&amp;body=%EA%B2%8C%EC%9E%84%3A%20%EC%A0%84%EA%B8%B0%20%EA%B2%8C%EC%9E%84%0A%EC%A3%BC%EC%86%8C%3A%20https%3A%2F%2Fsulgame.com%2Fgame%2Felectric%2F%0A%0A%EC%9A%B0%EB%A6%AC%20%EB%AA%A8%EC%9E%84%EC%97%90%EC%84%9C%EB%8A%94%20%EC%9D%B4%EB%A0%87%EA%B2%8C%20%ED%95%B4%EC%9A%94%3A%0A">규칙 알려 주기</a></p>
         </div>
         <div class="note">
           <h3>우리 모임 국룰 정하기</h3>
@@ -146,6 +147,10 @@
     </div>
   </div>
 </section>
+<div class="penfab" id="penfab" hidden>
+  <div class="penfab-card" id="penfab-card" hidden role="status"><small id="penfab-mode"></small><b id="penfab-text"></b><button type="button" class="penfab-x" data-penfab="close">닫기</button></div>
+  <button class="btn" type="button" data-penfab="draw">걸렸다! 벌칙 뽑기</button>
+</div>
 <section class="more">
   <div class="wrap">
     <h2>다음 코스 추천</h2>
@@ -224,6 +229,6 @@
 </div>
 <script>window.SULGAME_GAME={"id":"electric","name":"전기 게임","one":"손을 잡고 몰래 전기를 보내요. 술래가 전기를 찾아요","sit":["kids","family","campus","friends","reunion"],"min":5,"max":15,"gen":"both","level":1,"nonalc":true,"kid":true,"time":"5분","cards":["술래 한 명을 가운데 두고, 나머지는 둥글게 앉아 손을 잡아요.","한 사람이 옆 사람 손을 꼭 쥐어 전기를 보내요. 받은 사람은 다음 사람에게 넘겨요.","전기는 어느 쪽으로든 보낼 수 있고, 받은 쪽으로 되돌려도 돼요.","술래가 지금 전기가 있는 사람을 맞히면, 들킨 사람이 다음 술래예요."],"variant":"손을 등 뒤나 담요 아래에 두면 더 맞히기 어려워요.","ex":["A가 B의 손을 꼭 쥐어요. 전기 출발!","B가 C에게 보내고, C가 다시 B에게 되돌려요.","술래가 \"B!\" 하고 가리켜요. 전기가 B에게 있어서 B가 술래가 돼요."],"var":[{"q":"술래가 틀리게 가리켰다면?","a":"전기는 계속 돌아요. 세 번 틀리면 술래가 벌칙이에요."},{"q":"표정으로 티가 났다면?","a":"그것도 실력이에요. 시치미를 잘 떼야 해요."}],"modes":{"mild":"술래가 맞힐 기회를 다섯 번으로 늘려요.","comic":"전기를 받으면 \"찌릿\" 하고 작게 소리를 내요."},"kind":"secret","play":"rhythm","talk":[{"who":"모두","say":"둥글게 앉아 손을 잡아요."},{"who":"A","say":"B의 손을 꼭!"},{"who":"B","say":"시치미를 떼고 C에게 넘겨요."},{"who":"술래","say":"\"음... C!\""},{"who":"C","say":"\"어떻게 알았지?\""},{"who":"모두","say":"\"C가 술래!\""}],"pens":{"mild":"들킨 사람이 벌칙 카드 한 장.","comic":"들킨 사람은 다음 판에 \"찌릿찌릿\" 소리를 내며 술래를 해요."},"poll":{"q":"술래가 세 번 틀리면?","a":"술래가 벌칙","b":"술래를 바꾼다"},"penalties":["다음 판 술래 맡기","전기 맞은 연기 3초","시치미 떼는 표정 5초","옆 사람과 악수 세 번","전기 출발 신호 맡기","가장 티 났던 사람 뽑기"],"video":"/video/electric.mp4?v=1","poster":"/video/electric.jpg?v=1","cuts":[{"t":0,"n":"시작"},{"t":3,"n":"첫째 규칙","card":1},{"t":6,"n":"둘째 규칙","card":2},{"t":9,"n":"셋째 규칙","card":3},{"t":13,"n":"걸리는 순간","card":4},{"t":17,"n":"벌칙"}],"next":["number-baseball","acrostic"]};</script>
 <script src="/assets/data.js?v=14c1efeb"></script>
-<script src="/assets/app.js?v=fdbedddd"></script>
+<script src="/assets/app.js?v=2af1274f"></script>
 </body>
 </html>

@@ -310,8 +310,6 @@ def home():
     use = lambda sym: f'<svg viewBox="0 0 48 48" aria-hidden="true"><use href="{ICON_URL}#{sym}"/></svg>'
     starter = ''.join(f'<a class="tile c{n % 7 + 1}" href="/game/{g["id"]}/">{use("i-" + g["id"])}<b>{e(g["name"])}</b><span>{people(g)} · {e(g["time"])}</span></a>'
                       for n, g in enumerate(next(x for x in GAMES if x['id'] == i) for i in ('nunchi', 'three-six-nine', 'baskin-31', 'balance', 'question-cards', 'liar', 'king')))
-    duo = ''.join(f'<a class="tile c{n % 7 + 1}" href="/game/{g["id"]}/">{use("i-" + g["id"])}<b>{e(g["name"])}</b><span>{people(g)} · {e(g["time"])}</span></a>'
-                  for n, g in enumerate(next(x for x in GAMES if x['id'] == i) for i in ('know-me', 'who-more', 'five-seconds', 'cham-cham-cham', 'muk-jji-ppa', 'staring', 'twenty-questions', 'question-cards', 'what-if')))
     sit_tiles = ''.join(f'<a class="tile c{n + 1}" href="/for/{x["id"]}/" data-sitgo="{x["id"]}" title="{e(SIT_PAGES[x["id"]][0])}">{use("s-" + x["id"])}<b>{e(x["name"])}</b><span>게임 {sum(1 for g in GAMES if x["id"] in g["sit"])}개</span></a>'
                         for n, x in enumerate(SITS))
     video_tiles = ''.join(f'<a class="tile vid" href="/game/{g["id"]}/"><img src="/video/{g["id"]}-thumb.webp?v={g["video"].split("v=")[-1]}" width="300" height="400" loading="lazy" alt=""><em>20초</em><b>{e(g["name"])}</b></a>' for g in (next(x for x in GAMES if x['id'] == i) for i in FEATURED_VIDEO) if g.get('video'))
@@ -367,40 +365,15 @@ def home():
 </section>
 <section class="rows">
   <div class="wrap">
+    <div class="row">
+      <div class="row-h"><h2>어떤 자리인가요?</h2><a href="#games">전체 게임 {len(GAMES)}개</a></div>
+      <div class="tiles">{sit_tiles}</div>
+    </div>
     <div class="row season" id="season" hidden>
       <div class="row-h"><h2 id="season-name"></h2><a id="season-play" href="/play/">이 코스로 진행 모드</a></div>
       <p class="season-lead" id="season-lead"></p>
       <button class="season-deck" type="button" id="season-deck" hidden></button>
       <div class="tiles" id="season-tiles"></div>
-    </div>
-    <div class="row">
-      <div class="row-h"><h2>어떤 자리인가요?</h2><a href="#games">전체 게임 {len(GAMES)}개</a></div>
-      <div class="tiles">{sit_tiles}</div>
-    </div>
-    <div class="row">
-      <div class="row-h"><h2>영상으로 배우는 게임</h2><a href="/shorts/">{sum(1 for g in GAMES if g.get("video"))}편 넘겨 보기</a></div>
-      <div class="tiles vids">{video_tiles}</div>
-    </div>
-    <div class="row" id="today" hidden>
-      <div class="row-h"><h2>오늘의 추천</h2></div>
-      <div class="today-grid">
-        <a class="today-card pick" id="today-game" href="/">
-          <span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use id="today-mark" href="#"/></svg><i id="today-kind"></i></span>
-          <span class="today-body"><small>오늘의 한 판</small><b id="today-name"></b><span id="today-one"></span><em>규칙 보고 바로 시작</em></span>
-        </a>
-        <div class="today-card ask">
-          <small>오늘의 질문</small><b id="today-q"></b>
-          <div class="today-act"><button class="tbtn" type="button" id="today-next">다른 질문</button><a class="tbtn" href="/game/question-cards/">질문 카드로 이어 하기</a></div>
-        </div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="row-h"><h2>폰으로 바로 놀기</h2><a href="/tools/">미니게임 모두 보기</a></div>
-      <div class="tiles">{tool_tiles}</div>
-    </div>
-    <div class="row">
-      <div class="row-h"><h2>둘이서 하기 좋은 게임</h2><a href="/for/couple/">{sum(1 for g in GAMES if 'couple' in g['sit'])}개 모두 보기</a></div>
-      <div class="tiles">{duo}</div>
     </div>
     <div class="row" id="favrow" hidden>
       <div class="row-h"><h2>찜한 게임</h2><a href="/set/">내 세트</a></div>
@@ -443,6 +416,31 @@ def home():
       <div class="kgrid">{kind_groups}</div>
     </nav>
     {guide_nav()}
+  </div>
+</section>
+<section class="rows rows-more" aria-label="더 둘러보기">
+  <div class="wrap">
+    <div class="row">
+      <div class="row-h"><h2>영상으로 배우는 게임</h2><a href="/shorts/">{sum(1 for g in GAMES if g.get("video"))}편 넘겨 보기</a></div>
+      <div class="tiles vids">{video_tiles}</div>
+    </div>
+    <div class="row" id="today" hidden>
+      <div class="row-h"><h2>오늘의 추천</h2></div>
+      <div class="today-grid">
+        <a class="today-card pick" id="today-game" href="/">
+          <span class="pae big" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use id="today-mark" href="#"/></svg><i id="today-kind"></i></span>
+          <span class="today-body"><small>오늘의 한 판</small><b id="today-name"></b><span id="today-one"></span><em>규칙 보고 바로 시작</em></span>
+        </a>
+        <div class="today-card ask">
+          <small>오늘의 질문</small><b id="today-q"></b>
+          <div class="today-act"><button class="tbtn" type="button" id="today-next">다른 질문</button><a class="tbtn" href="/game/question-cards/">질문 카드로 이어 하기</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="row-h"><h2>폰으로 바로 놀기</h2><a href="/tools/">미니게임 모두 보기</a></div>
+      <div class="tiles">{tool_tiles}</div>
+    </div>
   </div>
 </section>
 </main>
@@ -577,6 +575,9 @@ def game(g):
         # 아이와 함께 하는 게임(kid)은 술이 걸린 기본맛과 설렘맛 없이 순한맛과 병맛만 보여 줍니다.
         for m in ('mild', 'standard', 'comic', 'flirt') if (m in modes if g.get('kid') else (m == 'standard' or m in modes)))
     var_html = ''.join(f'<dt>{e(v["q"])}</dt><dd>{e(v["a"])}</dd>' for v in g.get('var', []))
+    import urllib.parse as _up
+    report = 'mailto:' + CONTACT_EMAIL + '?' + _up.urlencode({'subject': f'[술껨] {g["name"]} 규칙 제보', 'body': f'게임: {g["name"]}\n주소: {SITE}/game/{g["id"]}/\n\n우리 모임에서는 이렇게 해요:\n'}, quote_via=_up.quote)
+    report = e(report)
     chant_html = ''
     SAY = {'시~': '시이', '두~부': '두우부', '빵!': '빵', '작!': '작', '숫자!': '숫자'}
     if g.get('chant'):
@@ -669,6 +670,7 @@ def game(g):
         <div class="note">
           <h3>판정 시비 종결</h3>
           <dl class="var">{var_html}</dl>
+          <p class="rule-report">우리 모임 룰은 다른가요? <a href="{report}">규칙 알려 주기</a></p>
         </div>
 {poll_html}
         </div>
@@ -688,6 +690,10 @@ def game(g):
     </div>
   </div>
 </section>
+<div class="penfab" id="penfab" hidden>
+  <div class="penfab-card" id="penfab-card" hidden role="status"><small id="penfab-mode"></small><b id="penfab-text"></b><button type="button" class="penfab-x" data-penfab="close">닫기</button></div>
+  <button class="btn" type="button" data-penfab="draw">걸렸다! 벌칙 뽑기</button>
+</div>
 <section class="more">
   <div class="wrap">
     <h2>다음 코스 추천</h2>

@@ -316,6 +316,30 @@
     const card = nextCard(MODES[curMode].deck);
     const c = $('#pen-card'); c.textContent = card.t; c.hidden = false; showNext();
     c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip');
+    return card.t;
+  }
+  // 떠 있는 "걸렸다" 버튼: 규칙을 지나 내려가서 원래 버튼이 화면 밖에 있을 때만 보입니다. 뽑은 벌칙은 그 자리에서 작은 카드로 보여 줍니다.
+  function penFab() {
+    const fab = $('#penfab'), base = $('#pen-draw'); if (!fab || !base || !current) return;
+    let seen = true;
+    // 아래 메뉴와 세트 띠 위에 얹습니다. 띠 높이는 담은 게임 수에 따라 달라서 그때그때 잽니다.
+    const place = () => { const tb = $('.tabbar'), tray = $('#tray'); let b = tb && getComputedStyle(tb).display !== 'none' ? tb.offsetHeight + 12 : 22; if (tray && !tray.hidden) b += tray.offsetHeight; fab.style.bottom = b + 'px'; };
+    const paint = () => { const on = !seen && window.scrollY > 260; if (on) place(); if (fab.hidden === on) { fab.hidden = !on; if (!on) $('#penfab-card').hidden = true; } };
+    // 위쪽 고정 메뉴에 가려진 부분은 안 보이는 것으로 칩니다.
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; paint(); }, { rootMargin: '-120px 0px 0px 0px' }).observe(base);
+    else seen = false;
+    window.addEventListener('scroll', paint, { passive: true }); paint();
+    fab.addEventListener('click', e => {
+      const t = e.target.closest('[data-penfab]'); if (!t) return;
+      if (t.dataset.penfab === 'close') { $('#penfab-card').hidden = true; return; }
+      // 위쪽에 벌칙 카드가 펼쳐지면서 보던 글이 밀리지 않게, 밀린 만큼 되돌립니다.
+      const ref = $('#sec-judge'), y0 = ref ? ref.getBoundingClientRect().top : 0;
+      const text = drawPenalty(), chip = document.querySelector('#modes .chip[aria-pressed="true"]'), box = $('#penfab-card');
+      if (ref) { const dy = ref.getBoundingClientRect().top - y0; if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: 'instant' }); }
+      $('#penfab-mode').textContent = (chip ? chip.textContent.trim() + ' ' : '') + '벌칙'; $('#penfab-text').textContent = text;
+      box.hidden = false; box.classList.remove('flip'); void box.offsetWidth; box.classList.add('flip');
+      track('penalty_draw', { game: current.id, from: 'fab' });
+    });
   }
   // 우리 모임 국룰: 고른 답을 이 기기에만 기억합니다.
   function setPoll(v, saveIt) {
@@ -862,7 +886,7 @@
   document.querySelectorAll('.lnb a').forEach(a => { if (a.getAttribute('href') === location.pathname) a.setAttribute('aria-current', 'page'); });
   renderDraw(false);
   renderTray();
-  paintBoard();
+  paintBoard(); penFab();
 
   // 시작 구호 듣기: 휴대폰의 읽어 주기 음성으로 한 칸씩 읽고, 읽는 칸에 불을 켭니다.
   // 음성이 없는 브라우저에서는 박자 소리와 불빛만 보여 줍니다.

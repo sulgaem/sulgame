@@ -211,6 +211,17 @@ dialog.intro::backdrop{background:rgb(0 0 0/.74)}
 .pen-card{margin-top:10px;background:var(--card);color:var(--card-ink);border:5px solid var(--red);border-radius:12px;padding:14px 16px;font-weight:700;font-size:18px}
 .pen-card.flip{animation:penflip .3s ease-out}
 @keyframes penflip{from{transform:rotateX(80deg);opacity:.2}}
+.penfab{position:fixed;right:20px;bottom:22px;z-index:18;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:min(340px,calc(100% - 28px));pointer-events:none}
+.penfab[hidden]{display:none}.penfab>*{pointer-events:auto}
+.penfab>.btn{box-shadow:0 8px 22px rgb(0 0 0/.28)}
+.penfab-card{position:relative;width:100%;box-sizing:border-box;background:#FFFDF8;color:#1C1B19;border:3px solid var(--red);border-radius:16px;padding:12px 14px 12px;box-shadow:0 10px 26px rgb(0 0 0/.28)}
+.penfab-card[hidden]{display:none}.penfab-card.flip{animation:penflip .3s ease-out}
+.penfab-card small{display:block;font:400 14px/1.2 var(--display);color:var(--red-text);margin-bottom:4px;padding-right:48px}
+.penfab-card b{display:block;font-size:17px;line-height:1.4;word-break:keep-all}
+.penfab-x{position:absolute;top:6px;right:6px;min-height:32px;padding:4px 10px;border:0;background:none;color:var(--muted);font-size:13px;font-weight:700}
+.rule-report{margin:12px 0 0;font-size:14px;color:var(--muted)}.rule-report a{font-weight:700}
+@media (max-width:819px){.penfab{right:14px;bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.penfab-card.flip{animation:none}}
 .tool-card{background:var(--card);color:var(--card-ink);border:5px solid var(--red);border-radius:14px;padding:22px 16px;margin:12px 0 10px;min-height:132px;display:grid;place-items:center;align-content:center;gap:8px;text-align:center;font-weight:700;font-size:22px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
 .tool-card small{font-size:13px;font-weight:700;color:var(--red-text)}
 .tool-card b{font-size:26px;line-height:1.25}
@@ -516,6 +527,7 @@ details.board[open] summary{margin-bottom:6px}
 .hero-art.live img{visibility:hidden}
 /* ===== 앱처럼 정돈한 첫 화면: 줄마다 제목과 옆으로 넘기는 타일 ===== */
 .rows{padding:4px 0 0;background:var(--bg)}
+.rows-more{padding:0 0 34px}.rows-more .row:first-child{margin-top:0}
 .row{margin-top:28px}
 .row-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
 .row-h h2{font-size:23px}
