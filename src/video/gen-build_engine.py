@@ -76,7 +76,9 @@ let SC = null, EVENTS = [];
 window.setScript = function (s) {
   SC = Object.assign({ bubbles: [], labels: [], boards: [], passes: [], stands: [], ears: [], carrots: [], shocks: [], cheers: [], raises: [], laughs: [], faces: [], turns: [], toks: [], chant: null, spin: null, losers: [], failAt: 15.6 }, s);
   if (typeof SC.losers === 'string') SC.losers = [SC.losers];
-  bottle.setAttribute('opacity', SC.spin || SC.noBottle ? 0 : 1);
+  bottle.setAttribute('opacity', SC.spin || SC.noBottle || SC.kid ? 0 : 1);
+  // 아이와 함께 하는 게임은 병과 잔 없이 빈 탁자로 그립니다.
+  [...table.children].forEach(c => { if (c.tagName === 'g' && c.querySelector(':scope > ellipse[rx="24"]')) c.setAttribute('opacity', SC.kid ? 0 : 1); });
   { const bgRect = document.querySelector('svg rect'); if (bgRect) bgRect.setAttribute('fill', SC.bg ? linear(SC.bg[0], SC.bg[1]) : (bgRect.dataset.base || (bgRect.dataset.base = bgRect.getAttribute('fill')))); }   // 게임 종류별 배경색
   // 소리 이벤트를 대본에서 뽑는다
   const ev = [];

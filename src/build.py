@@ -64,7 +64,7 @@ def meta_html(g):
     out = (f"<span>{people(g)}</span><span>{e(g['time'])}</span>"
            f"<span>난이도 {LEVEL[str(g['level'])]}</span><span>{GEN[g['gen']]}</span>")
     if g['nonalc']:
-        out += '<span class="soft">술 없이도 가능</span>'
+        out += '<span class="soft">' + ('아이와 함께' if g.get('kid') else '술 없이도 가능') + '</span>'
     if g.get('video') and not all(x.get('video') for x in GAMES):
         out += '<span class="vid">영상</span>'
     return out
@@ -160,10 +160,14 @@ FLOATIES = '<div class="floaties" aria-hidden="true">' + ''.join(
         (_CARD, 5, 70, 50, 50, 30, 14, 10, .8))) + '</div>'
 
 # 넓은 화면(1240px 이상)에서만 보이는 왼쪽 메뉴. 좁은 화면에서는 위쪽 메뉴와 아래 탭이 그 일을 합니다.
+def _ico(ref): return f'<svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="{ICON_URL}#{ref}"/></svg>'
+
+
 SIDE = ('<aside class="lnb"><div class="lnb-in"><nav aria-label="전체 메뉴">'
-        '<ul class="lnb-main"><li><a href="/#games">게임 찾기</a></li><li><a href="/shorts/">20초 영상</a></li><li><a href="/play/">진행 모드</a></li>'
-        '<li><a href="/cards/">벌칙 카드</a></li><li><a href="/tools/">미니게임</a></li><li><a href="/stamps/">도장판</a></li></ul>'
-        '<p class="lnb-h">자리로 찾기</p><ul class="lnb-list">' + ''.join(f'<li><a href="/for/{x["id"]}/">{x["name"]}</a></li>' for x in SITS) + '</ul>'
+        '<ul class="lnb-main">' + ''.join(f'<li><a href="{h}"><span>{t}</span></a></li>' for h, ic, t in (
+            ('/#games', 'i-nunchi', '게임 찾기'), ('/shorts/', 'm-video', '20초 영상'), ('/play/', 't-play', '진행 모드'),
+            ('/cards/', 't-draw', '벌칙 카드'), ('/tools/', 't-dice', '미니게임'), ('/stamps/', 't-stamp', '도장판'))) + '</ul>'
+        '<p class="lnb-h">자리로 찾기</p><ul class="lnb-list">' + ''.join(f'<li><a href="/for/{x["id"]}/"><span>{x["name"]}</span></a></li>' for x in SITS) + '</ul>'
         '<p class="lnb-h">인원으로 찾기</p><ul class="lnb-chips">' + ''.join(f'<li><a href="/guide/{x["id"]}/">{x["short"]}</a></li>' for x in D['GUIDES'] if x['group'] == 'people') + '</ul>'
         '<p class="lnb-h">상황으로 찾기</p><ul class="lnb-chips">' + ''.join(f'<li><a href="/guide/{x["id"]}/">{x["short"]}</a></li>' for x in D['GUIDES'] if x['group'] == 'topic') + '</ul>'
         '</nav></div></aside>\n')
@@ -293,7 +297,7 @@ HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C5 15.5 3
 
 def card(g):
     # 목록 카드: 제목과 한 줄 설명, 아래에 인원·시간·난이도와 담기 버튼. 카드 어디를 눌러도 게임으로 갑니다.
-    tags = ('<i class="tag soft">술 없이 가능</i>' if g['nonalc'] else '') + ('<i class="tag vid">영상</i>' if g.get('video') and not ALL_VIDEO else '')
+    tags = (('<i class="tag soft">' + ('아이와 함께' if g.get('kid') else '술 없이 가능') + '</i>') if g['nonalc'] else '') + ('<i class="tag vid">영상</i>' if g.get('video') and not ALL_VIDEO else '')
     return (f'<article class="g k-{g["kind"]}">{pae(g)}<a href="/game/{g["id"]}/"><h3>{e(g["name"])}</h3><p>{e(g["one"])}</p></a>'
             f'<div class="gfoot"><span class="gmeta"><b>{people(g)}</b><span>{e(g["time"])}</span><span>{LEVEL[str(g["level"])]}</span></span>{tags}'
             f'<button class="fav" type="button" data-fav="{g["id"]}" aria-pressed="false" aria-label="{e(g["name"])} 찜하기">{HEART}</button>'
@@ -492,7 +496,7 @@ def game(g):
         </div>
 '''
     ex = ''.join(f'<li>{e(x)}</li>' for x in g['ex'])
-    penalty = g.get('pens', {}).get('standard', '걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.')
+    penalty = (g['pens']['mild'] if g.get('kid') else g.get('pens', {}).get('standard', '걸린 사람이 한 잔. 못 마시는 사람은 술 없이 벌칙을 한 장 뽑아요.'))
     if g.get('talk'):
         rows = ''.join(f'<p><b>{e(t["who"])}</b><span>{e(t["say"])}</span></p>' for t in g['talk'])
         example_html = f'<h3>실전 대화</h3>\n          <div class="talk">{rows}</div>'
@@ -557,10 +561,11 @@ def game(g):
           <div class="tool-nav"><button class="tbtn main" type="button" data-timer="go" id="timer-go">시작</button><button class="tbtn" type="button" data-timer="reset">처음으로</button></div>
         </div>
 '''
-    modes = g.get('modes', {})
+    modes = g.get('modes', {}); base_mode = 'mild' if g.get('kid') else 'standard'
     mode_btns = ''.join(
-        f'<button class="chip" type="button" data-mode="{m}" aria-pressed="{"true" if m == "standard" else "false"}">{MODE_LABELS[m]}</button>'
-        for m in ('mild', 'standard', 'comic', 'flirt') if m == 'standard' or m in modes)
+        f'<button class="chip" type="button" data-mode="{m}" aria-pressed="{"true" if m == base_mode else "false"}">{MODE_LABELS[m]}</button>'
+        # 아이와 함께 하는 게임(kid)은 술이 걸린 기본맛과 설렘맛 없이 순한맛과 병맛만 보여 줍니다.
+        for m in ('mild', 'standard', 'comic', 'flirt') if (m in modes if g.get('kid') else (m == 'standard' or m in modes)))
     var_html = ''.join(f'<dt>{e(v["q"])}</dt><dd>{e(v["a"])}</dd>' for v in g.get('var', []))
     chant_html = ''
     SAY = {'시~': '시이', '두~부': '두우부', '빵!': '빵', '작!': '작', '숫자!': '숫자'}
@@ -692,6 +697,7 @@ def game(g):
 
 SIT_PAGES = {
     'family': ('명절 가족 술자리 게임 모음', '명절에 가족과 하기 좋은 게임', '세대가 섞여도, 술을 안 마셔도 다 같이 할 수 있는 게임을 모았어요.'),
+    'kids': ('아이와 함께 하는 가족 게임 모음', '아이와 함께 하는 게임', '술도 준비물도 없이 아이와 어른이 같이 할 수 있는 게임을 모았어요. 벌칙은 순한맛 카드로 뽑아요.'),
     'campus': ('대학 MT 술게임 모음', 'MT와 개강총회에서 하는 술게임', '가기 전에 미리 보면 처음 가는 자리도 걱정 없어요.'),
     'friends': ('친구 모임 술게임 모음', '친구 모임에서 하기 좋은 술게임', '오랜만에 모인 자리를 바로 달궈 줄 게임을 모았어요.'),
     'couple': ('연인끼리 둘이서 하는 게임 모음', '연인끼리 둘이서 하기 좋은 게임', '둘만 있어도 되는 게임을 모았어요. 서로를 맞히는 퀴즈, 손으로 겨루는 대결, 질문 카드까지 있어요.'),

@@ -113,6 +113,26 @@ EXTRA = {
     't-ladder': f'<path d="M12 5 V43 M24 5 V43 M36 5 V43" fill="none" {S}/><path d="M12 14 H24 M24 24 H36 M12 33 H24" fill="none" stroke="{R}" stroke-width="3.4" stroke-linecap="round"/><circle cx="36" cy="43" r="3.2" fill="{G}"/>',
 }
 
+# 아이와 함께 하는 게임 열 개와 그 자리 그림
+ICONS.update({
+    'coco': f'<circle cx="22" cy="25" r="17" fill="{SKIN}" {S}/><circle cx="15.5" cy="21" r="2" fill="{K}"/><circle cx="28.5" cy="21" r="2" fill="{K}"/><path d="M15 33 Q22 38 29 33" fill="none" {S}/><circle cx="22" cy="27" r="3.6" fill="{R}" {S}/><path d="M45 44 L28 30" fill="none" stroke="{K}" stroke-width="7" stroke-linecap="round"/><path d="M45 44 L28 30" fill="none" stroke="{SKIN}" stroke-width="4" stroke-linecap="round"/>',
+    'flags': f'<path d="M10 44 V7 M38 44 V17" fill="none" {S}/><path d="M10 7 H27 L23 14 L27 21 H10 Z" fill="#2B5FA8" {S}/><path d="M38 17 H23 L26.5 23 L23 29 H38 Z" fill="{W}" {S}/><circle cx="10" cy="44" r="2.4" fill="{K}"/><circle cx="38" cy="44" r="2.4" fill="{K}"/>',
+    'minus-one': f'<rect x="5" y="17" width="17" height="19" rx="7" fill="{SKIN}" {S}/><path d="M9.5 17 V23 M13.5 17 V23 M17.5 17 V23" fill="none" stroke="{K}" stroke-width="1.8" stroke-linecap="round"/><rect x="27" y="10" width="16" height="27" rx="6" fill="{SKIN}" {S}/><path d="M31 10 V20 M35 10 V20 M39 10 V20" fill="none" stroke="{K}" stroke-width="1.8" stroke-linecap="round"/><path d="M24 43 L46 4" fill="none" stroke="{R}" stroke-width="4" stroke-linecap="round"/>',
+    'kung-kung-tta': f'<path d="M7 19 V35 Q7 42 24 42 Q41 42 41 35 V19" fill="{R}" {S}/><ellipse cx="24" cy="19" rx="17" ry="7" fill="{W}" {S}/><path d="M7 27 Q24 35 41 27" fill="none" stroke="{G}" stroke-width="2.6"/><path d="M14 4 L22 17 M34 4 L27 17" fill="none" {S}/><circle cx="14" cy="4" r="2.6" fill="{G}" stroke="{K}" stroke-width="1.6"/><circle cx="34" cy="4" r="2.6" fill="{G}" stroke="{K}" stroke-width="1.6"/>',
+    'red-light': ''.join(f'<ellipse cx="24" cy="10.5" rx="7" ry="9.5" fill="#F6C2C9" {S} transform="rotate({a} 24 21)"/>' for a in (0, 72, 144, 216, 288)) + f'<circle cx="24" cy="21" r="5.5" fill="{R}" {S}/><path d="M24 33 V45 M24 40 Q31 38 33 33" fill="none" stroke="{F}" stroke-width="3.2" stroke-linecap="round"/>',
+    'electric': f'<circle cx="24" cy="24" r="19" fill="{F}" {S}/><path d="M27 6 L13 26 H22 L19 42 L35 21 H26 Z" fill="{G}" {S}/>',
+    'riddles': f'<path d="M24 4 C14 4 8 11 8 19 C8 25 11 28 14 31 V35 H34 V31 C37 28 40 25 40 19 C40 11 34 4 24 4 Z" fill="{G}" {S}/><rect x="16" y="35" width="16" height="8" rx="3" fill="{W}" {S}/>' + T(24, 27, '?', 20, R),
+    'number-baseball': f'<circle cx="24" cy="24" r="19" fill="{W}" {S}/><path d="M11 10 Q19 24 11 38 M37 10 Q29 24 37 38" fill="none" stroke="{R}" stroke-width="2.6" stroke-linecap="round"/><path d="M13 15 L17 14 M15 21 L19 21 M15 27 L19 27 M13 33 L17 34 M35 15 L31 14 M33 21 L29 21 M33 27 L29 27 M35 33 L31 34" fill="none" stroke="{R}" stroke-width="1.8" stroke-linecap="round"/>',
+    'bingo': f'<rect x="5" y="5" width="38" height="38" rx="6" fill="{W}" {S}/><path d="M17.7 5 V43 M30.3 5 V43 M5 17.7 H43 M5 30.3 H43" fill="none" stroke="{K}" stroke-width="2"/><circle cx="11.3" cy="11.3" r="4.2" fill="{R}"/><circle cx="24" cy="24" r="4.2" fill="{R}"/><circle cx="36.7" cy="36.7" r="4.2" fill="{R}"/><circle cx="36.7" cy="11.3" r="4.2" fill="{G}"/>',
+    'speed-quiz': f'<path d="M6 19 H14 L30 8 V40 L14 29 H6 Z" fill="{R}" {S}/><rect x="9" y="29" width="7" height="12" rx="2.5" fill="{W}" {S}/><path d="M35 17 Q39 24 35 31 M40 12 Q47 24 40 36" fill="none" stroke="{G}" stroke-width="3.2" stroke-linecap="round"/>',
+})
+EXTRA['m-video'] = (f'<rect x="5" y="8" width="38" height="32" rx="7" fill="{R}" {S}/><path d="M20 17 L32 24 L20 31 Z" fill="{W}" {S}/>'
+                    f'<circle cx="10.5" cy="14" r="1.6" fill="{W}"/><circle cx="10.5" cy="24" r="1.6" fill="{W}"/><circle cx="10.5" cy="34" r="1.6" fill="{W}"/>')
+EXTRA['s-kids'] = (f'<path d="M15 26 Q13 34 17 44 M33 24 Q36 33 31 44" fill="none" stroke="{K}" stroke-width="2" stroke-linecap="round"/>'
+                   f'<ellipse cx="15" cy="15" rx="10" ry="12" fill="{R}" {S}/><path d="M13 26 H17 L15 29 Z" fill="{R}" stroke="{K}" stroke-width="1.6" stroke-linejoin="round"/>'
+                   f'<ellipse cx="33" cy="13" rx="10" ry="12" fill="{G}" {S}/><path d="M31 24 H35 L33 27 Z" fill="{G}" stroke="{K}" stroke-width="1.6" stroke-linejoin="round"/>'
+                   f'<path d="M10 12 Q11 8 14 7 M28 10 Q29 6 32 5" fill="none" stroke="{W}" stroke-width="2.2" stroke-linecap="round"/>')
+
 # 벌칙 카드 덱 그림. 자리 덱(가족, MT, 친구, 커플, 회식, 동창회)은 자리 그림(s-*)을 같이 씁니다.
 EXTRA.update({
     'd-soft': f'<path d="M12 14 H36 L33 43 H15 Z" fill="#E4F1F5" {S}/><path d="M13.6 25 H34.4 L32.8 41.6 H15.2 Z" fill="#9FD3E3"/><circle cx="20" cy="33" r="2" fill="{W}"/><circle cx="28" cy="36" r="1.6" fill="{W}"/><circle cx="26" cy="29" r="1.3" fill="{W}"/><path d="M36 3 L28 8 L24 36" fill="none" stroke="{R}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -128,7 +148,7 @@ EXTRA.update({
     'd-house': f'<rect x="10" y="23" width="28" height="20" fill="{W}" {S}/><path d="M4 25 L24 7 L44 25 Z" fill="{R}" {S}/><rect x="20" y="30" width="8" height="13" rx="1.5" fill="{G}" {S}/><circle cx="26" cy="37" r="1" fill="{K}"/><path d="{star(41, 8, 6, 2.4, 4)}" fill="{G}" stroke="{K}" stroke-width="1.6" stroke-linejoin="round"/><path d="{star(8, 10, 4, 1.6, 4)}" fill="{G}" stroke="{K}" stroke-width="1.4" stroke-linejoin="round"/>',
     'd-mine': f'<rect x="6" y="6" width="27" height="36" rx="5" fill="{W}" stroke="{R}" stroke-width="3.4"/><path d="M12 16 H26 M12 23 H21" fill="none" stroke="{K}" stroke-width="2.2" stroke-linecap="round" opacity=".45"/><g transform="rotate(38 33 28)"><rect x="29" y="10" width="8" height="25" rx="1.6" fill="{G}" {S}/><path d="M29 35 L33 44 L37 35 Z" fill="{SKIN}" {S}/><path d="M29 15 H37" fill="none" stroke="{K}" stroke-width="1.8"/></g>',
 })
-DECK_ICON = {'soft': 'd-soft', 'drink': 'd-drink', 'comic': 'd-comic', 'flirt': 'd-flirt', 'fam': 's-family', 'friends': 's-friends', 'campus': 's-campus', 'work': 's-work', 'couple': 's-couple', 'reunion': 's-reunion',
+DECK_ICON = {'soft': 'd-soft', 'drink': 'd-drink', 'comic': 'd-comic', 'flirt': 'd-flirt', 'fam': 's-family', 'friends': 's-friends', 'campus': 's-campus', 'work': 's-work', 'couple': 's-couple', 'reunion': 's-reunion', 'kids': 's-kids',
              'money': 'd-money', 'chuseok': 'd-chuseok', 'yearend': 'd-yearend', 'newyear': 'd-newyear', 'xmas': 'd-xmas', 'birthday': 'd-birthday', 'house': 'd-house', 'mine': 'd-mine'}
 
 

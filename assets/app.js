@@ -64,7 +64,7 @@
   const cho = t => Array.from(t).map(ch => { const c = ch.charCodeAt(0) - 0xAC00; return c >= 0 && c <= 11171 ? CHO[Math.floor(c / 588)] : ch; }).join('');
   const WORDS = {};
   KINDS.forEach(k => k.name.split('·').concat(k.short).forEach(w => { if (w.length >= 2) WORDS[w] = g => g.kind === k.id; }));
-  Object.entries({ 가족: 'family', 명절: 'family', 대학: 'campus', mt: 'campus', 엠티: 'campus', 친구: 'friends', 연인: 'couple', 커플: 'couples', 회식: 'work', 동창회: 'reunion', 동창: 'reunion', 계모임: 'reunion' }).forEach(([w, id]) => { WORDS[w] = g => g.sit.includes(id); });
+  Object.entries({ 가족: 'family', 명절: 'family', 아이: 'kids', 어린이: 'kids', 키즈: 'kids', 대학: 'campus', mt: 'campus', 엠티: 'campus', 친구: 'friends', 연인: 'couple', 커플: 'couples', 회식: 'work', 동창회: 'reunion', 동창: 'reunion', 계모임: 'reunion' }).forEach(([w, id]) => { WORDS[w] = g => g.sit.includes(id); });
   function search(raw) {
     let t = ' ' + raw.toLowerCase() + ' '; const conds = [];
     const take = (re, fn) => { t = t.replace(re, (...m) => { conds.push(fn(m)); return ' '; }); };
@@ -89,7 +89,7 @@
     return hit.filter(g => g.sit[0] === state.sit).concat(hit.filter(g => g.sit[0] !== state.sit));
   }
   function metaHTML(g) {
-    return '<span>' + people(g) + '</span><span>' + g.time + '</span><span>난이도 ' + LEVEL[g.level] + '</span><span>' + GEN[g.gen] + '</span>' + (g.nonalc ? '<span class="soft">술 없이도 가능</span>' : '') + (g.video && !ALLVID ? '<span class="vid">영상</span>' : '');
+    return '<span>' + people(g) + '</span><span>' + g.time + '</span><span>난이도 ' + LEVEL[g.level] + '</span><span>' + GEN[g.gen] + '</span>' + (g.nonalc ? '<span class="soft">' + (g.kid ? '아이와 함께' : '술 없이도 가능') + '</span>' : '') + (g.video && !ALLVID ? '<span class="vid">영상</span>' : '');
   }
   const ICON = window.SULGAME.ICON || '/assets/icons.svg';
   const KIND_SHORT = Object.fromEntries(KINDS.map(k => [k.id, k.short]));
@@ -99,7 +99,7 @@
   function cardHTML(g) {
     return '<article class="g k-' + g.kind + '"><span class="pae" aria-hidden="true"><svg class="pic" viewBox="0 0 48 48"><use href="' + ICON + '#i-' + g.id + '"/></svg><i>' + KIND_SHORT[g.kind] + '</i></span><a href="/game/' + g.id + '/"><h3>' + g.name + '</h3><p>' + g.one + '</p></a>'
       + '<div class="gfoot"><span class="gmeta"><b>' + people(g) + '</b><span>' + g.time + '</span><span>' + LEVEL[g.level] + '</span></span>'
-      + (g.nonalc ? '<i class="tag soft">술 없이 가능</i>' : '') + (g.video && !ALLVID ? '<i class="tag vid">영상</i>' : '') + favHTML(g)
+      + (g.nonalc ? '<i class="tag soft">' + (g.kid ? '아이와 함께' : '술 없이 가능') + '</i>' : '') + (g.video && !ALLVID ? '<i class="tag vid">영상</i>' : '') + favHTML(g)
       + '<button class="add" type="button" data-add="' + g.id + '" aria-label="' + g.name + ' 세트에 담기"></button></div></article>';
   }
 
@@ -256,7 +256,7 @@
   function pickDeck(k) {
     const m = DECK_MODE[k];
     // 게임 페이지에서는 맛 덱을 고르면 그 게임의 맛도 같이 바뀝니다.
-    if (current && m && (m === 'standard' || (current.modes && current.modes[m]))) setMode(m, true);
+    if (current && m && !(current.kid && (m === 'standard' || m === 'flirt')) && (m === 'standard' || (current.modes && current.modes[m]))) setMode(m, true);
     else { state.deck = k; state.card = ''; renderDraw(true); }
   }
   function deckPool(key) {
@@ -541,7 +541,10 @@
   }
   function setMode(m, picked) {
     if (!current) return;
-    if (m !== 'standard' && !(current.modes && current.modes[m])) m = 'standard';
+    // 아이와 함께 하는 게임(kid)은 순한맛이 기본이고, 술이 걸린 기본맛과 설렘맛이 없습니다.
+    const base = current.kid ? 'mild' : 'standard';
+    if (current.kid && (m === 'standard' || m === 'flirt')) m = base;
+    if (m !== 'standard' && !(current.modes && current.modes[m])) m = base;
     document.querySelectorAll('#modes .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.mode === m));
     $('#mode-text').textContent = m === 'standard' ? current.variant : current.modes[m];
     $('#d-penalty').textContent = (current.pens && current.pens[m]) || MODES[m].pen;
@@ -584,7 +587,7 @@
       vid.hidden = false; $('#ani').hidden = true; $('#ai-badge').hidden = false;
     }
     else paintFrame();
-    setMode(state.mode || (current.sit[0] === 'family' ? 'mild' : 'standard'), false);
+    setMode(state.mode || (current.kid || state.sit === 'kids' || current.sit[0] === 'family' ? 'mild' : 'standard'), false);
     readRoom(); readCourse();
     if (current.timer) { tm.left = current.timer.sec; paintTimer(); }
     if (current.tool && !order.length) resetTool(true);

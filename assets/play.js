@@ -57,15 +57,17 @@
   // 고른 자리에 어울리는 덱: 맛 덱, 그 자리의 미션 덱, 지금 제철인 특별한 날 덱
   function suited() {
     const fits = k => !DECKS[k].sits || DECKS[k].sits.indexOf(S.sit) >= 0;
-    const base = S.sit === 'family' ? ['soft', 'comic'] : S.sit === 'couple' || S.sit === 'couples' ? ['soft', 'comic', 'flirt'] : ['soft', 'drink', 'comic'];
+    const base = S.sit === 'family' || S.sit === 'kids' ? ['soft', 'comic'] : S.sit === 'couple' || S.sit === 'couples' ? ['soft', 'comic', 'flirt'] : ['soft', 'drink', 'comic'];
     return base.concat(SUL.groupKeys('sit').filter(k => DECKS[k].sits.indexOf(S.sit) >= 0), SUL.groupKeys('day').filter(k => SUL.inSeason(DECKS[k]) && fits(k)));
   }
   // 설정 화면에 보일 덱: 맛 네 가지와 어울리는 덱을 먼저, 나머지는 "더 보기"로
   function deckChips() {
     const label = k => [k, (DECKS[k].short || DECKS[k].name) + (SUL.inSeason(DECKS[k]) ? ' · 지금' : '')];
-    const first = SUL.groupKeys('taste').concat(suited().filter(k => DECKS[k].group !== 'taste'), DECKS.mine && DECKS.mine.items.length ? ['mine'] : []);
+    // 아이와 함께 하는 자리에서는 술이 걸린 기본맛과 설렘맛 덱을 보여 주지 않습니다.
+    const kid = S.sit === 'kids'; if (kid && (S.deck === 'drink' || S.deck === 'flirt')) S.deck = 'soft';
+    const first = SUL.groupKeys('taste').filter(k => !kid || (k !== 'drink' && k !== 'flirt')).concat(suited().filter(k => DECKS[k].group !== 'taste'), DECKS.mine && DECKS.mine.items.length ? ['mine'] : []);
     if (first.indexOf(S.deck) < 0) first.push(S.deck);
-    const rest = Object.keys(DECKS).filter(k => first.indexOf(k) < 0 && DECKS[k].items.length);
+    const rest = Object.keys(DECKS).filter(k => first.indexOf(k) < 0 && DECKS[k].items.length && !(kid && (k === 'drink' || k === 'flirt')));
     return chips('deck', first.map(label), S.deck) + (S.more ? chips('deck', rest.map(label), S.deck) : rest.length ? '<button class="chip deck-more" type="button" data-a="more-decks">다른 미션 ' + rest.length + '개</button>' : '');
   }
   function draw() {
