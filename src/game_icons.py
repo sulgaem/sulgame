@@ -136,6 +136,11 @@ ICONS.update({
 })
 ICONS['in-this-room'] = (f'<path d="M3 23 Q13 9 24 9 Q35 9 45 23 Q35 37 24 37 Q13 37 3 23 Z" fill="{W}" {S}/><circle cx="24" cy="23" r="8.5" fill="{F}" {S}/><circle cx="24" cy="23" r="3.4" fill="{K}"/>'
                          f'<circle cx="38" cy="38" r="8" fill="{G}" {S}/>' + T(38, 42.6, '?', 13, K))
+ICONS.update({
+    'bill-guess': f'<path d="M10 4 H38 V42 L33.3 38.5 L28.7 42 L24 38.5 L19.3 42 L14.7 38.5 L10 42 Z" fill="{W}" {S}/><path d="M16 12 H32 M16 18 H27" fill="none" stroke="{K}" stroke-width="2.8" stroke-linecap="round"/><path d="M16 30 H32" fill="none" stroke="{R}" stroke-width="3.4" stroke-linecap="round"/><circle cx="37" cy="13" r="8" fill="{G}" {S}/>' + T(37, 17.6, '?', 13, K),
+    'menu-initials': f'<rect x="6" y="5" width="36" height="38" rx="5" fill="{F}" {S}/><rect x="11" y="10" width="26" height="28" rx="3" fill="{W}" stroke="{K}" stroke-width="1.8"/>' + T(24, 24, 'ㄱㄹ', 13, R) + f'<path d="M15 31 H33" fill="none" stroke="{K}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 5"/>',
+    'what-time': f'<circle cx="23" cy="25" r="19" fill="{W}" {S}/><path d="M23 9.5 V12.5 M23 37.5 V40.5 M7.5 25 H10.5 M35.5 25 H38.5" fill="none" stroke="{K}" stroke-width="2.2" stroke-linecap="round"/><path d="M23 25 L23 15.5 M23 25 L30 29" fill="none" stroke="{K}" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="25" r="2.2" fill="{R}"/><circle cx="38" cy="10" r="8" fill="{G}" {S}/>' + T(38, 14.6, '?', 13, K),
+})
 EXTRA['t-envelope'] = (f'<rect x="5" y="11" width="38" height="28" rx="5" fill="{R}" {S}/><path d="M5 15 L24 28 L43 15" fill="none" stroke="{K}" stroke-width="2.6" stroke-linejoin="round"/>'
                        f'<circle cx="24" cy="29" r="6.5" fill="{G}" {S}/>')
 EXTRA['m-video'] = (f'<rect x="5" y="8" width="38" height="32" rx="7" fill="{R}" {S}/><path d="M20 17 L32 24 L20 31 Z" fill="{W}" {S}/>'
