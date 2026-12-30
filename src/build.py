@@ -268,6 +268,10 @@ KIND_SHORT = {k['id']: k['short'] for k in KINDS}
 KIND_CHIPS = '\n'.join(f'        <button class="chip" type="button" data-k="kind" data-v="{k["id"]}" aria-pressed="false">{k["name"]}</button>' for k in KINDS)
 
 
+def pic_of(g):
+    return (f'<svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="{ICON_URL}#i-{g["id"]}"/></svg>' if g['id'] in game_icons.ICONS else '<i class="pic"></i>')
+
+
 def pae(g, extra=''):
     # 게임 패: 화투패처럼 생긴 작은 카드. 게임 이름 첫 글자와 종류를 보여 줍니다.
     pic = (f'<svg class="pic" viewBox="0 0 48 48"><use href="{ICON_URL}#i-{g["id"]}"/></svg>' if g['id'] in game_icons.ICONS
@@ -303,9 +307,11 @@ def home():
         (4, '/tools/#finger', 't-finger', '손가락 뽑기', '화면에 올리면 뽑아요'), (1, '/tools/#wheel', 't-wheel', '룰렛', '돌려서 정하기'), (3, '/tools/#ladder', 't-ladder', '사다리 타기', '내려가 봐야 알아요'),
         (2, '#draw', 't-draw', '벌칙 뽑기', f'카드 {sum(len(v["items"]) for v in DECKS.values())}장')))
     kind_groups = ''.join(
-        f'<details class="kgroup k-{k}"><summary><i></i>{KIND[k]}<span>{sum(1 for g in GAMES if g["kind"] == k)}개</span></summary><ul>'
-        + ''.join(f'<li><a href="/game/{g["id"]}/">{e(g["name"])}</a></li>' for g in GAMES if g['kind'] == k) + '</ul></details>'
-        for k in KIND)
+        f'<details class="kgroup k-{k["id"]}"><summary><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="{ICON_URL}#i-{k["icon"]}"/></svg>'
+        f'<span class="kg-t"><b>{k["name"]}</b><em>{sum(1 for g in GAMES if g["kind"] == k["id"])}개</em></span>'
+        f'<span class="kg-d">{e(k["desc"])}</span><span class="kg-e">{" · ".join(e(next(g["name"] for g in GAMES if g["id"] == i)) for i in k["eg"])} 등</span></summary><ul>'
+        + ''.join(f'<li><a href="/game/{g["id"]}/">{pic_of(g)}<b>{e(g["name"])}</b><span>{e(g["one"])}</span></a></li>' for g in GAMES if g['kind'] == k['id']) + '</ul></details>'
+        for k in KINDS)
     today_script = '<script>window.SULGAME_TODAY=' + json.dumps(qs, ensure_ascii=False).replace('</', '<\\/') + ';</script>\n'
     verify = ''
     if NAVER_VERIFY:
@@ -420,7 +426,7 @@ def home():
     <div class="grid" id="grid">{grid}</div>
     <nav class="kindlist" aria-label="전체 게임">
       <h3>전체 게임 {len(GAMES)}개</h3>
-      <p class="kind-help">종류를 누르면 게임 이름이 펼쳐져요.</p>
+      <p class="kind-help">종류를 누르면 그 종류의 게임이 한 줄 설명과 함께 펼쳐져요.</p>
       <div class="kgrid">{kind_groups}</div>
     </nav>
   </div>
@@ -562,6 +568,9 @@ def game(g):
     vid_attr = (f' src="{g["video"]}"' + (f' poster="{g["poster"]}"' if g.get('poster') else '')) if has_video else ' hidden'
     
     rel = ''.join(card(x) for x in related)
+    # 이 게임을 하는 자리에 맞는 미션 덱 (자리 덱 먼저, 그다음 명절 덱)
+    fit = [k for k, d in DECKS.items() if set(d.get('sits', [])) & set(g['sit'])]
+    deck_links = ''.join(f'<li><a href="/cards/{k}/">{e(DECKS[k]["name"])} {len(DECKS[k]["items"])}장</a></li>' for k in sorted(fit, key=lambda k: DECKS[k]['group'] != 'sit'))
     return head(title, desc, f'/game/{gid}/', image=f'/og/{gid}.png', extra=head_extra) + f'''<body data-page="game" data-game="{gid}">
 {HEADER}<main>
 <section class="detail" id="detail">
@@ -659,6 +668,10 @@ def game(g):
     <h2>다음 코스 추천</h2>
     <p class="more-lead">이 게임 다음에 이어서 하기 좋은 게임이에요.</p>
     <div class="grid two">{rel}</div>
+    <nav class="allgames" aria-label="어울리는 미션 카드">
+      <h3>이 게임에 어울리는 미션 카드</h3>
+      <ul>{deck_links}<li><a href="/cards/">덱 {len(DECKS)}개 모두 보기</a></li></ul>
+    </nav>
   </div>
 </section>
 </main>
