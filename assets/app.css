@@ -901,3 +901,4 @@ body:not([data-page="shorts"]):not(.party-on) .topnav{display:none}
 .floaties{left:calc(50% - (100vw - 232px) / 2);width:calc(100vw - 232px)}
 }
 @media (min-width:1240px) and (max-width:1500px){.floaties i:nth-child(n+8),.floaties i:nth-child(5){display:none}}
+img.img-failed{visibility:hidden}

@@ -5,6 +5,27 @@
   const SITE = 'https://sulgame.com/';
   const $ = s => document.querySelector(s);
   const page = document.body.dataset.page;
+  // 그림이 못 떴을 때(인터넷이 잠깐 끊긴 순간에 불러온 경우 등): 두 번까지 다시 받아 보고,
+  // 그래도 안 되면 깨진 그림 표시 대신 빈 칸으로 둡니다. 인터넷이 돌아오거나 화면으로 돌아오면 한 번 더 받아 봅니다.
+  const reloadImg = (img, n) => { try { const u = new URL(img.getAttribute('src'), location.href); u.searchParams.set('r', n); img.src = u.pathname + u.search; } catch (e) { /* 무시 */ } };
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    const src = img.getAttribute('src') || '';
+    if (!src || /^(data|blob):/.test(src)) return;
+    const n = +(img.dataset.retry || 0);
+    if (n >= 2) { img.classList.add('img-failed'); return; }
+    img.dataset.retry = n + 1;
+    setTimeout(() => reloadImg(img, n + 1), 1200 * (n + 1));
+  }, true);
+  document.addEventListener('load', e => { const img = e.target; if (img && img.tagName === 'IMG') img.classList.remove('img-failed'); }, true);
+  let lastAgain = 0;
+  const imgsAgain = () => {
+    if (Date.now() - lastAgain < 5000) return; lastAgain = Date.now();
+    document.querySelectorAll('img.img-failed').forEach(img => { img.dataset.retry = 0; reloadImg(img, 9); });
+  };
+  window.addEventListener('online', imgsAgain);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) imgsAgain(); });
   // 목록에는 가벼운 정보만 있고, 지금 보는 게임의 상세 내용은 페이지에 함께 실려 옵니다.
   const listed = GAMES.find(g => g.id === document.body.dataset.game) || null;
   const current = listed ? Object.assign({}, listed, window.SULGAME_GAME || {}) : null;
