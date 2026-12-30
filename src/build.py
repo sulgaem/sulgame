@@ -38,8 +38,8 @@ FRIENDS_HTML = '<div class="friends">' + ''.join(
 # 소개(인트로) 영상. 파일을 video/intro.mp4 로 넣고 아래 경로를 채우면 첫 화면에 처음 들어온 사람에게 한 번 뜨고,
 # 상단의 '소개 영상' 버튼으로 언제든 다시 볼 수 있다. 비워 두면 버튼과 창이 모두 나오지 않는다.
 import os
-INTRO_VIDEO = os.environ.get('SULGAME_INTRO', '/video/intro.mp4?v=1')
-INTRO_POSTER = '/video/intro.jpg?v=1'
+INTRO_VIDEO = os.environ.get('SULGAME_INTRO', '/video/intro.mp4?v=2')
+INTRO_POSTER = '/video/intro.jpg?v=2'
 INTRO_IS_AI = True
 e = html.escape
 MODE_LABELS = {'mild': '순한맛', 'standard': '기본맛', 'comic': '병맛', 'flirt': '설렘맛'}
