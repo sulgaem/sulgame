@@ -315,10 +315,11 @@ def home():
     sit_tiles = ''.join(f'<a class="tile c{n + 1}" href="/for/{x["id"]}/" data-sitgo="{x["id"]}" title="{e(SIT_PAGES[x["id"]][0])}">{use("s-" + x["id"])}<b>{e(x["name"])}</b><span>게임 {sum(1 for g in GAMES if x["id"] in g["sit"])}개</span></a>'
                         for n, x in enumerate(SITS))
     video_tiles = ''.join(f'<a class="tile vid" href="/game/{g["id"]}/"><img src="/video/{g["id"]}-thumb.webp?v={g["video"].split("v=")[-1]}" width="300" height="400" loading="lazy" alt=""><em>20초</em><b>{e(g["name"])}</b></a>' for g in (next(x for x in GAMES if x['id'] == i) for i in FEATURED_VIDEO) if g.get('video'))
+    # 미니게임을 앞에, 진행 모드와 복불복은 뒤에
     tool_tiles = ''.join(f'<a class="tile c{c}" href="{h}">{use(sym)}<b>{t}</b><span>{d}</span></a>' for c, h, sym, t, d in (
-        (3, '/play/', 't-play', '진행 모드', '코스 짜서 한 판씩'), (1, '/play/?lucky=1', 't-lucky', '복불복 한 판', '게임·술래·벌칙 한 번에'), (2, '/tools/#bomb', 't-bomb', '폭탄 돌리기', '터지면 걸려요'),
-        (4, '/tools/#finger', 't-finger', '손가락 뽑기', '화면에 올리면 뽑아요'), (1, '/tools/#wheel', 't-wheel', '룰렛', '돌려서 정하기'), (3, '/tools/#ladder', 't-ladder', '사다리 타기', '내려가 봐야 알아요'),
-        (2, '#draw', 't-draw', '벌칙 뽑기', f'카드 {sum(len(v["items"]) for v in DECKS.values())}장')))
+        (2, '/tools/#bomb', 't-bomb', '폭탄 돌리기', '터지면 걸려요'), (1, '/tools/#finger', 't-finger', '손가락 뽑기', '화면에 올리면 뽑아요'), (3, '/tools/#wheel', 't-wheel', '룰렛', '돌려서 정하기'),
+        (4, '/tools/#ladder', 't-ladder', '사다리 타기', '내려가 봐야 알아요'), (1, '/tools/#duty', 't-duty', '당번 정하기', '설거지·청소 나누기'), (2, '/tools/#envelope', 't-envelope', '봉투 뽑기', '세뱃돈·미션 봉투'),
+        (3, '/tools/#dice', 't-dice', '주사위와 동전', '굴리고 던지기'), (4, '/play/?lucky=1', 't-lucky', '복불복 한 판', '게임·술래·벌칙 한 번에'), (1, '/play/', 't-play', '진행 모드', '코스 짜서 한 판씩')))
     kind_groups = ''.join(
         f'<details class="kgroup k-{k["id"]}"><summary><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="{ICON_URL}#i-{k["icon"]}"/></svg>'
         f'<span class="kg-t"><b>{k["name"]}</b><em>{sum(1 for g in GAMES if g["kind"] == k["id"])}개</em></span>'
@@ -358,7 +359,7 @@ def home():
       <div class="cta">
         <button class="btn" id="course" type="button">오늘 모임 3코스 추천</button>
         <button class="btn ghost" id="random" type="button">아무거나 한 판 뽑기</button>
-        <a class="btn ghost" href="#draw">벌칙 카드 뽑기</a>
+        <a class="btn ghost" href="/tools/">미니게임 하기</a>
       </div>
       <ul class="hero-facts"><li>게임 {len(GAMES)}종</li><li>벌칙·미션 카드 {sum(len(v["items"]) for v in D["DECKS"].values())}장</li><li>게임 영상 {sum(1 for g in GAMES if g.get("video"))}편</li><li>가입 없이 무료</li></ul>
     </div>
@@ -370,6 +371,10 @@ def home():
     <div class="row">
       <div class="row-h"><h2>어떤 자리인가요?</h2><a href="#games">전체 게임 {len(GAMES)}개</a></div>
       <div class="tiles">{sit_tiles}</div>
+    </div>
+    <div class="row" id="mini-row">
+      <div class="row-h"><h2>폰으로 하는 미니게임</h2><a href="/tools/">모두 보기</a></div>
+      <div class="tiles">{tool_tiles}</div>
     </div>
     <div class="row season" id="season" hidden>
       <div class="row-h"><h2 id="season-name"></h2><a id="season-play" href="/play/">이 코스로 진행 모드</a></div>
@@ -438,10 +443,6 @@ def home():
           <div class="today-act"><button class="tbtn" type="button" id="today-next">다른 질문</button><a class="tbtn" href="/game/question-cards/">질문 카드로 이어 하기</a></div>
         </div>
       </div>
-    </div>
-    <div class="row">
-      <div class="row-h"><h2>폰으로 바로 놀기</h2><a href="/tools/">미니게임 모두 보기</a></div>
-      <div class="tiles">{tool_tiles}</div>
     </div>
   </div>
 </section>

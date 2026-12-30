@@ -569,7 +569,7 @@ details.board[open] summary{margin-bottom:6px}
   .hero p{font-size:14.5px}
   .cta{margin-top:14px;gap:8px}
   .cta .btn{padding:11px 14px;font-size:14.5px}
-  .cta a.btn.ghost{display:none}
+  .cta{display:grid;grid-template-columns:1fr 1fr}.cta .btn{text-align:center;padding-left:8px;padding-right:8px}.cta .btn:first-child{grid-column:1/-1}
   .hero-facts{display:none}
   .hero-art{max-width:300px;margin:2px auto 0}
   /* 타일은 옆으로 넘깁니다 */

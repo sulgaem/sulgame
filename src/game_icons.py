@@ -144,6 +144,15 @@ ICONS.update({
 EXTRA['t-duty'] = (f'<rect x="8" y="8" width="32" height="35" rx="5" fill="{W}" {S}/><rect x="17" y="4" width="14" height="9" rx="3" fill="{G}" {S}/>'
                    f'<path d="M14 22 L17 25 L22 19" fill="none" stroke="{F}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 23 H34 M26 33 H34" fill="none" stroke="{K}" stroke-width="2.8" stroke-linecap="round"/>'
                    f'<circle cx="18" cy="33" r="4" fill="{R}" stroke="{K}" stroke-width="2"/>')
+_HAND = 'M-7 14 V0 a2 2 0 0 1 4 0 V-6 a2 2 0 0 1 4 0 V-6 a2 2 0 0 1 4 0 V-3 a2 2 0 0 1 4 0 V8 Q9 14 4 14 Z'
+ICONS.update({
+    'palm-push': f'<path d="{_HAND}" transform="translate(13 25) scale(1.25)" fill="{SKIN}" {S}/><path d="{_HAND}" transform="translate(35 25) scale(-1.25 1.25)" fill="{G}" {S}/><path d="M24 4 V10 M17 6 L19 10 M31 6 L29 10" fill="none" stroke="{R}" stroke-width="3" stroke-linecap="round"/>',
+    'thumb-war': f'<rect x="4" y="22" width="40" height="20" rx="9" fill="{SKIN}" {S}/><path d="M15 23 V32 M24 23 V32 M33 23 V32" fill="none" {S}/><rect x="10" y="6" width="9" height="20" rx="4.5" transform="rotate(14 14 16)" fill="{R}" {S}/><rect x="29" y="6" width="9" height="20" rx="4.5" transform="rotate(-14 34 16)" fill="{G}" {S}/>',
+    'spoon-grab': ''.join(f'<g transform="rotate({a} 24 44)"><path d="M24 20 V42" fill="none" stroke="{K}" stroke-width="7" stroke-linecap="round"/><path d="M24 20 V42" fill="none" stroke="{c}" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="24" cy="13" rx="6.5" ry="9" fill="{c}" {S}/></g>' for a, c in ((-27, G), (27, R), (0, W))),
+    'no-laugh': f'<circle cx="24" cy="24" r="19" fill="{G}" {S}/><path d="M12 19 L18 21.5 L12 24 M36 19 L30 21.5 L36 24" fill="none" {S}/><path d="M15 33 Q18 29.5 21 33 T27 33 T33 33" fill="none" {S}/><ellipse cx="10" cy="29" rx="4" ry="3" fill="{R}"/><ellipse cx="38" cy="29" rx="4" ry="3" fill="{R}"/>',
+    'wink-killer': f'<circle cx="24" cy="28" r="16" fill="{SKIN}" {S}/><path d="M9 20 Q10 6 24 6 Q38 6 39 20 Z" fill="{K}" {S}/><path d="M4 20 H44" fill="none" stroke="{K}" stroke-width="4" stroke-linecap="round"/><path d="M13 16 H35" stroke="{R}" stroke-width="3.4"/><circle cx="17.5" cy="28" r="2.6" fill="{K}"/><path d="M27 29 Q31 25.5 35 29" fill="none" {S}/><path d="M19 36 Q24 39.5 29 36" fill="none" {S}/>',
+    'hidden-coin': f'<circle cx="24" cy="13" r="9.5" fill="{G}" {S}/>' + T(24, 18, '?', 14, K) + ''.join(f'<rect x="{x}" y="25" width="18" height="17" rx="6" fill="{c}" {S}/><path d="M{x+6} 26 V33 M{x+12} 26 V33" fill="none" stroke="{K}" stroke-width="2.2" stroke-linecap="round"/>' for x, c in ((4, SKIN), (26, SKIN))),
+})
 EXTRA['t-envelope'] = (f'<rect x="5" y="11" width="38" height="28" rx="5" fill="{R}" {S}/><path d="M5 15 L24 28 L43 15" fill="none" stroke="{K}" stroke-width="2.6" stroke-linejoin="round"/>'
                        f'<circle cx="24" cy="29" r="6.5" fill="{G}" {S}/>')
 EXTRA['m-video'] = (f'<rect x="5" y="8" width="38" height="32" rx="7" fill="{R}" {S}/><path d="M20 17 L32 24 L20 31 Z" fill="{W}" {S}/>'
