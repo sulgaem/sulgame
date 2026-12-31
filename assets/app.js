@@ -5,6 +5,7 @@
   const SITE = 'https://sulgame.com/';
   const $ = s => document.querySelector(s);
   const page = document.body.dataset.page;
+  { const nr = document.getElementById('new-row'); if (nr && Date.now() > Date.parse(nr.dataset.until + 'T00:00:00+09:00')) nr.hidden = true; }   // 때가 지난 '새로 나온 게임' 줄은 숨김
   // 그림이 못 떴을 때(인터넷이 잠깐 끊긴 순간에 불러온 경우 등): 두 번까지 다시 받아 보고,
   // 그래도 안 되면 깨진 그림 표시 대신 빈 칸으로 둡니다. 인터넷이 돌아오거나 화면으로 돌아오면 한 번 더 받아 봅니다.
   const reloadImg = (img, n) => { try { const u = new URL(img.getAttribute('src'), location.href); u.searchParams.set('r', n); img.src = u.pathname + u.search; } catch (e) { /* 무시 */ } };

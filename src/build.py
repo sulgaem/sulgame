@@ -315,6 +315,11 @@ def home():
     sit_tiles = ''.join(f'<a class="tile c{n + 1}" href="/for/{x["id"]}/" data-sitgo="{x["id"]}" title="{e(SIT_PAGES[x["id"]][0])}">{use("s-" + x["id"])}<b>{e(x["name"])}</b><span>게임 {sum(1 for g in GAMES if x["id"] in g["sit"])}개</span></a>'
                         for n, x in enumerate(SITS))
     video_tiles = ''.join(f'<a class="tile vid" href="/game/{g["id"]}/"><img src="/video/{g["id"]}-thumb.webp?v={g["video"].split("v=")[-1]}" width="300" height="400" loading="lazy" alt=""><em>20초</em><b>{e(g["name"])}</b></a>' for g in (next(x for x in GAMES if x['id'] == i) for i in FEATURED_VIDEO) if g.get('video'))
+    # 새로 나온 게임: 다음에 게임을 넣으면 이 목록과 아래 줄의 data-until(이날이 지나면 줄을 숨김)을 바꾼다
+    fresh = ('lose-rps tissue-blow three-letters no-laugh home-shopping wink-killer reverse-word cup-tower spoon-grab what-changed tongue-twister coin-cup '
+             'thumb-war smallest-number whisper-chain no-yes-no forehead-snack hidden-coin what-sound palm-push peanut-move').split()
+    new_tiles = ''.join(f'<a class="tile c{(3, 1, 2, 4)[n % 4]}" href="/game/{g["id"]}/">{use("i-" + g["id"])}<b>{e(g["name"])}</b><span>{people(g)} · {e(g["time"])}</span></a>'
+                        for n, g in enumerate(next(x for x in GAMES if x['id'] == i) for i in fresh))
     # 미니게임을 앞에, 진행 모드와 복불복은 뒤에
     tool_tiles = ''.join(f'<a class="tile c{c}" href="{h}">{use(sym)}<b>{t}</b><span>{d}</span></a>' for c, h, sym, t, d in (
         (2, '/tools/#bomb', 't-bomb', '폭탄 돌리기', '터지면 걸려요'), (1, '/tools/#finger', 't-finger', '손가락 뽑기', '화면에 올리면 뽑아요'), (3, '/tools/#wheel', 't-wheel', '룰렛', '돌려서 정하기'),
@@ -375,6 +380,10 @@ def home():
     <div class="row" id="mini-row">
       <div class="row-h"><h2>폰으로 하는 미니게임</h2><a href="/tools/">모두 보기</a></div>
       <div class="tiles">{tool_tiles}</div>
+    </div>
+    <div class="row" id="new-row" data-until="2027-03-15">
+      <div class="row-h"><h2>새로 나온 게임</h2><span class="row-n">{len(fresh)}개</span></div>
+      <div class="tiles">{new_tiles}</div>
     </div>
     <div class="row season" id="season" hidden>
       <div class="row-h"><h2 id="season-name"></h2><a id="season-play" href="/play/">이 코스로 진행 모드</a></div>

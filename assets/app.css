@@ -915,3 +915,4 @@ img.img-failed{visibility:hidden}
 .duty.open span{color:#C62222;font-size:16px}
 .duty.open.rest span{color:#1E5A43}
 .duty.open.now{border-color:#F2B826;box-shadow:0 0 0 3px #F2B826}
+.row-n{font-size:14px;font-weight:700;color:var(--muted)}
