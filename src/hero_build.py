@@ -48,6 +48,8 @@ js = js[:js.index('window.audit = function')]
 js = js.replace("const S = document.getElementById('s');", "const S = document.createElementNS(NS, 'svg');\nS.setAttribute('viewBox', '0 180 1080 1220'); S.setAttribute('class', 'hero-live'); S.setAttribute('aria-hidden', 'true');\nhost.insertBefore(S, host.firstChild);")
 js = js.replace("'g' + (gid++)", "'hg' + (gid++)").replace("id: 'sh'", "id: 'hsh'").replace("id: 'soft'", "id: 'hsoft'")
 js = re.sub(r",?\s*filter: 'url\(#sh\)'", '', js)                                       # 매 장면 그림자 계산은 휴대폰에 무겁다
+import re as _re
+js, _n = _re.subn(r"  \{ const bgRect = document\.querySelector\('svg rect'\);[^\n]*\n", '', js); assert _n == 1   # 영상용 배경색 줄: 첫 화면에서는 로고 그림을 물들이므로 뺀다
 js = js.replace('window.setScript = function', 'const setScript = function').replace('window.renderAt = function', 'const renderAt = function').replace('  window.EVENTS = EVENTS;\n', '')
 assert 'url(#sh)' not in js and "getElementById('s')" not in js and 'capL1' not in js and 'window.renderAt =' not in js and 'window.setScript =' not in js
 loop = r'''

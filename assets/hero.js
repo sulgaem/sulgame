@@ -333,10 +333,15 @@ function makeToken(kind) {
   else if (kind === 'card') { el('rect', { x: -44, y: -58, width: 88, height: 116, rx: 13, fill: '#FFFDF8', stroke: '#D62A2A', 'stroke-width': 10 }, g); el('text', { 'text-anchor': 'middle', y: 22, 'font-size': 64, fill: '#D62A2A' }, g).textContent = '?'; }
   else if (kind === 'cup') { el('path', { d: 'M-46 -62 L46 -62 L36 62 L-36 62 Z', fill: '#DDEAF0', opacity: .5, stroke: '#F4FAFC', 'stroke-width': 6, 'stroke-linejoin': 'round' }, g); el('path', { d: 'M-42 -8 L42 -8 L36 62 L-36 62 Z', fill: '#F2B826', opacity: .8 }, g); el('path', { d: 'M-17 -30 L17 -30 L13 6 L-13 6 Z', fill: '#F4FAFC', opacity: .9, stroke: '#fff', 'stroke-width': 3 }, g); }
   else if (kind === 'yut') { [-36, -12, 12, 36].forEach((x, i) => { el('rect', { x: x - 10, y: -62, width: 20, height: 124, rx: 10, fill: i === 3 ? '#8A5A2E' : '#D9A56C', stroke: '#6E4424', 'stroke-width': 4, transform: `rotate(${(i - 1.5) * 9} ${x} 0)` }, g); }); }
+  else if (kind === 'ecup') { el('path', { d: 'M-46 -62 L46 -62 L36 62 L-36 62 Z', fill: '#DDEAF0', opacity: .62, stroke: '#F4FAFC', 'stroke-width': 6, 'stroke-linejoin': 'round' }, g); el('path', { d: 'M-28 -40 L-22 40', fill: 'none', stroke: '#FFFFFF', 'stroke-width': 7, 'stroke-linecap': 'round', opacity: .9 }, g); }
+  else if (kind === 'coin') { el('circle', { r: 36, fill: '#F2B826', stroke: '#8A6410', 'stroke-width': 6 }, g); el('circle', { r: 25, fill: 'none', stroke: '#B8860B', 'stroke-width': 4 }, g); el('path', { d: 'M-4 -13 H4 V13 M-6 13 H12', fill: 'none', stroke: '#8A6410', 'stroke-width': 6, 'stroke-linecap': 'round' }, g); }
+  else if (kind === 'tissue') { el('path', { d: 'M-58 -30 Q-28 -50 4 -34 T60 -36 Q50 2 62 34 Q28 24 0 38 T-60 32 Q-50 2 -58 -30 Z', fill: '#FFFFFF', stroke: '#C9D3DA', 'stroke-width': 5, 'stroke-linejoin': 'round' }, g); el('path', { d: 'M-30 -18 Q-20 4 -32 22 M8 -20 Q18 2 6 24', fill: 'none', stroke: '#DCE4E9', 'stroke-width': 5, 'stroke-linecap': 'round' }, g); }
+  else if (kind === 'snack') { el('circle', { r: 36, fill: '#D9A05B', stroke: '#8A5A2E', 'stroke-width': 5 }, g); [[-13, -10], [12, -14], [0, 6], [-15, 15], [16, 12]].forEach(([x, y]) => el('circle', { cx: x, cy: y, r: 5.5, fill: '#6B4022' }, g)); }
+  else if (kind === 'tower') { [[0, 60], [0, 14], [0, -32], [0, -78]].forEach(([x, y], i) => { el('path', { d: `M${-24 + x} ${y - 22} H${24 + x} L${34 + x} ${y + 22} H${-34 + x} Z`, fill: i % 2 ? '#D62A2A' : '#FFFDF8', stroke: '#2A2220', 'stroke-width': 5, 'stroke-linejoin': 'round' }, g); }); }
   else if (kind === 'fist') { el('ellipse', { rx: 44, ry: 38, fill: '#F6D7B8', stroke: '#2A2220', 'stroke-width': 5 }, g); el('path', { d: 'M-22 -14 V8 M-4 -18 V8 M14 -14 V8', stroke: '#2A2220', 'stroke-width': 4, 'stroke-linecap': 'round', fill: 'none' }, g); }
   return { g, kind };
 }
-const tokens = ['cap', 'phone', 'card', 'cup', 'yut', 'fist'].reduce((m, k) => (m[k] = makeToken(k), m), {});
+const tokens = ['cap', 'phone', 'card', 'cup', 'yut', 'fist', 'ecup', 'coin', 'tissue', 'snack', 'tower'].reduce((m, k) => (m[k] = makeToken(k), m), {});
 // 눕혀서 돌리는 병
 const spinG = el('g', { opacity: 0 }, table);
 const spinB = el('g', {}, spinG);
@@ -348,7 +353,9 @@ let SC = null, EVENTS = [];
 const setScript = function (s) {
   SC = Object.assign({ bubbles: [], labels: [], boards: [], passes: [], stands: [], ears: [], carrots: [], shocks: [], cheers: [], raises: [], laughs: [], faces: [], turns: [], toks: [], chant: null, spin: null, losers: [], failAt: 15.6 }, s);
   if (typeof SC.losers === 'string') SC.losers = [SC.losers];
-  bottle.setAttribute('opacity', SC.spin || SC.noBottle ? 0 : 1);
+  bottle.setAttribute('opacity', SC.spin || SC.noBottle || SC.kid ? 0 : 1);
+  // 아이와 함께 하는 게임은 병과 잔 없이 빈 탁자로 그립니다.
+  [...table.children].forEach(c => { if (c.tagName === 'g' && c.querySelector(':scope > ellipse[rx="24"]')) c.setAttribute('opacity', SC.kid ? 0 : 1); });
   // 소리 이벤트를 대본에서 뽑는다
   const ev = [];
   if (SC.chant) ev.push([SC.chant[0], 'up']);
@@ -440,7 +447,7 @@ const renderAt = function (t) {
   for (; cs < carrots.length; cs++) setCarrot(carrots[cs], chars.dog, 1, 0);
   // 손에 든 물건
   Object.values(tokens).forEach(T => T.g.setAttribute('opacity', 0));
-  SC.toks.forEach(([kind, a, b, t0, t1]) => { if (t < t0 || t > t1) return; const T = tokens[kind]; const u = a === b ? 0 : easeInOut(prog(t, t0 + .1, Math.max(.3, t1 - t0 - .2))); const x = lerp(X[a], X[b], u), y = 905 - Math.sin(Math.PI * u) * 90 + 4 * Math.sin(t * 5); const k = pop(t, t0, t1); T.g.setAttribute('transform', `translate(${x} ${y}) rotate(${a === b ? 4 * Math.sin(t * 3) : 14 * Math.sin(Math.PI * u)}) scale(${backOut(clamp(k, 0, 1))})`); T.g.setAttribute('opacity', clamp(k * 3, 0, 1)); });
+  SC.toks.forEach(([kind, a, b, t0, t1]) => { if (t < t0 || t > t1) return; const T = tokens[kind]; const u = a === b ? 0 : easeInOut(prog(t, t0 + .1, Math.max(.3, t1 - t0 - .2))); const x = lerp(X[a], X[b], u), y = (kind === 'snack' ? 690 : 905) - Math.sin(Math.PI * u) * 90 + 4 * Math.sin(t * 5); const k = pop(t, t0, t1); T.g.setAttribute('transform', `translate(${x} ${y}) rotate(${a === b ? 4 * Math.sin(t * 3) : 14 * Math.sin(Math.PI * u)}) scale(${backOut(clamp(k, 0, 1))})`); T.g.setAttribute('opacity', clamp(k * 3, 0, 1)); });
   // 돌리는 병
   if (SC.spin) { const [s0, s1, target] = SC.spin; const end = -90 + (X[target] - 540) / 418 * 62; const u = easeOut(prog(t, s0, s1 - s0)); const ang = end - 1080 * (1 - u); spinG.setAttribute('opacity', 1); spinG.setAttribute('transform', 'translate(540 1108) scale(1 .5)'); spinB.setAttribute('transform', `rotate(${t < s0 ? end - 1080 : ang})`); } else spinG.setAttribute('opacity', 0);
   // 벌칙 카드
