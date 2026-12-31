@@ -17,7 +17,10 @@ const who = w => w === 'all' ? ORDER : Array.isArray(w) ? w : [w];
 // 글자 폭에 맞춰 크기를 줄인다
 let fitEpoch = 0;
 function fit(node, str, size, max) { const key = fitEpoch + '|' + str + '|' + size + '|' + max; if (node._fk === key) return node._fv; node._fk = key; node._fv = fit0(node, str, size, max); return node._fv; }
-function fit0(node, str, size, max) { node.textContent = str; node.setAttribute('font-size', size); const w = node.getComputedTextLength(); if (w > max) { size = size * max / w; node.setAttribute('font-size', size); return [max, size]; } return [w, size]; }
+// 폭은 늘 제 크기인 자로 잰다. 튀어나오는 동작 중인 글자는 줄어든 상태라 폭이 틀리게 나온다
+const ruler = el('text', { visibility: 'hidden', x: 0, y: 0 }, fx);
+function measure(node, str, size) { const c = node.getAttribute('class'); if (c) ruler.setAttribute('class', c); else ruler.removeAttribute('class'); ruler.setAttribute('font-size', size); ruler.textContent = str; return ruler.getComputedTextLength(); }
+function fit0(node, str, size, max) { node.textContent = str; node.setAttribute('font-size', size); const w = measure(node, str, size); if (w > max) { size = size * max / w; node.setAttribute('font-size', size); return [max, size]; } return [w, size]; }
 // 위쪽 알림판: 주제, 제시어, 숫자
 const board = el('g', { opacity: 0 }, fx);
 const boardRect = el('rect', { rx: 34, fill: '#FFFDF8', stroke: '#F2B826', 'stroke-width': 10, filter: 'url(#sh)' }, board);
@@ -29,7 +32,7 @@ function setBoard(str, tag, k) {
   const [w, fs] = fit(boardText, str, 72, 880); const bw = Math.max(260, w + 110);
   boardRect.setAttribute('x', -bw / 2); boardRect.setAttribute('y', -62); boardRect.setAttribute('width', bw); boardRect.setAttribute('height', 124);
   boardText.setAttribute('y', fs * .35);
-  if (tag) { boardTag.textContent = tag; const tw = boardTag.getComputedTextLength() + 44; boardTagBg.setAttribute('x', -tw / 2); boardTagBg.setAttribute('y', -92); boardTagBg.setAttribute('width', tw); boardTag.setAttribute('y', -58); boardTagBg.setAttribute('opacity', 1); boardTag.setAttribute('opacity', 1); }
+  if (tag) { boardTag.textContent = tag; const tw = measure(boardTag, tag, 30) + 44; boardTagBg.setAttribute('x', -tw / 2); boardTagBg.setAttribute('y', -92); boardTagBg.setAttribute('width', tw); boardTag.setAttribute('y', -58); boardTagBg.setAttribute('opacity', 1); boardTag.setAttribute('opacity', 1); }
   else { boardTagBg.setAttribute('opacity', 0); boardTag.setAttribute('opacity', 0); }
   board.setAttribute('transform', `translate(540 286) scale(${backOut(clamp(k, 0, 1))})`); board.setAttribute('opacity', clamp(k * 3, 0, 1));
 }

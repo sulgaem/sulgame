@@ -73,8 +73,8 @@
     "조카가 \"2!\"",
     "엄마와 이모가 동시에 \"3!\" 둘 다 걸려요."
    ],
-   "video": "/video/nunchi.mp4?v=7",
-   "poster": "/video/nunchi.jpg?v=7",
+   "video": "/video/nunchi.mp4?v=8",
+   "poster": "/video/nunchi.jpg?v=8",
    "var": [
     {
      "q": "두 사람이 거의 동시에 일어났는데 한 명이 살짝 늦었다면?",
@@ -580,8 +580,8 @@
     "상대 팀 한 명에게 덕담하기"
    ],
    "play": "quiz",
-   "video": "/video/generation-quiz.mp4?v=7",
-   "poster": "/video/generation-quiz.jpg?v=7",
+   "video": "/video/generation-quiz.mp4?v=8",
+   "poster": "/video/generation-quiz.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -844,8 +844,8 @@
     "가장 많이 맞힌 사람에게 비결 묻기"
    ],
    "play": "quiz",
-   "video": "/video/intro-quiz.mp4?v=7",
-   "poster": "/video/intro-quiz.jpg?v=7",
+   "video": "/video/intro-quiz.mp4?v=8",
+   "poster": "/video/intro-quiz.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -1194,8 +1194,8 @@
     "다음 판은 왼손으로 하기"
    ],
    "play": "deck",
-   "video": "/video/fold-finger.mp4?v=7",
-   "poster": "/video/fold-finger.jpg?v=7",
+   "video": "/video/fold-finger.mp4?v=8",
+   "poster": "/video/fold-finger.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -1405,8 +1405,8 @@
     }
    ],
    "play": "deck",
-   "video": "/video/balance.mp4?v=7",
-   "poster": "/video/balance.jpg?v=7",
+   "video": "/video/balance.mp4?v=8",
+   "poster": "/video/balance.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -1818,8 +1818,8 @@
     "다음 판 진행자 맡기"
    ],
    "play": "deck",
-   "video": "/video/initials.mp4?v=7",
-   "poster": "/video/initials.jpg?v=7",
+   "video": "/video/initials.mp4?v=8",
+   "poster": "/video/initials.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -2326,8 +2326,8 @@
      2
     ]
    ],
-   "video": "/video/strawberry.mp4?v=2",
-   "poster": "/video/strawberry.jpg?v=2",
+   "video": "/video/strawberry.mp4?v=3",
+   "poster": "/video/strawberry.jpg?v=3",
    "cuts": [
     {
      "t": 0,
@@ -2892,8 +2892,8 @@
      2
     ]
    ],
-   "video": "/video/subway.mp4?v=7",
-   "poster": "/video/subway.jpg?v=7",
+   "video": "/video/subway.mp4?v=8",
+   "poster": "/video/subway.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -3225,8 +3225,8 @@
     "지목한 사람 중 한 명 칭찬하기"
    ],
    "play": "deck",
-   "video": "/video/image.mp4?v=7",
-   "poster": "/video/image.jpg?v=7",
+   "video": "/video/image.mp4?v=8",
+   "poster": "/video/image.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -3673,8 +3673,8 @@
     "label": "토론 시간 1분"
    },
    "play": "secret",
-   "video": "/video/liar.mp4?v=7",
-   "poster": "/video/liar.jpg?v=7",
+   "video": "/video/liar.mp4?v=8",
+   "poster": "/video/liar.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -3913,8 +3913,8 @@
     "label": "답할 시간 5초"
    },
    "play": "quiz",
-   "video": "/video/that-year.mp4?v=7",
-   "poster": "/video/that-year.jpg?v=7",
+   "video": "/video/that-year.mp4?v=8",
+   "poster": "/video/that-year.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -4080,8 +4080,8 @@
      4
     ]
    ],
-   "video": "/video/baskin-31.mp4?v=7",
-   "poster": "/video/baskin-31.jpg?v=7",
+   "video": "/video/baskin-31.mp4?v=8",
+   "poster": "/video/baskin-31.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -4513,8 +4513,8 @@
     ]
    },
    "play": "secret",
-   "video": "/video/up-down.mp4?v=7",
-   "poster": "/video/up-down.jpg?v=7",
+   "video": "/video/up-down.mp4?v=8",
+   "poster": "/video/up-down.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -4798,8 +4798,8 @@
     "거울 보듯 자기에게 \"사랑해\" 하기"
    ],
    "play": "deck",
-   "video": "/video/love-you.mp4?v=7",
-   "poster": "/video/love-you.jpg?v=7",
+   "video": "/video/love-you.mp4?v=8",
+   "poster": "/video/love-you.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -4935,8 +4935,8 @@
      2
     ]
    ],
-   "video": "/video/market.mp4?v=7",
-   "poster": "/video/market.jpg?v=7",
+   "video": "/video/market.mp4?v=8",
+   "poster": "/video/market.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -5161,8 +5161,8 @@
     "label": "답할 시간 5초"
    },
    "play": "quiz",
-   "video": "/video/fish-tree-bird.mp4?v=7",
-   "poster": "/video/fish-tree-bird.jpg?v=7",
+   "video": "/video/fish-tree-bird.mp4?v=8",
+   "poster": "/video/fish-tree-bird.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -5745,8 +5745,8 @@
     ]
    },
    "play": "rhythm",
-   "video": "/video/titanic.mp4?v=7",
-   "poster": "/video/titanic.jpg?v=7",
+   "video": "/video/titanic.mp4?v=8",
+   "poster": "/video/titanic.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -5899,8 +5899,8 @@
      1
     ]
    ],
-   "video": "/video/zero.mp4?v=7",
-   "poster": "/video/zero.jpg?v=7",
+   "video": "/video/zero.mp4?v=8",
+   "poster": "/video/zero.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -6030,8 +6030,8 @@
      2
     ]
    ],
-   "video": "/video/roll-call.mp4?v=2",
-   "poster": "/video/roll-call.jpg?v=2",
+   "video": "/video/roll-call.mp4?v=3",
+   "poster": "/video/roll-call.jpg?v=3",
    "cuts": [
     {
      "t": 0,
@@ -6248,8 +6248,8 @@
     }
    ],
    "play": "deck",
-   "video": "/video/truth-or-dare.mp4?v=7",
-   "poster": "/video/truth-or-dare.jpg?v=7",
+   "video": "/video/truth-or-dare.mp4?v=8",
+   "poster": "/video/truth-or-dare.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -6730,8 +6730,8 @@
     "label": "답할 시간 3초"
    },
    "play": "quiz",
-   "video": "/video/four-letters.mp4?v=7",
-   "poster": "/video/four-letters.jpg?v=7",
+   "video": "/video/four-letters.mp4?v=8",
+   "poster": "/video/four-letters.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -7046,8 +7046,8 @@
     "label": "대화 시간 15분"
    },
    "play": "secret",
-   "video": "/video/forbidden-word.mp4?v=7",
-   "poster": "/video/forbidden-word.jpg?v=7",
+   "video": "/video/forbidden-word.mp4?v=8",
+   "poster": "/video/forbidden-word.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -7398,8 +7398,8 @@
     }
    ],
    "play": "deck",
-   "video": "/video/question-cards.mp4?v=7",
-   "poster": "/video/question-cards.jpg?v=7",
+   "video": "/video/question-cards.mp4?v=8",
+   "poster": "/video/question-cards.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -7649,8 +7649,8 @@
     }
    ],
    "play": "deck",
-   "video": "/video/what-if.mp4?v=7",
-   "poster": "/video/what-if.jpg?v=7",
+   "video": "/video/what-if.mp4?v=8",
+   "poster": "/video/what-if.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -7890,8 +7890,8 @@
     "틀린 답을 고른 이유 변명하기",
     "다음 판 카드 읽기 맡기"
    ],
-   "video": "/video/know-me.mp4?v=7",
-   "poster": "/video/know-me.jpg?v=7",
+   "video": "/video/know-me.mp4?v=8",
+   "poster": "/video/know-me.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -8394,8 +8394,8 @@
      3
     ]
    ],
-   "video": "/video/cham-cham-cham.mp4?v=7",
-   "poster": "/video/cham-cham-cham.jpg?v=7",
+   "video": "/video/cham-cham-cham.mp4?v=8",
+   "poster": "/video/cham-cham-cham.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -8562,8 +8562,8 @@
      3
     ]
    ],
-   "video": "/video/muk-jji-ppa.mp4?v=7",
-   "poster": "/video/muk-jji-ppa.jpg?v=7",
+   "video": "/video/muk-jji-ppa.mp4?v=8",
+   "poster": "/video/muk-jji-ppa.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -8743,8 +8743,8 @@
     "가장 엉뚱했던 질문 다시 말하기",
     "이긴 쪽 칭찬 한마디 하기"
    ],
-   "video": "/video/twenty-questions.mp4?v=7",
-   "poster": "/video/twenty-questions.jpg?v=7",
+   "video": "/video/twenty-questions.mp4?v=8",
+   "poster": "/video/twenty-questions.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -8965,8 +8965,8 @@
     "다음 주제 두 개 연달아 받기",
     "주제를 낸 사람 칭찬 세 가지 말하기"
    ],
-   "video": "/video/five-seconds.mp4?v=7",
-   "poster": "/video/five-seconds.jpg?v=7",
+   "video": "/video/five-seconds.mp4?v=8",
+   "poster": "/video/five-seconds.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -9126,8 +9126,8 @@
     "끝말잇기를 혼자 다섯 번 잇기",
     "가장 긴 낱말 하나 말하기"
    ],
-   "video": "/video/word-chain.mp4?v=7",
-   "poster": "/video/word-chain.jpg?v=7",
+   "video": "/video/word-chain.mp4?v=8",
+   "poster": "/video/word-chain.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -9256,8 +9256,8 @@
     "이긴 사람 칭찬 한마디 하기",
     "주먹 쥐고 열 번 흔들기"
    ],
-   "video": "/video/odd-even.mp4?v=7",
-   "poster": "/video/odd-even.jpg?v=7",
+   "video": "/video/odd-even.mp4?v=8",
+   "poster": "/video/odd-even.jpg?v=8",
    "cuts": [
     {
      "t": 0,
@@ -9503,8 +9503,8 @@
     "다음 판 가장 먼저 승부 여부 말하기",
     "가장 표정이 티 났던 사람 뽑기"
    ],
-   "video": "/video/indian-poker.mp4?v=1",
-   "poster": "/video/indian-poker.jpg?v=1",
+   "video": "/video/indian-poker.mp4?v=2",
+   "poster": "/video/indian-poker.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -9925,8 +9925,8 @@
      1
     ]
    ],
-   "video": "/video/catch-mouse.mp4?v=1",
-   "poster": "/video/catch-mouse.jpg?v=1",
+   "video": "/video/catch-mouse.mp4?v=2",
+   "poster": "/video/catch-mouse.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -10066,8 +10066,8 @@
      2
     ]
    ],
-   "video": "/video/gugudan.mp4?v=1",
-   "poster": "/video/gugudan.jpg?v=1",
+   "video": "/video/gugudan.mp4?v=2",
+   "poster": "/video/gugudan.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -10194,8 +10194,8 @@
     "거울 보며 \"당연하지\" 한 번",
     "옆 사람과 연습 한 판"
    ],
-   "video": "/video/of-course.mp4?v=1",
-   "poster": "/video/of-course.jpg?v=1",
+   "video": "/video/of-course.mp4?v=2",
+   "poster": "/video/of-course.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -10445,8 +10445,8 @@
     "모두에게 인사하기",
     "가장 어려운 명령 하나 만들기"
    ],
-   "video": "/video/simon-says.mp4?v=1",
-   "poster": "/video/simon-says.jpg?v=1",
+   "video": "/video/simon-says.mp4?v=2",
+   "poster": "/video/simon-says.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -10565,8 +10565,8 @@
     "방금 판 동작을 거꾸로 하기",
     "새 동작 하나 만들어 시범 보이기"
    ],
-   "video": "/video/mountain.mp4?v=1",
-   "poster": "/video/mountain.jpg?v=1",
+   "video": "/video/mountain.mp4?v=2",
+   "poster": "/video/mountain.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -10686,8 +10686,8 @@
     "가장 웃긴 표정 짓기",
     "모두와 하이파이브"
    ],
-   "video": "/video/coco.mp4?v=1",
-   "poster": "/video/coco.jpg?v=1",
+   "video": "/video/coco.mp4?v=2",
+   "poster": "/video/coco.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -10807,8 +10807,8 @@
     "두 손 번쩍 들고 만세 세 번",
     "가장 어려운 명령 하나 만들기"
    ],
-   "video": "/video/flags.mp4?v=1",
-   "poster": "/video/flags.jpg?v=1",
+   "video": "/video/flags.mp4?v=2",
+   "poster": "/video/flags.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -10929,8 +10929,8 @@
     "이긴 사람 어깨 열 번 주무르기",
     "다음 판 심판 맡기"
    ],
-   "video": "/video/minus-one.mp4?v=1",
-   "poster": "/video/minus-one.jpg?v=1",
+   "video": "/video/minus-one.mp4?v=2",
+   "poster": "/video/minus-one.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -11050,8 +11050,8 @@
     "박자에 맞춰 자기 이름 세 번 외치기",
     "다음 판 박자 담당"
    ],
-   "video": "/video/kung-kung-tta.mp4?v=1",
-   "poster": "/video/kung-kung-tta.jpg?v=1",
+   "video": "/video/kung-kung-tta.mp4?v=2",
+   "poster": "/video/kung-kung-tta.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -11171,8 +11171,8 @@
     "한 발로 5초 서기",
     "다음 판 출발선 정하기"
    ],
-   "video": "/video/red-light.mp4?v=1",
-   "poster": "/video/red-light.jpg?v=1",
+   "video": "/video/red-light.mp4?v=2",
+   "poster": "/video/red-light.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -11293,8 +11293,8 @@
     "전기 출발 신호 맡기",
     "가장 티 났던 사람 뽑기"
    ],
-   "video": "/video/electric.mp4?v=1",
-   "poster": "/video/electric.jpg?v=1",
+   "video": "/video/electric.mp4?v=2",
+   "poster": "/video/electric.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -11415,8 +11415,8 @@
     "힌트 주는 역할 맡기",
     "틀린 답을 가장 그럴듯하게 설명하기"
    ],
-   "video": "/video/riddles.mp4?v=1",
-   "poster": "/video/riddles.jpg?v=1",
+   "video": "/video/riddles.mp4?v=2",
+   "poster": "/video/riddles.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -11536,8 +11536,8 @@
     "좋아하는 숫자와 이유 말하기",
     "다음 판은 네 자리로 도전"
    ],
-   "video": "/video/number-baseball.mp4?v=1",
-   "poster": "/video/number-baseball.jpg?v=1",
+   "video": "/video/number-baseball.mp4?v=2",
+   "poster": "/video/number-baseball.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -11659,8 +11659,8 @@
     "다음 판 첫 낱말 부르기",
     "빙고판 그려 주기"
    ],
-   "video": "/video/bingo.mp4?v=1",
-   "poster": "/video/bingo.jpg?v=1",
+   "video": "/video/bingo.mp4?v=2",
+   "poster": "/video/bingo.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -11787,8 +11787,8 @@
     "sec": 60,
     "label": "한 편의 설명 시간 1분"
    },
-   "video": "/video/speed-quiz.mp4?v=1",
-   "poster": "/video/speed-quiz.jpg?v=1",
+   "video": "/video/speed-quiz.mp4?v=2",
+   "poster": "/video/speed-quiz.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -11928,8 +11928,8 @@
      "text": "멈출 때마다 기록이 차례대로 쌓이고, 10초에서 가장 먼 기록에 표시가 붙어요."
     }
    ],
-   "video": "/video/ten-seconds.mp4?v=1",
-   "poster": "/video/ten-seconds.jpg?v=1",
+   "video": "/video/ten-seconds.mp4?v=2",
+   "poster": "/video/ten-seconds.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -12094,8 +12094,8 @@
      "할머니"
     ]
    },
-   "video": "/video/acrostic.mp4?v=1",
-   "poster": "/video/acrostic.jpg?v=1",
+   "video": "/video/acrostic.mp4?v=2",
+   "poster": "/video/acrostic.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -12285,8 +12285,8 @@
      "text": "두 팀으로 나누면 타이머를 누르고 1분 동안 몇 개를 전했는지 세요."
     }
    ],
-   "video": "/video/silent-shout.mp4?v=1",
-   "poster": "/video/silent-shout.jpg?v=1",
+   "video": "/video/silent-shout.mp4?v=2",
+   "poster": "/video/silent-shout.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -12410,8 +12410,8 @@
     "거짓말할 때 나오는 자기 버릇 말하기",
     "다음 판 \"하나 둘 셋\" 구호 맡기"
    ],
-   "video": "/video/two-truths.mp4?v=1",
-   "poster": "/video/two-truths.jpg?v=1",
+   "video": "/video/two-truths.mp4?v=2",
+   "poster": "/video/two-truths.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -12719,8 +12719,8 @@
      }
     ]
    },
-   "video": "/video/proverbs.mp4?v=1",
-   "poster": "/video/proverbs.jpg?v=1",
+   "video": "/video/proverbs.mp4?v=2",
+   "poster": "/video/proverbs.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -12857,8 +12857,8 @@
      "text": "둘이서는 서로를 그리고, 서로의 그림에 점수를 줘요."
     }
    ],
-   "video": "/video/blind-drawing.mp4?v=1",
-   "poster": "/video/blind-drawing.jpg?v=1",
+   "video": "/video/blind-drawing.mp4?v=2",
+   "poster": "/video/blind-drawing.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -12995,8 +12995,8 @@
      "text": "끝까지 못 맞힌 사람만 휴대폰을 집어 벌칙 한 장을 뽑아요."
     }
    ],
-   "video": "/video/in-this-room.mp4?v=1",
-   "poster": "/video/in-this-room.jpg?v=1",
+   "video": "/video/in-this-room.mp4?v=2",
+   "poster": "/video/in-this-room.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -13121,8 +13121,8 @@
     "오늘 가장 맛있던 메뉴와 이유 말하기",
     "자리 정리 돕기"
    ],
-   "video": "/video/bill-guess.mp4?v=1",
-   "poster": "/video/bill-guess.jpg?v=1",
+   "video": "/video/bill-guess.mp4?v=2",
+   "poster": "/video/bill-guess.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -13247,8 +13247,8 @@
     "1등에게 박수 쳐 주기",
     "메뉴판을 제자리에 두기"
    ],
-   "video": "/video/menu-initials.mp4?v=1",
-   "poster": "/video/menu-initials.jpg?v=1",
+   "video": "/video/menu-initials.mp4?v=2",
+   "poster": "/video/menu-initials.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -13373,8 +13373,8 @@
     "뻐꾸기 소리 세 번 내기",
     "오늘 몇 시에 일어났는지 말하기"
    ],
-   "video": "/video/what-time.mp4?v=1",
-   "poster": "/video/what-time.jpg?v=1",
+   "video": "/video/what-time.mp4?v=2",
+   "poster": "/video/what-time.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -13497,8 +13497,8 @@
     "패배 소감 한마디 하기",
     "다음 판 심판 보기"
    ],
-   "video": "/video/palm-push.mp4?v=1",
-   "poster": "/video/palm-push.jpg?v=1",
+   "video": "/video/palm-push.mp4?v=2",
+   "poster": "/video/palm-push.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -13624,8 +13624,8 @@
     "다음 판 해설자 맡기",
     "모두와 손바닥 마주치기"
    ],
-   "video": "/video/thumb-war.mp4?v=1",
-   "poster": "/video/thumb-war.jpg?v=1",
+   "video": "/video/thumb-war.mp4?v=2",
+   "poster": "/video/thumb-war.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -13752,8 +13752,8 @@
     "물 한 잔씩 따라 주기",
     "숟가락으로 끝나는 짧은 이야기 짓기"
    ],
-   "video": "/video/spoon-grab.mp4?v=1",
-   "poster": "/video/spoon-grab.jpg?v=1",
+   "video": "/video/spoon-grab.mp4?v=2",
+   "poster": "/video/spoon-grab.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -14010,8 +14010,8 @@
     "가장 의심했던 사람에게 사과하기",
     "수상한 표정 다섯 가지 짓기"
    ],
-   "video": "/video/wink-killer.mp4?v=1",
-   "poster": "/video/wink-killer.jpg?v=1",
+   "video": "/video/wink-killer.mp4?v=2",
+   "poster": "/video/wink-killer.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -14138,8 +14138,8 @@
     "물 한 잔씩 따라 주기",
     "가장 연기 잘한 사람 칭찬하기"
    ],
-   "video": "/video/hidden-coin.mp4?v=1",
-   "poster": "/video/hidden-coin.jpg?v=1",
+   "video": "/video/hidden-coin.mp4?v=2",
+   "poster": "/video/hidden-coin.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -14265,8 +14265,8 @@
     "이긴 표정과 진 표정 지어 보기",
     "다음 판 구호 크게 외치기"
    ],
-   "video": "/video/lose-rps.mp4?v=1",
-   "poster": "/video/lose-rps.jpg?v=1",
+   "video": "/video/lose-rps.mp4?v=2",
+   "poster": "/video/lose-rps.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -14523,8 +14523,8 @@
     "모두에게 물티슈 한 장씩 나눠 주기",
     "다음 판 휴지 던지는 사람 맡기"
    ],
-   "video": "/video/tissue-blow.mp4?v=1",
-   "poster": "/video/tissue-blow.jpg?v=1",
+   "video": "/video/tissue-blow.mp4?v=2",
+   "poster": "/video/tissue-blow.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -14654,8 +14654,8 @@
     "탑 이름 지어 주기",
     "10초 동안 탑처럼 가만히 서 있기"
    ],
-   "video": "/video/cup-tower.mp4?v=1",
-   "poster": "/video/cup-tower.jpg?v=1",
+   "video": "/video/cup-tower.mp4?v=2",
+   "poster": "/video/cup-tower.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -14785,8 +14785,8 @@
     "label": "30초",
     "sec": 30
    },
-   "video": "/video/peanut-move.mp4?v=1",
-   "poster": "/video/peanut-move.jpg?v=1",
+   "video": "/video/peanut-move.mp4?v=2",
+   "poster": "/video/peanut-move.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -14912,8 +14912,8 @@
     "눈썹만 10초 움직이기",
     "1등 따라 하기"
    ],
-   "video": "/video/forehead-snack.mp4?v=1",
-   "poster": "/video/forehead-snack.jpg?v=1",
+   "video": "/video/forehead-snack.mp4?v=2",
+   "poster": "/video/forehead-snack.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -15204,8 +15204,8 @@
      }
     ]
    },
-   "video": "/video/reverse-word.mp4?v=1",
-   "poster": "/video/reverse-word.jpg?v=1",
+   "video": "/video/reverse-word.mp4?v=2",
+   "poster": "/video/reverse-word.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -15367,8 +15367,8 @@
      "공기 한 봉지"
     ]
    },
-   "video": "/video/home-shopping.mp4?v=1",
-   "poster": "/video/home-shopping.jpg?v=1",
+   "video": "/video/home-shopping.mp4?v=2",
+   "poster": "/video/home-shopping.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -15525,8 +15525,8 @@
      "별명은?"
     ]
    },
-   "video": "/video/three-letters.mp4?v=1",
-   "poster": "/video/three-letters.jpg?v=1",
+   "video": "/video/three-letters.mp4?v=2",
+   "poster": "/video/three-letters.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -15695,8 +15695,8 @@
      "제가 이길 것 같아요?"
     ]
    },
-   "video": "/video/no-yes-no.mp4?v=1",
-   "poster": "/video/no-yes-no.jpg?v=1",
+   "video": "/video/no-yes-no.mp4?v=2",
+   "poster": "/video/no-yes-no.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -15976,8 +15976,8 @@
     "10초 동안 눈 크게 뜨고 있기",
     "맞힌 사람에게 박수 쳐 주기"
    ],
-   "video": "/video/what-changed.mp4?v=1",
-   "poster": "/video/what-changed.jpg?v=1",
+   "video": "/video/what-changed.mp4?v=2",
+   "poster": "/video/what-changed.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -16145,8 +16145,8 @@
      "입으로 물방울 소리 내기"
     ]
    },
-   "video": "/video/what-sound.mp4?v=1",
-   "poster": "/video/what-sound.jpg?v=1",
+   "video": "/video/what-sound.mp4?v=2",
+   "poster": "/video/what-sound.jpg?v=2",
    "cuts": [
     {
      "t": 0,
@@ -16431,8 +16431,8 @@
     "손가락으로 하트 만들기",
     "먼저 빠진 사람들에게 축하 인사하기"
    ],
-   "video": "/video/smallest-number.mp4?v=1",
-   "poster": "/video/smallest-number.jpg?v=1",
+   "video": "/video/smallest-number.mp4?v=2",
+   "poster": "/video/smallest-number.jpg?v=2",
    "cuts": [
     {
      "t": 0,
